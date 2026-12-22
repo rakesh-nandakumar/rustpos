@@ -1,0 +1,287 @@
+#!/usr/bin/env php
+<?php
+
+// Compares the Rust app with the PHP app, one business scenario at a time.
+//
+//   php tools/parity record [filter]            Run scenarios on PHP and save what happened as the answer key.
+//   php tools/parity check  [filter]            Run scenarios on Rust and compare them with the answer key.
+//   php tools/parity check  [filter] --app=php  Prove that the answer key still matches PHP.
+//   php tools/parity world                      Rebuild the shared shop (parity/world.sql) from parity/world.yaml.
+//   php tools/parity coverage [prefix]          After `record`, list the PHP lines no scenario reached.
+//
+// A scenario passes when the result, the error, every changed row, and every lock, job, mail, request and file match.
+// Options: --workers=N (4), --database via PARITY_DATABASE_URL (mysql://pos:pos@127.0.0.1:3306).
+
+require __DIR__.'/lib/bootstrap.php';
+$loader->addPsr4('Symfony\\Component\\Yaml\\', PHP_APP.'/vendor/symfony/yaml');
+foreach (['Database', 'Scenario', 'Runner'] as $class) {
+    require __DIR__."/lib/Parity/{$class}.php";
+}
+
+const PARITY = APP.'/parity';
+const TEMPLATE = 'parity_template';
+
+$options = getopt('', ['app:', 'workers:'], $end) ?: [];
+$words = array_values(array_filter(array_slice($argv, 1), fn (string $word): bool => ! str_starts_with($word, '--')));
+foreach (array_slice($argv, 1) as $word) {
+    if (preg_match('/^--(app|workers)=(.+)$/', $word, $match) === 1) {
+        $options[$match[1]] = $match[2];
+    }
+}
+$filter = $words[1] ?? '';
+$work = sys_get_temp_dir().'/parity';
+
+switch ($words[0] ?? '') {
+    case 'record':
+        exit(everything('record', 'php', $filter, (int) ($options['workers'] ?? 4), $work));
+    case 'check':
+        exit(everything('check', $options['app'] ?? 'rust', $filter, (int) ($options['workers'] ?? 4), $work));
+    case 'world':
+        world($work);
+        exit(0);
+    case 'coverage':
+        exit(coverage($work, $filter));
+    default:
+        fwrite(STDERR, "Usage: php tools/parity record|check|world|coverage [filter] [--app=php|rust] [--workers=4]\n");
+        exit(2);
+}
+
+/** @return list<string> */
+function app(string $name, bool $coverage): array
+{
+    return match ($name) {
+        'php' => ['php', '-d', 'memory_limit=1G', '-d', 'pcov.enabled='.(int) $coverage, '-d', 'pcov.directory='.realpath(PHP_APP.'/app'), __DIR__.'/parity-php'],
+        'rust' => [APP.'/target/debug/parity'],
+        default => throw new ScenarioError("There is no app called {$name}"),
+    };
+}
+
+function schema(bool $world = true): array
+{
+    return [APP.'/database/schema/shared-schema.sql', APP.'/database/fixtures/reference.sql', ...($world ? [PARITY.'/world.sql'] : [])];
+}
+
+function everything(string $mode, string $app, string $filter, int $workers, string $work): int
+{
+    $started = microtime(true);
+    $scenarios = Scenario::all(PARITY.'/scenarios', $filter);
+    if ($scenarios === []) {
+        fwrite(STDERR, "No scenario matches `{$filter}`.\n");
+
+        return 2;
+    }
+    $workers = max(1, min($workers, intdiv(count($scenarios) + 3, 4)));
+    $world = json_decode(file_get_contents(PARITY.'/world.json'), true);
+    Database::build(TEMPLATE, schema());
+
+    $children = [];
+    for ($worker = 1; $worker <= $workers; $worker++) {
+        if (($child = pcntl_fork()) === 0) {
+            Database::build("parity_{$worker}", schema());
+            $runner = new Runner(new Database("parity_{$worker}", TEMPLATE), app($app, $mode === 'record'), "{$work}/{$worker}", $world, $mode === 'record');
+            $results = [];
+            foreach ($scenarios as $index => $scenario) {
+                if ($index % $workers !== $worker - 1) {
+                    continue;
+                }
+                try {
+                    $results[$index] = $runner->run($scenario);
+                } catch (ScenarioError|PDOException $error) {
+                    $results[$index] = ['broken' => $error->getMessage()];
+                }
+            }
+            $runner->close();
+            file_put_contents("{$work}/{$worker}/results", serialize($results));
+            exit(0);
+        }
+        $children[$worker] = $child;
+    }
+
+    $results = [];
+    foreach ($children as $worker => $child) {
+        pcntl_waitpid($child, $status);
+        if ($status !== 0) {
+            fwrite(STDERR, "Worker {$worker} failed.\n");
+
+            return 2;
+        }
+        $results += unserialize(file_get_contents("{$work}/{$worker}/results"));
+    }
+    ksort($results);
+
+    $failed = $mode === 'record' ? save($scenarios, $results, $filter, $work) : compare($scenarios, $results);
+    printf("%d scenarios, %d %s, %.1f s\n", count($scenarios), $failed, $mode === 'record' ? 'broken' : 'different', microtime(true) - $started);
+
+    return $failed === 0 ? 0 : 1;
+}
+
+function save(array $scenarios, array $results, string $filter, string $work): int
+{
+    $broken = 0;
+    $answers = $lines = [];
+    foreach ($results as $index => $result) {
+        $scenario = $scenarios[$index];
+        if (isset($result['broken'])) {
+            $broken++;
+            echo "BROKEN {$scenario->file} > {$scenario->case}\n  {$result['broken']}\n";
+
+            continue;
+        }
+        $answers[$scenario->file][$scenario->case] = $result['answer'];
+        foreach ($result['coverage'] as $file => $hits) {
+            foreach ($hits as $line => $count) {
+                $lines[$file][$line] = max($lines[$file][$line] ?? -1, $count);
+            }
+        }
+    }
+    foreach ($answers as $file => $cases) {
+        $path = PARITY."/answers/{$file}.json";
+        $cases += is_file($path) && $filter !== '' ? json_decode(file_get_contents($path), true) : [];
+        $wanted = array_map(fn (Scenario $scenario): string => $scenario->case, Scenario::load(PARITY."/scenarios/{$file}.yaml", $file));
+        $cases = array_intersect_key($cases, array_flip($wanted));
+        ksort($cases);
+        @mkdir(dirname($path), 0777, true);
+        file_put_contents($path, encode($cases)."\n");
+    }
+    if ($filter === '') {
+        foreach (new RegexIterator(new RecursiveIteratorIterator(new RecursiveDirectoryIterator(PARITY.'/answers', FilesystemIterator::SKIP_DOTS)), '/\.json$/') as $path) {
+            if (! isset($answers[substr((string) $path, strlen(PARITY.'/answers/'), -5)])) {
+                unlink((string) $path);
+            }
+        }
+    }
+    file_put_contents("{$work}/coverage", serialize($lines));
+
+    return $broken;
+}
+
+function encode(mixed $value): string
+{
+    return json_encode($value, JSON_PRETTY_PRINT | JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+}
+
+function compare(array $scenarios, array $results): int
+{
+    $different = 0;
+    $answers = [];
+    foreach ($results as $index => $result) {
+        $scenario = $scenarios[$index];
+        $path = PARITY."/answers/{$scenario->file}.json";
+        $answers[$scenario->file] ??= is_file($path) ? json_decode(file_get_contents($path), true) : [];
+        $expected = $answers[$scenario->file][$scenario->case] ?? null;
+        $problems = match (true) {
+            isset($result['broken']) => [$result['broken']],
+            $expected === null => ['The answer key has no answer. Run `php tools/parity record`.'],
+            default => differences($expected, json_decode(encode($result['answer']), true)),
+        };
+        if ($problems !== []) {
+            $different++;
+            echo "DIFFERENT {$scenario->file} > {$scenario->case}\n  ".implode("\n  ", array_slice($problems, 0, 12))."\n";
+        }
+    }
+
+    return $different;
+}
+
+/** @return list<string> */
+function differences(mixed $expected, mixed $actual, string $path = ''): array
+{
+    if ($expected === $actual) {
+        return [];
+    }
+    if (is_array($expected) && is_array($actual)) {
+        $problems = [];
+        foreach ($expected + $actual as $key => $_) {
+            $here = $path === '' ? (string) $key : "{$path}.{$key}";
+            array_push($problems, ...match (true) {
+                ! array_key_exists($key, $actual) => ["{$here}: missing, PHP has ".short($expected[$key])],
+                ! array_key_exists($key, $expected) => ["{$here}: extra ".short($actual[$key])],
+                default => differences($expected[$key], $actual[$key], $here),
+            });
+        }
+
+        // Only the order of the keys differs, which a JSON object does not promise.
+        return $problems;
+    }
+
+    return ["{$path}: PHP has ".short($expected).', got '.short($actual)];
+}
+
+function short(mixed $value): string
+{
+    $text = json_encode($value, JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+    return strlen($text) > 160 ? substr($text, 0, 157).'...' : $text;
+}
+
+/** Lets PHP build the shop through its own services, then keeps the rows it wrote. */
+function world(string $work): void
+{
+    $path = PARITY.'/world.yaml';
+    $scenario = Scenario::load($path, 'world')[0];
+    Database::build('parity_world_template', schema(world: false));
+    Database::build('parity_world', schema(world: false));
+    $database = new Database('parity_world', 'parity_world_template');
+    $database->restore();
+    $empty = $database->snapshot();
+    $runner = new Runner($database, app('php', false), "{$work}/world", [], false);
+    [$answer, , $after] = $runner->attempt($scenario);
+    foreach ($answer['steps'] as $index => $step) {
+        if (isset($step['error'])) {
+            fwrite(STDERR, 'Step '.($index + 1).": {$step['error']['type']}: {$step['error']['message']}\n");
+            exit(1);
+        }
+    }
+    file_put_contents(PARITY.'/world.sql', $database->dump($empty, $after));
+    $aliases = [];
+    foreach ($scenario->given as $alias => $entry) {
+        $table = array_key_first($entry);
+        $aliases[$alias] = $table;
+    }
+    $runner->close();
+    $database->restore();
+    // The steps may have changed the named rows, so take them from the finished shop.
+    $rows = $database->prepare($scenario->given, $scenario->change, $scenario->clock);
+    foreach ($rows as $alias => $row) {
+        $rows[$alias] = $after[$aliases[$alias]][$row['id'] ?? ''] ?? $row;
+    }
+    $database->restore();
+    file_put_contents(PARITY.'/world.json', encode($rows)."\n");
+    printf("%d named rows, %d statements\n", count($rows), substr_count(file_get_contents(PARITY.'/world.sql'), ";\n"));
+}
+
+function coverage(string $work, string $prefix): int
+{
+    $lines = unserialize(file_get_contents("{$work}/coverage"));
+    ksort($lines);
+    [$all, $hit] = [0, 0];
+    foreach ($lines as $file => $counts) {
+        $name = substr($file, strpos($file, '/point-filament/') + 16);
+        if (! str_starts_with($name, $prefix)) {
+            continue;
+        }
+        $missed = array_keys(array_filter($counts, fn (int $count): bool => $count < 0));
+        sort($missed);
+        $all += count($counts);
+        $hit += count($counts) - count($missed);
+        printf("%5.1f%% %s%s\n", 100 * (count($counts) - count($missed)) / max(1, count($counts)), $name, $missed === [] || $prefix === '' ? '' : ': '.ranges($missed));
+    }
+    printf("%5.1f%% of %d lines\n", 100 * $hit / max(1, $all), $all);
+
+    return $hit === $all ? 0 : 1;
+}
+
+function ranges(array $lines): string
+{
+    $ranges = [];
+    foreach ($lines as $line) {
+        $last = array_key_last($ranges);
+        if ($last !== null && $ranges[$last][1] >= $line - 1) {
+            $ranges[$last][1] = $line;
+        } else {
+            $ranges[] = [$line, $line];
+        }
+    }
+
+    return implode(', ', array_map(fn (array $range): string => $range[0] === $range[1] ? "{$range[0]}" : "{$range[0]}-{$range[1]}", $ranges));
+}

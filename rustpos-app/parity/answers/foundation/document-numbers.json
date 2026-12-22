@@ -1,0 +1,513 @@
+{
+    "a caller can bring its own format and scope": {
+        "steps": [
+            {
+                "result": "R/26/11/1"
+            },
+            {
+                "result": "2026-001"
+            },
+            {
+                "result": "001"
+            }
+        ],
+        "locks": [
+            "document_sequences for update",
+            "document_sequences for update",
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "added": [
+                    {
+                        "id": "6",
+                        "tenant_id": "1",
+                        "sequence_key": "repair:2026",
+                        "next_value": "2",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "7",
+                        "tenant_id": "1",
+                        "sequence_key": "repair",
+                        "next_value": "2",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "8",
+                        "tenant_id": "1",
+                        "sequence_key": "repair:2611",
+                        "next_value": "2",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    }
+                ]
+            }
+        }
+    },
+    "a command that names no shop is refused": {
+        "steps": [
+            {
+                "error": {
+                    "type": "RuntimeException",
+                    "message": "Ambiguous tenant context: a query against tenant-scoped model [App\\Models\\Lookups\\DocumentSequence] ran in a console/queue/test process with no tenant bound and no explicit CurrentContext::runWithoutTenant() opt-in. Bind a tenant (CurrentContext::setTenant()/runForTenant()) or explicitly opt into an unscoped sweep (CurrentContext::runWithoutTenant())."
+                }
+            }
+        ]
+    },
+    "a counter ahead of the issued numbers keeps its place": {
+        "steps": [
+            {
+                "result": "TILL-00900"
+            }
+        ],
+        "locks": [
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "changed": {
+                    "6": {
+                        "next_value": [
+                            "900",
+                            "901"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "a counter behind the issued numbers catches up": {
+        "steps": [
+            {
+                "result": 41
+            },
+            {
+                "result": "TILL-00042"
+            }
+        ],
+        "locks": [
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "changed": {
+                    "6": {
+                        "next_value": [
+                            "4",
+                            "43"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "a month starts at midnight in the shop, not in UTC": {
+        "steps": [
+            {
+                "result": "I2612000001"
+            }
+        ],
+        "locks": [
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "added": [
+                    {
+                        "id": "6",
+                        "tenant_id": "1",
+                        "sequence_key": "invoice:2612",
+                        "next_value": "2",
+                        "created_at": "2026-12-01 00:30:00",
+                        "updated_at": "2026-12-01 00:30:00"
+                    }
+                ]
+            }
+        }
+    },
+    "a number longer than the padding is not cut": {
+        "steps": [
+            {
+                "result": "REP-123456"
+            }
+        ],
+        "locks": [
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "changed": {
+                    "6": {
+                        "next_value": [
+                            "123456",
+                            "123457"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "a second number follows the first": {
+        "steps": [
+            {
+                "result": "QT-2026000001"
+            },
+            {
+                "result": "QT-2026000002"
+            },
+            {
+                "result": 3
+            },
+            {
+                "result": "QT-2026000003"
+            }
+        ],
+        "locks": [
+            "document_sequences for update",
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "added": [
+                    {
+                        "id": "6",
+                        "tenant_id": "1",
+                        "sequence_key": "quotation:2026",
+                        "next_value": "3",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    }
+                ]
+            }
+        }
+    },
+    "a typed receipt reference in another shape does not count": {
+        "steps": [
+            {
+                "result": "GRN-00032"
+            }
+        ],
+        "locks": [
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "changed": {
+                    "3": {
+                        "next_value": [
+                            "6",
+                            "33"
+                        ],
+                        "updated_at": [
+                            "2026-11-10 10:00:00",
+                            "2026-11-16 02:15:00"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "a typed supplier code in another shape still counts": {
+        "steps": [
+            {
+                "result": "SUP0078"
+            }
+        ],
+        "locks": [
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "added": [
+                    {
+                        "id": "6",
+                        "tenant_id": "1",
+                        "sequence_key": "supplier",
+                        "next_value": "79",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    }
+                ]
+            }
+        }
+    },
+    "a year starts at midnight in the shop, not in UTC": {
+        "steps": [
+            {
+                "result": "PO-202700001"
+            },
+            {
+                "result": "I2701000001"
+            }
+        ],
+        "locks": [
+            "document_sequences for update",
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "added": [
+                    {
+                        "id": "6",
+                        "tenant_id": "1",
+                        "sequence_key": "purchase_order:2027",
+                        "next_value": "2",
+                        "created_at": "2027-01-01 00:30:00",
+                        "updated_at": "2027-01-01 00:30:00"
+                    },
+                    {
+                        "id": "7",
+                        "tenant_id": "1",
+                        "sequence_key": "invoice:2701",
+                        "next_value": "2",
+                        "created_at": "2027-01-01 00:30:00",
+                        "updated_at": "2027-01-01 00:30:00"
+                    }
+                ]
+            }
+        }
+    },
+    "an issued number splits into prefix and counter": {
+        "steps": [
+            {
+                "result": {
+                    "prefix": "I2611",
+                    "number": 12,
+                    "width": 6
+                }
+            },
+            {
+                "result": {
+                    "prefix": "QT-2026",
+                    "number": 1234567,
+                    "width": 6
+                }
+            },
+            {
+                "result": null
+            },
+            {
+                "result": null
+            },
+            {
+                "result": null
+            }
+        ]
+    },
+    "an unknown kind is refused": {
+        "steps": [
+            {
+                "error": {
+                    "type": "InvalidArgumentException",
+                    "message": "Unknown document kind: nonsense"
+                }
+            },
+            {
+                "error": {
+                    "type": "InvalidArgumentException",
+                    "message": "Unknown document kind: nonsense"
+                }
+            },
+            {
+                "result": 0
+            }
+        ]
+    },
+    "resync repairs every counter once": {
+        "steps": [
+            {
+                "result": {
+                    "supplier_payment:2026": 1,
+                    "invoice:2611": 1,
+                    "quotation:2026": 1,
+                    "return:2026": 1,
+                    "repair:2026": 1,
+                    "credit_note:2026": 1,
+                    "damage:2026": 1,
+                    "return_grn:2026": 1,
+                    "supplier_document": 1,
+                    "purchase_order:2026": 1,
+                    "held_sale": 1,
+                    "sales_order:2026": 1,
+                    "till": 42,
+                    "card_machine": 1,
+                    "card_settlement:2026": 1,
+                    "barcode_label": 1,
+                    "supplier": 3
+                }
+            },
+            {
+                "result": []
+            }
+        ],
+        "database": {
+            "document_sequences": {
+                "added": [
+                    {
+                        "id": "6",
+                        "tenant_id": "1",
+                        "sequence_key": "supplier_payment:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "7",
+                        "tenant_id": "1",
+                        "sequence_key": "invoice:2611",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "8",
+                        "tenant_id": "1",
+                        "sequence_key": "quotation:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "9",
+                        "tenant_id": "1",
+                        "sequence_key": "return:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "10",
+                        "tenant_id": "1",
+                        "sequence_key": "repair:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "11",
+                        "tenant_id": "1",
+                        "sequence_key": "credit_note:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "12",
+                        "tenant_id": "1",
+                        "sequence_key": "damage:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "13",
+                        "tenant_id": "1",
+                        "sequence_key": "return_grn:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "14",
+                        "tenant_id": "1",
+                        "sequence_key": "supplier_document",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "15",
+                        "tenant_id": "1",
+                        "sequence_key": "purchase_order:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "16",
+                        "tenant_id": "1",
+                        "sequence_key": "held_sale",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "17",
+                        "tenant_id": "1",
+                        "sequence_key": "sales_order:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "18",
+                        "tenant_id": "1",
+                        "sequence_key": "till",
+                        "next_value": "42",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "19",
+                        "tenant_id": "1",
+                        "sequence_key": "card_machine",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "20",
+                        "tenant_id": "1",
+                        "sequence_key": "card_settlement:2026",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "21",
+                        "tenant_id": "1",
+                        "sequence_key": "barcode_label",
+                        "next_value": "1",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    },
+                    {
+                        "id": "22",
+                        "tenant_id": "1",
+                        "sequence_key": "supplier",
+                        "next_value": "3",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    }
+                ]
+            }
+        }
+    },
+    "the first invoice of a month starts at one": {
+        "steps": [
+            {
+                "result": "I2611000001"
+            }
+        ],
+        "locks": [
+            "document_sequences for update"
+        ],
+        "database": {
+            "document_sequences": {
+                "added": [
+                    {
+                        "id": "6",
+                        "tenant_id": "1",
+                        "sequence_key": "invoice:2611",
+                        "next_value": "2",
+                        "created_at": "2026-11-16 02:15:00",
+                        "updated_at": "2026-11-16 02:15:00"
+                    }
+                ]
+            }
+        }
+    }
+}

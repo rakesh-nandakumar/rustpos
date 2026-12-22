@@ -1,0 +1,59 @@
+covers: [app/Services/GrnDiscountCalculator.php]
+
+cases:
+  a line without discounts costs what it says:
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 10, unit_cost: 125.50}]}
+  free units lower the cost of every unit on their line:
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 13, free_quantity: 1, unit_cost: 99.99}, {quantity: 7, unit_cost: 10}]}
+  free units can be shared across the whole bill:
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 13, free_quantity: 1, unit_cost: 99.99}, {quantity: 7, unit_cost: 10}], freeGoods: bill}
+  line discounts apply one after the other:
+    call: GrnDiscountCalculator.calculate
+    args:
+      lines:
+        - quantity: 3
+          unit_cost: 333.33
+          discounts: [{type: percentage, value: 12.5, scope: line}, {type: fixed, value: 5, scope: unit}, {type: fixed, value: 10, scope: line}]
+  bill discounts are shared by value and leave no cent behind:
+    call: GrnDiscountCalculator.calculate
+    args:
+      lines: [{quantity: 1, unit_cost: 10}, {quantity: 1, unit_cost: 10}, {quantity: 1, unit_cost: 10}]
+      discounts: [{type: fixed, value: 10}, {type: percentage, value: 7.5}]
+  a bill discount below its threshold gives nothing:
+    call: GrnDiscountCalculator.calculate
+    args:
+      lines: [{quantity: 5, unit_cost: 100}]
+      discounts: [{type: percentage, value: 10, minimum_amount: 500.01}, {type: percentage, value: 5, minimum_quantity: 5}]
+  expenses are added to the cost of each line:
+    call: GrnDiscountCalculator.calculate
+    args:
+      lines: [{quantity: 3, unit_cost: 100}, {quantity: 7, unit_cost: 55.55}]
+      expenses: [{amount: 100}, {amount: '33.335'}]
+  halves of a cent round the way PHP rounds them:
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 1.005, unit_cost: 100}, {quantity: 3, unit_cost: 0.285, cost_override: 0.123456}, {quantity: 1, unit_cost: 1.15, discounts: [{type: percentage, value: 50, scope: line}]}]}
+  an unknown cost stays unknown:
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 4}, {quantity: 2, unit_cost: 80}]}
+  a cost typed on its own already covers the free units:
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 12, free_quantity: 2, cost_override: 45.678901}]}
+  an empty receipt is refused:
+    fails: ValidationException
+    call: GrnDiscountCalculator.calculate
+    args: {lines: []}
+  a quantity of zero is refused:
+    fails: ValidationException
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 0, unit_cost: 5}]}
+  a discount above what is left is refused:
+    fails: ValidationException
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 1, unit_cost: 5, discounts: [{type: fixed, value: 5.01, scope: line}]}]}
+  a bill discount needs every price:
+    fails: ValidationException
+    call: GrnDiscountCalculator.calculate
+    args: {lines: [{quantity: 1}, {quantity: 1, unit_cost: 5}], discounts: [{type: fixed, value: 1}]}

@@ -1,0 +1,52 @@
+covers: [app/Services/Pos/PosCheckoutService.php, app/Services/InvoiceService.php, app/Services/PaymentService.php]
+
+as: cashier
+branch: '@main'
+session: {pos_till_id: '@main_till'}
+
+cases:
+  a cash sale of plain stock:
+    call: PosCheckoutService.checkout
+    args:
+      payload: {items: [{product_id: '@case', quantity: 2, price: 1500}], payments: [{method: cash, amount: 3000}]}
+      ctx: {user: '@cashier', branchId: '@main', session: 1, uuid: 01JCSALE000000000000000001}
+  a sale with VAT, a serial number and a part payment on account:
+    change:
+      tenant_settings#1: {invoice_vat_enabled: 1, pos_credit_sales_enabled: 1}
+    call: PosCheckoutService.checkout
+    args:
+      payload:
+        customer_id: '@credit_customer'
+        items:
+          - {product_id: '@battery', quantity: 3, price: 2400, vat_rate: 18}
+          - {product_id: '@phone', quantity: 1, price: 89990, serial_ids: [2]}
+          - {product_id: '@cable', quantity: 1.5, price: 333.33}
+        payments: [{method: cash, amount: 50000}, {method: card, amount: 10000, card_number: '4242'}]
+      ctx: {user: '@cashier', branchId: '@main', session: 1, uuid: 01JCSALE000000000000000003}
+  a part payment is refused while the shop gives no credit:
+    fails: CreditLimitExceededException
+    call: PosCheckoutService.checkout
+    args:
+      payload: {customer_id: '@credit_customer', items: [{product_id: '@case', quantity: 2, price: 1500}], payments: [{method: cash, amount: 1000}]}
+      ctx: {user: '@cashier', branchId: '@main', session: 1}
+  the same sale sent twice is one invoice:
+    steps:
+      - &sale
+        call: PosCheckoutService.checkout
+        args:
+          payload: {items: [{product_id: '@case', quantity: 1, price: 1500}], payments: [{method: cash, amount: 1500}]}
+          ctx: {user: '@cashier', branchId: '@main', session: 1, uuid: 01JCSALE000000000000000002}
+      - *sale
+  selling more than the shop has is refused:
+    fails: InsufficientStockException
+    call: PosCheckoutService.checkout
+    args:
+      payload: {items: [{product_id: '@case', quantity: 41, price: 1500}], payments: [{method: cash, amount: 61500}]}
+      ctx: {user: '@cashier', branchId: '@main', session: 1}
+  a user without the permission cannot sell:
+    as: nobody
+    fails: CheckoutRejected
+    call: PosCheckoutService.checkout
+    args:
+      payload: {items: [{product_id: '@case', quantity: 1, price: 1500}], payments: [{method: cash, amount: 1500}]}
+      ctx: {user: '@nobody', branchId: '@main', session: 1}

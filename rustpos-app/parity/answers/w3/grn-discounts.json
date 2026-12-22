@@ -1,0 +1,671 @@
+{
+    "a bill discount below its threshold gives nothing": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 5.0,
+                            "unit_cost": 100.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 500.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 25.0,
+                            "net_total": 475.0,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 95.0,
+                            "cost_total": 475.0,
+                            "effective_unit_cost": 95.0
+                        }
+                    ],
+                    "header": {
+                        "discounts": [
+                            {
+                                "label": "",
+                                "type": "percentage",
+                                "value": 10.0,
+                                "minimum_amount": 500.01,
+                                "minimum_quantity": null,
+                                "eligible": false,
+                                "basis": 500.0,
+                                "amount": 0.0
+                            },
+                            {
+                                "label": "",
+                                "type": "percentage",
+                                "value": 5.0,
+                                "minimum_amount": null,
+                                "minimum_quantity": 5.0,
+                                "eligible": true,
+                                "basis": 500.0,
+                                "amount": 25.0
+                            }
+                        ],
+                        "expenses": [],
+                        "gross_total": 500.0,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 25.0,
+                        "expense_total": 0.0,
+                        "net_total": 475.0,
+                        "total_cost": 475.0,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    },
+    "a bill discount needs every price": {
+        "steps": [
+            {
+                "error": {
+                    "type": "ValidationException",
+                    "message": "Enter supplier prices for every item before adding bill discounts.",
+                    "errors": {
+                        "discounts": [
+                            "Enter supplier prices for every item before adding bill discounts."
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "a cost typed on its own already covers the free units": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 12.0,
+                            "unit_cost": null,
+                            "batch_cost": null,
+                            "cost_override": 45.678901,
+                            "free_quantity": 2.0,
+                            "discounts": [],
+                            "gross_total": 548.15,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 548.15,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 45.679167,
+                            "cost_total": 548.146812,
+                            "effective_unit_cost": 45.678901
+                        }
+                    ],
+                    "header": {
+                        "discounts": [],
+                        "expenses": [],
+                        "gross_total": 548.15,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 0.0,
+                        "net_total": 548.15,
+                        "total_cost": 548.15,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    },
+    "a discount above what is left is refused": {
+        "steps": [
+            {
+                "error": {
+                    "type": "ValidationException",
+                    "message": "Discount cannot exceed the remaining amount.",
+                    "errors": {
+                        "items.0.discounts.0.value": [
+                            "Discount cannot exceed the remaining amount."
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "a line without discounts costs what it says": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 10.0,
+                            "unit_cost": 125.5,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 1255.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 1255.0,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 125.5,
+                            "cost_total": 1255.0,
+                            "effective_unit_cost": 125.5
+                        }
+                    ],
+                    "header": {
+                        "discounts": [],
+                        "expenses": [],
+                        "gross_total": 1255.0,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 0.0,
+                        "net_total": 1255.0,
+                        "total_cost": 1255.0,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    },
+    "a quantity of zero is refused": {
+        "steps": [
+            {
+                "error": {
+                    "type": "ValidationException",
+                    "message": "Received quantity must be greater than zero.",
+                    "errors": {
+                        "items.0.quantity": [
+                            "Received quantity must be greater than zero."
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "an empty receipt is refused": {
+        "steps": [
+            {
+                "error": {
+                    "type": "ValidationException",
+                    "message": "Add at least one received item.",
+                    "errors": {
+                        "items": [
+                            "Add at least one received item."
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "an unknown cost stays unknown": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 4.0,
+                            "unit_cost": null,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": null,
+                            "free_discount_total": null,
+                            "line_discount_total": null,
+                            "bill_discount_total": 0.0,
+                            "net_total": 0.0,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 0.0,
+                            "cost_total": 0.0,
+                            "effective_unit_cost": 0.0
+                        },
+                        {
+                            "quantity": 2.0,
+                            "unit_cost": 80.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 160.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 160.0,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 80.0,
+                            "cost_total": 160.0,
+                            "effective_unit_cost": 80.0
+                        }
+                    ],
+                    "header": {
+                        "discounts": [],
+                        "expenses": [],
+                        "gross_total": null,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 0.0,
+                        "net_total": null,
+                        "total_cost": null,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    },
+    "bill discounts are shared by value and leave no cent behind": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 1.0,
+                            "unit_cost": 10.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 10.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 3.84,
+                            "net_total": 6.16,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 6.16,
+                            "cost_total": 6.16,
+                            "effective_unit_cost": 6.16
+                        },
+                        {
+                            "quantity": 1.0,
+                            "unit_cost": 10.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 10.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 3.83,
+                            "net_total": 6.17,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 6.17,
+                            "cost_total": 6.17,
+                            "effective_unit_cost": 6.17
+                        },
+                        {
+                            "quantity": 1.0,
+                            "unit_cost": 10.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 10.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 3.83,
+                            "net_total": 6.17,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 6.17,
+                            "cost_total": 6.17,
+                            "effective_unit_cost": 6.17
+                        }
+                    ],
+                    "header": {
+                        "discounts": [
+                            {
+                                "label": "",
+                                "type": "fixed",
+                                "value": 10.0,
+                                "minimum_amount": null,
+                                "minimum_quantity": null,
+                                "eligible": true,
+                                "basis": 30.0,
+                                "amount": 10.0
+                            },
+                            {
+                                "label": "",
+                                "type": "percentage",
+                                "value": 7.5,
+                                "minimum_amount": null,
+                                "minimum_quantity": null,
+                                "eligible": true,
+                                "basis": 20.0,
+                                "amount": 1.5
+                            }
+                        ],
+                        "expenses": [],
+                        "gross_total": 30.0,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 11.5,
+                        "expense_total": 0.0,
+                        "net_total": 18.5,
+                        "total_cost": 18.5,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    },
+    "expenses are added to the cost of each line": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 3.0,
+                            "unit_cost": 100.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 300.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 358.07,
+                            "expense_total": 58.07,
+                            "calculated_unit_cost": 119.356667,
+                            "cost_total": 358.07,
+                            "effective_unit_cost": 119.356667
+                        },
+                        {
+                            "quantity": 7.0,
+                            "unit_cost": 55.55,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 388.85,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 464.12,
+                            "expense_total": 75.27,
+                            "calculated_unit_cost": 66.302857,
+                            "cost_total": 464.12,
+                            "effective_unit_cost": 66.302857
+                        }
+                    ],
+                    "header": {
+                        "discounts": [],
+                        "expenses": [
+                            {
+                                "amount": 100
+                            },
+                            {
+                                "amount": "33.335"
+                            }
+                        ],
+                        "gross_total": 688.85,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 133.34,
+                        "net_total": 822.19,
+                        "total_cost": 822.19,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    },
+    "free units can be shared across the whole bill": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 13.0,
+                            "unit_cost": 99.99,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 1.0,
+                            "discounts": [],
+                            "gross_total": 1299.87,
+                            "free_discount_total": 99.99,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 1199.88,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 92.691538,
+                            "cost_total": 1204.99,
+                            "effective_unit_cost": 92.691538
+                        },
+                        {
+                            "quantity": 7.0,
+                            "unit_cost": 10.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 70.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 70.0,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 9.27,
+                            "cost_total": 64.89,
+                            "effective_unit_cost": 9.27
+                        }
+                    ],
+                    "header": {
+                        "discounts": [],
+                        "expenses": [],
+                        "gross_total": 1369.87,
+                        "free_discount_total": 99.99,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 0.0,
+                        "net_total": 1269.88,
+                        "total_cost": 1269.88,
+                        "free_goods_allocation": "bill"
+                    }
+                }
+            }
+        ]
+    },
+    "free units lower the cost of every unit on their line": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 13.0,
+                            "unit_cost": 99.99,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 1.0,
+                            "discounts": [],
+                            "gross_total": 1299.87,
+                            "free_discount_total": 99.99,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 1199.88,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 92.298462,
+                            "cost_total": 1199.88,
+                            "effective_unit_cost": 92.298462
+                        },
+                        {
+                            "quantity": 7.0,
+                            "unit_cost": 10.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 70.0,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 70.0,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 10.0,
+                            "cost_total": 70.0,
+                            "effective_unit_cost": 10.0
+                        }
+                    ],
+                    "header": {
+                        "discounts": [],
+                        "expenses": [],
+                        "gross_total": 1369.87,
+                        "free_discount_total": 99.99,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 0.0,
+                        "net_total": 1269.88,
+                        "total_cost": 1269.88,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    },
+    "halves of a cent round the way PHP rounds them": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 1.005,
+                            "unit_cost": 100.0,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 100.5,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 100.5,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 100.0,
+                            "cost_total": 100.5,
+                            "effective_unit_cost": 100.0
+                        },
+                        {
+                            "quantity": 3.0,
+                            "unit_cost": 0.29,
+                            "batch_cost": null,
+                            "cost_override": 0.123456,
+                            "free_quantity": 0.0,
+                            "discounts": [],
+                            "gross_total": 0.87,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 0.87,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 0.29,
+                            "cost_total": 0.370368,
+                            "effective_unit_cost": 0.123456
+                        },
+                        {
+                            "quantity": 1.0,
+                            "unit_cost": 1.15,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [
+                                {
+                                    "label": "",
+                                    "type": "percentage",
+                                    "value": 50.0,
+                                    "scope": "line",
+                                    "basis": 1.15,
+                                    "amount": 0.58
+                                }
+                            ],
+                            "gross_total": 1.15,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 0.58,
+                            "bill_discount_total": 0.0,
+                            "net_total": 0.57,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 0.57,
+                            "cost_total": 0.57,
+                            "effective_unit_cost": 0.57
+                        }
+                    ],
+                    "header": {
+                        "discounts": [],
+                        "expenses": [],
+                        "gross_total": 102.52,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 0.58,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 0.0,
+                        "net_total": 101.94,
+                        "total_cost": 101.94,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    },
+    "line discounts apply one after the other": {
+        "steps": [
+            {
+                "result": {
+                    "items": [
+                        {
+                            "quantity": 3.0,
+                            "unit_cost": 333.33,
+                            "batch_cost": null,
+                            "cost_override": null,
+                            "free_quantity": 0.0,
+                            "discounts": [
+                                {
+                                    "label": "",
+                                    "type": "percentage",
+                                    "value": 12.5,
+                                    "scope": "line",
+                                    "basis": 999.99,
+                                    "amount": 125.0
+                                },
+                                {
+                                    "label": "",
+                                    "type": "fixed",
+                                    "value": 5.0,
+                                    "scope": "unit",
+                                    "basis": 874.99,
+                                    "amount": 15.0
+                                },
+                                {
+                                    "label": "",
+                                    "type": "fixed",
+                                    "value": 10.0,
+                                    "scope": "line",
+                                    "basis": 859.99,
+                                    "amount": 10.0
+                                }
+                            ],
+                            "gross_total": 999.99,
+                            "free_discount_total": 0.0,
+                            "line_discount_total": 150.0,
+                            "bill_discount_total": 0.0,
+                            "net_total": 849.99,
+                            "expense_total": 0.0,
+                            "calculated_unit_cost": 283.33,
+                            "cost_total": 849.99,
+                            "effective_unit_cost": 283.33
+                        }
+                    ],
+                    "header": {
+                        "discounts": [],
+                        "expenses": [],
+                        "gross_total": 999.99,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 150.0,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 0.0,
+                        "net_total": 849.99,
+                        "total_cost": 849.99,
+                        "free_goods_allocation": "item"
+                    }
+                }
+            }
+        ]
+    }
+}

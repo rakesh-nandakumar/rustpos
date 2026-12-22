@@ -1,0 +1,68 @@
+# The shop every scenario starts from, on top of database/fixtures/reference.sql.
+# PHP builds it through its own services: `php tools/parity world` writes world.sql and world.json.
+# Changing anything here changes ids and so every answer. Add what one scenario needs to its own `given`.
+
+clock: 2026-11-10T10:00:00+05:30
+as: owner
+
+given:
+  owner: {users: {name: Olivia Owner, email: owner@example.test, password: $2y$10$wwVK.T4blOo2LJx3MfZh9eZeDdN3d3MAISwujPnlKbeMVsACpsxnm, is_all_branches: 1, role_id: '@roles:Full Administrator'}}
+  manager: {users: {name: Mina Manager, email: manager@example.test, password: $2y$10$wwVK.T4blOo2LJx3MfZh9eZeDdN3d3MAISwujPnlKbeMVsACpsxnm, role_id: '@roles:Manager'}}
+  cashier: {users: {name: Casey Cashier, email: cashier@example.test, password: $2y$10$wwVK.T4blOo2LJx3MfZh9eZeDdN3d3MAISwujPnlKbeMVsACpsxnm, role_id: '@roles:Cashier'}}
+  nobody: {users: {name: Nico Nobody, email: nobody@example.test, password: $2y$10$wwVK.T4blOo2LJx3MfZh9eZeDdN3d3MAISwujPnlKbeMVsACpsxnm}}
+  owner_role: {user_roles: {user_id: '@owner', role_id: '@roles:Full Administrator'}}
+  manager_role: {user_roles: {user_id: '@manager', role_id: '@roles:Manager'}}
+  cashier_role: {user_roles: {user_id: '@cashier', role_id: '@roles:Cashier'}}
+
+  main: {warehouses: {name: Main Street, phone: 0110000001, address: 1 Main Street, city: Colombo, country: Sri Lanka}}
+  hill: {warehouses: {name: Hill Branch, phone: 0110000002, address: 2 Hill Road, city: Kandy, country: Sri Lanka}}
+  manager_main: {user_warehouse_access: {user_id: '@manager', warehouse_id: '@main'}}
+  manager_hill: {user_warehouse_access: {user_id: '@manager', warehouse_id: '@hill'}}
+  cashier_main: {user_warehouse_access: {user_id: '@cashier', warehouse_id: '@main'}}
+  nobody_main: {user_warehouse_access: {user_id: '@nobody', warehouse_id: '@main'}}
+
+  main_till: {tills: {identifier: TILL-00001, name: Front Till, branch_id: '@main'}}
+  spare_till: {tills: {identifier: TILL-00002, name: Spare Till, branch_id: '@main'}}
+  hill_till: {tills: {identifier: TILL-00003, name: Hill Till, branch_id: '@hill'}}
+  cashier_till: {user_till_access: {user_id: '@cashier', till_id: '@main_till'}}
+
+  asha: {employees: {employee_id: E001, first_name: Asha, last_name: Perera}}
+  ben: {employees: {employee_id: E002, first_name: Ben, last_name: Silva}}
+
+  mobile: {departments: {name: Mobile, sort_code: MOB}}
+  phones: {main_categories: {name: Phones, sort_code: PHN, department_id: '@mobile'}}
+  accessories: {main_categories: {name: Accessories, sort_code: ACC, department_id: '@mobile'}}
+  smartphones: {sub_categories: {name: Smartphones, sort_code: SMT, main_category_id: '@phones', department_id: '@mobile'}}
+  cases: {sub_categories: {name: Cases, sort_code: CAS, main_category_id: '@accessories', department_id: '@mobile'}}
+
+  techline: {suppliers: {name: Techline Imports, code: SUP0001, credit_limit: 10000000, status_id: '@statuses:supplier/active', payment_terms_id: '@payment_terms:net30'}}
+  casemart: {suppliers: {name: Casemart, code: SUP0002, credit_limit: 10000000, status_id: '@statuses:supplier/active'}}
+
+  # Plain stock without lots.
+  case: {products: {name: Clear Case, sku: ACC-CAS-0001, barcode: '4790000000017', vat_rate: 0, default_supplier_price: 900, default_selling_price: 1500, main_category_id: '@accessories', sub_category_id: '@cases', department_id: '@mobile', supplier_id: '@casemart', base_unit_id: '@unit_of_measures:EACH', reorder_level: 5}}
+  # Two lots at different prices, with expiry dates.
+  battery: {products: {name: Power Cell, sku: ACC-CAS-0002, barcode: '4790000000024', vat_rate: 18, default_selling_price: 2400, max_discount: 10, max_discount_type: percentage, main_category_id: '@accessories', sub_category_id: '@cases', department_id: '@mobile', supplier_id: '@casemart', base_unit_id: '@unit_of_measures:EACH', is_batch_tracked: 1, is_expiry_tracked: 1}}
+  # One serial number per unit.
+  phone: {products: {name: Nova 5 Phone, sku: PHN-SMT-0001, barcode: '4790000000031', vat_rate: 0, default_selling_price: 89990, main_category_id: '@phones', sub_category_id: '@smartphones', department_id: '@mobile', supplier_id: '@techline', base_unit_id: '@unit_of_measures:EACH', is_batch_tracked: 1, is_serial_tracked: 1}}
+  # Sold by length.
+  cable: {products: {name: Cable, sku: ACC-CAS-0003, barcode: '4790000000048', vat_rate: 0, default_selling_price: 333.33, main_category_id: '@accessories', sub_category_id: '@cases', department_id: '@mobile', supplier_id: '@casemart', base_unit_id: '@unit_of_measures:MTR'}}
+  unstocked: {products: {name: Unstocked Stand, sku: ACC-CAS-0004, vat_rate: 0, default_selling_price: 750, main_category_id: '@accessories', sub_category_id: '@cases', department_id: '@mobile', base_unit_id: '@unit_of_measures:EACH'}}
+  retired: {products: {name: Retired Strap, sku: ACC-CAS-0005, vat_rate: 0, default_selling_price: 500, is_active: 0, main_category_id: '@accessories', sub_category_id: '@cases', department_id: '@mobile', base_unit_id: '@unit_of_measures:EACH'}}
+  bundle: {product_bundles: {name: Starter Kit, sku: KIT-0001, sale_price: 3500}}
+  bundle_case: {bundle_items: {bundle_id: '@bundle', product_id: '@case', quantity: 1, unit_id: '@unit_of_measures:EACH'}}
+  bundle_cable: {bundle_items: {bundle_id: '@bundle', product_id: '@cable', quantity: 2, unit_id: '@unit_of_measures:MTR'}}
+
+  credit_customer: {customers: {business_name: Lanka Traders, phone: '0770000001', credit_limit: 50000}}
+  cash_customer: {customers: {business_name: Walk Regular, phone: '0770000002', allow_credit: 0}}
+
+cases:
+  world:
+    steps:
+      # Without this the landlord's list caps every user at the few permissions the fixture happens to hold.
+      - {call: TenantProvisioner.grantEntitlements, args: {tenant: 1}}
+      - {call: OpeningStockService.create, args: {product: '@case', confirmedByUserId: '@owner', data: {branch_id: '@main', supplier_id: '@casemart', items: [{quantity: 40, unit_cost: 900, sale_price: 1500}]}}}
+      - {call: OpeningStockService.create, args: {product: '@case', confirmedByUserId: '@owner', data: {branch_id: '@hill', supplier_id: '@casemart', items: [{quantity: 12, unit_cost: 910.50, sale_price: 1550}]}}}
+      - {call: OpeningStockService.create, args: {product: '@battery', confirmedByUserId: '@owner', data: {branch_id: '@main', supplier_id: '@casemart', items: [{quantity: 10, unit_cost: 1400, sale_price: 2400, manufacture_date: 2026-06-01, expiry_date: 2027-01-31}, {quantity: 20, unit_cost: 1450.75, sale_price: 2550, manufacture_date: 2026-09-01, expiry_date: 2027-06-30}]}}}
+      - {call: OpeningStockService.create, args: {product: '@phone', confirmedByUserId: '@owner', data: {branch_id: '@main', supplier_id: '@techline', items: [{quantity: 3, unit_cost: 74500, sale_price: 89990, serial_numbers: ['350000000000011', '350000000000029', '350000000000037']}]}}}
+      - {call: OpeningStockService.create, args: {product: '@cable', confirmedByUserId: '@owner', data: {branch_id: '@main', supplier_id: '@casemart', items: [{quantity: 100.5, unit_cost: 180.25, sale_price: 333.33}]}}}
+      - {call: PosSessionService.open, args: {branchId: '@main', tillId: '@main_till', openingBalance: 5000, note: Opening float}}

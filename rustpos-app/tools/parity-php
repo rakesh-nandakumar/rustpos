@@ -1,0 +1,437 @@
+#!/usr/bin/env php
+<?php
+
+// Runs parity scenarios against the PHP app. `tools/parity` starts this; it is not meant to be run by hand.
+//
+// Each line on stdin is a JSON request naming the database, the moment, who acts and the steps to take.
+// The answer goes to the file named by `reply`, and then a line is printed.
+// Every request runs in its own fork of the booted app, so nothing it caches can reach the next one.
+
+use App\Http\Middleware\IdentifyTenant;
+use App\Models\Central\Tenant;
+use App\Models\User;
+use App\Services\CurrentContext;
+use Illuminate\Cache\ArrayLock;
+use Illuminate\Cache\ArrayStore;
+use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\AbstractPaginator;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+
+const PHP_APP = __DIR__.'/../../point-filament';
+
+ini_set('display_errors', 'stderr');
+$work = getenv('PARITY_WORK') ?: sys_get_temp_dir().'/parity-php';
+foreach (['framework/views', 'framework/cache/data', 'framework/sessions', 'logs', 'app/public'] as $folder) {
+    @mkdir("{$work}/storage/{$folder}", 0777, true);
+}
+
+$url = parse_url(getenv('PARITY_DATABASE_URL') ?: 'mysql://pos:pos@127.0.0.1:3306');
+foreach ([
+    'APP_ENV' => 'production', 'APP_DEBUG' => 'false', 'APP_URL' => 'http://localhost', 'APP_NAME' => 'Point',
+    'APP_KEY' => 'base64:cGFyaXR5LXBhcml0eS1wYXJpdHktcGFyaXR5LTEyMzQ=', 'BCRYPT_ROUNDS' => '4',
+    'DB_CONNECTION' => 'mysql', 'DB_HOST' => $url['host'], 'DB_PORT' => $url['port'] ?? '3306', 'DB_USERNAME' => $url['user'], 'DB_PASSWORD' => $url['pass'] ?? '',
+    'CACHE_STORE' => 'array', 'SESSION_DRIVER' => 'array', 'QUEUE_CONNECTION' => 'sync', 'MAIL_MAILER' => 'array', 'LOG_CHANNEL' => 'null',
+    'TENANCY_ROUTING' => 'path', 'TENANCY_CENTRAL_PREFIX' => 'admin', 'TENANCY_APP_DOMAIN' => 'localhost', 'PWA_ENABLED' => 'true',
+    'VIEW_COMPILED_PATH' => "{$work}/storage/framework/views",
+] as $name => $value) {
+    putenv("{$name}={$value}");
+    $_ENV[$name] = $_SERVER[$name] = (string) $value;
+}
+
+require PHP_APP.'/vendor/autoload.php';
+/** @var Application $app */
+$app = require PHP_APP.'/bootstrap/app.php';
+$app->useStoragePath("{$work}/storage");
+$app->loadEnvironmentFrom('.env.parity');
+$app->make(ConsoleKernel::class)->bootstrap();
+
+/** Remembers which cache locks were taken, in order. */
+final class RecordingStore extends ArrayStore
+{
+    public function lock($name, $seconds = 0, $owner = null): ArrayLock
+    {
+        Recorder::$locks[] = "cache {$name}";
+
+        return parent::lock($name, $seconds, $owner);
+    }
+}
+
+final class Recorder
+{
+    /** @var list<string> */
+    public static array $locks = [];
+
+    /** @var list<array<string, mixed>> */
+    public static array $http = [];
+}
+
+while (($line = fgets(STDIN)) !== false) {
+    $request = json_decode($line, true, flags: JSON_THROW_ON_ERROR);
+    $child = pcntl_fork();
+    if ($child === 0) {
+        try {
+            ob_start();
+            $answer = answer($app, $request);
+        } catch (Throwable $error) {
+            $answer = ['broken' => $error::class.': '.$error->getMessage().' at '.$error->getFile().':'.$error->getLine()];
+        }
+        file_put_contents($request['reply'], json_encode($answer, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR));
+        // Leaves without running shutdown handlers that belong to the parent.
+        posix_kill(getmypid(), SIGKILL);
+    }
+    pcntl_waitpid($child, $status);
+    fwrite(STDOUT, "done\n");
+}
+
+function answer(Application $app, array $request): array
+{
+    freeze($app, $request);
+    actAs($app, $request);
+
+    if ($request['coverage']) {
+        \pcov\start();
+    }
+    $results = [];
+    foreach ($request['steps'] as $step) {
+        $step = refer($step, $results);
+        try {
+            $results[] = match (true) {
+                isset($step['call']) => ['result' => plain(call($step['call'], $step['args'] ?? []))],
+                isset($step['request']) => ['response' => request($app, $step['request'], $step['args'] ?? [])],
+                isset($step['command']) => command($step['command'], $step['args'] ?? []),
+                default => throw new LogicException('This step is not supported yet: '.implode(', ', array_keys($step))),
+            };
+        } catch (Throwable $error) {
+            $results[] = ['error' => failure($error)];
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack(0);
+            }
+        }
+    }
+    $answer = [
+        'steps' => $results,
+        'locks' => Recorder::$locks,
+        'jobs' => jobs(),
+        'mail' => mails(),
+        'http' => Recorder::$http,
+        'files' => files($app->storagePath()),
+    ];
+    if ($request['coverage']) {
+        \pcov\stop();
+        $answer['coverage'] = \pcov\collect(\pcov\inclusive, array_values(array_filter(\pcov\waiting(), fn (string $file): bool => str_contains($file, '/point-filament/app/'))));
+    }
+
+    return $answer;
+}
+
+/** Fixes everything that would differ between two runs: the time, random values, files and the outside world. */
+function freeze(Application $app, array $request): void
+{
+    $clock = Carbon::parse($request['clock']);
+    config(['database.connections.mysql.database' => $request['database']]);
+    DB::purge();
+    DB::statement('SET timestamp = '.$clock->getTimestamp());
+    Carbon::setTestNow($clock);
+
+    $count = 0;
+    $next = function (int $length) use (&$count): string {
+        return substr(str_replace(['/', '+', '='], '', base64_encode(hash('sha512', 'random '.++$count, true))).str_repeat('x', $length), 0, $length);
+    };
+    Str::createRandomStringsUsing($next);
+    $uuid = function () use (&$count) {
+        return Ramsey\Uuid\Uuid::fromString(sprintf('00000000-0000-4000-8000-%012d', ++$count));
+    };
+    Str::createUuidsUsing($uuid);
+    Str::createUlidsUsing(function () use (&$count) {
+        return new Symfony\Component\Uid\Ulid(sprintf('01%024d', ++$count));
+    });
+
+    $storage = dirname($request['reply']).'/storage-'.getmypid();
+    foreach (config('filesystems.disks') as $name => $disk) {
+        config(["filesystems.disks.{$name}" => ['driver' => 'local', 'root' => "{$storage}/{$name}", 'throw' => $disk['throw'] ?? false, 'url' => $disk['url'] ?? null]]);
+    }
+    foreach (['framework/cache/data', 'framework/sessions', 'logs'] as $folder) {
+        @mkdir("{$storage}/{$folder}", 0777, true);
+    }
+    $app->useStoragePath($storage);
+
+    Cache::extend('parity', fn () => Cache::repository(new RecordingStore));
+    config(['cache.stores.parity' => ['driver' => 'parity'], 'cache.default' => 'parity']);
+    Cache::setDefaultDriver('parity');
+
+    DB::listen(function ($query): void {
+        if (preg_match('/^\s*select\b.*\bfrom `(\w+)`.*\b(for update|for share|lock in share mode)\b/is', $query->sql, $match) === 1) {
+            Recorder::$locks[] = "{$match[1]} ".strtolower($match[2]);
+        }
+    });
+
+    Queue::fake();
+    Http::fake(function ($outgoing) use ($request) {
+        Recorder::$http[] = ['method' => $outgoing->method(), 'url' => $outgoing->url(), 'body' => $outgoing->body()];
+        foreach ($request['context']['http'] as $pattern => $reply) {
+            if (Str::is($pattern, $outgoing->url())) {
+                return Http::response($reply['body'] ?? '', $reply['status'] ?? 200);
+            }
+        }
+
+        return Http::response('', 200);
+    });
+}
+
+/** Sets up tenant, time zone, branch and user the way the web middleware does, or leaves a bare console. */
+function actAs(Application $app, array $request): void
+{
+    $context = $request['context'];
+    (fn () => $this->isRunningInConsole = $context['console'])->call($app);
+
+    if ($context['console']) {
+        return;
+    }
+
+    $tenant = Tenant::query()->findOrFail($context['tenant']);
+    $current = app(CurrentContext::class);
+    $current->setTenant($tenant);
+    URL::defaults(['workspace' => $tenant->slug]);
+    (fn () => $this->applyTenantTimezone())->call(app(IdentifyTenant::class));
+
+    if ($context['user'] !== null) {
+        Auth::guard('web')->setUser(User::query()->withoutGlobalScopes()->findOrFail($context['user']));
+    }
+    if ($context['session'] !== []) {
+        session($context['session']);
+    }
+    if ($context['branch'] !== null) {
+        $current->setBranch($context['branch']);
+    }
+}
+
+/** Replaces `$1` and `$1.field` with what the first step returned. */
+function refer(mixed $value, array $results): mixed
+{
+    if (is_array($value)) {
+        return array_map(fn (mixed $item): mixed => refer($item, $results), $value);
+    }
+    if (! is_string($value) || preg_match('/^\$(\d+)((?:\.\w+)*)$/', $value, $match) !== 1) {
+        return $value;
+    }
+    $result = $results[$match[1] - 1]['result'] ?? throw new LogicException("Step {$match[1]} returned nothing to refer to");
+
+    return $match[2] === '' ? ($result['id'] ?? $result) : data_get($result, substr($match[2], 1));
+}
+
+function call(string $name, array $arguments): mixed
+{
+    [$class, $method] = explode('.', $name);
+    $class = classNamed($class);
+    $method = new ReflectionMethod($class, $method);
+
+    return $method->invokeArgs($method->isStatic() ? null : app($class), arguments($method, $arguments));
+}
+
+/** Turns plain values into what each parameter's type asks for: a model from its id, a date, an enum, or an object. */
+function arguments(ReflectionFunctionAbstract $function, array $given): array
+{
+    $arguments = [];
+    foreach ($function->getParameters() as $position => $parameter) {
+        $key = array_key_exists($parameter->getName(), $given) ? $parameter->getName() : $position;
+        if (array_key_exists($key, $given)) {
+            $arguments[$parameter->getName()] = argument($parameter->getType(), $given[$key]);
+            unset($given[$key]);
+        }
+    }
+    if ($given !== []) {
+        throw new LogicException("{$function->getName()}() has no parameter `".implode('`, `', array_keys($given)).'`');
+    }
+
+    return $arguments;
+}
+
+function argument(?ReflectionType $type, mixed $value): mixed
+{
+    if (is_array($value) && isset($value['$model'])) {
+        $model = classNamed($value['$model']);
+
+        return is_array($value['id']) ? $model::query()->withoutGlobalScopes()->findMany($value['id']) : $model::query()->withoutGlobalScopes()->findOrFail($value['id']);
+    }
+    if (is_array($value) && isset($value['$collect'])) {
+        return collect(argument(null, $value['$collect']));
+    }
+    $classes = array_filter($type instanceof ReflectionUnionType ? $type->getTypes() : [$type], fn (?ReflectionType $type): bool => $type instanceof ReflectionNamedType && ! $type->isBuiltin());
+    foreach ($classes as $class) {
+        $class = $class->getName();
+        if ($value === null || is_object($value)) {
+            return $value;
+        }
+        if (is_a($class, Model::class, true) && is_int($value)) {
+            return $class::query()->withoutGlobalScopes()->findOrFail($value);
+        }
+        if (is_a($class, DateTimeInterface::class, true)) {
+            return Carbon::parse($value);
+        }
+        if (is_a($class, BackedEnum::class, true)) {
+            return $class::from($value);
+        }
+        if (is_a($class, Illuminate\Support\Enumerable::class, true)) {
+            return collect(argument(null, $value));
+        }
+        if (is_array($value) && (new ReflectionClass($class))->isInstantiable()) {
+            return new $class(...arguments(new ReflectionMethod($class, '__construct'), $value));
+        }
+    }
+
+    return is_array($value) ? array_map(fn (mixed $item): mixed => argument(null, $item), $value) : $value;
+}
+
+/** Finds a class of the app by its name, or by the end of its path when two share a name: `Sales/Invoice`. */
+function classNamed(string $name): string
+{
+    static $classes = null;
+    if ($classes === null) {
+        $classes = [];
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(PHP_APP.'/app', FilesystemIterator::SKIP_DOTS)) as $file) {
+            $path = substr((string) $file, strlen(PHP_APP.'/app/'), -4);
+            foreach ([basename($path), implode('/', array_slice(explode('/', $path), -2)), $path] as $key) {
+                $classes[$key][$path] = 'App\\'.strtr($path, '/', '\\');
+            }
+        }
+    }
+    $found = array_values($classes[$name] ?? []);
+
+    return match (count($found)) {
+        1 => $found[0],
+        0 => throw new LogicException("The app has no class `{$name}`"),
+        default => throw new LogicException("`{$name}` could be ".implode(' or ', $found)),
+    };
+}
+
+function request(Application $app, string $target, array $input): array
+{
+    [$method, $uri] = explode(' ', $target, 2);
+    $json = $input['json'] ?? null;
+    $server = ['HTTP_HOST' => 'localhost'] + ($json === null ? [] : ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json']);
+    foreach ($input['headers'] ?? [] as $name => $value) {
+        $server['HTTP_'.strtoupper(strtr($name, '-', '_'))] = $value;
+    }
+    $request = Request::create($uri, $method, $input['form'] ?? [], server: $server, content: $json === null ? null : json_encode($json));
+    $response = $app->make(HttpKernel::class)->handle($request);
+    $body = (string) $response->getContent();
+    $type = (string) $response->headers->get('content-type');
+
+    return array_filter([
+        'status' => $response->getStatusCode(),
+        'type' => strtok($type, ';') ?: null,
+        'location' => $response->headers->get('location'),
+        'disposition' => $response->headers->get('content-disposition'),
+        'json' => str_contains($type, 'json') ? json_decode($body, true) : null,
+        'text' => str_contains($type, 'json') || ! str_starts_with($type, 'text/') ? null : tidy($body),
+        'bytes' => str_contains($type, 'json') || str_starts_with($type, 'text/') || $body === '' ? null : strlen($body),
+    ], fn (mixed $value): bool => $value !== null);
+}
+
+/** Drops what changes on every render and means nothing to a user. */
+function tidy(string $html): string
+{
+    return trim(preg_replace(
+        ['/name="_token" value="[^"]*"/', '/name="csrf-token" content="[^"]*"/', '/nonce="[^"]*"/', '/[ \t]+/', '/\s*\n\s*/'],
+        ['name="_token" value=""', 'name="csrf-token" content=""', 'nonce=""', ' ', "\n"],
+        $html,
+    ));
+}
+
+function command(string $command, array $arguments): array
+{
+    $status = Artisan::call($command, $arguments);
+
+    return ['status' => $status, 'output' => array_values(array_filter(array_map(trim(...), explode("\n", Artisan::output())), fn (string $line): bool => $line !== ''))];
+}
+
+function plain(mixed $value, int $depth = 0): mixed
+{
+    if ($depth > 12) {
+        throw new LogicException('The result is nested too deeply to record');
+    }
+
+    return match (true) {
+        is_scalar($value), $value === null => $value,
+        is_array($value) => array_map(fn (mixed $item): mixed => plain($item, $depth + 1), $value),
+        $value instanceof BackedEnum => $value->value,
+        $value instanceof DateTimeInterface => $value->format('Y-m-d H:i:s'),
+        $value instanceof Model && $value->exists => ['model' => class_basename($value), 'id' => $value->getKey()],
+        $value instanceof Model => ['model' => class_basename($value), 'new' => plain($value->getAttributes(), $depth + 1)],
+        $value instanceof AbstractPaginator => ['page' => $value->currentPage(), 'items' => plain($value->items(), $depth + 1)],
+        $value instanceof Symfony\Component\HttpFoundation\Response => ['status' => $value->getStatusCode(), 'body' => tidy((string) $value->getContent())],
+        $value instanceof Illuminate\Contracts\Support\Renderable => tidy($value->render()),
+        $value instanceof Illuminate\Contracts\Support\Htmlable => tidy($value->toHtml()),
+        $value instanceof Closure => 'closure',
+        $value instanceof Traversable => array_map(fn (mixed $item): mixed => plain($item, $depth + 1), iterator_to_array($value)),
+        $value instanceof JsonSerializable => plain($value->jsonSerialize(), $depth + 1),
+        default => plain(get_object_vars($value), $depth + 1),
+    };
+}
+
+function failure(Throwable $error): array
+{
+    if ($error instanceof LogicException && $error->getFile() === __FILE__) {
+        throw $error;
+    }
+    $details = array_diff_key(get_object_vars($error), array_flip(['errorInfo', 'connectionName', 'validator', 'response', 'status', 'errorBag', 'redirectTo']));
+
+    return ['type' => class_basename($error), 'message' => $error->getMessage()]
+        + ($error instanceof ValidationException ? ['errors' => $error->errors()] : [])
+        + plain($details);
+}
+
+function jobs(): array
+{
+    $jobs = [];
+    foreach (Queue::getFacadeRoot()->pushedJobs() as $class => $pushes) {
+        foreach ($pushes as $push) {
+            $jobs[] = ['job' => class_basename($class), 'queue' => $push['queue'], 'with' => is_object($push['job']) ? plain(array_diff_key(get_object_vars($push['job']), array_flip(['job', 'connection', 'queue', 'delay', 'middleware', 'chained', 'chainConnection', 'chainQueue', 'chainCatchCallbacks', 'afterCommit', 'messageGroup', 'deduplicator']))) : null];
+        }
+    }
+
+    return $jobs;
+}
+
+function mails(): array
+{
+    return Mail::mailer('array')->getSymfonyTransport()->messages()->map(function ($sent): array {
+        $message = $sent->getOriginalMessage();
+
+        return [
+            'to' => array_map(fn ($address): string => $address->getAddress(), $message->getTo()),
+            'subject' => $message->getSubject(),
+            'html' => $message->getHtmlBody() === null ? null : tidy($message->getHtmlBody()),
+            'attachments' => array_map(fn ($part): string => $part->getFilename() ?? $part->getName(), $message->getAttachments()),
+        ];
+    })->all();
+}
+
+/** @return array<string, string> path => size and hash */
+function files(string $storage): array
+{
+    $files = [];
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($storage, FilesystemIterator::SKIP_DOTS)) as $file) {
+        $path = substr((string) $file, strlen($storage) + 1);
+        if (! str_starts_with($path, 'framework/') && ! str_starts_with($path, 'logs/')) {
+            $files[$path] = $file->getSize().' '.hash_file('xxh128', (string) $file);
+        }
+    }
+    ksort($files);
+
+    return $files;
+}

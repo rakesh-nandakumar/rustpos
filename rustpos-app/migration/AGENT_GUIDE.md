@@ -43,3 +43,35 @@ The framework does the opposite: `laravel::now()` is UTC, and `Timestamp` fields
 
 - MySQL 8.4 on `127.0.0.1:3306`, user and password `pos`. PHP uses `pos_scratch`, Rust tests use `rustpos_test_*`.
 - Gates: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `npm run types:check`, `php tools/ledger check`.
+
+## Answer key
+
+`parity/scenarios/<wave>/*.yaml` say what to do; `parity/answers/` holds what PHP did. Never edit an answer by hand: CI runs every scenario on PHP again and fails when one differs.
+
+```sh
+php tools/parity record w3/        # run the scenarios whose name contains `w3/` on PHP and save the answers
+php tools/parity coverage app/Services/GrnService   # after `record`: the PHP lines no scenario reached
+php tools/parity check             # run them on Rust and list every difference
+```
+
+Every scenario starts from the shop in `parity/world.yaml`. Read it first: its names (`@case`, `@cashier`, `@main`) work everywhere.
+
+```yaml
+covers: [app/Services/GrnService.php]
+as: cashier                  # a user from the shop, `guest`, or a list of permissions: [pos.access, pos.checkout]
+branch: '@main'
+cases:
+  what should happen, in plain words:
+    given:                   # rows only this case needs
+      late: {tills: {identifier: TILL-00041, name: Imported till, branch_id: '@main'}}
+    change:                  # changes to rows the shop already has
+      tenant_settings#1: {invoice_vat_enabled: 1}
+    fails: ValidationException   # only when the error is the point
+    call: GrnService.confirm     # or several `steps`; `$1` is the first step's result
+    args: {grn: '@late', confirmedByUserId: '@owner'}
+```
+
+- Lookup rows go by code: `@statuses:supplier/active`, `@payment_methods:cash`, `@roles:Cashier`.
+- Arguments follow the PHP parameter names. An id becomes the model the parameter asks for; a map becomes the object.
+- The default time is 02:15 in Colombo, which is still the day before in UTC. Keep it unless the case is about time.
+- Read what was recorded. A scenario that passes for the wrong reason is worse than none.

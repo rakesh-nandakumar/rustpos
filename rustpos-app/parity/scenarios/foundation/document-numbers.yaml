@@ -1,0 +1,78 @@
+covers: [app/Services/DocumentNumberService.php]
+
+cases:
+  the first invoice of a month starts at one:
+    call: DocumentNumberService.next
+    args: {kind: invoice}
+  a second number follows the first:
+    steps:
+      - {call: DocumentNumberService.next, args: {kind: quotation}}
+      - {call: DocumentNumberService.next, args: {kind: quotation}}
+      - {call: DocumentNumberService.peek, args: {kind: quotation}}
+      - {call: DocumentNumberService.preview, args: {kind: quotation}}
+  a counter behind the issued numbers catches up:
+    given:
+      late: {tills: {identifier: TILL-00041, name: Imported till, branch_id: '@main'}}
+      counter: {document_sequences: {sequence_key: till, next_value: 4}}
+    steps:
+      - {call: DocumentNumberService.highestIssued, args: {kind: till}}
+      - {call: DocumentNumberService.next, args: {kind: till}}
+  a counter ahead of the issued numbers keeps its place:
+    given:
+      counter: {document_sequences: {sequence_key: till, next_value: 900}}
+    call: DocumentNumberService.next
+    args: {kind: till}
+  a number longer than the padding is not cut:
+    given:
+      counter: {document_sequences: {sequence_key: sales_rep, next_value: 123456}}
+    call: DocumentNumberService.next
+    args: {kind: sales_rep}
+  a month starts at midnight in the shop, not in UTC:
+    clock: 2026-12-01T00:30:00+05:30
+    call: DocumentNumberService.next
+    args: {kind: invoice}
+  a year starts at midnight in the shop, not in UTC:
+    clock: 2027-01-01T00:30:00+05:30
+    steps:
+      - {call: DocumentNumberService.next, args: {kind: purchase_order}}
+      - {call: DocumentNumberService.next, args: {kind: invoice}}
+  a command that names no shop is refused:
+    console: true
+    fails: RuntimeException
+    call: DocumentNumberService.next
+    args: {kind: purchase_order}
+  a typed supplier code in another shape still counts:
+    given:
+      typed: {suppliers: {name: Typed code, code: BOOK-77, status_id: '@statuses:supplier/active'}}
+    call: DocumentNumberService.next
+    args: {kind: supplier}
+  a typed receipt reference in another shape does not count:
+    change:
+      grns#1: {reference: BOOK-77}
+      grns#2: {reference: GRN-00031}
+    call: DocumentNumberService.next
+    args: {kind: grn_reference}
+  a caller can bring its own format and scope:
+    steps:
+      - {call: DocumentNumberService.next, args: {kind: repair, formatOverride: 'R/{yy}/{mm}/{seq}'}}
+      - {call: DocumentNumberService.next, args: {kind: repair, formatOverride: '{year}-{seq:3}', yearScopedOverride: false}}
+      - {call: DocumentNumberService.next, args: {kind: repair, formatOverride: '{seq:3}', monthScopedOverride: true}}
+  an unknown kind is refused:
+    fails: InvalidArgumentException
+    steps:
+      - {call: DocumentNumberService.next, args: {kind: nonsense}}
+      - {call: DocumentNumberService.peek, args: {kind: nonsense}}
+      - {call: DocumentNumberService.highestIssued, args: {kind: nonsense}}
+  resync repairs every counter once:
+    given:
+      late: {tills: {identifier: TILL-00041, name: Imported till, branch_id: '@main'}}
+    steps:
+      - {call: DocumentNumberService.resync}
+      - {call: DocumentNumberService.resync}
+  an issued number splits into prefix and counter:
+    steps:
+      - {call: DocumentNumberService.parse, args: {kind: invoice, value: I2611000012}}
+      - {call: DocumentNumberService.parse, args: {kind: quotation, value: QT-20261234567}}
+      - {call: DocumentNumberService.parse, args: {kind: invoice, value: I26110012}}
+      - {call: DocumentNumberService.parse, args: {kind: supplier, value: BOOK-77}}
+      - {call: DocumentNumberService.parse, args: {kind: nonsense, value: X1}}
