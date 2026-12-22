@@ -5,11 +5,15 @@ use crate::http::middleware::{HandleInertiaRequests, example_middleware};
 use crate::models::User;
 use crate::routes;
 
-laravel::db::migrations!(fn migrations = "database/migrations");
+laravel::db::migrations!(fn runtime_migrations = "database/migrations");
 
 pub fn configure() -> ApplicationBuilder {
+    base().with_migrations(runtime_migrations())
+}
+
+/// The application without the runtime tables' migrations. Tests build their database from the schema PHP owns.
+pub(crate) fn base() -> ApplicationBuilder {
     Application::configure()
-        .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
