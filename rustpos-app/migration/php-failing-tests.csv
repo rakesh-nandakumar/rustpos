@@ -1,0 +1,250 @@
+file,test,cause
+tests/Feature/Auth/LoginPageRenderTest.php,renders the email and password fields,Failed asserting that a rendered page
+tests/Feature/Auth/LogoutLoginRoundTripTest.php,logs out to the workspace login page and logs back in to the workspace dashboard,SQLite has no HOUR(); not a failure on MySQL
+tests/Feature/Console/MenuSyncTest.php,keeps separate report links that share the same permission module,Failed asserting that two arrays are identical.
+tests/Feature/Console/MigrateTenantDataTest.php,reads every data file a tenant migration names from that tenant's data folder,Failed asserting that actual size 6 matches expected size 1.
+tests/Feature/Console/MigrateTenantDataTest.php,reports status without running anything,Failed asserting that actual size 6 matches expected size 3.
+tests/Feature/Filament/AllBranchAccessTest.php,"never offers an inaccessible branch in any create page branch dropdown, and keeps StockTransfer destinations unrestricted",MethodCallException: Method Filament\Forms\Components\Hidden::getOptions does not exist
+tests/Feature/Filament/BinCardResourceTest.php,hides the export action without isms_bin_card.export,Actions\Exceptions\ActionNotResolvableException: Action [export] not found on table
+tests/Feature/Filament/BinCardResourceTest.php,shows the export action with isms_bin_card.export,Actions\Exceptions\ActionNotResolvableException: Action [export] not found on table
+tests/Feature/Filament/BranchContextTest.php,lets an all-branch-access user narrow to a single branch via the selector,SQLite has no HOUR(); not a failure on MySQL
+tests/Feature/Filament/BranchContextTest.php,resolves the session choice through ResolveBranchContext on the next request,SQLite has no HOUR(); not a failure on MySQL
+tests/Feature/Filament/CategoryResourceTest.php,allows tenants to create the same category tree and catalog product,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/CategoryResourceTest.php,allows the same sub-category name under two different main categories,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/CategoryResourceTest.php,disambiguates a colliding sort_code with a numeric suffix,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/CategoryResourceTest.php,filters sub-category main-category options by the selected department,Call to a member function getOptions() on null
+tests/Feature/Filament/CategoryResourceTest.php,filters the sub-category list main-category filter by the selected department,Call to a member function getOptions() on null
+tests/Feature/Filament/CategoryResourceTest.php,generates a sort_code from the name on create and audits it,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/CategoryResourceTest.php,hides the inline create-main-category action from a user without isms_main_categories.create,Call to a member function getCreateOptionAction() on null
+tests/Feature/Filament/CategoryResourceTest.php,refuses a sub category under an inactive main category even if crafted around the form,Failed asserting that false is true.
+tests/Feature/Filament/CategoryResourceTest.php,scopes the subcategory form inline main category name check to its tenant,Actions\Exceptions\ActionNotResolvableException: Action [createOption] not found in schema at [form
+tests/Feature/Filament/CategoryResourceTest.php,shows the inline create-main-category action to a user who holds isms_main_categories.create,Call to a member function getCreateOptionAction() on null
+tests/Feature/Filament/CentralTenantResourceTest.php,configures TA per tenant from master control and clears the percentage when disabled,Failed asserting that a field with the name [ta_percentage] exists on the form with the name [fo
+tests/Feature/Filament/CentralTenantResourceTest.php,creates a tenant through Tenant Details and TA settings with one action,Failed asserting that two strings are identical.
+tests/Feature/Filament/CentralTenantResourceTest.php,offers Migrate to test server on the live instance only,Failed asserting that an action with name [migrateToTestServer] is visible on the [App\Filament\
+tests/Feature/Filament/CentralTenantResourceTest.php,provisions a new tenant with an administrator,Failed asserting that null is identical to '12.50'.
+tests/Feature/Filament/CentralTenantResourceTest.php,refuses Migrate to test server until the confirmation countdown has run,Failed asserting that null is not null.
+tests/Feature/Filament/CentralTenantResourceTest.php,requires a TA percentage when creating a TA enabled tenant,Failed asserting that false is true.
+tests/Feature/Filament/CentralTenantResourceTest.php,requires a valid TA percentage when enabling TA in master control,Failed asserting that false is true.
+tests/Feature/Filament/CustomScreensSmokeTest.php,renders the sales report page,Failed asserting that 404 is identical to 200.
+tests/Feature/Filament/DashboardChartsTest.php,aggregates category revenue on the polar area chart,CreditLimitExceededException: Credit sales are not allowed at this point of sale — take the full amount (Rs. 100.00 is
+tests/Feature/Filament/DashboardChartsTest.php,excludes an inaccessible branch from the top-selling-products and category charts in aggregate mode,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\TopSellingProductsBarChart]
+tests/Feature/Filament/DashboardChartsTest.php,excludes another branch on the revenue pie chart,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\PaymentStatusPieChart]
+tests/Feature/Filament/DashboardChartsTest.php,groups revenue by channel on the doughnut chart,CreditLimitExceededException: Credit sales are not allowed at this point of sale — take the full amount (Rs. 100.00 is
+tests/Feature/Filament/DashboardChartsTest.php,groups revenue by payment status on the pie chart,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\PaymentStatusPieChart]
+tests/Feature/Filament/DashboardChartsTest.php,is only visible to a user with dashboard.access,"Class ""App\Filament\Widgets\SalesTrendLineChart"" not found"
+tests/Feature/Filament/DashboardChartsTest.php,plots products on the price vs stock scatter chart,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\PriceVsStockScatterChart]
+tests/Feature/Filament/DashboardChartsTest.php,ranks top selling products by units sold,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\TopSellingProductsBarChart]
+tests/Feature/Filament/DashboardChartsTest.php,returns a 12-month monthly sales area chart,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\MonthlySalesAreaChart]
+tests/Feature/Filament/DashboardChartsTest.php,returns a 7-point radar for weekdays,CreditLimitExceededException: Credit sales are not allowed at this point of sale — take the full amount (Rs. 100.00 is
+tests/Feature/Filament/DashboardChartsTest.php,returns a bucketed 30-day sales line for the selected branch,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\SalesTrendLineChart]
+tests/Feature/Filament/DashboardChartsTest.php,sizes bubble chart radii from stock on hand,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\MarginBubbleChart]
+tests/Feature/Filament/DashboardChartsTest.php,splits revenue by branch on the bar chart,CreditLimitExceededException: Credit sales are not allowed at this point of sale — take the full amount (Rs. 100.00 is
+tests/Feature/Filament/DashboardWidgetsTest.php,"computes today's sales, collections and outstanding balance",Failed asserting that two strings are identical.
+tests/Feature/Filament/DashboardWidgetsTest.php,excludes another branch from the expiring stock widget,MethodCallException: Method App\Filament\Widgets\ExpiringStockWidget::getTable does not exist
+tests/Feature/Filament/DashboardWidgetsTest.php,excludes invoices from another branch on the recent-invoices widget,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\RecentInvoicesWidget]
+tests/Feature/Filament/DashboardWidgetsTest.php,"lists batches expiring within 30 days, expired ones always included",MethodCallException: Method App\Filament\Widgets\ExpiringStockWidget::getTable does not exist
+tests/Feature/Filament/DashboardWidgetsTest.php,"lists products at or below the low-stock threshold, lowest first",MethodCallException: Method App\Filament\Widgets\LowStockWidget::getTable does not exist
+tests/Feature/Filament/DashboardWidgetsTest.php,lists the ten most recent invoices for the branch,ComponentNotFoundException: Unable to find component: [App\Filament\Widgets\RecentInvoicesWidget]
+tests/Feature/Filament/DashboardWidgetsTest.php,orders expiring stock soonest-first and skips empty or dateless batches,MethodCallException: Method App\Filament\Widgets\ExpiringStockWidget::getTable does not exist
+tests/Feature/Filament/DashboardWidgetsTest.php,renders the dashboard page with the full widget grid,SQLite has no HOUR(); not a failure on MySQL
+tests/Feature/Filament/DraftStorageTest.php,restores a GRN draft over the form without any field hook clobbering it,"Component has errors: ""data.grn_date"" => [""The gRN Date field is required.""] Failed asserting that false is tru"
+tests/Feature/Filament/EmployeeCodeSuggestionTest.php,"adds VISVAM's employees once, leaving codes already in use",ErrorException: require(/home/user/rustpos/point-filament/database/migrations/tenant_data/visvam-traders/
+tests/Feature/Filament/EmployeeKpiTest.php,shows employee performance in the report and employee master,"ErrorException: Undefined array key ""Worst performers"""
+tests/Feature/Filament/GrnResourceTest.php,"always shows the payment, locked until a supplier is selected",Failed asserting that a rendered page
+tests/Feature/Filament/GrnResourceTest.php,"edits a draft from its view page without affecting stock, then confirms the edited lines",Failed asserting that true is false.
+tests/Feature/Filament/GrnResourceTest.php,posts GRN payments on confirmation and reflects them on supplier pages,ErrorException: Trying to access array offset on null
+tests/Feature/Filament/GrnResourceTest.php,refuses to confirm a GRN for a serial-tracked product whose line names no serials,Failed asserting that true is false.
+tests/Feature/Filament/GrnResourceTest.php,requires a transaction reference for bank transfer GRN payments,Failed asserting that false is true.
+tests/Feature/Filament/GrnResourceTest.php,shows a single payment amount and handles a GRN without payment details,Failed asserting that a rendered page
+tests/Feature/Filament/GrnResourceTest.php,shows split payment details on the GRN and both confirm dialogs,Failed asserting that a rendered page
+tests/Feature/Filament/InvoiceResourceTest.php,refreshes both invoice lists after a new invoice is created or marked TA,Failed asserting that a rendered page
+tests/Feature/Filament/LoyaltyTransactionResourceTest.php,gates the export action behind isms_loyalty.export,Actions\Exceptions\ActionNotResolvableException: Action [export] not found on table
+tests/Feature/Filament/LoyaltyVoucherResourceTest.php,adjusts a customer loyalty balance from the balances listing,Actions\Exceptions\ActionNotResolvableException: Action [adjust] not found on table
+tests/Feature/Filament/LoyaltyVoucherResourceTest.php,creates a loyalty program with its tiers,"Class ""Filament\Forms\Components\Tabs"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Filament/LoyaltyVoucherResourceTest.php,hides the adjust action from a user without isms_loyalty.manage,Actions\Exceptions\ActionNotResolvableException: Action [adjust] not found on table
+tests/Feature/Filament/LoyaltyVoucherResourceTest.php,preserves tier IDs when a program is updated,"Class ""Filament\Forms\Components\Tabs"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Filament/LoyaltyVoucherResourceTest.php,rejects a redemption rate of zero,"Class ""Filament\Forms\Components\Tabs"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Filament/MasterControlTogglesTest.php,sends the negative-stock master switch to the POS terminal,Failed asserting that a rendered page
+tests/Feature/Filament/PosFunctionKeysTest.php,lets a T be typed at the touch till unless TA is on for the cashier,Failed asserting that a rendered page
+tests/Feature/Filament/PosFunctionKeysTest.php,lists the same function keys for every business,Failed asserting that a rendered page
+tests/Feature/Filament/PosKeyboardModeTest.php,offers the stock withdrawal shortcut in keyboard billing only to users the touch layout offers it to,Failed asserting that a rendered page
+tests/Feature/Filament/PosKeyboardModeTest.php,shows the TA invoice option above the scan-next prompt and updates this bill,Failed asserting that 1539303 is less than 968098.
+tests/Feature/Filament/PosPageTest.php,"closes a session with a preset variance reason, storing its label",Failed asserting that two strings are identical.
+tests/Feature/Filament/PosPageTest.php,closes a session with the Other variance reason and a typed detail,Failed asserting that two strings are identical.
+tests/Feature/Filament/PosPageTest.php,keeps approval password inputs out of the POS until their dialogs open,Failed asserting that a rendered page
+tests/Feature/Filament/PosPageTest.php,marks the latest completed till invoice as a TA invoice,Failed asserting that a rendered page
+tests/Feature/Filament/ProductImagePreservationTest.php,clears the image only when the operator explicitly removes it,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductImagePreservationTest.php,preserves the existing image when saving an unrelated change,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductImagePreservationTest.php,"replaces the image when a new one is uploaded, and drops the old file","Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductImageReproTest.php,auto generates a barcode on create and renders it,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductImageReproTest.php,creates a product when an image is uploaded,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductOpeningStockTest.php,allows opening stock receipts with the same reference,"Component has errors: ""reference"" => [""GRN number BOOK-123 is already used by another GRN. Leave it blank for t"
+tests/Feature/Filament/ProductResourceTest.php,does not reprice parked lots alongside the active pool,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,does not reuse a SKU retained by a product moved to another category,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,flags a product as serial-tracked from the create form,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,generates a category-scoped SKU on create and audits it,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,hides the inline create-main-category action without isms_main_categories.create,Failed asserting that null is false.
+tests/Feature/Filament/ProductResourceTest.php,increments SKU sequences numerically after 999,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,leaves the auto barcode empty rather than failing when the SKU is already another product's barcode,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,leaves the lot price alone when the selling price is left blank,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,lets a new product take a barcode that only a deleted product still holds,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,lets an edited product take a barcode that only a deleted product still holds,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,lets the next GRN overwrite a hand-edited selling price,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,"never saves a product as serial-tracked without batch tracking, however the form was driven","Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,offers the unified lot price as an editable selling price on a non-batch product,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,syncs attributes wholesale on create,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,"trims a scanned barcode and stores a blank one as none, then falls back to the SKU on create","Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/ProductResourceTest.php,turns serial tracking off when batch tracking is switched off on an existing product,"Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/PurchaseOrderResourceTest.php,creates a draft PO with a generated po_number and audits it,"Failed asserting that 'PO-202600001' starts with ""PO-2026-""."
+tests/Feature/Filament/QuickCustomerCreateTest.php,offers quick customer creation in the POS checkout customer section,Failed asserting that a rendered page
+tests/Feature/Filament/ReportPagesTest.php,blocks the placeholder reports for a user holding only dashboard access,Failed asserting that 404 is identical to 403.
+tests/Feature/Filament/ReportPagesTest.php,blocks the sales report without its access permission,Failed asserting that 404 is identical to 403.
+tests/Feature/Filament/ReportPagesTest.php,builds the 80mm receipt payload from the filtered dataset,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesReport]
+tests/Feature/Filament/ReportPagesTest.php,computes the sales report summary over the selected window,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesReport]
+tests/Feature/Filament/ReportPagesTest.php,defaults the date window to today,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesReport]
+tests/Feature/Filament/ReportPagesTest.php,excludes sales outside the selected date window,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesReport]
+tests/Feature/Filament/ReportPagesTest.php,exports a CSV that respects the applied date range,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesReport]
+tests/Feature/Filament/ReportPagesTest.php,filters Crystal current inventory by Art Number instead of product name,Failed asserting that two arrays are identical.
+tests/Feature/Filament/ReportPagesTest.php,offers the CSV export only to a user holding the export permission,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesReport]
+tests/Feature/Filament/ReportPagesTest.php,refuses a CSV export attempted without the export permission,Failed asserting that an instance of class Livewire\Exceptions\ComponentNotFoundException is an
+tests/Feature/Filament/ReportPagesTest.php,renders each placeholder report for a user holding its own permission,Failed asserting that 404 is identical to 200.
+tests/Feature/Filament/ReportPagesTest.php,renders the sales report for a permitted user,Failed asserting that 404 is identical to 200.
+tests/Feature/Filament/ReportPagesTest.php,streams a CSV whose header row matches the report columns,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesReport]
+tests/Feature/Filament/ReturnGrnResourceTest.php,applies partial PRN credits only once and releases them when the GRN is deleted,Failed asserting that a rendered page
+tests/Feature/Filament/ReturnGrnResourceTest.php,creates a draft PRN with a generated number and no stock effect yet,"Component has errors: ""data.items.0.product_id"" => [""The selected product is invalid.""] Failed asserting that f"
+tests/Feature/Filament/ReturnGrnResourceTest.php,deleting a confirmed PRN reverses every stock effect and debits the supplier back,Failed asserting that 0.0 is identical to 200.0.
+tests/Feature/Filament/ReturnGrnResourceTest.php,shows returned products and calculates credit from whole quantities,Failed asserting that a rendered page
+tests/Feature/Filament/StockTransferResourceTest.php,adds a non-batch transfer to the destination unified pool,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,creates one stock transfer for each product added in keyboard mode,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,creates serial records from external receipt numbers and removes them from on-hand when reversed,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,moves stock from the source branch to the destination branch,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,receives an inward external transfer into a new destination batch and reverses it,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,receives an inward internal transfer and returns its specific destination batch on reversal,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,records outward external transfers as a source stock reduction and reverses them,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,reports a branch shortfall as a form error naming the product and branch,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,reports a lot shortfall against the lot field when the branch total covers it,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/StockTransferResourceTest.php,reverses both sides of the transfer on delete,SQLSTATE[HY000]: General error: 1 table stock_transfers has no column named direction
+tests/Feature/Filament/TableFilterPanelTest.php,"puts every table's filters in the open, foldable panel above it","Class ""App\Filament\Pages\Reports\FiltersLayout"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Filament/TableFilterPanelTest.php,runs every filter of every list,"Class ""App\Filament\Pages\Reports\FiltersLayout"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Filament/TillHistoryTest.php,downloads the date-range activity report for the filtered list,Actions\Exceptions\ActionNotResolvableException: Action [activityReport] not found on table
+tests/Feature/Filament/TillHistoryTest.php,only offers the range report and export with the export permission,Actions\Exceptions\ActionNotResolvableException: Action [activityReport] not found on table
+tests/Feature/Filament/TillResourceTest.php,"deletes a till, recording the audit entry before the row goes",Call to a member function getDefaultTestingSchemaName() on null
+tests/Feature/Filament/UnitOfMeasureResourceTest.php,"lets the product override the unit default, and saves the product value","Component has errors: ""data.department_id"" => [""The department field is required.""] Failed asserting that false"
+tests/Feature/Filament/UnlistedItemsTest.php,is handed to the POS terminal and to the sales order grid while unlisted items are on,Expecting [] not to be [].
+tests/Feature/Filament/UnlistedItemsTest.php,"lists active main categories with their active sub categories, never the system one",Failed asserting that two arrays are identical.
+tests/Feature/Inventory/GrnDiscountTest.php,preserves unknown costs and reverses only the known supplier debit,Failed asserting that 0.0 is identical to 100.0.
+tests/Feature/Inventory/SupplierPricingTest.php,"edits a lot limit from the product and the stock batch, and leaves it when not asked to",Public method [updateLotPricing] not found on component
+tests/Feature/Inventory/SupplierPricingTest.php,"edits a lot minimum, held below its price and under its limit",Public method [updateLotPricing] not found on component
+tests/Feature/Inventory/SupplierPricingTest.php,keeps free goods on their own item and gives no price levels when costs are entered,Failed asserting that '140.00' is null.
+tests/Feature/Invoice/InvoicePrintTest.php,does not print the till/counter row on the 80mm receipt,Expecting a rendered page
+tests/Feature/Invoice/InvoicePrintTest.php,renders the preview and the print from one shared pair of layouts,Failed asserting that two arrays are identical.
+tests/Feature/Invoice/InvoicePrintTest.php,renders the sheet for the POS receipt modal without hijacking the print dialog,Failed asserting that a rendered page
+tests/Feature/Loyalty/CreditNoteVoidReclaimTest.php,voidAndReclaim handles when pool is already at zero,"RuntimeException: Insufficient credit (have 0, requested 1000)."
+tests/Feature/Loyalty/CreditNoteVoidReclaimTest.php,voidAndReclaim is idempotent,"RuntimeException: Insufficient credit (have 0, requested 1000)."
+tests/Feature/Loyalty/CreditNoteVoidReclaimTest.php,voidAndReclaim reclaims only remaining balance when pool is drained,"RuntimeException: Insufficient credit (have 0, requested 1000)."
+tests/Feature/Loyalty/CreditNoteVoidReclaimTest.php,voidAndReclaim refuses when credit note has been applied,Failed asserting that 0.0 is identical to 500.0.
+tests/Feature/Loyalty/CreditNoteVoidReclaimTest.php,voidAndReclaim voids the credit note,"RuntimeException: Insufficient credit (have 0, requested 1000)."
+tests/Feature/Loyalty/LoyaltyClawbackTest.php,clawback can go negative after redemption,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyClawbackTest.php,full return claws back all points,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyClawbackTest.php,negative balance blocks further redemption,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyClawbackTest.php,partial return claws back proportional points,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyClawbackTest.php,return delete restores clawback,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyEarnRulesTest.php,bundle lines ignore rules,SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: loyalty_earn_rules.uuid
+tests/Feature/Loyalty/LoyaltyEarnRulesTest.php,earnConfig returns correct shape,SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: loyalty_earn_rules.uuid
+tests/Feature/Loyalty/LoyaltyEarnRulesTest.php,exclude zeroes only that line,SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: loyalty_earn_rules.uuid
+tests/Feature/Loyalty/LoyaltyEarnRulesTest.php,header discount spreads proportionally,SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: loyalty_earn_rules.uuid
+tests/Feature/Loyalty/LoyaltyEarnRulesTest.php,inactive and expired rules are ignored,SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: loyalty_earn_rules.uuid
+tests/Feature/Loyalty/LoyaltyEarnRulesTest.php,repeater persists with program_id,"Class ""Filament\Forms\Components\Tabs"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Loyalty/LoyaltyEarnRulesTest.php,specificity order: product rule overrides sub-category rule,SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: loyalty_earn_rules.uuid
+tests/Feature/Loyalty/LoyaltyEarnTest.php,below minimum purchase earns nothing,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyEarnTest.php,earn points only once even if called twice,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyEarnTest.php,legacy invoices earn no points,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyEarnTest.php,per-line points sum to ledger total,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyEarnTest.php,trigger paid: rejecting payment reverses earn,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyEarnTest.php,trigger paid: settled credit sale earns points,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyEarnTest.php,trigger paid: unpaid credit sale earns nothing,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyEarnTest.php,zero-balance sale earns at creation under trigger invoiced,Call to a member function update() on null
+tests/Feature/Loyalty/LoyaltyProgramTiersTest.php,edit keeps tier ids and members tier assignment,"Class ""Filament\Forms\Components\Tabs"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Loyalty/LoyaltyProgramTiersTest.php,new tier added on edit is persisted,"Class ""Filament\Forms\Components\Tabs"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Loyalty/LoyaltyProgramTiersTest.php,overlapping second active program is refused,"Class ""Filament\Forms\Components\Tabs"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Loyalty/LoyaltyProgramTiersTest.php,removed tier on edit nulls customer tier assignment,"Class ""Filament\Forms\Components\Tabs"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Loyalty/ViewCustomerLoyaltyTest.php,renders loyalty section when loyalty is enabled,Failed asserting that a rendered page
+tests/Feature/Loyalty/ViewCustomerLoyaltyTest.php,shows expiring points within 30 days,SQLSTATE[HY000]: General error: 1 table loyalty_point_transactions has no column named updated_at
+tests/Feature/Loyalty/ViewCustomerLoyaltyTest.php,shows lifetime points,Failed asserting that a rendered page
+tests/Feature/Migrations/DiamondVCatalogueImportTest.php,gives each product its catalogue's supplier where products have a supplier of their own,SQLSTATE[HY000]: General error: 1 duplicate column name: supplier_id
+tests/Feature/Migrations/IncomeStatementRetirementTest.php,migrates a fresh database to the previous report surfaces and keeps unrelated schema,"Class ""App\Filament\Pages\Reports\ExpensesReport"" not found"
+tests/Feature/Migrations/MubarakInvoiceOpeningStockTest.php,imports invoice quantities as confirmed GRNs with selling prices and unknown costs once,Failed asserting that 0 is identical to 76.
+tests/Feature/Migrations/VisvamsCatalogueSourceTest.php,completes supplier names the product report cut off from the supplier master,RuntimeException: VISVAM source visvam_traders_products_with_suppliers.json is missing or unreadable.
+tests/Feature/Migrations/VisvamsCatalogueSourceTest.php,gives a duplicate or missing item code a SKU of its own and no barcode,RuntimeException: VISVAM source visvam_traders_products_with_suppliers.json is missing or unreadable.
+tests/Feature/Migrations/VisvamsCatalogueSourceTest.php,"keeps supplier master fields as printed, without the legacy placeholders",RuntimeException: VISVAM source visvam_traders_products_with_suppliers.json is missing or unreadable.
+tests/Feature/Migrations/VisvamsCatalogueSourceTest.php,"maps prices and stock exactly, holding back what cannot be real stock",RuntimeException: VISVAM source visvam_traders_products_with_suppliers.json is missing or unreadable.
+tests/Feature/Migrations/VisvamsCatalogueSourceTest.php,"reads every supplier and product, one product per source row, each with its one supplier",RuntimeException: VISVAM source visvam_traders_products_with_suppliers.json is missing or unreadable.
+tests/Feature/Migrations/VisvamsCatalogueSourceTest.php,refuses files that differ from the reviewed data set,ErrorException: copy(/home/user/rustpos/point-filament/database/data/visvam-traders/visvam_traders_produc
+tests/Feature/Migrations/VisvamsInventoryImportTest.php,leaves the tenant exactly as it was when the new data cannot be loaded,Failed asserting that 'VISVAM source visvam_traders_products_with_suppliers.json is missing or u
+tests/Feature/Migrations/VisvamsInventoryImportTest.php,"never clears a VISVAM workspace that has sales, receipts or payments of its own unless forced",RuntimeException: VISVAM source visvam_traders_products_with_suppliers.json is missing or unreadable.
+tests/Feature/Migrations/VisvamsInventoryImportTest.php,"replaces the VISVAM tenants' data with the supplier master and products, one supplier each",JsonException: Syntax error
+tests/Feature/Migrations/VisvamsInventoryImportTest.php,"reruns the whole load over a VISVAM workspace already loaded and trading, clearing its records too",RuntimeException: VISVAM source visvam_traders_products_with_suppliers.json is missing or unreadable.
+tests/Feature/Permissions/EmployeeMenuBackfillTest.php,makes the new menus visible to equivalent existing tenant and custom role grants,Failed asserting that false is true.
+tests/Feature/Permissions/PermissionCatalogTest.php,lists every visible sidebar menu under its exact name and category,Failed asserting that false is true.
+tests/Feature/Permissions/PermissionCatalogTest.php,shows current report names even when the stored menu is missing or out of date,Failed asserting that an array contains 'Sales Report'.
+tests/Feature/Permissions/PermissionEnforcementTest.php,hides the dashboard money widgets from users without the underlying module,Failed asserting that true is false.
+tests/Feature/Permissions/PermissionEnforcementTest.php,never gates a custom page on a permission the catalog cannot grant,Failed asserting that two arrays are identical.
+tests/Feature/Permissions/ProfitReportPermissionsTest.php,preserves explicit legacy denies and combined multi-role access without widening incomplete grants,Failed asserting that false is true.
+tests/Feature/Permissions/ProfitReportPermissionsTest.php,upgrades the live menu and carries equivalent legacy roles ceilings overrides and caches forward,Failed asserting that false is true.
+tests/Feature/Permissions/ReportMenuUpgradeTest.php,carries user-only grants and denials forward without granting unrelated reports,Failed asserting that false is true.
+tests/Feature/Permissions/ReportMenuUpgradeTest.php,keeps exports separate and preserves explicit user decisions,Failed asserting that false is true.
+tests/Feature/Permissions/ReportMenuUpgradeTest.php,makes new report menus visible to existing tenants and custom report readers,Failed asserting that false is true.
+tests/Feature/Permissions/ReportMenuUpgradeTest.php,synchronizes deployment menus without replaying exported users or custom role grants,Failed asserting that 2 is identical to 1.
+tests/Feature/Permissions/UiVisibilityTest.php,adds only the granted module to the navigation,SQLite has no HOUR(); not a failure on MySQL
+tests/Feature/Permissions/UiVisibilityTest.php,leaves no trace of any module in the navigation for a user with only dashboard access,SQLite has no HOUR(); not a failure on MySQL
+tests/Feature/Permissions/UiVisibilityTest.php,renders no module links at all for a user with no permissions,Failed asserting that two arrays are identical.
+tests/Feature/Permissions/UiVisibilityTest.php,shows both export buttons only with the export permission,Failed asserting that two arrays are identical.
+tests/Feature/Pos/ApprovalPasswordTest.php,asks for a password at the till and on a GRN only where the business uses approval passwords,Failed asserting that two arrays are identical.
+tests/Feature/Pos/CardMachineTest.php,posts a sale rung up earlier without a machine rather than refuse a customer who has gone,App\Exceptions\CheckoutRejected: Choose the card machine the card was paid on.
+tests/Feature/Pos/DiscountLimitTest.php,sends the terminal each limit and never the minimum or the cost,Expecting a rendered page
+tests/Feature/Pos/PosQuickCreateTest.php,"creates a product with main category, sub category, opening stock, and batch","ErrorException: Undefined array key ""department_name"""
+tests/Feature/Pos/PosQuickCreateTest.php,requires a branch to be selected,"null does not match expected type ""array""."
+tests/Feature/Pos/PosQuickCreateTest.php,requires a main category,"ErrorException: Undefined array key ""department_name"""
+tests/Feature/Pos/PosQuickCreateTest.php,reuses an existing main category by id instead of duplicating,"ErrorException: Undefined array key ""department_name"""
+tests/Feature/Pos/QueuedSaleSyncTest.php,keeps a sale arriving after cashier close for manager review,Failed asserting that false is true.
+tests/Feature/Pos/StockWithdrawalTest.php,shows a separate withdrawal history menu and lets a full administrator use it,Failed asserting that 345 is identical to 346.
+tests/Feature/Pos/TillCashAndCardTest.php,"closes a TA cashier's till in one step, on their normal-invoice count, keeping the real drawer","ErrorException: Undefined array key ""employee_sales"""
+tests/Feature/Pos/TillCashAndCardTest.php,"finishes a till the old two-step TA close left waiting, with the cashier's count, and asks to open again",ErrorException: Trying to access array offset on null
+tests/Feature/Pos/TillCashAndCardTest.php,requires a Till management password for opening and closing but accepts either type for till withdrawals,"ErrorException: Undefined array key ""cashier_closed"""
+tests/Feature/Pos/TillCashAndCardTest.php,"shows a TA user only the cash of normal invoices, and the real figure on Till Details",Failed asserting that false is true.
+tests/Feature/Reports/GrossProfitTest.php,accumulates daily sales and returns with separate product variants and quantities,"Class ""App\Filament\Pages\Reports\FiltersLayout"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Reports/GrossProfitTest.php,applies product category and custom-date filters and denies report access without a sales grant,Failed asserting that 0.0 is identical to 100.0.
+tests/Feature/Reports/GrossProfitTest.php,enforces sales accumulation permissions and accessible branches independently,"Class ""App\Filament\Pages\Reports\FiltersLayout"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Reports/GrossProfitTest.php,"includes recorded expenses, cleared supplier payments and manual till cash-outs without changing gross profit",Failed asserting that an array has a key 'net_sales' with the value 100.0. Failed asserting that
+tests/Feature/Reports/GrossProfitTest.php,keeps accumulation tenant data isolated across all branches,"Class ""App\Filament\Pages\Reports\FiltersLayout"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Reports/GrossProfitTest.php,marks missing costs and return-only days and excludes cancelled invoices,"Class ""App\Filament\Pages\Reports\FiltersLayout"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Reports/GrossProfitTest.php,separates assumed costs without writing assumed values to inventory,Failed asserting that 0.0 is identical to 180.0.
+tests/Feature/Reports/GrossProfitTest.php,shows each sold variant and its quantity in the expandable day breakdown,"Class ""App\Filament\Pages\Reports\FiltersLayout"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Reports/GrossProfitTest.php,summarizes approved invoice payments by sale period without counting voided or pending payments,"Class ""App\Filament\Pages\Reports\FiltersLayout"" not found (View: /home/user/rustpos/poi"
+tests/Feature/Reports/MissingCostTest.php,accepts verified zero and rejects negative excessive or invalid costs,ValidationException: This invoice line already has a verified cost. Reload the report.
+tests/Feature/Reports/MissingCostTest.php,corrects original invoice costs without changing inventory costs and immediately refreshes both profit reports,Failed asserting that false is true.
+tests/Feature/Reports/MissingCostTest.php,enforces branch and report permissions on reads corrections and exports,Failed asserting that two arrays are identical.
+tests/Feature/Reports/MissingCostTest.php,isolates invoice correction references by tenant and disables the report with cost tracking,Failed asserting that two arrays are identical.
+tests/Feature/Reports/MissingCostTest.php,lists only unknown sold costs with the same discounted VAT-exclusive assumptions as Gross Profit,Failed asserting that actual size 0 matches expected size 1.
+tests/Feature/Reports/MissingCostTest.php,renders filters totals exports and the authorized correction action,Failed asserting that a rendered page
+tests/Feature/Reports/MissingCostTest.php,updates original return cost reversals while retaining cost for refund-only returns,ValidationException: This invoice line already has a verified cost. Reload the report.
+tests/Feature/Reports/NetProfitTest.php,delegates discounts VAT and returns to Gross Profit and propagates estimated costs,Failed asserting that false is true.
+tests/Feature/Reports/ProfitPresentationTest.php,can render representative local preview artifacts without touching a live database,Failed asserting that false is true.
+tests/Feature/Reports/ProfitPresentationTest.php,distinguishes verified zero cost from missing costs and refreshes provisional ratios after correction,Failed asserting that a rendered page
+tests/Feature/Reports/ReturnBoxTest.php,keeps missing costs estimated and retains corrected costs on held returns,Failed asserting that an array has a key 'net_sales' with the value 100.0. Failed asserting that
+tests/Feature/Reports/ReturnBoxTest.php,uses existing return permissions ownership and authorized branch scope,Public property [$branchId] not found on component: [App\Filament\P
+tests/Feature/Reports/SalesItemSummaryTest.php,enforces report and export permissions and exports the filtered unlisted rows,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesItemSummaryReport]
+tests/Feature/Reports/SalesItemSummaryTest.php,filters invoice dates before aggregating products across multiple days,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesItemSummaryReport]
+tests/Feature/Reports/SalesItemSummaryTest.php,handles empty periods and excludes cancelled and deleted source invoices,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesItemSummaryReport]
+tests/Feature/Reports/SalesItemSummaryTest.php,isolates tenant totals even when another tenant sold an identically named unlisted item,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesItemSummaryReport]
+tests/Feature/Reports/SalesItemSummaryTest.php,keeps catalog product groups distinct after saved names or SKU snapshots change,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesItemSummaryReport]
+tests/Feature/Reports/SalesItemSummaryTest.php,renders multiple unlisted product groups with unique non-null row keys,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesItemSummaryReport]
+tests/Feature/Reports/SalesItemSummaryTest.php,restricts aggregation and forged branch selections to authorized branches,ComponentNotFoundException: Unable to find component: [App\Filament\Pages\Reports\SalesItemSummaryReport]
+tests/Feature/Tenancy/TenantDataPurgeCoverageTest.php,gives every purgeable table a primary id the engine can address,Failed asserting that an array contains 'id'.
+tests/Feature/Tenancy/TenantDataPurgeCoverageTest.php,gives every purgeable tenant table a way to be purged,Failed asserting that two arrays are identical.
+tests/Feature/Tenancy/TenantDatabaseTransferTest.php,classifies every relational column for portable remapping,Failed asserting that two arrays are identical.
+tests/Feature/Tenancy/TenantDatabaseTransferTest.php,creates a named business from an uploaded export with its original users,Failed asserting that null is identical to '9.75'.
+tests/Feature/Tenancy/TenantDatabaseTransferTest.php,preserves VISVAM source evidence and remaps its ledger references through backups and restore,Failed asserting that 1 is identical to 2.
+tests/Feature/Tenancy/TenantDatabaseTransferTest.php,refuses a cross-business destination relationship without altering either business,"Exception ""App\Services\Tenancy\DatabaseTransfer\TransferException"" not thrown."
+tests/Feature/Tenancy/TenantDatabaseTransferTest.php,"remaps invoices, lots, audit subjects, nested queued payloads and notifications",Failed asserting that two arrays are identical.

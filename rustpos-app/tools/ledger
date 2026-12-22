@@ -1,0 +1,146 @@
+#!/usr/bin/env php
+<?php
+
+// The list of everything that has to move from PHP to Rust.
+//
+//   php tools/ledger build          Rebuild migration/ledger.csv, keeping each row's status, rust and reason.
+//   php tools/ledger check          Fail when the ledger is out of date or a row is incomplete.
+//   php tools/ledger check --final  Also fail while any row is not `done` or `retired`.
+//   php tools/ledger report         Count the rows by kind, wave and tier.
+//
+// Statuses: todo, converted (an agent finished it), done (CI proved it), retired (needs no port; `reason` says why).
+// A row matching migration/retire.csv shows `retire?` until its `approved` column says yes.
+
+require __DIR__.'/lib/bootstrap.php';
+
+const HEADER = ['id', 'kind', 'wave', 'tier', 'units', 'risk', 'lines', 'status', 'rust', 'reason'];
+const LEDGER = MIGRATION.'/ledger.csv';
+const STATUSES = ['todo', 'converted', 'done', 'retired', 'retire?'];
+
+function build(): array
+{
+    $previous = array_column(Csv::read(LEDGER), null, 'id');
+    $risks = array_column(Csv::read(MIGRATION.'/risk.csv'), null, 'path');
+    $retired = Csv::read(MIGRATION.'/retire.csv');
+    $failing = [];
+    foreach (Csv::read(MIGRATION.'/php-failing-tests.csv') as $test) {
+        $failing["test:{$test['file']}::{$test['test']}"] = 'Fails in PHP, so follow the answer key instead: '.$test['cause'];
+    }
+    $assignments = new Assignments;
+    $testWaves = testWaves($assignments);
+    $rows = [];
+
+    foreach (Inventory::items() as $item) {
+        $assigned = $assignments->for($item);
+        if (in_array($item['kind'], ['test', 'test-case'], true)) {
+            $assigned['wave'] = $assigned['wave'] ?: $testWaves($item['path']);
+            $assigned['tier'] = $assigned['tier'] ?: ($item['tier'] ?? '');
+        }
+        $risk = $risks[$item['path']] ?? ['tier' => '', 'units' => '', 'risk' => ''];
+        $isFile = str_starts_with($item['id'], 'file:');
+        $old = $previous[$item['id']] ?? [];
+        // Back-end files go whole to the highest tier they contain. Screens are split into units instead...
+        $isBackEnd = in_array($item['kind'], ['service', 'class', 'command', 'command-name', 'schedule', 'http'], true);
+        if ($isBackEnd && $risk['tier'] === 'OPUS') {
+            $assigned['tier'] = 'OPUS';
+        }
+        $row = [
+            'id' => $item['id'], 'kind' => $item['kind'], 'wave' => $assigned['wave'],
+            'tier' => $assigned['tier'] ?: $risk['tier'], 'units' => $isFile ? $risk['units'] : '', 'risk' => $risk['risk'], 'lines' => $item['lines'],
+            'status' => in_array($old['status'] ?? '', ['converted', 'done'], true) ? $old['status'] : 'todo',
+            'rust' => $old['rust'] ?? '', 'reason' => $failing[$item['id']] ?? '',
+        ];
+
+        foreach ($retired as $rule) {
+            if (fnmatch($rule['match'], $item['id']) || fnmatch($rule['match'], $item['path'])) {
+                $row['status'] = $rule['approved'] === 'yes' ? 'retired' : 'retire?';
+                $row['reason'] = $rule['reason'];
+                break;
+            }
+        }
+
+        $rows[] = $row;
+    }
+
+    return $rows;
+}
+
+/** A test can only pass once everything it uses is ported, so it belongs to the latest wave among its imports. */
+function testWaves(Assignments $assignments): Closure
+{
+    return function (string $path) use ($assignments): string {
+        static $waves = [];
+
+        return $waves[$path] ??= (function () use ($path, $assignments): string {
+            $code = file_get_contents(PHP_APP.'/'.$path);
+            preg_match_all('/^use App\\\\([\w\\\\]+)/m', $code, $imports);
+            preg_match_all('#resources/(?:views|js)/[\w/.-]+#', $code, $assets);
+            $paths = [...array_map(fn (string $class): string => 'app/'.strtr($class, '\\', '/').'.php', $imports[1]), ...$assets[0]];
+            $found = array_filter(array_map(fn (string $used): string => $assignments->for(['id' => "file:{$used}", 'path' => $used])['wave'], $paths));
+            usort($found, fn (string $a, string $b): int => (int) substr($a, 1) <=> (int) substr($b, 1));
+
+            return $found === [] ? '' : end($found);
+        })();
+    };
+}
+
+function check(bool $final): int
+{
+    $rows = build();
+    $problems = [];
+
+    if (Csv::encode(HEADER, $rows) !== @file_get_contents(LEDGER)) {
+        $problems[] = 'ledger.csv is out of date. Run `php tools/ledger build`.';
+    }
+    foreach ($rows as $row) {
+        $problems[] = match (true) {
+            ! in_array($row['status'], STATUSES, true) => "{$row['id']}: unknown status `{$row['status']}`",
+            in_array($row['status'], ['retired', 'retire?'], true) => $row['reason'] === '' ? "{$row['id']}: retired without a reason" : null,
+            $row['wave'] === '' || $row['tier'] === '' => "{$row['id']}: unclassified",
+            in_array($row['status'], ['converted', 'done'], true) && ($row['rust'] === '' || ! file_exists(APP.'/'.strtok($row['rust'], '#'))) => "{$row['id']}: `{$row['rust']}` does not exist",
+            $final && $row['status'] !== 'done' => "{$row['id']}: still `{$row['status']}`",
+            default => null,
+        };
+        if ($final && $row['status'] === 'retire?') {
+            $problems[] = "{$row['id']}: its retirement is not approved";
+        }
+    }
+
+    $problems = array_values(array_filter($problems));
+    foreach (array_slice($problems, 0, 40) as $problem) {
+        fwrite(STDERR, "{$problem}\n");
+    }
+    echo count($rows).' rows, '.count($problems)." problems\n";
+
+    return $problems === [] ? 0 : 1;
+}
+
+function report(): void
+{
+    $rows = Csv::read(LEDGER);
+    foreach (['kind', 'wave', 'tier', 'status'] as $column) {
+        $counts = array_count_values(array_map(fn (array $row): string => $row[$column] ?: '(none)', $rows));
+        ksort($counts, SORT_NATURAL);
+        echo "\n{$column}\n";
+        foreach ($counts as $value => $count) {
+            printf("  %-18s %5d\n", $value, $count);
+        }
+    }
+    $unclassified = array_filter($rows, fn (array $row): bool => ! in_array($row['status'], ['retired', 'retire?'], true) && ($row['wave'] === '' || $row['tier'] === ''));
+    echo "\n".count($rows).' rows, '.count($unclassified)." unclassified\n";
+}
+
+switch ($argv[1] ?? '') {
+    case 'build':
+        file_put_contents(LEDGER, Csv::encode(HEADER, build()));
+        report();
+        exit(0);
+    case 'check':
+        exit(check(in_array('--final', $argv, true)));
+    case 'report':
+        report();
+        exit(0);
+    default:
+        fwrite(STDERR, "Usage: php tools/ledger build|check [--final]|report\n");
+        exit(2);
+}

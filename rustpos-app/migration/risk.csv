@@ -1,0 +1,1313 @@
+path,tier,units,risk
+app/Console/Commands/AutoMarkTaInvoices.php,SONNET,S1,
+app/Console/Commands/BuildRelease.php,OPUS,"H10 S12",size
+app/Console/Commands/CaptureInventorySnapshot.php,OPUS,"H2 O4","lock money security"
+app/Console/Commands/CheckStorage.php,SONNET,"H4 S4",
+app/Console/Commands/CleanupStorageOrphans.php,OPUS,O3,"money security"
+app/Console/Commands/EvaluateLoyaltyTiers.php,OPUS,"H2 O1","money security"
+app/Console/Commands/ExpireCreditNotes.php,OPUS,"H2 O1","money security"
+app/Console/Commands/ExpireLoyaltyPoints.php,OPUS,"H1 O1","money security"
+app/Console/Commands/FlagExpiredBatches.php,OPUS,"H1 O1",security
+app/Console/Commands/GeneratePwaIcons.php,SONNET,S1,
+app/Console/Commands/GenerateRecurringExpenses.php,OPUS,O2,security
+app/Console/Commands/ImportVisvamsInventory.php,SONNET,S1,
+app/Console/Commands/MakeCentralAdmin.php,SONNET,S1,
+app/Console/Commands/MarkChequesAsDue.php,OPUS,O1,security
+app/Console/Commands/MigrateLegacyData.php,OPUS,"H3 S7 O5","lock money"
+app/Console/Commands/MigrateTenantData.php,SONNET,"H1 S2",
+app/Console/Commands/ProcessQueuedSales.php,OPUS,"H1 O2",security
+app/Console/Commands/ProvisionTenant.php,SONNET,S1,
+app/Console/Commands/PruneTenantDataBackups.php,SONNET,"H1 S3",
+app/Console/Commands/RecalculateStorageUsage.php,SONNET,S1,
+app/Console/Commands/ReconcileBatches.php,OPUS,"H1 O1",security
+app/Console/Commands/ResyncDocumentSequences.php,OPUS,"H1 O1","money security"
+app/Console/Commands/ReviewVisvamsInventory.php,SONNET,S1,
+app/Console/Commands/SendChequeReminders.php,OPUS,"H1 S1 O1",security
+app/Console/Commands/SyncMenu.php,OPUS,"H2 O1",security
+app/Exceptions/CheckoutRejected.php,HAIKU,H2,
+app/Exceptions/CreditLimitExceededException.php,HAIKU,H1,
+app/Exceptions/InsufficientStockException.php,HAIKU,H2,
+app/Exceptions/StockReferenceException.php,HAIKU,H4,
+app/Exceptions/StorageNotConfiguredException.php,HAIKU,H1,
+app/Exceptions/StorageQuotaExceededException.php,HAIKU,H1,
+app/Filament/Actions/AdjustLoyaltyPointsAction.php,SONNET,"H2 S2",
+app/Filament/Actions/CommissionSettingsAction.php,OPUS,"G1 H5 S1 O1",money
+app/Filament/Actions/DeviceSessionsAction.php,HAIKU,"G1 H2",
+app/Filament/Auth/MultiFactor/EmailOtpAuthentication.php,SONNET,"G6 H10 S6",
+app/Filament/Auth/Responses/LoginResponse.php,SONNET,"G1 S1",
+app/Filament/Central/Pages/Auth/Login.php,OPUS,O3,security
+app/Filament/Central/Pages/Dashboard.php,SONNET,"G6 H7 S1",
+app/Filament/Central/Pages/DatabaseExportProgress.php,SONNET,"G2 H4 S2",
+app/Filament/Central/Pages/StorageSettings.php,SONNET,"G8 H5 S8",
+app/Filament/Central/Resources/CentralAdminResource.php,HAIKU,"G3 H9",
+app/Filament/Central/Resources/CentralAdminResource/Pages/CreateCentralAdmin.php,HAIKU,G2,
+app/Filament/Central/Resources/CentralAdminResource/Pages/EditCentralAdmin.php,HAIKU,G1,
+app/Filament/Central/Resources/CentralAdminResource/Pages/ListCentralAdmins.php,HAIKU,G2,
+app/Filament/Central/Resources/CustomInvoiceTemplateResource.php,HAIKU,"G5 H2",
+app/Filament/Central/Resources/CustomInvoiceTemplateResource/Pages/CreateCustomInvoiceTemplate.php,HAIKU,"G1 H1",
+app/Filament/Central/Resources/CustomInvoiceTemplateResource/Pages/DesignCustomInvoiceTemplate.php,SONNET,"G3 H1 S1",
+app/Filament/Central/Resources/CustomInvoiceTemplateResource/Pages/EditCustomInvoiceTemplate.php,HAIKU,"G1 H1",
+app/Filament/Central/Resources/CustomInvoiceTemplateResource/Pages/ListCustomInvoiceTemplates.php,HAIKU,G1,
+app/Filament/Central/Resources/InvoiceTemplateResource.php,HAIKU,G1,
+app/Filament/Central/Resources/InvoiceTemplateResource/Pages/ListInvoiceTemplates.php,HAIKU,G1,
+app/Filament/Central/Resources/InvoiceTemplateResource/Pages/ManageInvoiceTemplate.php,SONNET,"G1 S4",
+app/Filament/Central/Resources/TenantDatabaseBackupResource.php,HAIKU,"G3 H3",
+app/Filament/Central/Resources/TenantDatabaseBackupResource/Pages/ListTenantDatabaseBackups.php,HAIKU,G1,
+app/Filament/Central/Resources/TenantResource.php,OPUS,"G11 H44 S4 O8","security size"
+app/Filament/Central/Resources/TenantResource/Pages/CreateTenant.php,OPUS,"G4 H2 S1 O1",lock
+app/Filament/Central/Resources/TenantResource/Pages/EditTenant.php,OPUS,"G7 H19 S5 O2","security size"
+app/Filament/Central/Resources/TenantResource/Pages/ListTenants.php,SONNET,"G3 H4 S2",
+app/Filament/Central/Resources/TenantResource/Pages/ManageTenantData.php,OPUS,"G15 H22 S11",size
+app/Filament/Central/Resources/TenantResource/Pages/ManageTenantDatabase.php,SONNET,"G2 S1",
+app/Filament/Central/Resources/TenantResource/Pages/ManageTenantEntitlements.php,SONNET,"G6 H5 S4",
+app/Filament/Central/Resources/TenantResource/RelationManagers/AuditLogsRelationManager.php,HAIKU,"G2 H8",
+app/Filament/Central/Resources/TenantResource/RelationManagers/BranchesRelationManager.php,OPUS,"G2 H8 O2",security
+app/Filament/Central/Resources/TenantResource/RelationManagers/CardMachinesRelationManager.php,OPUS,"G2 H10 S1 O3","money security"
+app/Filament/Central/Resources/TenantResource/RelationManagers/PaymentMethodsRelationManager.php,OPUS,"G2 H12 O2",security
+app/Filament/Central/Resources/TenantResource/RelationManagers/RolesRelationManager.php,OPUS,"G3 H23 O6",security
+app/Filament/Central/Resources/TenantResource/RelationManagers/TillsRelationManager.php,OPUS,"G2 H9 S1 O5",security
+app/Filament/Central/Resources/TenantResource/RelationManagers/UsersRelationManager.php,OPUS,"G2 H35 S1 O10","security size"
+app/Filament/Central/Support/DatabaseTransferActions.php,SONNET,"G3 H11 S3",
+app/Filament/Central/Widgets/CentralTenantsOverview.php,SONNET,S1,
+app/Filament/Central/Widgets/ClockWidget.php,HAIKU,G1,
+app/Filament/Central/Widgets/Concerns/HasTenantInsights.php,SONNET,"G4 H4 S4",
+app/Filament/Central/Widgets/RecentTenantsWidget.php,HAIKU,"G1 H3",
+app/Filament/Central/Widgets/TenantActivityLogWidget.php,SONNET,"G1 H5 S1",
+app/Filament/Central/Widgets/TenantFinancialsWidget.php,SONNET,"H6 S1",
+app/Filament/Central/Widgets/TenantMetricChart.php,SONNET,"G1 H11 S4",
+app/Filament/Central/Widgets/TenantPeopleWidget.php,HAIKU,"G1 H3",
+app/Filament/Central/Widgets/TenantSignalsWidget.php,HAIKU,"G1 H7",
+app/Filament/Central/Widgets/TenantSummaryWidget.php,SONNET,"G2 H1 S1",
+app/Filament/Central/Widgets/TenantUsagePieChart.php,SONNET,"G4 H1 S1",
+app/Filament/Central/Widgets/TenantUsageWidget.php,HAIKU,"G1 H2",
+app/Filament/Exports/AuditLogExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/BarcodeLabelExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/BranchExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/CardMachineExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/CashMovementExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/ChequeExporter.php,SONNET,"G1 H1 S1",
+app/Filament/Exports/CreditNoteExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/CustomOrderExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/CustomerExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/CustomerLoyaltyBalanceExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/DamageExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/GrnExporter.php,SONNET,"G1 H1 S1",
+app/Filament/Exports/InvoiceExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/LoyaltyPointTransactionExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/LoyaltyProgramExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/MainCategoryExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/ProductBundleExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/ProductExporter.php,SONNET,"G1 H4 S3",
+app/Filament/Exports/ProductSerialExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/ReturnDocExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/ReturnGrnExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/SalesOrderExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/StockAdjustmentExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/StockBatchExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/StockMovementExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/StockTransferExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/SubCategoryExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/SupplierPaymentExporter.php,HAIKU,"G2 H1",
+app/Filament/Exports/TillExporter.php,SONNET,"G1 S1",
+app/Filament/Exports/TillSessionExporter.php,SONNET,"G2 H2 S1",
+app/Filament/Exports/VoucherExporter.php,SONNET,"G1 S1",
+app/Filament/Forms/Components/BarcodeSlotPicker.php,HAIKU,"G1 H1",
+app/Filament/Forms/Components/PermissionOverridePicker.php,SONNET,"G2 H7 S4",
+app/Filament/Forms/Components/PermissionPicker.php,SONNET,"G4 H1 S2",
+app/Filament/Forms/Components/PresetPicker.php,HAIKU,"G1 H1",
+app/Filament/Forms/Components/SalesOrderProductGrid.php,SONNET,"G1 S2",
+app/Filament/Pages/AiOrderRecommendations.php,SONNET,"G7 H8 S6",
+app/Filament/Pages/Analysis/AnalysisPage.php,SONNET,"G2 S2",
+app/Filament/Pages/Analysis/OutstandingAnalysis.php,OPUS,"G6 H17 S4 O8","money security"
+app/Filament/Pages/Analysis/ProductMovementAnalysis.php,OPUS,"G7 H31 S3 O10","money security size"
+app/Filament/Pages/Analysis/SalesAnalysis.php,OPUS,"G5 H29 S4 O11","money security size"
+app/Filament/Pages/Auth/EditProfile.php,OPUS,O12,security
+app/Filament/Pages/Auth/Login.php,OPUS,O9,security
+app/Filament/Pages/Dashboard.php,HAIKU,G3,
+app/Filament/Pages/Hris/EmployeeInvoices.php,OPUS,"G8 H17 S5 O4",money
+app/Filament/Pages/Pos.php,OPUS,"G22 H94 S51 O42","lock money security size"
+app/Filament/Pages/Reports/CashMovementsReport.php,OPUS,"G9 H19 S2 O4","money security"
+app/Filament/Pages/Reports/Concerns/ProvidesInvoiceViewModal.php,HAIKU,"G1 H10",
+app/Filament/Pages/Reports/CustomersReport.php,OPUS,"G7 H62 S7 O3","money security size"
+app/Filament/Pages/Reports/EmployeeKpiReport.php,OPUS,"G8 H17 O4",money
+app/Filament/Pages/Reports/ExpensesReport.php,HAIKU,G1,
+app/Filament/Pages/Reports/ExpiryReport.php,OPUS,"G11 H41 S5 O1",money
+app/Filament/Pages/Reports/GrossProfitReport.php,SONNET,"G13 H10 S3",
+app/Filament/Pages/Reports/InventoryReport.php,OPUS,"G16 H94 S26 O13","money security size"
+app/Filament/Pages/Reports/InvoiceOperationsAuditReport.php,OPUS,"G8 H42 S5 O6",money
+app/Filament/Pages/Reports/InvoicesReport.php,OPUS,"G3 H61 S8 O2",money
+app/Filament/Pages/Reports/ItemDiscountWiseSalesReport.php,OPUS,"G9 H14 S1 O4",money
+app/Filament/Pages/Reports/MissingCostReport.php,OPUS,"G10 H26 S1 O1",money
+app/Filament/Pages/Reports/NetProfitReport.php,OPUS,"G14 H6 S2 O1",money
+app/Filament/Pages/Reports/PaymentMethodReport.php,OPUS,"G9 H5 O4",money
+app/Filament/Pages/Reports/PaymentsReport.php,OPUS,"G8 H28 S5 O2",money
+app/Filament/Pages/Reports/ReportPage.php,OPUS,"G26 H31 S10",size
+app/Filament/Pages/Reports/ReturnBox.php,OPUS,"G11 H21 O1",money
+app/Filament/Pages/Reports/ReturnsReport.php,OPUS,"G8 H24 S3 O2",money
+app/Filament/Pages/Reports/SalesAccumulationReport.php,OPUS,"G13 H26 S6 O5","money size"
+app/Filament/Pages/Reports/SalesAnalyticsReport.php,OPUS,"G9 H11 S7 O4",money
+app/Filament/Pages/Reports/StockMovementsReport.php,OPUS,"G10 H16 O2",money
+app/Filament/Pages/Reports/StockReorderReport.php,OPUS,"G11 H27 S7 O3",money
+app/Filament/Pages/Reports/StubReport.php,HAIKU,G9,
+app/Filament/Pages/Reports/SupplierReport.php,OPUS,"G10 H19 S2 O2",money
+app/Filament/Pages/Reports/UnlistedItemSalesReport.php,OPUS,"G9 H33 S7 O3",money
+app/Filament/Pages/Reports/VoucherCashoutReport.php,OPUS,"G6 H15 S5 O4","money security"
+app/Filament/Pages/Reports/VoucherSalesReport.php,OPUS,"G6 H22 S2 O9","money security"
+app/Filament/Pages/SiteSettings.php,OPUS,"G8 H24 S8 O1","security size"
+app/Filament/Pages/WriteCheque.php,SONNET,"G7 H8 S2",
+app/Filament/Resources/ApprovalPasswordResource.php,SONNET,"G7 H27 S1",
+app/Filament/Resources/ApprovalPasswordResource/Pages/ManageApprovalPasswords.php,HAIKU,G1,
+app/Filament/Resources/AuditLogResource.php,HAIKU,"G8 H17",
+app/Filament/Resources/AuditLogResource/Pages/ListAuditLogs.php,SONNET,"G1 H3 S1",
+app/Filament/Resources/AuditLogResource/Pages/ViewAuditLog.php,HAIKU,"G1 H2",
+app/Filament/Resources/BarcodeLabelResource.php,OPUS,"G8 H27 S4 O3","money security"
+app/Filament/Resources/BarcodeLabelResource/Pages/CreateBarcodeLabel.php,SONNET,S1,
+app/Filament/Resources/BarcodeLabelResource/Pages/ListBarcodeLabels.php,SONNET,"G2 H16 S2",
+app/Filament/Resources/BinCardResource.php,HAIKU,"G4 H6",
+app/Filament/Resources/BinCardResource/Pages/ListBinCard.php,HAIKU,G1,
+app/Filament/Resources/BranchResource.php,HAIKU,"G3 H4",
+app/Filament/Resources/BranchResource/Pages/ListBranches.php,HAIKU,G1,
+app/Filament/Resources/CardMachineResource.php,OPUS,"G5 H20 S4 O2",money
+app/Filament/Resources/CardMachineResource/Pages/CreateCardMachine.php,SONNET,"G1 S2",
+app/Filament/Resources/CardMachineResource/Pages/EditCardMachine.php,SONNET,"G1 S3",
+app/Filament/Resources/CardMachineResource/Pages/ListCardMachines.php,HAIKU,G1,
+app/Filament/Resources/CardMachineResource/Pages/ViewCardMachine.php,SONNET,"G1 H2 S1",
+app/Filament/Resources/CardMachineResource/RelationManagers/MovementsRelationManager.php,SONNET,"G3 H8 S1",
+app/Filament/Resources/CardMachineResource/RelationManagers/SettlementsRelationManager.php,OPUS,"G3 H5 S1 O1",security
+app/Filament/Resources/CartDiscountResource.php,HAIKU,"G3 H10",
+app/Filament/Resources/CartDiscountResource/Pages/CreateCartDiscount.php,SONNET,S1,
+app/Filament/Resources/CartDiscountResource/Pages/EditCartDiscount.php,SONNET,S1,
+app/Filament/Resources/CartDiscountResource/Pages/ListCartDiscounts.php,HAIKU,G1,
+app/Filament/Resources/CashMovementResource.php,HAIKU,G1,
+app/Filament/Resources/CashMovementResource/Pages/ListCashMovements.php,HAIKU,G1,
+app/Filament/Resources/ChequeAccountResource.php,HAIKU,"G3 H8",
+app/Filament/Resources/ChequeAccountResource/Pages/ManageChequeAccounts.php,HAIKU,"G1 H3",
+app/Filament/Resources/ChequeResource.php,SONNET,"G8 H22 S1",
+app/Filament/Resources/ChequeResource/Pages/ListCheques.php,HAIKU,"G1 H2",
+app/Filament/Resources/Concerns/AssertsBranchAccess.php,HAIKU,G1,
+app/Filament/Resources/Concerns/ChecksPermissionEscalation.php,SONNET,"G4 H8 S1",
+app/Filament/Resources/Concerns/HasKpiHeader.php,HAIKU,G1,
+app/Filament/Resources/Concerns/HasModulePermissions.php,HAIKU,G10,
+app/Filament/Resources/Concerns/HasStandardTableFeatures.php,SONNET,"G7 H14 S6",
+app/Filament/Resources/Concerns/HasStatusTabs.php,SONNET,"G1 H5 S1",
+app/Filament/Resources/Concerns/InteractsWithGrnProducts.php,OPUS,"H11 S6 O1",security
+app/Filament/Resources/Concerns/InteractsWithReturnFlow.php,OPUS,"G2 H5 S11 O1","money size"
+app/Filament/Resources/Concerns/InteractsWithSalesOrderCatalog.php,SONNET,S3,
+app/Filament/Resources/Concerns/PrefillsSupplier.php,SONNET,"G1 S2",
+app/Filament/Resources/Concerns/ReportsStockShortfall.php,SONNET,S1,
+app/Filament/Resources/CreditNoteResource.php,OPUS,"G13 H34 O1",lock
+app/Filament/Resources/CreditNoteResource/Pages/CreateCreditNote.php,OPUS,"G1 H1 O1",lock
+app/Filament/Resources/CreditNoteResource/Pages/ListCreditNotes.php,HAIKU,G1,
+app/Filament/Resources/CreditNoteResource/Pages/ViewCreditNote.php,HAIKU,"G2 H8",
+app/Filament/Resources/CustomOrderResource.php,SONNET,"G8 H30 S1",
+app/Filament/Resources/CustomOrderResource/Pages/ListCustomOrders.php,HAIKU,"G1 H2",
+app/Filament/Resources/CustomerResource.php,HAIKU,"G3 H23",
+app/Filament/Resources/CustomerResource/Pages/CreateCustomer.php,SONNET,"G1 S1",
+app/Filament/Resources/CustomerResource/Pages/EditCustomer.php,SONNET,"G2 S2",
+app/Filament/Resources/CustomerResource/Pages/ListCustomers.php,HAIKU,G1,
+app/Filament/Resources/CustomerResource/Pages/ViewCustomer.php,OPUS,"G3 H10 S1 O3",money
+app/Filament/Resources/DamageResource.php,OPUS,"G3 H21 S2 O4","lock security"
+app/Filament/Resources/DamageResource/Pages/CreateDamage.php,SONNET,S1,
+app/Filament/Resources/DamageResource/Pages/ListDamages.php,HAIKU,G1,
+app/Filament/Resources/DealResource.php,SONNET,"G6 H29 S1",
+app/Filament/Resources/DealResource/Concerns/ChoosesDealProducts.php,OPUS,"G3 H2 S9 O1",money
+app/Filament/Resources/DealResource/Pages/CreateDeal.php,HAIKU,G1,
+app/Filament/Resources/DealResource/Pages/EditDeal.php,SONNET,"G1 H1 S1",
+app/Filament/Resources/DealResource/Pages/ListDeals.php,HAIKU,G1,
+app/Filament/Resources/DepartmentResource.php,HAIKU,"G3 H2",
+app/Filament/Resources/DepartmentResource/Pages/CreateDepartment.php,SONNET,"G1 S1",
+app/Filament/Resources/DepartmentResource/Pages/EditDepartment.php,SONNET,"G1 S2",
+app/Filament/Resources/DepartmentResource/Pages/ListDepartments.php,HAIKU,G1,
+app/Filament/Resources/DiscountAuthorizationResource.php,HAIKU,"G11 H30",
+app/Filament/Resources/DiscountAuthorizationResource/Pages/ManageDiscountAuthorizations.php,HAIKU,G1,
+app/Filament/Resources/EmployeeResource.php,OPUS,"G4 H7 O2",security
+app/Filament/Resources/EmployeeResource/Pages/CreateEmployee.php,HAIKU,G1,
+app/Filament/Resources/EmployeeResource/Pages/EditEmployee.php,HAIKU,G1,
+app/Filament/Resources/EmployeeResource/Pages/ListEmployees.php,HAIKU,G1,
+app/Filament/Resources/EmployeeResource/Pages/ViewEmployee.php,HAIKU,"G2 H5",
+app/Filament/Resources/EmployeeResource/RelationManagers/InvoicesRelationManager.php,SONNET,"G3 H14 S2",
+app/Filament/Resources/ExpenseCategoryResource.php,HAIKU,G1,
+app/Filament/Resources/ExpenseCategoryResource/Pages/ManageExpenseCategories.php,HAIKU,"G1 H1",
+app/Filament/Resources/ExpenseResource.php,HAIKU,G1,
+app/Filament/Resources/ExpenseResource/Pages/ManageExpenses.php,HAIKU,"G1 H2",
+app/Filament/Resources/GrnResource.php,OPUS,"G18 H118 S11 O9","money size"
+app/Filament/Resources/GrnResource/Pages/CreateGrn.php,OPUS,"G4 H2 S2 O2","money security"
+app/Filament/Resources/GrnResource/Pages/EditGrn.php,OPUS,"G3 H2 S4 O1",security
+app/Filament/Resources/GrnResource/Pages/ListGrns.php,HAIKU,G1,
+app/Filament/Resources/GrnResource/Pages/ViewGrn.php,OPUS,"G6 H77 S1 O3",money
+app/Filament/Resources/InvoiceResource.php,OPUS,"G16 H65 S6 O1","money size"
+app/Filament/Resources/InvoiceResource/Pages/Concerns/InteractsWithLegacyInvoiceProducts.php,HAIKU,G3,
+app/Filament/Resources/InvoiceResource/Pages/CreateInvoice.php,OPUS,"G1 H1 S1 O3","lock money"
+app/Filament/Resources/InvoiceResource/Pages/CreateLegacyInvoice.php,OPUS,"G5 H7 S4 O3",money
+app/Filament/Resources/InvoiceResource/Pages/EditInvoice.php,OPUS,"G3 H5 S1 O2","lock money"
+app/Filament/Resources/InvoiceResource/Pages/ListInvoices.php,OPUS,"G3 H12 S1 O4",money
+app/Filament/Resources/InvoiceResource/Pages/ViewInvoice.php,OPUS,"G2 H72 S4",size
+app/Filament/Resources/LoyaltyBalanceResource.php,HAIKU,"G7 H7",
+app/Filament/Resources/LoyaltyBalanceResource/Pages/ListLoyaltyBalances.php,HAIKU,G1,
+app/Filament/Resources/LoyaltyProgramResource.php,HAIKU,"G7 H5",
+app/Filament/Resources/LoyaltyProgramResource/Pages/CreateLoyaltyProgram.php,OPUS,"G1 H1 O2","lock money"
+app/Filament/Resources/LoyaltyProgramResource/Pages/EditLoyaltyProgram.php,OPUS,"G2 H1 O2","lock money"
+app/Filament/Resources/LoyaltyProgramResource/Pages/ListLoyaltyPrograms.php,HAIKU,G1,
+app/Filament/Resources/LoyaltyTransactionResource.php,HAIKU,"G7 H9",
+app/Filament/Resources/LoyaltyTransactionResource/Pages/ListLoyaltyTransactions.php,HAIKU,G1,
+app/Filament/Resources/MainCategoryResource.php,HAIKU,"G5 H8",
+app/Filament/Resources/MainCategoryResource/Pages/CreateMainCategory.php,SONNET,"G1 S2",
+app/Filament/Resources/MainCategoryResource/Pages/EditMainCategory.php,SONNET,"G1 S2",
+app/Filament/Resources/MainCategoryResource/Pages/ListMainCategories.php,HAIKU,G1,
+app/Filament/Resources/OtherIncomeCategoryResource.php,HAIKU,G1,
+app/Filament/Resources/OtherIncomeCategoryResource/Pages/ManageOtherIncomeCategories.php,HAIKU,"G1 H1",
+app/Filament/Resources/OtherIncomeResource.php,HAIKU,G1,
+app/Filament/Resources/OtherIncomeResource/Pages/ManageOtherIncomes.php,HAIKU,G1,
+app/Filament/Resources/PackagingProductResource.php,SONNET,"G4 H15 S1",
+app/Filament/Resources/PackagingProductResource/Pages/CreatePackagingProduct.php,HAIKU,G1,
+app/Filament/Resources/PackagingProductResource/Pages/EditPackagingProduct.php,HAIKU,G1,
+app/Filament/Resources/PackagingProductResource/Pages/ListPackagingProducts.php,HAIKU,G1,
+app/Filament/Resources/Pages/ManageProfitEntries.php,SONNET,"H1 S1",
+app/Filament/Resources/ProductBundleResource.php,OPUS,"G4 H13 S1 O4",money
+app/Filament/Resources/ProductBundleResource/Pages/CreateProductBundle.php,SONNET,S2,
+app/Filament/Resources/ProductBundleResource/Pages/EditProductBundle.php,SONNET,S2,
+app/Filament/Resources/ProductBundleResource/Pages/ListProductBundles.php,HAIKU,G1,
+app/Filament/Resources/ProductResource.php,OPUS,"G12 H106 S15 O5","money size"
+app/Filament/Resources/ProductResource/Pages/CreateProduct.php,OPUS,"G2 S3 O2","lock money"
+app/Filament/Resources/ProductResource/Pages/EditProduct.php,OPUS,"H5 S5 O5","lock money"
+app/Filament/Resources/ProductResource/Pages/ListProducts.php,SONNET,"G3 H10 S4",
+app/Filament/Resources/ProductSerialResource.php,HAIKU,"G3 H20",
+app/Filament/Resources/ProductSerialResource/Pages/ListProductSerials.php,HAIKU,G1,
+app/Filament/Resources/ProductSerialResource/Pages/ViewProductSerial.php,HAIKU,"G1 H1",
+app/Filament/Resources/ProfitCategoryResource.php,HAIKU,"G3 H8",
+app/Filament/Resources/ProfitEntryResource.php,SONNET,"G2 H28 S3",
+app/Filament/Resources/PurchaseOrderResource.php,OPUS,"G5 H23 S2 O2",money
+app/Filament/Resources/PurchaseOrderResource/Pages/CreatePurchaseOrder.php,OPUS,"G3 H21 S1 O2",money
+app/Filament/Resources/PurchaseOrderResource/Pages/ListPurchaseOrders.php,HAIKU,G1,
+app/Filament/Resources/PurchaseOrderResource/Pages/ViewPurchaseOrder.php,HAIKU,"G2 H15",
+app/Filament/Resources/QueuedSaleResource.php,SONNET,"G15 H26 S3",
+app/Filament/Resources/QueuedSaleResource/Pages/ListQueuedSales.php,HAIKU,G1,
+app/Filament/Resources/QueuedSaleResource/Pages/ViewQueuedSale.php,SONNET,"G1 H8 S3",
+app/Filament/Resources/QuotationResource.php,SONNET,"G13 H40 S1",
+app/Filament/Resources/QuotationResource/Pages/Concerns/InteractsWithQuotationProducts.php,HAIKU,G3,
+app/Filament/Resources/QuotationResource/Pages/CreateQuotation.php,HAIKU,G2,
+app/Filament/Resources/QuotationResource/Pages/EditQuotation.php,SONNET,"G3 H1 S1",
+app/Filament/Resources/QuotationResource/Pages/ListQuotations.php,HAIKU,G1,
+app/Filament/Resources/QuotationResource/Pages/ViewQuotation.php,HAIKU,G1,
+app/Filament/Resources/RepairResource.php,OPUS,"G18 H60 S4",size
+app/Filament/Resources/RepairResource/Pages/CreateRepair.php,SONNET,"G1 H1 S3",
+app/Filament/Resources/RepairResource/Pages/ListRepairs.php,HAIKU,G1,
+app/Filament/Resources/ReturnGrnResource.php,OPUS,"G6 H38 O5","money security"
+app/Filament/Resources/ReturnGrnResource/Pages/CreateReturnGrn.php,OPUS,"H1 O1",money
+app/Filament/Resources/ReturnGrnResource/Pages/ListReturnGrns.php,HAIKU,G1,
+app/Filament/Resources/ReturnGrnResource/Pages/ViewReturnGrn.php,HAIKU,"G2 H9",
+app/Filament/Resources/ReturnResource.php,OPUS,"G12 H85 S2 O6","money size"
+app/Filament/Resources/ReturnResource/Pages/CreateReturn.php,OPUS,"G4 H5 S6 O2","lock money"
+app/Filament/Resources/ReturnResource/Pages/ListReturns.php,HAIKU,G1,
+app/Filament/Resources/ReturnResource/Pages/ViewReturn.php,HAIKU,"G2 H16",
+app/Filament/Resources/RoleResource.php,SONNET,"G7 H17 S2",
+app/Filament/Resources/RoleResource/Pages/CreateRole.php,SONNET,S2,
+app/Filament/Resources/RoleResource/Pages/EditRole.php,SONNET,S3,
+app/Filament/Resources/RoleResource/Pages/ListRoles.php,HAIKU,G2,
+app/Filament/Resources/RoleResource/Pages/ViewRole.php,HAIKU,"G1 H3",
+app/Filament/Resources/RoleResource/Widgets/RoleStatsOverview.php,SONNET,"G1 S1",
+app/Filament/Resources/SalesOrderResource.php,OPUS,"G19 H113 S12 O3","money size"
+app/Filament/Resources/SalesOrderResource/Concerns/ResolvesOrderProductLots.php,OPUS,"H1 O1",security
+app/Filament/Resources/SalesOrderResource/Pages/CreateSalesOrder.php,OPUS,"G2 H6 S7 O2","money size"
+app/Filament/Resources/SalesOrderResource/Pages/EditSalesOrder.php,OPUS,"G2 H3 S1 O1",money
+app/Filament/Resources/SalesOrderResource/Pages/ListSalesOrders.php,HAIKU,G1,
+app/Filament/Resources/SalesOrderResource/Pages/ViewSalesOrder.php,SONNET,"G1 H29 S2",
+app/Filament/Resources/StockAdjustmentResource.php,OPUS,"G3 H37 S1 O5","lock money security"
+app/Filament/Resources/StockAdjustmentResource/Pages/CreateStockAdjustment.php,SONNET,S1,
+app/Filament/Resources/StockAdjustmentResource/Pages/ListStockAdjustments.php,HAIKU,G1,
+app/Filament/Resources/StockBatchResource.php,HAIKU,"G4 H28",
+app/Filament/Resources/StockBatchResource/Pages/ListStockBatches.php,HAIKU,G1,
+app/Filament/Resources/StockBatchResource/Pages/ViewStockBatch.php,HAIKU,"G2 H8",
+app/Filament/Resources/StockTransferResource.php,OPUS,"G7 H32 S2 O10","lock money security size"
+app/Filament/Resources/StockTransferResource/Pages/CreateStockTransfer.php,OPUS,"G1 H6 S6 O4","lock money security"
+app/Filament/Resources/StockTransferResource/Pages/ListStockTransfers.php,HAIKU,G1,
+app/Filament/Resources/StockWithdrawalResource.php,OPUS,"G9 H13 O2",security
+app/Filament/Resources/StockWithdrawalResource/Pages/CreateStockWithdrawal.php,HAIKU,G2,
+app/Filament/Resources/StockWithdrawalResource/Pages/ListStockWithdrawals.php,HAIKU,G1,
+app/Filament/Resources/SubCategoryResource.php,SONNET,"G3 H24 S1",
+app/Filament/Resources/SubCategoryResource/Pages/CreateSubCategory.php,SONNET,"G1 S2",
+app/Filament/Resources/SubCategoryResource/Pages/EditSubCategory.php,SONNET,"G1 S2",
+app/Filament/Resources/SubCategoryResource/Pages/ListSubCategories.php,HAIKU,G1,
+app/Filament/Resources/SupplierPaymentResource.php,SONNET,"G8 H50 S5",
+app/Filament/Resources/SupplierPaymentResource/Pages/CreateSupplierPayment.php,OPUS,"G1 S1 O1",money
+app/Filament/Resources/SupplierPaymentResource/Pages/ManageSupplierPayments.php,HAIKU,"G1 H1",
+app/Filament/Resources/SupplierPaymentResource/Widgets/SupplierPaymentOverview.php,OPUS,"G2 H5 S1 O1",money
+app/Filament/Resources/SupplierResource.php,HAIKU,"G5 H32",
+app/Filament/Resources/SupplierResource/Pages/CreateSupplier.php,SONNET,"G2 S2",
+app/Filament/Resources/SupplierResource/Pages/EditSupplier.php,SONNET,"G1 S1",
+app/Filament/Resources/SupplierResource/Pages/ListSuppliers.php,HAIKU,G1,
+app/Filament/Resources/SupplierResource/Pages/ViewSupplier.php,HAIKU,"G3 H18",
+app/Filament/Resources/SupplierResource/RelationManagers/ProductsRelationManager.php,SONNET,"G10 H43 S5",
+app/Filament/Resources/SupplierResource/Widgets/SupplierOverview.php,OPUS,"G2 O1",money
+app/Filament/Resources/TAInvoiceResource.php,HAIKU,"G6 H37",
+app/Filament/Resources/TAInvoiceResource/Pages/ListTAInvoices.php,SONNET,"G3 H4 S4",
+app/Filament/Resources/TAInvoiceResource/Pages/TillDetails.php,OPUS,"G10 H45 S11 O20","lock money size"
+app/Filament/Resources/TillResource.php,OPUS,"G7 H5 S2 O1",security
+app/Filament/Resources/TillResource/Pages/CreateTill.php,SONNET,S2,
+app/Filament/Resources/TillResource/Pages/EditTill.php,SONNET,S3,
+app/Filament/Resources/TillResource/Pages/ListTills.php,HAIKU,G1,
+app/Filament/Resources/TillSessionResource.php,OPUS,"G9 H30 S4 O3",money
+app/Filament/Resources/TillSessionResource/Pages/ListTillSessions.php,HAIKU,G3,
+app/Filament/Resources/TillSessionResource/Pages/ViewTillSession.php,SONNET,"G1 H3 S2",
+app/Filament/Resources/TransactionResource.php,OPUS,"G11 H44 S8 O3","money size"
+app/Filament/Resources/TransactionResource/Pages/CreateTransaction.php,OPUS,"G1 H1 S1 O1",money
+app/Filament/Resources/TransactionResource/Pages/EditTransaction.php,SONNET,"G2 H4 S1",
+app/Filament/Resources/TransactionResource/Pages/ListTransactions.php,SONNET,"G1 H2 S1",
+app/Filament/Resources/TransactionResource/Pages/ViewTransaction.php,HAIKU,"G2 H11",
+app/Filament/Resources/UnitOfMeasureResource.php,HAIKU,"G3 H10",
+app/Filament/Resources/UnitOfMeasureResource/Pages/CreateUnitOfMeasure.php,SONNET,"G1 S2",
+app/Filament/Resources/UnitOfMeasureResource/Pages/EditUnitOfMeasure.php,SONNET,"G1 S2",
+app/Filament/Resources/UnitOfMeasureResource/Pages/ListUnitOfMeasures.php,HAIKU,G1,
+app/Filament/Resources/UnlistedItemCodeResource.php,SONNET,"G4 H30 S1",
+app/Filament/Resources/UnlistedItemCodeResource/Pages/CreateUnlistedItemCode.php,SONNET,"G1 S1",
+app/Filament/Resources/UnlistedItemCodeResource/Pages/EditUnlistedItemCode.php,SONNET,"G1 S1",
+app/Filament/Resources/UnlistedItemCodeResource/Pages/ListUnlistedItemCodes.php,OPUS,"G2 H6 S1 O1",lock
+app/Filament/Resources/UserResource.php,OPUS,"G6 H41 S3 O2","security size"
+app/Filament/Resources/UserResource/Pages/CreateUser.php,SONNET,S2,
+app/Filament/Resources/UserResource/Pages/EditUser.php,SONNET,S3,
+app/Filament/Resources/UserResource/Pages/ListUsers.php,HAIKU,G2,
+app/Filament/Resources/UserResource/Pages/ViewUser.php,SONNET,"G1 H6 S1",
+app/Filament/Resources/UserResource/Widgets/UserStatsOverview.php,OPUS,"G1 H1 O1",money
+app/Filament/Resources/VoucherResource.php,OPUS,"G9 H65 S7",size
+app/Filament/Resources/VoucherResource/Pages/CreateVoucher.php,SONNET,"G1 S1",
+app/Filament/Resources/VoucherResource/Pages/EditVoucher.php,OPUS,"G2 O1",money
+app/Filament/Resources/VoucherResource/Pages/ListVouchers.php,HAIKU,G1,
+app/Filament/Resources/VoucherTypeResource.php,SONNET,"G5 H24 S2",
+app/Filament/Resources/VoucherTypeResource/Pages/ManageVoucherTypes.php,HAIKU,"G1 H1",
+app/Filament/Support/Chip.php,HAIKU,G1,
+app/Filament/Support/CustomerSelect.php,HAIKU,"G3 H9",
+app/Filament/Support/Kpi.php,SONNET,"G7 H1 S3",
+app/Filament/Support/LabelPrintOptions.php,SONNET,"G1 S1",
+app/Filament/Support/LiveTableFilters.php,SONNET,"G1 H3 S2",
+app/Filament/Support/MoneyTriad.php,SONNET,"H2 S1",
+app/Filament/Support/Perm.php,HAIKU,G1,
+app/Filament/Support/PermissionMatrix.php,HAIKU,G1,
+app/Filament/Support/ProductOpeningStock.php,SONNET,"G3 H26 S1",
+app/Filament/Support/ProductSelect.php,HAIKU,G3,
+app/Filament/Support/RelationSelect.php,SONNET,"H12 S3",
+app/Filament/Support/ReportDateRange.php,SONNET,"G3 H10 S6",
+app/Filament/Support/ReportMonthRange.php,SONNET,"G1 H5 S2",
+app/Filament/Support/StatusLookup.php,SONNET,"G5 H2 S2",
+app/Filament/Support/TaQuarantineActions.php,SONNET,"G3 H6 S1",
+app/Filament/Support/TableFilters.php,SONNET,"G8 H13 S4",
+app/Filament/Support/ThermalReceipt.php,SONNET,"H1 S1",
+app/Filament/Support/TillFilter.php,OPUS,"G2 H5 S1 O3",security
+app/Filament/Support/Timeline.php,HAIKU,G2,
+app/Filament/Widgets/AccountBannerWidget.php,HAIKU,G1,
+app/Filament/Widgets/ClockWidget.php,HAIKU,G1,
+app/Filament/Widgets/ExpiringStockWidget.php,HAIKU,G1,
+app/Filament/Widgets/InvoiceTotalsOverview.php,OPUS,"G2 O1","money security"
+app/Filament/Widgets/IsmsStatsOverview.php,OPUS,"G2 H12 O1",money
+app/Filament/Widgets/LowStockWidget.php,HAIKU,G1,
+app/Filament/Widgets/OutstandingDashboardWidget.php,SONNET,"G2 S1",
+app/Filament/Widgets/ProductMovementDashboardWidget.php,SONNET,"G2 S1",
+app/Filament/Widgets/SalesAnalysisDashboardWidget.php,SONNET,"G2 S1",
+app/Filament/Widgets/SalesOrderTotalsOverview.php,OPUS,"G1 H2 S1 O1",money
+app/Filament/Widgets/TAInvoiceTotalsOverview.php,OPUS,"G2 O1","money security"
+app/Http/Controllers/Auth/DeviceTokenController.php,OPUS,O2,security
+app/Http/Controllers/Auth/PinLoginController.php,OPUS,O2,security
+app/Http/Controllers/BarcodeController.php,OPUS,"S4 O1",money
+app/Http/Controllers/BarcodeLabelPrintController.php,OPUS,"H5 S4 O2",money
+app/Http/Controllers/BranchContextController.php,SONNET,"H1 S1",
+app/Http/Controllers/CancelledCartController.php,OPUS,O1,money
+app/Http/Controllers/Central/CustomInvoiceTemplateLayoutController.php,SONNET,"H2 S1",
+app/Http/Controllers/Central/ImpersonationController.php,OPUS,"H4 O1",security
+app/Http/Controllers/Central/TenantDataBackupController.php,SONNET,S1,
+app/Http/Controllers/Central/TenantDatabaseController.php,SONNET,S1,
+app/Http/Controllers/ChequePrintController.php,SONNET,"H1 S3",
+app/Http/Controllers/Concerns/AppliesCheckoutCredit.php,OPUS,"H1 O2",money
+app/Http/Controllers/Concerns/ResolvesBranchFilter.php,SONNET,"H1 S2",
+app/Http/Controllers/Controller.php,HAIKU,H1,
+app/Http/Controllers/GrnBarcodePrintController.php,SONNET,"H2 S1",
+app/Http/Controllers/GrnPrintController.php,SONNET,S1,
+app/Http/Controllers/ImpersonationController.php,OPUS,O2,security
+app/Http/Controllers/InvoicePrintController.php,SONNET,"H1 S1",
+app/Http/Controllers/MaintenanceController.php,SONNET,"H3 S4",
+app/Http/Controllers/PosSaleSyncController.php,OPUS,"H1 S1 O1",security
+app/Http/Controllers/PosUpdatesController.php,SONNET,S2,
+app/Http/Controllers/ProductBarcodePrintController.php,SONNET,"H6 S1",
+app/Http/Controllers/PwaController.php,SONNET,"H2 S2",
+app/Http/Controllers/QuotationPrintController.php,SONNET,S1,
+app/Http/Controllers/RepairPrintController.php,SONNET,"H1 S1",
+app/Http/Controllers/ReturnPrintController.php,SONNET,S1,
+app/Http/Controllers/TillSessionPrintController.php,SONNET,"H1 S4",
+app/Http/Middleware/CheckActiveUser.php,OPUS,O1,security
+app/Http/Middleware/CheckPermission.php,OPUS,O1,security
+app/Http/Middleware/EnsureCentralAdmin.php,OPUS,O2,security
+app/Http/Middleware/EnsureCustomersEnabled.php,OPUS,O2,security
+app/Http/Middleware/IdentifyTenant.php,OPUS,O6,security
+app/Http/Middleware/RedirectToAccessibleHome.php,OPUS,O1,security
+app/Http/Middleware/ResolveBranchContext.php,OPUS,O2,security
+app/Jobs/Concerns/WithTenantContext.php,OPUS,"S1 O1",security
+app/Jobs/ExportTenantDatabase.php,HAIKU,H3,
+app/Livewire/ExpiringStockTable.php,SONNET,"H5 S4",
+app/Livewire/LowStockTable.php,OPUS,"H1 S2 O2","money security"
+app/Livewire/NonMovingStockTable.php,OPUS,"S1 O1",security
+app/Livewire/QuickCustomerCreate.php,OPUS,"G1 S2 O1",money
+app/Livewire/ZeroStockTable.php,OPUS,"S1 O1",security
+app/Mail/ChequeMaturityReminderMail.php,HAIKU,H3,
+app/Mail/OtpMail.php,HAIKU,H3,
+app/Mail/SalesOrderCreated.php,HAIKU,H3,
+app/Models/AuditLog.php,HAIKU,G3,
+app/Models/Branch.php,HAIKU,G5,
+app/Models/BranchStock.php,OPUS,"G2 O2","money security"
+app/Models/CancelledCart.php,HAIKU,G1,
+app/Models/Catalog/BundleItem.php,HAIKU,"G5 H1",
+app/Models/Catalog/MainCategory.php,SONNET,"G7 H6 S1",
+app/Models/Catalog/Product.php,OPUS,"G23 H4 S2 O4",security
+app/Models/Catalog/ProductAttribute.php,HAIKU,G1,
+app/Models/Catalog/ProductBundle.php,SONNET,"G5 H3 S1",
+app/Models/Catalog/ProductSupplier.php,HAIKU,"G4 H1",
+app/Models/Catalog/ProductUnit.php,HAIKU,"G4 H1",
+app/Models/Catalog/SubCategory.php,HAIKU,G5,
+app/Models/Catalog/UnlistedItemCode.php,OPUS,"G12 H3 S4 O2",money
+app/Models/Central/CentralAdmin.php,SONNET,"G7 H1 S2",
+app/Models/Central/CustomInvoiceTemplate.php,SONNET,"G6 S1",
+app/Models/Central/InvoiceTemplate.php,HAIKU,G1,
+app/Models/Central/StorageSetting.php,OPUS,"G3 O2",security
+app/Models/Central/Tenant.php,SONNET,"G24 H2 S2",
+app/Models/Central/TenantDataPurge.php,HAIKU,"G7 H1",
+app/Models/Central/TenantDatabaseBackup.php,HAIKU,G3,
+app/Models/Central/TenantDatabaseExport.php,HAIKU,G2,
+app/Models/Central/TenantSetting.php,OPUS,"G9 H1 S6 O1","money size"
+app/Models/Cheques/Cheque.php,HAIKU,G5,
+app/Models/Cheques/ChequeAccount.php,SONNET,"G5 H1 S4",
+app/Models/Concerns/Auditable.php,SONNET,"G4 H3 S1",
+app/Models/Concerns/BelongsToTenant.php,HAIKU,"G2 H1",
+app/Models/Concerns/BranchScoped.php,HAIKU,"G2 H1",
+app/Models/Concerns/DualBranchScoped.php,HAIKU,G1,
+app/Models/Concerns/HasAccessibleBranchScope.php,HAIKU,G1,
+app/Models/Concerns/HasDefaultUnitFromProduct.php,HAIKU,"G1 H1",
+app/Models/Concerns/HasPermissions.php,SONNET,"G7 H1 S7",
+app/Models/Concerns/HasStoredImage.php,SONNET,"G1 H1 S1",
+app/Models/Concerns/NullableBranchScoped.php,HAIKU,G1,
+app/Models/Customers/Customer.php,HAIKU,"G14 H1",
+app/Models/Customers/CustomerContact.php,HAIKU,G3,
+app/Models/Customers/CustomerCreditBalance.php,HAIKU,G2,
+app/Models/Customers/CustomerCreditLedger.php,HAIKU,G2,
+app/Models/Customers/DeliveryAddress.php,HAIKU,G2,
+app/Models/DailySalesSummary.php,HAIKU,"G1 H1",
+app/Models/Department.php,HAIKU,G2,
+app/Models/DeviceToken.php,HAIKU,G2,
+app/Models/Finance/Expense.php,SONNET,"G1 S1",
+app/Models/Finance/ExpenseCategory.php,HAIKU,G1,
+app/Models/Finance/OtherIncome.php,HAIKU,G1,
+app/Models/Finance/OtherIncomeCategory.php,HAIKU,G1,
+app/Models/Finance/ProfitCategory.php,OPUS,"G2 H1 O1",security
+app/Models/Finance/ProfitEntry.php,SONNET,"G2 S1",
+app/Models/Geo/City.php,HAIKU,G1,
+app/Models/Geo/District.php,HAIKU,G2,
+app/Models/Geo/Province.php,HAIKU,G1,
+app/Models/Inventory/BarcodeLabel.php,HAIKU,"G9 H1",
+app/Models/Inventory/Damage.php,HAIKU,G7,
+app/Models/Inventory/Grn.php,OPUS,"G14 O1",money
+app/Models/Inventory/GrnItem.php,OPUS,"G7 H1 S1 O1",money
+app/Models/Inventory/GrnPrnCredit.php,HAIKU,G4,
+app/Models/Inventory/GrnPrnCreditItem.php,HAIKU,G3,
+app/Models/Inventory/InventorySnapshot.php,HAIKU,G2,
+app/Models/Inventory/ProductSerial.php,HAIKU,"G13 H2",
+app/Models/Inventory/ReturnGrn.php,OPUS,"G11 O1",money
+app/Models/Inventory/ReturnGrnItem.php,SONNET,"G8 S1",
+app/Models/Inventory/SerialOwnershipHistory.php,HAIKU,G3,
+app/Models/Inventory/SerialRepairHistory.php,HAIKU,G3,
+app/Models/Inventory/StockAdjustment.php,HAIKU,G7,
+app/Models/Inventory/StockBatch.php,SONNET,"G16 H4 S1",
+app/Models/Inventory/StockTransfer.php,SONNET,"G13 H1 S2",
+app/Models/Inventory/StockWithdrawal.php,HAIKU,G3,
+app/Models/Inventory/StockWithdrawalItem.php,OPUS,"G3 O1",security
+app/Models/Inventory/SupplierDocument.php,HAIKU,G2,
+app/Models/Inventory/VisvamsImport.php,HAIKU,G1,
+app/Models/Lookups/AdjustmentReason.php,HAIKU,G1,
+app/Models/Lookups/CashMovementReason.php,HAIKU,G2,
+app/Models/Lookups/DamageReason.php,HAIKU,G2,
+app/Models/Lookups/DiscountType.php,HAIKU,G3,
+app/Models/Lookups/DocumentSequence.php,HAIKU,G1,
+app/Models/Lookups/GrnStatus.php,HAIKU,G1,
+app/Models/Lookups/InvoiceReversalReason.php,HAIKU,G2,
+app/Models/Lookups/LedgerEntryType.php,HAIKU,G3,
+app/Models/Lookups/LoyaltyTransactionType.php,HAIKU,G3,
+app/Models/Lookups/MovementType.php,HAIKU,G3,
+app/Models/Lookups/PaymentMethod.php,SONNET,"G8 H3 S4",
+app/Models/Lookups/PaymentTerm.php,HAIKU,G3,
+app/Models/Lookups/ReturnGrnStatus.php,HAIKU,G1,
+app/Models/Lookups/ReturnReason.php,HAIKU,G2,
+app/Models/Lookups/Status.php,HAIKU,"G5 H2",
+app/Models/Lookups/StockTransferReason.php,HAIKU,G1,
+app/Models/Lookups/SupplierAddressType.php,HAIKU,G3,
+app/Models/Lookups/UnitOfMeasure.php,SONNET,"G7 H3 S2",
+app/Models/Lookups/VoucherType.php,OPUS,"G13 H1 S2 O2","money security"
+app/Models/Loyalty/CustomerLoyaltyBalance.php,HAIKU,"G5 H1",
+app/Models/Loyalty/LoyaltyEarnRule.php,SONNET,"G6 H2 S1",
+app/Models/Loyalty/LoyaltyPointTransaction.php,HAIKU,"G8 H1",
+app/Models/Loyalty/LoyaltyProgram.php,HAIKU,"G6 H1",
+app/Models/Loyalty/LoyaltyTier.php,HAIKU,"G3 H1",
+app/Models/MenuItem.php,SONNET,"G4 H1 S1",
+app/Models/People/Employee.php,OPUS,"G5 H1 S1 O2",money
+app/Models/People/InvoiceEmployee.php,HAIKU,G3,
+app/Models/People/SalesRep.php,HAIKU,G3,
+app/Models/Permission.php,HAIKU,G2,
+app/Models/Project.php,HAIKU,G1,
+app/Models/Promotions/CartDiscount.php,SONNET,"G3 H1 S1",
+app/Models/Promotions/Deal.php,SONNET,"G10 H2 S2",
+app/Models/Promotions/DealGroup.php,HAIKU,G5,
+app/Models/Promotions/DiscountAuthorization.php,SONNET,"G9 H2 S1",
+app/Models/Promotions/DiscountAuthorizationUse.php,OPUS,"G4 O1",security
+app/Models/Purchasing/PurchaseOrder.php,HAIKU,"G12 H2",
+app/Models/Purchasing/PurchaseOrderItem.php,OPUS,"G5 H1 O1",money
+app/Models/Purchasing/Supplier.php,OPUS,"G17 H3 S3 O1",security
+app/Models/Purchasing/SupplierAddress.php,HAIKU,"G5 H1",
+app/Models/Purchasing/SupplierBankAccount.php,HAIKU,"G3 H1",
+app/Models/Purchasing/SupplierContact.php,HAIKU,"G3 H1",
+app/Models/Purchasing/SupplierInvoice.php,HAIKU,G3,
+app/Models/Purchasing/SupplierLedger.php,HAIKU,"G5 H1",
+app/Models/Purchasing/SupplierPayment.php,HAIKU,G5,
+app/Models/Reference/Currency.php,HAIKU,"G3 H1",
+app/Models/Reference/Locale.php,HAIKU,G2,
+app/Models/Returns/CreditNote.php,OPUS,"G7 H1 O2",money
+app/Models/Returns/RefundMethod.php,SONNET,"G1 S1",
+app/Models/Returns/ReturnDoc.php,HAIKU,G8,
+app/Models/Returns/ReturnItem.php,OPUS,"G9 H2 O1",security
+app/Models/Role.php,HAIKU,G4,
+app/Models/Sales/CardMachine.php,OPUS,"G6 H1 O1",security
+app/Models/Sales/CardMachineMovement.php,HAIKU,G9,
+app/Models/Sales/CardMachineSettlement.php,HAIKU,G4,
+app/Models/Sales/CashMovement.php,HAIKU,G4,
+app/Models/Sales/HeldSale.php,SONNET,"G8 S1",
+app/Models/Sales/HeldSaleItem.php,HAIKU,G6,
+app/Models/Sales/Invoice.php,HAIKU,"G19 H1",
+app/Models/Sales/InvoiceAuditLog.php,HAIKU,G3,
+app/Models/Sales/InvoiceItem.php,HAIKU,G8,
+app/Models/Sales/InvoiceSettlement.php,HAIKU,G4,
+app/Models/Sales/PosSession.php,OPUS,"G10 O2",security
+app/Models/Sales/QueuedSale.php,HAIKU,G9,
+app/Models/Sales/Quotation.php,HAIKU,G7,
+app/Models/Sales/QuotationItem.php,OPUS,"G4 O1",money
+app/Models/Sales/Repair.php,HAIKU,G7,
+app/Models/Sales/SalesOrder.php,SONNET,"G18 H2 S1",
+app/Models/Sales/SalesOrderItem.php,HAIKU,G7,
+app/Models/Sales/SalesOrderPayment.php,HAIKU,G7,
+app/Models/Sales/Till.php,HAIKU,G1,
+app/Models/Sales/Transaction.php,HAIKU,"G11 H3",
+app/Models/Sales/TransactionClaim.php,HAIKU,G4,
+app/Models/SalesItemSummary.php,HAIKU,G1,
+app/Models/Scopes/AccessibleBranchScope.php,OPUS,O1,security
+app/Models/Scopes/BranchScope.php,OPUS,O1,security
+app/Models/Scopes/DualBranchScope.php,OPUS,O4,security
+app/Models/Scopes/NullableBranchScope.php,OPUS,O3,security
+app/Models/Scopes/TenantScope.php,OPUS,O1,security
+app/Models/Settings/AppSetting.php,HAIKU,G1,
+app/Models/Settings/ApprovalPassword.php,HAIKU,G5,
+app/Models/StockMovement.php,SONNET,"G8 S2",
+app/Models/User.php,OPUS,"G20 H4 S4 O1",security
+app/Models/Vouchers/Voucher.php,HAIKU,"G12 H1",
+app/Models/Vouchers/VoucherEncashment.php,OPUS,"G7 H1 O1",security
+app/Models/Vouchers/VoucherRedemption.php,HAIKU,"G6 H1",
+app/Notifications/WhatsApp/NullWhatsAppGateway.php,HAIKU,H1,
+app/Notifications/WhatsApp/TwilioWhatsAppGateway.php,SONNET,S1,
+app/Notifications/WhatsApp/WhatsAppGateway.php,HAIKU,H1,
+app/Policies/RolePolicy.php,OPUS,O7,security
+app/Policies/UserPolicy.php,OPUS,O7,security
+app/Providers/AppServiceProvider.php,OPUS,"H24 S1 O1",security
+app/Providers/AuthEventsServiceProvider.php,HAIKU,H4,
+app/Providers/Filament/CentralPanelProvider.php,OPUS,"H8 O1",security
+app/Providers/Filament/TenantPanelProvider.php,OPUS,"H44 S10 O1","security size"
+app/Providers/TenancyServiceProvider.php,OPUS,"H2 O1",security
+app/Services/Ai/AiRecommendationSettings.php,SONNET,"H6 S2",
+app/Services/Ai/DemandForecaster.php,SONNET,S1,
+app/Services/Ai/OrderRecommendationEngine.php,OPUS,"H19 S5 O12","money security size"
+app/Services/Ai/RecommendationExplainer.php,SONNET,"H2 S3",
+app/Services/Ai/RuleBasedDemandForecaster.php,OPUS,O1,"money security"
+app/Services/AppSettings.php,SONNET,"H4 S2",
+app/Services/ApprovalPasswords.php,OPUS,"H23 S11 O2","lock security size"
+app/Services/AuditLog.php,OPUS,"H5 S3 O1","money size"
+app/Services/BarcodeLabelService.php,OPUS,"H1 O6","money security"
+app/Services/BarcodeSlots.php,SONNET,"H15 S12",
+app/Services/BatchService.php,OPUS,"H12 S7 O31","lock money security size"
+app/Services/BundleService.php,OPUS,"H1 S1 O4","money security"
+app/Services/CardMachineService.php,OPUS,"H8 S1 O22","lock money security size"
+app/Services/CartDiscountService.php,OPUS,"H3 S1 O1",money
+app/Services/CashMovementService.php,OPUS,"H5 O13","lock money security"
+app/Services/CashierMaxDiscount.php,OPUS,"H6 S2 O1",money
+app/Services/CategorySkuService.php,OPUS,"H2 S3 O4",lock
+app/Services/Central/BusinessPulseService.php,OPUS,"H24 S5 O7","money security"
+app/Services/ChequeService.php,OPUS,"H4 S4 O4","lock money"
+app/Services/Concerns/ReadsSaleCatalogue.php,OPUS,"H8 S2 O1",security
+app/Services/CostBreakdown.php,OPUS,"H9 S3 O6",money
+app/Services/CostTracking.php,SONNET,"H2 S2",
+app/Services/CreditNoteService.php,OPUS,"H1 S2 O12","lock money"
+app/Services/CurrentContext.php,OPUS,"H13 S26 O3","money security size"
+app/Services/CustomerCreditLimitService.php,OPUS,"S1 O3",money
+app/Services/CustomerCreditService.php,OPUS,"H1 O4","lock money"
+app/Services/DamageService.php,OPUS,"H4 S1 O4","lock money"
+app/Services/DealPriceCheck.php,OPUS,"H11 S7 O1",money
+app/Services/DealService.php,OPUS,"H10 S4 O1",money
+app/Services/DeviceSessions.php,OPUS,"H2 S1 O1",security
+app/Services/DeviceTokenService.php,SONNET,S2,
+app/Services/DiscountAuthorizationService.php,OPUS,"H10 S3 O7","lock money security"
+app/Services/DiscountLimits.php,OPUS,"H12 S4 O3","money security"
+app/Services/DocumentNumberService.php,OPUS,"H3 S6 O2",lock
+app/Services/GrnDiscountCalculator.php,OPUS,"H2 S2 O3",money
+app/Services/GrnPaymentService.php,OPUS,"H4 S2 O4",money
+app/Services/GrnPrnCreditService.php,OPUS,"H18 S1 O9","lock money security"
+app/Services/GrnService.php,OPUS,"H13 S6 O11","lock money security size"
+app/Services/GrossProfitService.php,OPUS,"H16 S3 O11","money security"
+app/Services/HeldSaleService.php,OPUS,"H2 S2 O2","lock money"
+app/Services/InHouseBarcodes.php,OPUS,"H3 S6 O2",lock
+app/Services/InvoiceCostService.php,OPUS,"H3 O4","lock money security"
+app/Services/InvoiceService.php,OPUS,"H26 S2 O18","lock money security size"
+app/Services/LegacyInvoiceCatalogue.php,SONNET,"H1 S1",
+app/Services/LoginOtpService.php,OPUS,"H1 S3 O2",security
+app/Services/LoginThrottle.php,OPUS,"H7 S1 O1",security
+app/Services/LotPricingService.php,OPUS,O2,"lock security"
+app/Services/LoyaltyService.php,OPUS,"H6 S5 O20","lock money size"
+app/Services/MenuRenderer.php,SONNET,"H3 S1",
+app/Services/MenuSync.php,OPUS,"H2 S2 O1",lock
+app/Services/MissingCostService.php,OPUS,"H6 S1 O2","lock money security"
+app/Services/NegativeStockLots.php,OPUS,"H5 O7","lock money security"
+app/Services/NetProfitService.php,OPUS,"H1 O3","money security"
+app/Services/NewLotAdjustment.php,OPUS,"H2 S1 O2","lock money"
+app/Services/OpeningStockService.php,OPUS,"H3 S2 O3","lock money security"
+app/Services/PaymentService.php,OPUS,"H9 S5 O19","lock money security size"
+app/Services/PermissionCatalog.php,SONNET,"H6 S5",
+app/Services/Platform/PlatformCopy.php,OPUS,"H5 S8 O1","lock money"
+app/Services/Platform/PlatformLink.php,OPUS,"H3 S5 O2",security
+app/Services/Platform/PlatformLinkException.php,HAIKU,H1,
+app/Services/Pos/DiscountLimitCheck.php,OPUS,"H12 S2 O7","money security"
+app/Services/Pos/PosCheckoutContext.php,HAIKU,H1,
+app/Services/Pos/PosCheckoutService.php,OPUS,"H28 S11 O16","lock money security size"
+app/Services/Pos/PosSaleResponse.php,OPUS,"H1 S2 O1",money
+app/Services/Pos/QueuedSaleAlert.php,SONNET,"H2 S1",
+app/Services/Pos/QueuedSaleAutoResolver.php,OPUS,"H3 S4 O2",security
+app/Services/Pos/QueuedSaleDiagnoser.php,OPUS,"H8 S3 O5","money security"
+app/Services/Pos/QueuedSaleProcessor.php,OPUS,"H5 S5 O6","money security"
+app/Services/Pos/QueuedSaleResolver.php,OPUS,"H5 S7 O6","lock money security"
+app/Services/Pos/ResolutionOverrides.php,OPUS,"H2 O1",money
+app/Services/Pos/TerminalChanges.php,SONNET,"H13 S7",
+app/Services/PosSessionService.php,OPUS,"H17 S5 O18","lock money security size"
+app/Services/PosSettings.php,SONNET,"H20 S8",
+app/Services/PriceSettings.php,SONNET,"H6 S1",
+app/Services/ProductBarcodes.php,SONNET,"H2 S5",
+app/Services/ProductTrackingSettings.php,OPUS,"H6 S13 O1",money
+app/Services/ProfitCategoryService.php,OPUS,"H1 O4",lock
+app/Services/ProfitEntryService.php,OPUS,"H2 S1 O2",lock
+app/Services/PurchaseOrderService.php,OPUS,"H3 S4 O4","lock money"
+app/Services/QuotationService.php,OPUS,"H12 S3 O12","lock money security"
+app/Services/RecurringExpenseService.php,OPUS,"S1 O3","lock money security"
+app/Services/RepairService.php,OPUS,"H1 O4",lock
+app/Services/ReturnGrnService.php,OPUS,"H1 O6","lock money"
+app/Services/ReturnService.php,OPUS,"H5 S2 O4","lock money size"
+app/Services/Returns/PosExchange.php,OPUS,"H3 O4",money
+app/Services/Returns/ReturnableSale.php,OPUS,"H1 S1 O6","money security"
+app/Services/SalesOrderCatalog.php,OPUS,"H5 S5 O1",security
+app/Services/SalesOrderCatalogService.php,OPUS,"H11 S3 O1",security
+app/Services/SalesOrderService.php,OPUS,"H24 S12 O24","lock money security size"
+app/Services/SerialService.php,SONNET,"H2 S16",
+app/Services/StockMovementService.php,OPUS,O2,"lock money security"
+app/Services/StockSeederService.php,OPUS,"H4 S1 O2","lock money"
+app/Services/StockWithdrawalService.php,OPUS,O2,"lock money security"
+app/Services/Storage/StorageConfig.php,SONNET,"H6 S12",
+app/Services/Storage/TenantStorage.php,SONNET,"H5 S8",
+app/Services/SupplierInvoiceService.php,OPUS,O2,"lock money"
+app/Services/SupplierPaymentService.php,OPUS,"H4 S4 O4","lock money security"
+app/Services/SupplierPricing.php,OPUS,"H9 S8 O7","lock money security"
+app/Services/SupplierProducts.php,OPUS,"H8 S1 O4","lock security"
+app/Services/SupplierService.php,OPUS,"H2 O9","lock money"
+app/Services/TAAutoMarkingService.php,OPUS,"H6 S1 O5",money
+app/Services/Tenancy/DataPurge/DataPurgeAudit.php,OPUS,O2,security
+app/Services/Tenancy/DataPurge/DataPurgeService.php,OPUS,O9,"lock money security"
+app/Services/Tenancy/DataPurge/DataRestoreService.php,OPUS,O29,"lock money security size"
+app/Services/Tenancy/DataPurge/PurgeAbortedException.php,OPUS,O1,security
+app/Services/Tenancy/DataPurge/PurgeBackup.php,OPUS,O12,security
+app/Services/Tenancy/DataPurge/PurgeCaches.php,OPUS,O1,security
+app/Services/Tenancy/DataPurge/PurgeCatalog.php,OPUS,O10,security
+app/Services/Tenancy/DataPurge/PurgeConflictException.php,OPUS,O1,security
+app/Services/Tenancy/DataPurge/PurgeGraph.php,OPUS,O28,security
+app/Services/Tenancy/DataPurge/PurgeNumbering.php,OPUS,O3,security
+app/Services/Tenancy/DataPurge/PurgePlan.php,OPUS,O8,security
+app/Services/Tenancy/DataPurge/PurgePlanner.php,OPUS,O25,"money security size"
+app/Services/Tenancy/DataPurge/PurgeSeedScopes.php,OPUS,O4,security
+app/Services/Tenancy/DataPurge/PurgeToken.php,OPUS,O3,security
+app/Services/Tenancy/DataPurge/TenantStateReconciler.php,OPUS,O16,"money security"
+app/Services/Tenancy/DataPurge/TenantStatuses.php,OPUS,O5,security
+app/Services/Tenancy/DatabaseTransfer/ExportCancelled.php,OPUS,O1,security
+app/Services/Tenancy/DatabaseTransfer/MySqlTransferMetadata.php,OPUS,O1,security
+app/Services/Tenancy/DatabaseTransfer/SqlArchive.php,OPUS,O8,"money security"
+app/Services/Tenancy/DatabaseTransfer/StreamingTenantExporter.php,OPUS,O16,"lock money security"
+app/Services/Tenancy/DatabaseTransfer/TenantDatabaseExportService.php,OPUS,O9,"lock security"
+app/Services/Tenancy/DatabaseTransfer/TenantDatabaseService.php,OPUS,O39,"lock security size"
+app/Services/Tenancy/DatabaseTransfer/TestServerMigrationService.php,OPUS,O15,"lock security"
+app/Services/Tenancy/DatabaseTransfer/TransferCapacity.php,OPUS,O1,"money security"
+app/Services/Tenancy/DatabaseTransfer/TransferException.php,OPUS,O1,security
+app/Services/Tenancy/DatabaseTransfer/TransferFiles.php,OPUS,O1,security
+app/Services/Tenancy/DatabaseTransfer/TransferSchema.php,OPUS,O7,security
+app/Services/Tenancy/TableTopology.php,OPUS,O3,security
+app/Services/Tenancy/TenantProvisioner.php,OPUS,O6,"lock security"
+app/Services/TenantSettingsWriter.php,SONNET,"H1 S4",
+app/Services/TillHistoryService.php,OPUS,"H2 S1 O6","money security"
+app/Services/UnitConversionService.php,OPUS,"H1 S1 O1",money
+app/Services/UserLanding.php,SONNET,"H1 S2",
+app/Services/VatSettings.php,SONNET,"H1 S1",
+app/Services/VisvamsCatalogueRefresh.php,OPUS,"H26 S15 O8","lock money security size"
+app/Services/VisvamsInventoryImport.php,OPUS,"H14 S16 O5","lock money security size"
+app/Services/VoucherService.php,OPUS,"H11 S11 O17","lock money security size"
+app/Support/Ai/AiBrand.php,HAIKU,H1,
+app/Support/BarcodeGenerator.php,SONNET,"H2 S5",
+app/Support/BulkProductBarcodePrint.php,OPUS,"H2 O1",money
+app/Support/Cheque/AmountInWords.php,SONNET,S3,
+app/Support/Cheque/SriLankanBanks.php,SONNET,"H6 S3",
+app/Support/ColumnWidth.php,SONNET,S3,
+app/Support/Deals/DealCoverage.php,SONNET,"H10 S3",
+app/Support/Deployment/RetiredFiles.php,SONNET,"H1 S1",
+app/Support/DraftKey.php,HAIKU,H4,
+app/Support/EmployeeCommission.php,OPUS,O2,money
+app/Support/Invoice/InvoiceBarcode.php,OPUS,"H1 S2 O1",money
+app/Support/Invoice/InvoiceBusiness.php,SONNET,"H3 S5",
+app/Support/Invoice/InvoiceCode.php,SONNET,"H3 S2",
+app/Support/Invoice/InvoiceDocument.php,OPUS,"H16 S10 O10","money security size"
+app/Support/Invoice/InvoiceDocumentLine.php,OPUS,"H2 S3 O1",money
+app/Support/Invoice/LegacyInvoiceTotals.php,OPUS,"H1 O2",money
+app/Support/Invoice/ProvisionalReceipt.php,SONNET,"H1 S2",
+app/Support/Invoice/SampleInvoice.php,OPUS,"H1 S1 O4",money
+app/Support/LineCategory.php,SONNET,"H3 S2",
+app/Support/Locale/TimezoneOptions.php,SONNET,S2,
+app/Support/LotPricing.php,OPUS,"H2 O1",security
+app/Support/Pricing/PriceLevels.php,OPUS,"H3 O2",money
+app/Support/ProductAttributeSync.php,SONNET,S1,
+app/Support/ProductPrintLabel.php,SONNET,"H2 S1",
+app/Support/ProductSearch.php,SONNET,"H7 S4",
+app/Support/Pwa/PwaIcons.php,SONNET,"H3 S5",
+app/Support/Pwa/PwaManifest.php,SONNET,"H9 S13",
+app/Support/Quantity.php,SONNET,"H1 S1",
+app/Support/ReasonOptions.php,SONNET,"H12 S2",
+app/Support/Reports/ProfitPresentation.php,OPUS,"H8 S4 O1",money
+app/Support/Returns/InvoiceSearchRange.php,SONNET,"H2 S1",
+app/Support/Returns/RefundOptions.php,SONNET,"H5 S3",
+app/Support/Ribundu/CatalogueTaxonomy.php,SONNET,"H2 S2",
+app/Support/SaleId.php,SONNET,S1,
+app/Support/SerialInput.php,SONNET,"H4 S2",
+app/Support/SortCodeGenerator.php,SONNET,S1,
+app/Support/TenantDataMigrations.php,SONNET,"H6 S3",
+app/Support/TenantFeatures.php,SONNET,S3,
+app/Support/Theme/TenantTheme.php,OPUS,"H9 S12",size
+app/Support/Theme/ThemeFonts.php,SONNET,"H9 S1",
+app/Support/Theme/ThemePalette.php,OPUS,"H7 S18",size
+app/Support/Theme/ThemePresets.php,SONNET,"H4 S4",
+app/Support/TillCash.php,OPUS,"H1 S6 O2",money
+app/Support/Visvams/CatalogueSource.php,OPUS,"H3 S6 O2",money
+app/Support/Visvams/ItemsSource.php,OPUS,"H2 S6 O1",money
+app/Support/WhatsApp.php,SONNET,"H2 S2",
+app/Traits/HasUserstamps.php,HAIKU,H5,
+app/helpers.php,HAIKU,H4,
+bootstrap/app.php,SONNET,"H4 S1",
+bootstrap/providers.php,HAIKU,G1,
+check_user.php,SONNET,S1,
+config/app.php,HAIKU,G1,
+config/auth.php,HAIKU,G1,
+config/cache.php,HAIKU,G1,
+config/database.php,HAIKU,G1,
+config/filament.php,HAIKU,G1,
+config/filesystems.php,HAIKU,G1,
+config/livewire.php,SONNET,S1,
+config/logging.php,HAIKU,G1,
+config/mail.php,HAIKU,G1,
+config/platform.php,HAIKU,G1,
+config/pos.php,HAIKU,G1,
+config/pwa.php,HAIKU,G1,
+config/queue.php,HAIKU,G1,
+config/ribundu.php,HAIKU,G1,
+config/services.php,HAIKU,G1,
+config/session.php,HAIKU,G1,
+config/tenancy-purge.php,OPUS,O1,size
+config/tenancy.php,HAIKU,G1,
+config/tenant-database.php,SONNET,S1,
+database/factories/RoleFactory.php,HAIKU,H1,
+database/factories/UserFactory.php,OPUS,"H2 O1",security
+database/seeders/AccessControlSeeder.php,OPUS,"H6 S6 O2","lock security"
+database/seeders/AdminUsersSeeder.php,OPUS,"H1 S2 O2",security
+database/seeders/CentralAdminSeeder.php,SONNET,S1,
+database/seeders/CustomerSeeder.php,OPUS,"H3 S3 O1",security
+database/seeders/DatabaseSeeder.php,OPUS,O2,security
+database/seeders/Demo/BranchSeeder.php,SONNET,"H1 S1",
+database/seeders/Demo/CatalogSeeder.php,OPUS,"H3 O4",money
+database/seeders/Demo/Concerns/GeneratesDemoData.php,SONNET,S6,
+database/seeders/Demo/CreditNoteSeeder.php,SONNET,S1,
+database/seeders/Demo/CustomerSeeder.php,SONNET,S1,
+database/seeders/Demo/LoyaltyVoucherSeeder.php,OPUS,O1,money
+database/seeders/Demo/PaymentSeeder.php,OPUS,"H2 S3 O1",money
+database/seeders/Demo/PurchasingSeeder.php,OPUS,"H3 S3 O5",money
+database/seeders/Demo/ReturnSeeder.php,OPUS,"H1 O1",money
+database/seeders/Demo/ReversalSeeder.php,OPUS,"H1 S2 O8",money
+database/seeders/Demo/SalesSeeder.php,OPUS,"H4 S4 O7",money
+database/seeders/Demo/StaffSeeder.php,OPUS,"H1 S1 O1",security
+database/seeders/Demo/StockOpsSeeder.php,OPUS,"S1 O2",money
+database/seeders/Demo/SupplierSeeder.php,OPUS,O1,money
+database/seeders/DemoRepresentativeUserSeeder.php,OPUS,"H1 S1 O2",security
+database/seeders/GeographySeeder.php,SONNET,S2,
+database/seeders/InvoiceReversalReasonSeeder.php,OPUS,"H1 O1",security
+database/seeders/InvoiceTemplateSeeder.php,HAIKU,H1,
+database/seeders/LookupSeeder.php,OPUS,"H2 S16 O2","money security size"
+database/seeders/Menu/MenuDefinition.php,OPUS,"H2 S1 O1",size
+database/seeders/Menu/SystemRoleDefinition.php,SONNET,S1,
+database/seeders/MenuSeeder.php,OPUS,"H1 S1 O1",lock
+database/seeders/PermissionsAndRolesSeeder.php,OPUS,"H8 S4 O3","lock security"
+database/seeders/ReferenceDataSeeder.php,SONNET,"H1 S2",
+database/seeders/RibunduCatalogueSeeder.php,OPUS,"H2 S8 O4","money security size"
+database/seeders/StorageSettingSeeder.php,SONNET,S1,
+database/seeders/SystemCategorySeeder.php,OPUS,"H1 S2 O1",security
+resources/js/app.js,HAIKU,,
+resources/js/bootstrap.js,HAIKU,,
+resources/js/cheque-writer.js,SONNET,,
+resources/js/grn-editor.js,OPUS,,size
+resources/js/legacy-invoice-editor.js,OPUS,,size
+resources/js/preview-bridge.js,SONNET,,
+resources/js/quotation-editor.js,SONNET,,
+resources/js/stock-transfer-editor.js,SONNET,,
+resources/views/barcode-labels/print.blade.php,OPUS,,size
+resources/views/barcode-labels/product-print.blade.php,SONNET,,
+resources/views/cheques/print.blade.php,SONNET,,
+resources/views/emails/otp.blade.php,HAIKU,,
+resources/views/emails/sales-order-created.blade.php,SONNET,,
+resources/views/filament/actions/view-barcode.blade.php,OPUS,,money
+resources/views/filament/central/database-export-progress.blade.php,OPUS,,money
+resources/views/filament/central/invoice-template/manage.blade.php,SONNET,,
+resources/views/filament/central/tenant/data/confirm-countdown.blade.php,HAIKU,,
+resources/views/filament/central/tenant/data/page.blade.php,SONNET,,
+resources/views/filament/central/tenant/data/plan-preview.blade.php,SONNET,,
+resources/views/filament/central/tenant/data/restore-report.blade.php,SONNET,,
+resources/views/filament/central/tenant/database.blade.php,HAIKU,,
+resources/views/filament/central/tenant/entitlements.blade.php,HAIKU,,
+resources/views/filament/central/tenant/invoice-preview.blade.php,SONNET,,
+resources/views/filament/central/tenant/logo-preview.blade.php,HAIKU,,
+resources/views/filament/central/tenant/partials/preview-bridge.blade.php,SONNET,,
+resources/views/filament/central/tenant/partials/preview-logo.blade.php,HAIKU,,
+resources/views/filament/central/tenant/theme-preview.blade.php,SONNET,,
+resources/views/filament/custom-invoice-templates/design.blade.php,OPUS,,size
+resources/views/filament/deals/products.blade.php,SONNET,,
+resources/views/filament/exports/report-pdf.blade.php,OPUS,,money
+resources/views/filament/exports/table-pdf.blade.php,SONNET,,
+resources/views/filament/forms/barcode-slot-picker.blade.php,SONNET,,
+resources/views/filament/forms/grn-desk-dialogs.blade.php,SONNET,,
+resources/views/filament/forms/grn-discount-rows.blade.php,SONNET,,
+resources/views/filament/forms/grn-discount-state.blade.php,HAIKU,,
+resources/views/filament/forms/grn-items-table.blade.php,OPUS,,money
+resources/views/filament/forms/grn-row-product-search.blade.php,SONNET,,
+resources/views/filament/forms/grn-summary.blade.php,SONNET,,
+resources/views/filament/forms/items-draft.blade.php,SONNET,,
+resources/views/filament/forms/legacy-invoice-desk.blade.php,OPUS,,money
+resources/views/filament/forms/permission-override-picker.blade.php,SONNET,,
+resources/views/filament/forms/permission-picker.blade.php,SONNET,,
+resources/views/filament/forms/preset-picker.blade.php,SONNET,,
+resources/views/filament/forms/purchase-order-draft.blade.php,HAIKU,,
+resources/views/filament/forms/quotation-items-editor.blade.php,SONNET,,
+resources/views/filament/forms/sales-order-product-grid.blade.php,OPUS,,size
+resources/views/filament/forms/stock-transfer-items-editor.blade.php,SONNET,,
+resources/views/filament/grns/barcode-labels-modal.blade.php,SONNET,,
+resources/views/filament/grns/payment-details.blade.php,OPUS,,money
+resources/views/filament/grns/payment-section-modal.blade.php,OPUS,,money
+resources/views/filament/grns/print.blade.php,OPUS,,money
+resources/views/filament/infolists/cost-breakdown.blade.php,HAIKU,,
+resources/views/filament/infolists/paid-seal.blade.php,HAIKU,,
+resources/views/filament/infolists/queued-sale-detail.blade.php,OPUS,,money
+resources/views/filament/infolists/till-activity.blade.php,SONNET,,
+resources/views/filament/infolists/till-vouchers.blade.php,SONNET,,
+resources/views/filament/infolists/timeline.blade.php,SONNET,,
+resources/views/filament/pages/ai-order-recommendations.blade.php,SONNET,,
+resources/views/filament/pages/analysis/analysis.blade.php,OPUS,,"money size"
+resources/views/filament/pages/analysis/non-moving-stock-table.blade.php,HAIKU,,
+resources/views/filament/pages/analysis/outstanding.blade.php,OPUS,,"money size"
+resources/views/filament/pages/analysis/product-movement.blade.php,OPUS,,"money size"
+resources/views/filament/pages/analysis/zero-stock-table.blade.php,HAIKU,,
+resources/views/filament/pages/auth/browser-sessions.blade.php,SONNET,,
+resources/views/filament/pages/auth/login.blade.php,SONNET,,
+resources/views/filament/pages/auth/pin-pad-script.blade.php,SONNET,,
+resources/views/filament/pages/auth/pin-pad.blade.php,SONNET,,
+resources/views/filament/pages/auth/pin-toggle-link.blade.php,HAIKU,,
+resources/views/filament/pages/create-sales-order.blade.php,OPUS,,"money size"
+resources/views/filament/pages/invoice-list-poller.blade.php,HAIKU,,
+resources/views/filament/pages/pos.blade.php,OPUS,,"money size"
+resources/views/filament/pages/reports/partials/invoice-items.blade.php,SONNET,,
+resources/views/filament/pages/reports/partials/receipt.blade.php,SONNET,,
+resources/views/filament/pages/reports/partials/return-items.blade.php,SONNET,,
+resources/views/filament/pages/reports/print-80.blade.php,SONNET,,
+resources/views/filament/pages/reports/profit-bars.blade.php,HAIKU,,
+resources/views/filament/pages/reports/profit-dashboard.blade.php,OPUS,,money
+resources/views/filament/pages/reports/profit-statement.blade.php,HAIKU,,
+resources/views/filament/pages/reports/profit-trend.blade.php,OPUS,,money
+resources/views/filament/pages/reports/report.blade.php,SONNET,,
+resources/views/filament/pages/reports/return-box.blade.php,HAIKU,,
+resources/views/filament/pages/reports/sales-accumulation.blade.php,OPUS,,money
+resources/views/filament/pages/reports/sales-summary-report.blade.php,SONNET,,
+resources/views/filament/pages/reports/stub.blade.php,HAIKU,,
+resources/views/filament/pages/site-logo-preview.blade.php,HAIKU,,
+resources/views/filament/pages/site-settings.blade.php,HAIKU,,
+resources/views/filament/pages/till-close-summary.blade.php,HAIKU,,
+resources/views/filament/pages/till-details.blade.php,SONNET,,
+resources/views/filament/pages/write-cheque.blade.php,SONNET,,
+resources/views/filament/partials/branch-switcher.blade.php,HAIKU,,
+resources/views/filament/partials/catalog-search-script.blade.php,SONNET,,
+resources/views/filament/partials/cheque-writer-script.blade.php,HAIKU,,
+resources/views/filament/partials/clock.blade.php,SONNET,,
+resources/views/filament/partials/copyright-footer.blade.php,HAIKU,,
+resources/views/filament/partials/cost-breakdown.blade.php,SONNET,,
+resources/views/filament/partials/device-token-script.blade.php,SONNET,,
+resources/views/filament/partials/discount-authorization-uses.blade.php,SONNET,,
+resources/views/filament/partials/draft-storage-script.blade.php,SONNET,,
+resources/views/filament/partials/grn-editor-script.blade.php,HAIKU,,
+resources/views/filament/partials/impersonation-banner.blade.php,SONNET,,
+resources/views/filament/partials/legacy-invoice-editor-script.blade.php,HAIKU,,
+resources/views/filament/partials/outstanding-charts-script.blade.php,SONNET,,
+resources/views/filament/partials/pos-outbox-badge.blade.php,SONNET,,
+resources/views/filament/partials/pos-outbox-script.blade.php,OPUS,,size
+resources/views/filament/partials/product-movement-charts-script.blade.php,SONNET,,
+resources/views/filament/partials/pwa-head.blade.php,SONNET,,
+resources/views/filament/partials/pwa-install-button.blade.php,SONNET,,
+resources/views/filament/partials/pwa-script.blade.php,SONNET,,
+resources/views/filament/partials/quotation-editor-script.blade.php,HAIKU,,
+resources/views/filament/partials/return-document-script.blade.php,SONNET,,
+resources/views/filament/partials/sales-analysis-charts-script.blade.php,SONNET,,
+resources/views/filament/partials/sales-order-till-banner.blade.php,SONNET,,
+resources/views/filament/partials/scan-capture-script.blade.php,SONNET,,
+resources/views/filament/partials/scan-select-script.blade.php,SONNET,,
+resources/views/filament/partials/sidebar-collapse-toggle.blade.php,SONNET,,
+resources/views/filament/partials/sidebar-nav-search.blade.php,SONNET,,
+resources/views/filament/partials/stock-transfer-editor-script.blade.php,HAIKU,,
+resources/views/filament/partials/styled-filter-export.blade.php,SONNET,,
+resources/views/filament/partials/table-info-box.blade.php,SONNET,,
+resources/views/filament/partials/unlisted-item-script.blade.php,OPUS,,money
+resources/views/filament/partials/vx-stats-css.blade.php,SONNET,,
+resources/views/filament/pos/bill-employees.blade.php,SONNET,,
+resources/views/filament/pos/cash-out-approval.blade.php,SONNET,,
+resources/views/filament/pos/catalog-methods.blade.php,SONNET,,
+resources/views/filament/pos/catalog-store.blade.php,SONNET,,
+resources/views/filament/pos/checkout-employees.blade.php,HAIKU,,
+resources/views/filament/pos/checkout-notes.blade.php,HAIKU,,
+resources/views/filament/pos/deal-methods.blade.php,SONNET,,
+resources/views/filament/pos/discount-approval-status.blade.php,HAIKU,,
+resources/views/filament/pos/discount-approval.blade.php,SONNET,,
+resources/views/filament/pos/discount-limit-methods.blade.php,SONNET,,
+resources/views/filament/pos/discount-popover.blade.php,SONNET,,
+resources/views/filament/pos/employee-edit.blade.php,SONNET,,
+resources/views/filament/pos/employee-multiselect.blade.php,SONNET,,
+resources/views/filament/pos/employee-picker.blade.php,SONNET,,
+resources/views/filament/pos/exchange-cover-methods.blade.php,SONNET,,
+resources/views/filament/pos/exchange-cover.blade.php,SONNET,,
+resources/views/filament/pos/exchange-strip.blade.php,SONNET,,
+resources/views/filament/pos/grid-header.blade.php,SONNET,,
+resources/views/filament/pos/held-delete-methods.blade.php,SONNET,,
+resources/views/filament/pos/held-delete.blade.php,SONNET,,
+resources/views/filament/pos/keyboard/overlays.blade.php,OPUS,,money
+resources/views/filament/pos/keyboard/payment.blade.php,OPUS,,money
+resources/views/filament/pos/keyboard/return-complete.blade.php,SONNET,,
+resources/views/filament/pos/keyboard/script.blade.php,OPUS,,size
+resources/views/filament/pos/keyboard/terminal.blade.php,OPUS,,size
+resources/views/filament/pos/modal-keys.blade.php,SONNET,,
+resources/views/filament/pos/price-change-approval.blade.php,SONNET,,
+resources/views/filament/pos/product-card.blade.php,SONNET,,
+resources/views/filament/pos/quick-product-approval.blade.php,SONNET,,
+resources/views/filament/pos/reprint-dialog.blade.php,SONNET,,
+resources/views/filament/pos/return-approval.blade.php,SONNET,,
+resources/views/filament/pos/return-methods.blade.php,OPUS,,size
+resources/views/filament/pos/return-panel.blade.php,OPUS,,size
+resources/views/filament/pos/return-state.blade.php,SONNET,,
+resources/views/filament/pos/serial-chips.blade.php,SONNET,,
+resources/views/filament/pos/stock-withdrawal-approval.blade.php,SONNET,,
+resources/views/filament/pos/voucher-encash.blade.php,SONNET,,
+resources/views/filament/pos/voucher-issue.blade.php,SONNET,,
+resources/views/filament/products/cost-breakdowns.blade.php,SONNET,,
+resources/views/filament/products/image-preview.blade.php,SONNET,,
+resources/views/filament/products/lots-table.blade.php,OPUS,,money
+resources/views/filament/resources/customer-resource/pages/view-customer.blade.php,SONNET,,
+resources/views/filament/resources/returns/create.blade.php,HAIKU,,
+resources/views/filament/resources/supplier/view.blade.php,HAIKU,,
+resources/views/filament/returns/print-template3.blade.php,OPUS,,money
+resources/views/filament/returns/print.blade.php,OPUS,,money
+resources/views/filament/suppliers/grn-table.blade.php,OPUS,,money
+resources/views/filament/suppliers/ledger-timeline.blade.php,OPUS,,money
+resources/views/filament/suppliers/stat-cards.blade.php,OPUS,,money
+resources/views/filament/tables/columns/barcode-image.blade.php,HAIKU,,
+resources/views/filament/tables/columns/barcode-label-image.blade.php,HAIKU,,
+resources/views/filament/tables/products/product-card.blade.php,OPUS,,"money size"
+resources/views/filament/tables/sales-order-card.blade.php,OPUS,,"money size"
+resources/views/filament/users/device-sessions.blade.php,HAIKU,,
+resources/views/filament/widgets/account-banner.blade.php,SONNET,,
+resources/views/filament/widgets/clock-widget.blade.php,SONNET,,
+resources/views/filament/widgets/expiring-stock-widget.blade.php,HAIKU,,
+resources/views/filament/widgets/invoice-totals-overview.blade.php,SONNET,,
+resources/views/filament/widgets/low-stock-widget.blade.php,HAIKU,,
+resources/views/filament/widgets/outstanding-dashboard-widget.blade.php,OPUS,,money
+resources/views/filament/widgets/partials/supplier-payment-maturity-card.blade.php,HAIKU,,
+resources/views/filament/widgets/product-movement-dashboard-widget.blade.php,OPUS,,money
+resources/views/filament/widgets/sales-analysis-dashboard-widget.blade.php,OPUS,,money
+resources/views/filament/widgets/sales-order-totals-overview.blade.php,SONNET,,
+resources/views/filament/widgets/supplier-overview.blade.php,SONNET,,
+resources/views/filament/widgets/supplier-payment-overview.blade.php,SONNET,,
+resources/views/invoices/print/a4.blade.php,OPUS,,"money size"
+resources/views/invoices/print/custom/layout.blade.php,SONNET,,
+resources/views/invoices/print/custom/thermal80.blade.php,SONNET,,
+resources/views/invoices/print/document.blade.php,SONNET,,
+resources/views/invoices/print/partials/exchange.blade.php,SONNET,,
+resources/views/invoices/print/partials/paid-seal.blade.php,SONNET,,
+resources/views/invoices/print/partials/thermal80-style.blade.php,SONNET,,
+resources/views/invoices/print/template2/a4.blade.php,OPUS,,money
+resources/views/invoices/print/template2/thermal80.blade.php,OPUS,,money
+resources/views/invoices/print/template3/a4.blade.php,OPUS,,money
+resources/views/invoices/print/template3/thermal80.blade.php,OPUS,,money
+resources/views/invoices/print/thermal80.blade.php,OPUS,,money
+resources/views/livewire/expiring-stock-table.blade.php,OPUS,,money
+resources/views/livewire/low-stock-table.blade.php,SONNET,,
+resources/views/livewire/non-moving-stock-table.blade.php,SONNET,,
+resources/views/livewire/quick-customer-create.blade.php,SONNET,,
+resources/views/livewire/zero-stock-table.blade.php,SONNET,,
+resources/views/mail/cheque-maturity.blade.php,HAIKU,,
+resources/views/pos/customer-display.blade.php,OPUS,,size
+resources/views/pos/print/cash-movement-80.blade.php,SONNET,,
+resources/views/pos/print/partials/till-a4-letterhead.blade.php,SONNET,,
+resources/views/pos/print/partials/till-a4-session.blade.php,SONNET,,
+resources/views/pos/print/partials/till-a4-styles.blade.php,SONNET,,
+resources/views/pos/print/session-close-80.blade.php,OPUS,,money
+resources/views/pos/print/till-document.blade.php,SONNET,,
+resources/views/pos/print/till-history-a4.blade.php,SONNET,,
+resources/views/pos/print/till-pdf.blade.php,HAIKU,,
+resources/views/pos/print/till-session-a4.blade.php,HAIKU,,
+resources/views/pos/print/voucher-encashment-80.blade.php,SONNET,,
+resources/views/quotations/print/document.blade.php,SONNET,,
+resources/views/repairs/print.blade.php,SONNET,,
+resources/views/vendor/filament-forms/components/field-wrapper.blade.php,SONNET,,
+resources/views/vendor/filament-panels/components/logo.blade.php,SONNET,,
+resources/views/vendor/pagination/bootstrap-4.blade.php,SONNET,,
+resources/views/vendor/pagination/bootstrap-5.blade.php,SONNET,,
+resources/views/vendor/pagination/default.blade.php,SONNET,,
+resources/views/vendor/pagination/semantic-ui.blade.php,SONNET,,
+resources/views/vendor/pagination/simple-bootstrap-4.blade.php,HAIKU,,
+resources/views/vendor/pagination/simple-bootstrap-5.blade.php,HAIKU,,
+resources/views/vendor/pagination/simple-default.blade.php,HAIKU,,
+resources/views/vendor/pagination/simple-tailwind.blade.php,HAIKU,,
+resources/views/vendor/pagination/tailwind.blade.php,SONNET,,
+resources/views/welcome.blade.php,SONNET,,
+routes/console.php,HAIKU,H2,
+routes/web.php,SONNET,"H5 S2",
+tests/Feature/Ai/OrderRecommendationEngineTest.php,OPUS,"H8 O8",money
+tests/Feature/Auth/CentralLoginTest.php,HAIKU,H4,
+tests/Feature/Auth/GuestRedirectTest.php,HAIKU,H3,
+tests/Feature/Auth/ImpersonationTest.php,OPUS,"H6 O2",security
+tests/Feature/Auth/LoginPageRenderTest.php,HAIKU,H6,
+tests/Feature/Auth/LoginTest.php,OPUS,"H10 O1",security
+tests/Feature/Auth/LogoutLoginRoundTripTest.php,OPUS,"H3 O1",security
+tests/Feature/Auth/PinLoginTest.php,OPUS,"H5 O2",security
+tests/Feature/Cheques/ChequeWriterTest.php,OPUS,"H15 S1 O2","money security"
+tests/Feature/Console/MenuSyncTest.php,OPUS,"H8 S1 O1",security
+tests/Feature/Console/MigrateTenantDataTest.php,HAIKU,H9,
+tests/Feature/Console/ReconcileBatchesTest.php,OPUS,"H2 O6","money security"
+tests/Feature/Console/ResyncDocumentSequencesTest.php,OPUS,"H3 S1 O1",security
+tests/Feature/DocumentNumberServiceBatchTest.php,OPUS,"H1 O3",money
+tests/Feature/Filament/AiOrderRecommendationsPageTest.php,HAIKU,H4,
+tests/Feature/Filament/AllBranchAccessTest.php,OPUS,"H18 S2 O6","money security"
+tests/Feature/Filament/AuditLogResourceTest.php,SONNET,"H12 S1",
+tests/Feature/Filament/BarcodeLabelResourceTest.php,OPUS,"H15 S2 O14","money size"
+tests/Feature/Filament/BarcodeOnlyLookupTest.php,OPUS,"H17 S2 O1",money
+tests/Feature/Filament/BarcodeSlotsTest.php,OPUS,"H11 S2 O2",money
+tests/Feature/Filament/BinCardResourceTest.php,OPUS,"H4 O1",money
+tests/Feature/Filament/BranchContextTest.php,SONNET,"H8 S1",
+tests/Feature/Filament/BranchResourcePhase0SmokeTest.php,OPUS,"H7 O1",security
+tests/Feature/Filament/BusinessSettingsTest.php,SONNET,"H14 S2",
+tests/Feature/Filament/CartDiscountResourceTest.php,OPUS,"H16 S1 O4",money
+tests/Feature/Filament/CategoryResourceTest.php,SONNET,"H20 S3",
+tests/Feature/Filament/CentralTenantDataPageTest.php,OPUS,"H15 S1 O1",security
+tests/Feature/Filament/CentralTenantResourceTest.php,OPUS,"H108 S2 O37","money security size"
+tests/Feature/Filament/CentralUserImpersonationTest.php,OPUS,"H10 O3",security
+tests/Feature/Filament/CustomScreensSmokeTest.php,HAIKU,H7,
+tests/Feature/Filament/CustomerCreditLimitTest.php,OPUS,"H5 S1 O16",money
+tests/Feature/Filament/CustomerDisplayTest.php,OPUS,"H15 S1 O2",money
+tests/Feature/Filament/CustomerResourceTest.php,OPUS,"H13 S1 O2",money
+tests/Feature/Filament/DamageResourceTest.php,OPUS,"H2 S1 O6",money
+tests/Feature/Filament/DashboardChartsTest.php,OPUS,"H15 S3 O3","money security"
+tests/Feature/Filament/DashboardWidgetsTest.php,OPUS,"H10 S2 O6",money
+tests/Feature/Filament/DealBulkProductsTest.php,OPUS,"H27 S1 O4",money
+tests/Feature/Filament/DealResourceTest.php,OPUS,"H18 S1 O8",money
+tests/Feature/Filament/DepartmentResourceTest.php,HAIKU,H2,
+tests/Feature/Filament/DeviceSessionsTest.php,OPUS,"H9 O2",security
+tests/Feature/Filament/DiscountAuthorizationResourceTest.php,OPUS,"H36 S2 O4","money security"
+tests/Feature/Filament/DraftStorageTest.php,OPUS,"H9 S1 O2","money security"
+tests/Feature/Filament/EmployeeCodeSuggestionTest.php,OPUS,"H5 O1",security
+tests/Feature/Filament/EmployeeCommissionTest.php,OPUS,"H9 S1 O6",money
+tests/Feature/Filament/EmployeeKpiTest.php,OPUS,"H7 S2 O1",money
+tests/Feature/Filament/GrnEditorTest.php,OPUS,"H21 S2 O6","money security"
+tests/Feature/Filament/GrnResourceTest.php,OPUS,"H22 S3 O34","money security size"
+tests/Feature/Filament/InHouseBarcodeTest.php,OPUS,"H16 O3","money security"
+tests/Feature/Filament/InvoiceResourceTest.php,OPUS,"H36 S2 O23","money security size"
+tests/Feature/Filament/LiveTableFiltersTest.php,HAIKU,H8,
+tests/Feature/Filament/LoyaltyTransactionResourceTest.php,SONNET,"H9 S1",
+tests/Feature/Filament/LoyaltyVoucherResourceTest.php,OPUS,"H12 S1 O6",money
+tests/Feature/Filament/MasterControlTogglesTest.php,OPUS,"H29 S3 O9","money security size"
+tests/Feature/Filament/PackagingCategoryTest.php,OPUS,"H23 S2 O3",money
+tests/Feature/Filament/PackagingProductResourceTest.php,OPUS,"H13 O6",money
+tests/Feature/Filament/PosCheckoutKeypadTest.php,SONNET,"H5 S1",
+tests/Feature/Filament/PosFunctionKeysTest.php,SONNET,"H3 S1",
+tests/Feature/Filament/PosKeyboardModeTest.php,SONNET,"H10 S1",
+tests/Feature/Filament/PosPageTest.php,OPUS,"H114 S11 O27","money security size"
+tests/Feature/Filament/ProductBarcodePrintTest.php,OPUS,"H71 S6 O6","money security size"
+tests/Feature/Filament/ProductBundleResourceTest.php,OPUS,"H4 S1 O4",money
+tests/Feature/Filament/ProductGridPerformanceTest.php,OPUS,"H2 O1",money
+tests/Feature/Filament/ProductImagePreservationTest.php,OPUS,"H9 O1",money
+tests/Feature/Filament/ProductImageReproTest.php,OPUS,"H6 O1",money
+tests/Feature/Filament/ProductImageStorageTest.php,OPUS,"H5 O2",money
+tests/Feature/Filament/ProductOpeningStockTest.php,OPUS,"H29 S5 O4","money security size"
+tests/Feature/Filament/ProductResourceTest.php,OPUS,"H40 S4 O15","money security size"
+tests/Feature/Filament/ProductSelectTest.php,SONNET,"H9 S1",
+tests/Feature/Filament/ProductSerialResourceTest.php,OPUS,"H6 O1",money
+tests/Feature/Filament/ProductTrackingSettingsTest.php,OPUS,"H41 S3",size
+tests/Feature/Filament/ProfileSelfServiceTest.php,OPUS,"H10 O3",security
+tests/Feature/Filament/ProfitMastersTest.php,OPUS,"H28 S1 O1",security
+tests/Feature/Filament/PurchaseOrderResourceTest.php,OPUS,"H7 S1 O12",money
+tests/Feature/Filament/QuickCustomerCreateTest.php,HAIKU,H16,
+tests/Feature/Filament/QuotationTest.php,OPUS,"H34 S3 O9","money security size"
+tests/Feature/Filament/RepairResourceTest.php,OPUS,"H12 S4 O1",money
+tests/Feature/Filament/ReportPagesTest.php,OPUS,"H35 S3 O7","money security size"
+tests/Feature/Filament/ReturnGrnResourceTest.php,OPUS,"H20 S2 O25","money security size"
+tests/Feature/Filament/ReturnResourceTest.php,OPUS,"H36 S6 O17","money size"
+tests/Feature/Filament/RoleResourceTest.php,HAIKU,H14,
+tests/Feature/Filament/SalesOrderAutoInvoiceTest.php,OPUS,"H5 O13",money
+tests/Feature/Filament/SalesOrderFormPerfTest.php,OPUS,"H17 S3 O2",money
+tests/Feature/Filament/SalesOrderPlaceOrderSheetTest.php,HAIKU,H2,
+tests/Feature/Filament/SalesOrderProductGridBatchTrackingTest.php,OPUS,"H6 S1 O1",money
+tests/Feature/Filament/SalesOrderQuoteLotTest.php,OPUS,"H3 S2 O7",money
+tests/Feature/Filament/SalesOrderResourceTest.php,OPUS,"H61 S5 O21","money size"
+tests/Feature/Filament/SalesOrderTillBannerTest.php,SONNET,"H5 S1",
+tests/Feature/Filament/SalesOrderTillCashTest.php,OPUS,"H23 S2 O8","money size"
+tests/Feature/Filament/SoleBranchAutoSelectTest.php,HAIKU,H5,
+tests/Feature/Filament/StockAdjustmentResourceTest.php,OPUS,"H3 S1 O8",money
+tests/Feature/Filament/StockBatchResourceTest.php,OPUS,"H9 O5",money
+tests/Feature/Filament/StockTransferResourceTest.php,OPUS,"H4 S1 O11","money security"
+tests/Feature/Filament/SupplierPaymentTest.php,OPUS,"H41 S1 O3","money security"
+tests/Feature/Filament/SupplierResourceTest.php,OPUS,"H9 O7","money security"
+tests/Feature/Filament/TaQuarantineTest.php,OPUS,"H5 S1 O1",security
+tests/Feature/Filament/TableFilterPanelTest.php,OPUS,"H20 S7 O2","money size"
+tests/Feature/Filament/TenantThemeTest.php,OPUS,"H4 O1",security
+tests/Feature/Filament/TillFilterTest.php,SONNET,"H19 S1",
+tests/Feature/Filament/TillHistoryTest.php,SONNET,"H17 S3",
+tests/Feature/Filament/TillResourceTest.php,OPUS,"H11 O1",security
+tests/Feature/Filament/TransactionResourceTest.php,OPUS,"H9 S4 O2",money
+tests/Feature/Filament/UnitOfMeasureResourceTest.php,SONNET,"H10 S1",
+tests/Feature/Filament/UnlistedItemsTest.php,OPUS,"H62 S13 O4","money security size"
+tests/Feature/Filament/UserResourceTest.php,OPUS,"H30 S3",size
+tests/Feature/GrnNumberSuggestionTest.php,HAIKU,H4,
+tests/Feature/Inventory/GrnDiscountTest.php,OPUS,"H15 O12",money
+tests/Feature/Inventory/GrnNumberAndDateTest.php,OPUS,"H12 O2","money security"
+tests/Feature/Inventory/LotPricingTest.php,OPUS,"H7 O3",money
+tests/Feature/Inventory/OpeningStockServiceTest.php,OPUS,"H3 S2 O8","money security"
+tests/Feature/Inventory/ProductDefaultPricesTest.php,OPUS,"H8 O12",money
+tests/Feature/Inventory/ProductLotsOnFormTest.php,OPUS,"H7 O1",money
+tests/Feature/Inventory/SupplierPricingTest.php,OPUS,"H37 S1 O18","money security size"
+tests/Feature/Inventory/SupplierProductsTest.php,OPUS,"H6 O2",money
+tests/Feature/Invoice/InvoicePrintTest.php,OPUS,"H30 S4 O5","money size"
+tests/Feature/LotPricingMigrationTest.php,OPUS,"H5 S2 O13","money security"
+tests/Feature/Loyalty/CreditNoteVoidReclaimTest.php,OPUS,"H9 O1",money
+tests/Feature/Loyalty/Helpers.php,OPUS,"H1 O2",money
+tests/Feature/Loyalty/LoyaltyClawbackTest.php,OPUS,"H2 O5",money
+tests/Feature/Loyalty/LoyaltyEarnRulesTest.php,OPUS,"H2 S2 O5",money
+tests/Feature/Loyalty/LoyaltyEarnTest.php,OPUS,"H5 O4",money
+tests/Feature/Loyalty/LoyaltyProgramTiersTest.php,SONNET,"H1 S5",
+tests/Feature/Loyalty/ViewCustomerLoyaltyTest.php,OPUS,"H4 S1 O5",money
+tests/Feature/Migrations/CrystalKidsFootwearImportTest.php,OPUS,"H1 O2","money security"
+tests/Feature/Migrations/CrystalLadiesDeLeatheraBarcodesUpdateTest.php,OPUS,"H3 O2","money security"
+tests/Feature/Migrations/CrystalLadiesDeLeatheraImportTest.php,OPUS,"H1 O2","money security"
+tests/Feature/Migrations/CrystalMensFootwearImportTest.php,OPUS,"S1 O2","money security"
+tests/Feature/Migrations/CrystalMensFormalShoesImportTest.php,OPUS,"H1 O2","money security"
+tests/Feature/Migrations/CrystalMensLoafersImportTest.php,OPUS,"H1 O2","money security"
+tests/Feature/Migrations/DiamondVCatalogueImportTest.php,OPUS,"H14 S2 O2",security
+tests/Feature/Migrations/ExistingRepairsTableTest.php,SONNET,"H12 S1",
+tests/Feature/Migrations/IncomeStatementRetirementTest.php,OPUS,"H11 S1 O3",money
+tests/Feature/Migrations/InventorySnapshotTenantBackfillTest.php,OPUS,O1,"money security"
+tests/Feature/Migrations/LeoLankaImportTest.php,OPUS,"H17 O9","money security"
+tests/Feature/Migrations/MubarakInvoiceOpeningStockTest.php,OPUS,"H14 S1 O4","money security"
+tests/Feature/Migrations/NiceyLadiesHeelsImportTest.php,OPUS,"H2 O2","money security"
+tests/Feature/Migrations/OneSupplierPerProductTest.php,OPUS,"H11 S1 O1",money
+tests/Feature/Migrations/RepairProductDepartmentIdTest.php,SONNET,"H3 S1",
+tests/Feature/Migrations/VisvamsBatchTrackingTest.php,SONNET,"H10 S2",
+tests/Feature/Migrations/VisvamsCatalogueRefreshTest.php,OPUS,"H8 O5","money security"
+tests/Feature/Migrations/VisvamsCatalogueSourceTest.php,OPUS,"H10 S2 O1",money
+tests/Feature/Migrations/VisvamsInventoryImportTest.php,OPUS,"H15 O6","money security"
+tests/Feature/Permissions/EmployeeMenuBackfillTest.php,SONNET,"H2 S1",
+tests/Feature/Permissions/PermissionCatalogTest.php,OPUS,"H16 O1",security
+tests/Feature/Permissions/PermissionEnforcementTest.php,SONNET,"H18 S2",
+tests/Feature/Permissions/ProfitReportPermissionsTest.php,HAIKU,H15,
+tests/Feature/Permissions/ReportMenuUpgradeTest.php,SONNET,"H6 S1",
+tests/Feature/Permissions/UiVisibilityTest.php,OPUS,"H9 S3 O1",money
+tests/Feature/Pos/ApprovalPasswordTest.php,OPUS,"H59 S3 O6","money size"
+tests/Feature/Pos/CardMachineTest.php,OPUS,"H24 S7 O2",money
+tests/Feature/Pos/DiscountLimitTest.php,OPUS,"H61 S1 O15","money security size"
+tests/Feature/Pos/EditSaleEmployeesTest.php,SONNET,"H10 S2",
+tests/Feature/Pos/FreeLotSelectionTest.php,OPUS,"H8 O4",money
+tests/Feature/Pos/GiftVoucherTest.php,OPUS,"H16 S3 O3",money
+tests/Feature/Pos/InstantTenderSaleTest.php,OPUS,"H11 S1 O3",money
+tests/Feature/Pos/LastPriceTest.php,OPUS,"H8 O10",money
+tests/Feature/Pos/NegativeStockWithoutLotTest.php,OPUS,"H18 O11",money
+tests/Feature/Pos/PosCreditSalesTest.php,OPUS,"H20 S1 O1",money
+tests/Feature/Pos/PosExchangeTest.php,OPUS,"H20 S8 O6","money size"
+tests/Feature/Pos/PosLoyaltySaleTest.php,OPUS,"H2 O2",money
+tests/Feature/Pos/PosOfflineAvailabilityTest.php,HAIKU,H3,
+tests/Feature/Pos/PosQuickCreateTest.php,OPUS,"H21 S3 O1",security
+tests/Feature/Pos/PosVatParityTest.php,OPUS,"H3 O1",money
+tests/Feature/Pos/PriceDriftTest.php,OPUS,"H6 O6",money
+tests/Feature/Pos/QueuedSaleAutoResolutionTest.php,OPUS,"H9 O4",money
+tests/Feature/Pos/QueuedSaleResolutionTest.php,OPUS,"H22 S2 O4",money
+tests/Feature/Pos/QueuedSaleResourceTest.php,SONNET,"H13 S1",
+tests/Feature/Pos/QueuedSaleSyncTest.php,OPUS,"H27 O7","money size"
+tests/Feature/Pos/RecentBillsTest.php,OPUS,"H6 S1 O1",money
+tests/Feature/Pos/SteadyCashFloatTest.php,SONNET,"H13 S2",
+tests/Feature/Pos/StockWithdrawalTest.php,OPUS,"H7 O4",money
+tests/Feature/Pos/SyncHelpers.php,OPUS,"H4 S6 O1",money
+tests/Feature/Pos/TerminalUpdatesTest.php,OPUS,"H24 S2 O4",money
+tests/Feature/Pos/TillCashAndCardTest.php,OPUS,"H19 S7 O2","money size"
+tests/Feature/Pos/UnlistedItemCodesTest.php,OPUS,"H13 S5 O4",money
+tests/Feature/Pos/VoucherBulkAndCashoutTest.php,OPUS,"H22 S4 O2",money
+tests/Feature/Pos/VoucherIssueTest.php,OPUS,"H14 S3 O2",money
+tests/Feature/Pwa/PwaTest.php,HAIKU,H13,
+tests/Feature/QueenswalkMigrationTest.php,OPUS,"H5 O5","money security"
+tests/Feature/Reports/GrossProfitTest.php,OPUS,"H34 S3 O19","money security size"
+tests/Feature/Reports/MissingCostTest.php,OPUS,"H17 O5","money security"
+tests/Feature/Reports/NetProfitTest.php,OPUS,"H41 S1 O6","money security"
+tests/Feature/Reports/ProfitPresentationTest.php,OPUS,"H6 S1 O5",money
+tests/Feature/Reports/ReturnBoxTest.php,OPUS,"H15 O4","money security"
+tests/Feature/Reports/SalesItemSummaryTest.php,OPUS,"H11 O2","money security"
+tests/Feature/Tenancy/AccessControlSeederTest.php,SONNET,S1,
+tests/Feature/Tenancy/AdminUsersSeederTest.php,HAIKU,H2,
+tests/Feature/Tenancy/BusinessPulseTest.php,OPUS,"H19 S1 O8","money security"
+tests/Feature/Tenancy/DatabaseSeederSmokeTest.php,HAIKU,H1,
+tests/Feature/Tenancy/PathTenancyTest.php,OPUS,"H9 S1 O2",security
+tests/Feature/Tenancy/PlatformCopyTest.php,SONNET,"H24 S3",
+tests/Feature/Tenancy/ReservedSlugTest.php,HAIKU,H4,
+tests/Feature/Tenancy/TenantDataPurgeCoverageTest.php,SONNET,"H10 S1",
+tests/Feature/Tenancy/TenantDataPurgeTest.php,OPUS,"H29 S3 O13","lock money security size"
+tests/Feature/Tenancy/TenantDatabaseTransferTest.php,OPUS,"H66 S1 O17","lock money security size"
+tests/Fixtures/WorkspaceProbe.php,HAIKU,H1,
+tests/JavaScript/cheque-writer.test.mjs,SONNET,,
+tests/JavaScript/draft-storage.test.mjs,SONNET,,
+tests/JavaScript/grn-editor.test.mjs,OPUS,,size
+tests/JavaScript/invoice-barcode.test.mjs,SONNET,,
+tests/JavaScript/legacy-invoice-editor.test.mjs,SONNET,,
+tests/JavaScript/permission-shared-menus.test.mjs,SONNET,,
+tests/JavaScript/pos-bill-keys.test.mjs,SONNET,,
+tests/JavaScript/pos-cart-autoscroll.test.mjs,SONNET,,
+tests/JavaScript/pos-catalog.test.mjs,SONNET,,
+tests/JavaScript/pos-deals.test.mjs,SONNET,,
+tests/JavaScript/pos-discount-limits.test.mjs,SONNET,,
+tests/JavaScript/pos-exchange-cover.test.mjs,SONNET,,
+tests/JavaScript/pos-lot-legacy.test.mjs,SONNET,,
+tests/JavaScript/pos-modal-keys.test.mjs,SONNET,,
+tests/JavaScript/pos-payment-entry.test.mjs,SONNET,,
+tests/JavaScript/pos-returns.test.mjs,SONNET,,
+tests/JavaScript/pos-search-stock.test.mjs,SONNET,,
+tests/JavaScript/pos-unlisted-codes.test.mjs,SONNET,,
+tests/JavaScript/pos-unsellable-price.test.mjs,SONNET,,
+tests/JavaScript/pos-voucher-issue.test.mjs,SONNET,,
+tests/Pest.php,OPUS,"H5 S6 O2",security
+tests/Support/SqliteMigrationCompatibility.php,SONNET,"H10 S2",
+tests/TestCase.php,SONNET,S1,
+tests/Unit/BarcodeGeneratorTest.php,HAIKU,H9,
+tests/Unit/ExampleTest.php,HAIKU,H1,
+tests/Unit/LegacyInvoiceTotalsTest.php,HAIKU,H12,
+tests/Unit/RetiredFilesTest.php,HAIKU,H6,
+tests/Unit/ThemePaletteTest.php,HAIKU,H11,
+tests/receipt-identity.test.mjs,SONNET,,
+vite.config.js,HAIKU,,

@@ -1,0 +1,97 @@
+name: rustpos-app
+
+on:
+    push:
+        branches: [main, 'claude/**']
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+defaults:
+    run:
+        working-directory: rustpos-app
+
+jobs:
+    rust:
+        name: Rust
+        runs-on: ubuntu-latest
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: root
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd "mysqladmin ping -uroot -proot"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 20
+        env:
+            CARGO_TERM_COLOR: always
+            CARGO_INCREMENTAL: 0
+            DATABASE_URL: mysql://root:root@127.0.0.1:3306/rustpos_test
+            RUNTIME_DATABASE_URL: mysql://root:root@127.0.0.1:3306/rustpos_runtime
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: rustfmt, clippy
+
+            - run: cargo fmt --check
+
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  workspaces: rustpos-app
+                  cache-on-failure: true
+
+            - run: cargo clippy --all-targets -- -D warnings
+
+            - run: cargo test
+
+    frontend:
+        name: Frontend
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: rustpos-app/package-lock.json
+
+            - run: npm ci
+
+            - run: npm run types:check
+
+            - run: npm run check
+
+            - run: npm run build
+
+    ledger:
+        name: Ledger
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  extensions: intl, gd, bcmath, pdo_sqlite, pdo_mysql, zip
+                  coverage: none
+
+            - run: composer install --no-interaction --no-progress --no-scripts
+              working-directory: point-filament
+
+            - name: Risk tags are current
+              run: php tools/tag-risk && git diff --exit-code migration/risk.csv
+
+            - name: Every PHP item is accounted for
+              run: php tools/ledger check

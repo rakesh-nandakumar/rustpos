@@ -1,0 +1,65 @@
+#!/usr/bin/env php
+<?php
+
+// Decides which model tier may write each piece of the PHP app, by parsing it.
+//
+//   php tools/tag-risk               Rewrite migration/risk.csv, which `tools/ledger build` reads.
+//   php tools/tag-risk <php-path>    List that file's units with their tiers and reasons.
+//
+// `units` counts a file's methods and closures by tier: G is generated, H Haiku, S Sonnet, O Opus.
+
+require __DIR__.'/lib/bootstrap.php';
+
+if (isset($argv[1])) {
+    foreach (Risk::units($argv[1], file_get_contents(PHP_APP.'/'.$argv[1])) as $unit) {
+        printf("%s %5d %4d lines  %-40s %s\n", $unit['tier'], $unit['line'], $unit['lines'], $unit['name'], implode(' ', $unit['reasons']));
+    }
+    exit(0);
+}
+
+$rows = [];
+
+foreach (run(['git', 'ls-files', '--', '*.php', '*.js', '*.mjs'], PHP_APP) as $path) {
+    if (preg_match('#^(database/migrations|public|storage)/#', $path) === 1) {
+        continue;
+    }
+    $code = file_get_contents(PHP_APP.'/'.$path);
+    $lines = substr_count($code, "\n") + 1;
+
+    if (! str_ends_with($path, '.php') || str_ends_with($path, '.blade.php')) {
+        $reasons = array_keys(array_filter([
+            'money' => str_ends_with($path, '.blade.php') && Risk::viewCalculates($code),
+            'size' => $lines > 500,
+        ]));
+        $rows[] = ['path' => $path, 'tier' => $reasons !== [] ? 'OPUS' : ($lines <= 30 ? 'HAIKU' : 'SONNET'), 'units' => '', 'risk' => implode(' ', $reasons)];
+
+        continue;
+    }
+
+    $counts = ['G' => 0, 'H' => 0, 'S' => 0, 'O' => 0];
+    $reasons = [];
+    foreach (Risk::units($path, $code) as $unit) {
+        $counts[$unit['tier']]++;
+        foreach ($unit['reasons'] as $reason) {
+            $reasons[$reason] = true;
+        }
+    }
+    if ($lines > 500) {
+        $reasons['size'] = true;
+    }
+    ksort($reasons);
+
+    $rows[] = [
+        'path' => $path,
+        'tier' => match (true) {
+            $reasons !== [] => 'OPUS',
+            $counts['S'] === 0 => 'HAIKU',
+            default => 'SONNET',
+        },
+        'units' => implode(' ', array_map(fn (string $tier, int $count): string => $tier.$count, array_keys(array_filter($counts)), array_filter($counts))),
+        'risk' => implode(' ', array_keys($reasons)),
+    ];
+}
+
+file_put_contents(MIGRATION.'/risk.csv', Csv::encode(['path', 'tier', 'units', 'risk'], $rows));
+echo count($rows)." files tagged\n";
