@@ -13,7 +13,7 @@ export default defineConfig(({ isSsrBuild }) => ({
         printWidth: 120,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**'],
+        ignorePatterns: ['**/*.md', 'parity/**', 'resources/views/**'],
     },
     plugins: lazyPlugins(() => [
         laravel({
@@ -28,6 +28,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     ssr: isSsrBuild ? { noExternal: true } : undefined,
     server: {
         host: 'localhost',
-        watch: { ignored: ['**/storage/**', '**/target/**'] },
+        watch: { ignored: ['**/parity/**', '**/storage/**', '**/target/**'] },
     },
 }));
