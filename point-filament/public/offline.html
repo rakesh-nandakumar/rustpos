@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>You're offline</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --accent: #2563eb;
+            --accent-text: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1120;
+                --card: #111827;
+                --text: #f1f5f9;
+                --muted: #94a3b8;
+                --border: #1f2937;
+                --accent: #3b82f6;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 1.5rem;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        main {
+            width: 100%;
+            max-width: 26rem;
+            padding: 2rem 1.75rem;
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgb(15 23 42 / .06);
+        }
+
+        img { width: 64px; height: 64px; border-radius: 14px; }
+
+        h1 { margin: 1rem 0 .5rem; font-size: 1.25rem; }
+
+        p { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+
+        .note {
+            padding: .75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: .75rem;
+            text-align: left;
+            font-size: .875rem;
+        }
+
+        button {
+            margin-top: .5rem;
+            width: 100%;
+            padding: .75rem 1rem;
+            border: 0;
+            border-radius: .625rem;
+            background: var(--accent);
+            color: var(--accent-text);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:disabled { opacity: .6; cursor: wait; }
+
+        .status { margin-top: .75rem; font-size: .8rem; }
+    </style>
+</head>
+<body>
+    <main>
+        <img src="/images/pwa/icon-192.png" alt="" onerror="this.remove()">
+        <h1>You're offline</h1>
+        <p>This page needs a connection. It will open by itself as soon as you're back online.</p>
+        <p class="note">
+            Sales already rung up at the till are kept safely on this device and send themselves to the server once the connection returns.
+        </p>
+        <button type="button" id="retry">Try again</button>
+        <p class="status" id="status" aria-live="polite"></p>
+    </main>
+
+    <script>
+        (() => {
+            const button = document.getElementById('retry');
+            const status = document.getElementById('status');
+
+            const retry = () => {
+                button.disabled = true;
+                status.textContent = 'Checking the connection…';
+                location.reload();
+            };
+
+            button.addEventListener('click', retry);
+            window.addEventListener('online', retry);
+
+            if (! navigator.onLine) {
+                status.textContent = 'No network detected.';
+            }
+        })();
+    </script>
+</body>
+</html>

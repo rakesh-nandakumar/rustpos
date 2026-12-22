@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block directory listing at the project root.
+    Options -Indexes
+
+    # Serve an existing file/directory as-is (e.g. already inside public/).
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else goes through the Laravel front controller in public/.
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Fallback for servers without mod_rewrite: still hide the file listing.
+<IfModule !mod_rewrite.c>
+    Options -Indexes
+</IfModule>

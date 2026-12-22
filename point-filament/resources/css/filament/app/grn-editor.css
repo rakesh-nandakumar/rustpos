@@ -1,0 +1,422 @@
+.grn-editor { --grn-border: #e5e7eb; --grn-surface: #f9fafb; --grn-input: #fff; --grn-muted: #6b7280; color: #111827; font-size: .875rem; min-width: 0; }
+.dark .grn-editor { --grn-border: #374151; --grn-surface: #182230; --grn-input: #111827; --grn-muted: #9ca3af; color: #f3f4f6; color-scheme: dark; }
+.grn-editor label { display: grid; gap: .4rem; font-weight: 500; }
+.grn-editor input, .grn-editor select, .grn-editor textarea { width: 100%; min-width: 0; padding: .65rem .75rem; border: 1px solid var(--grn-border); border-radius: .5rem; background: var(--grn-input); color: inherit; font-size: .875rem; font-weight: 400; }
+.grn-editor input:focus, .grn-editor select:focus, .grn-editor textarea:focus { outline: 2px solid #818cf8; outline-offset: 1px; }
+.grn-editor small { display: block; margin-top: .3rem; font-size: .75rem; font-weight: 400; }
+.grn-muted { color: var(--grn-muted); font-weight: 400; }
+.grn-help { margin: .4rem 0 .85rem; font-size: .8rem; }
+.grn-toolbar, .grn-discount-heading, .grn-discount-footer, .grn-row-actions { display: flex; align-items: center; gap: .5rem; }
+.grn-toolbar { align-items: flex-end; margin-bottom: 1rem; flex-wrap: wrap; }
+.grn-search { position: relative; flex: 1; min-width: min(100%, 20rem); }
+.grn-search > input { margin-top: .4rem; }
+.grn-search-results { position: absolute; inset: 100% 0 auto; z-index: 30; max-height: 20rem; overflow: auto; background: var(--grn-input); border: 1px solid var(--grn-border); border-radius: .6rem; box-shadow: 0 10px 24px #0002; }
+.grn-search-results button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; text-align: left; }
+.grn-search-results button:hover, .grn-search-results .is-highlighted { background: var(--grn-surface); }
+.grn-search-results p { padding: 1rem; color: var(--grn-muted); }
+/* A row's own product search (Add): placed on the screen by grn-editor.js. */
+.grn-row-search { min-width: 14rem; }
+.grn-items-table .grn-row-search > input { margin-top: 0; width: 100%; text-align: left; }
+.grn-row-search-results { position: fixed; inset: auto; }
+.grn-button, .grn-icon-button { border: 1px solid var(--grn-border); border-radius: .5rem; background: var(--grn-input); padding: .6rem .8rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.grn-button:hover, .grn-icon-button:hover { background: var(--grn-surface); }
+.grn-icon-button { padding: .35rem .65rem; font-size: 1.1rem; line-height: 1.35; }
+.grn-icon-button:disabled { opacity: .3; cursor: default; }
+.grn-remove { color: #ef4444; }
+.grn-table-scroll { overflow-x: auto; border: 1px solid var(--grn-border); border-radius: .75rem; }
+.grn-items-table { width: 100%; min-width: 1320px; border-collapse: collapse; }
+.grn-items-table th { padding: .8rem .65rem; background: var(--grn-surface); text-align: left; font-weight: 600; font-size: .75rem; }
+.grn-items-table td { padding: .85rem .65rem; border-top: 1px solid var(--grn-border); vertical-align: top; }
+.grn-items-table .grn-product-col { min-width: 230px; width: 25%; }
+.grn-items-table input { min-width: 95px; text-align: right; font-variant-numeric: tabular-nums; }
+.grn-items-table .grn-money { text-align: right; min-width: 125px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grn-product-button { text-align: left; overflow-wrap: anywhere; }
+.grn-product-button:hover strong { text-decoration: underline; }
+.grn-product-button small { color: var(--grn-muted); }
+.grn-row-actions { justify-content: flex-end; }
+.grn-row-actions .grn-button { font-size: .75rem; }
+.grn-detail-row > td { padding: 1.1rem 1.3rem; background: var(--grn-surface); }
+.grn-extra-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.grn-extra-fields input { text-align: left; }
+.grn-serials { grid-column: 1 / -1; }
+.grn-discount-heading, .grn-discount-footer { justify-content: space-between; }
+.grn-discount-list { display: grid; gap: .75rem; }
+.grn-discount-row { padding: .85rem; border: 1px solid var(--grn-border); border-radius: .6rem; background: var(--grn-input); }
+.grn-discount-fields { display: grid; grid-template-columns: 2fr repeat(3, minmax(115px, 1fr)); gap: .75rem; }
+.grn-bill-discounts .grn-discount-fields { grid-template-columns: 2fr 1.25fr 1fr; }
+.grn-expenses .grn-discount-fields { grid-template-columns: 2fr 1fr; }
+.grn-discount-footer { margin-top: .65rem; font-size: .8rem; }
+.grn-conditions { margin-top: .75rem; font-size: .8rem; }
+.grn-conditions summary { cursor: pointer; }
+.grn-conditions .grn-extra-fields { margin-top: .75rem; margin-bottom: 0; }
+.grn-bottom { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 1.5rem; margin-top: 1.5rem; }
+.grn-bottom h3 { font-size: 1rem; font-weight: 600; }
+.grn-bill-discounts .grn-discount-heading { margin-bottom: .8rem; }
+.grn-totals { padding: 1.2rem; border: 1px solid var(--grn-border); border-radius: .75rem; background: var(--grn-surface); }
+.grn-totals dl { margin-top: 1rem; }
+.grn-totals dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: .75rem; }
+.grn-totals dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grn-grand-total { border-top: 1px solid var(--grn-border); padding-top: 1rem; font-weight: 700; font-size: 1rem; }
+.grn-error { margin-top: .75rem; color: #dc2626; }
+.dark .grn-error { color: #fca5a5; }
+.grn-listed { color: #4f46e5 !important; }
+.dark .grn-listed { color: #a5b4fc !important; }
+.grn-link { color: #4f46e5; font-size: .75rem; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.dark .grn-link { color: #a5b4fc; }
+.grn-items-table td.grn-money > .grn-link { display: block; margin: .3rem 0 0 auto; }
+.grn-warning-row > td { padding: .45rem .8rem !important; border-top: 0 !important; background: #fffbeb; color: #b45309; font-size: .78rem; }
+.dark .grn-warning-row > td { background: #78350f33; color: #fcd34d; }
+.grn-detail-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.grn-detail-grid .grn-discount-fields { grid-template-columns: 1fr 1fr; }
+.grn-breakdown { padding: 1rem; border: 1px solid var(--grn-border); border-radius: .75rem; background: var(--grn-input); }
+.grn-breakdown table { width: 100%; margin-top: .6rem; border-collapse: collapse; font-size: .8rem; }
+.grn-breakdown th { padding: .35rem .4rem; background: transparent; color: var(--grn-muted); font-size: .7rem; font-weight: 600; }
+.grn-breakdown td { padding: .4rem; border-top: 1px solid var(--grn-border); vertical-align: top; }
+.grn-breakdown .grn-money { min-width: 90px; }
+.grn-step-minus td.grn-money, .grn-step-adjust td.grn-money { color: #16a34a; }
+.grn-step-add td.grn-money { color: #f59e0b; }
+.grn-step-subtotal td { font-weight: 600; }
+.grn-step-total td { font-weight: 700; background: var(--grn-surface); }
+.grn-step-levels td { color: var(--grn-muted); }
+.grn-free-method { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--grn-border); font-size: .8rem; }
+/* Keyboard entry: the keys, which fields Enter stops at, and the row being worked on. */
+.grn-kb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin: -.4rem 0 .9rem; color: var(--grn-muted); font-size: .75rem; }
+.grn-kb-bar kbd { display: inline-block; min-width: 1.4em; padding: .05rem .35rem; border: 1px solid var(--grn-border); border-bottom-width: 2px; border-radius: .3rem; background: var(--grn-input); color: inherit; font: 600 .7rem/1.4 ui-monospace, monospace; text-align: center; }
+.grn-kb-stops { position: relative; }
+.grn-kb-stops summary { cursor: pointer; }
+.grn-kb-stops summary strong { font-weight: 600; }
+.grn-kb-stops-list { position: absolute; z-index: 31; top: calc(100% + .35rem); left: 0; display: grid; gap: .45rem; width: 18rem; padding: .8rem; border: 1px solid var(--grn-border); border-radius: .6rem; background: var(--grn-input); box-shadow: 0 10px 24px #0002; }
+.grn-editor .grn-kb-stops-list label { display: flex; align-items: center; gap: .5rem; color: initial; }
+.dark .grn-editor .grn-kb-stops-list label { color: #f3f4f6; }
+.grn-editor .grn-kb-stops-list input { width: auto; padding: 0; }
+.grn-kb-stops-list p { margin-top: .3rem; font-size: .72rem; }
+.grn-items-table tbody:focus-within > .grn-main-row > td { background: #eef2ff; }
+.dark .grn-items-table tbody:focus-within > .grn-main-row > td { background: #312e8133; }
+.grn-empty { text-align: center; padding: 2rem !important; color: var(--grn-muted); }
+@media (max-width: 1100px) { .grn-detail-grid { grid-template-columns: 1fr; } .grn-bottom { grid-template-columns: 1fr; } .grn-totals { max-width: 480px; width: 100%; justify-self: end; } }
+@media (max-width: 640px) { .grn-discount-fields, .grn-bill-discounts .grn-discount-fields { grid-template-columns: 1fr 1fr; } .grn-discount-fields label:first-child { grid-column: 1 / -1; } .grn-totals { max-width: none; } }
+
+/* ══ GRN desk (grn-items-table, grn-summary, grn-desk-dialogs) ══════════════
+   The create/edit GRN page, laid out like the POS keyboard terminal. Scoped
+   to .grn-desk / .grn-summary / .grn-layout so the quotation editor, which
+   still uses the .grn-editor rules above, is untouched. */
+.grn-desk, .grn-summary, .grn-layout {
+    --gd-border: var(--gray-200, #e5e7eb); --gd-line: var(--gray-100, #f3f4f6); --gd-surface: var(--gray-50, #f9fafb);
+    --gd-input: #fff; --gd-muted: var(--gray-500, #6b7280); --gd-text: var(--gray-950, #030712);
+    --gd-accent: var(--primary-600, #4f46e5); --gd-accent-soft: color-mix(in oklab, var(--primary-500, #6366f1) 10%, transparent);
+    --gd-warn: #b45309; --gd-warn-soft: #fffbeb; --gd-bad: #dc2626; --gd-ok: #15803d;
+}
+.dark .grn-desk, .dark .grn-summary, .dark .grn-layout {
+    --gd-border: rgb(255 255 255 / .1); --gd-line: rgb(255 255 255 / .05); --gd-surface: rgb(255 255 255 / .03);
+    --gd-input: var(--gray-900, #111827); --gd-muted: var(--gray-400, #9ca3af); --gd-text: var(--gray-100, #f3f4f6);
+    --gd-accent: var(--primary-400, #818cf8); --gd-accent-soft: color-mix(in oklab, var(--primary-400, #818cf8) 14%, transparent);
+    --gd-warn: #fcd34d; --gd-warn-soft: rgb(120 53 15 / .25); --gd-bad: #fca5a5; --gd-ok: #86efac;
+}
+
+/* Two columns from 1536px: the goods, and beside them what they come to. */
+@media (min-width: 96rem) {
+    .grn-layout > .fi-sc { grid-template-columns: minmax(0, 1fr) 23rem !important; align-items: start; }
+}
+.grn-layout-main, .grn-layout-side { display: grid; gap: 1rem; }
+.grn-receipt .fi-section-content { padding-block: .75rem; }
+
+.grn-desk kbd, .grn-summary kbd {
+    display: inline-block; min-width: 1.35em; padding: 0 .3rem; border: 1px solid var(--gd-border); border-bottom-width: 2px;
+    border-radius: .3rem; background: var(--gd-input); color: inherit; font: 600 .68rem/1.45 ui-monospace, SFMono-Regular, monospace; text-align: center;
+}
+
+/* ── The desk: one bordered panel, status line / grid / foot ── */
+.grn-desk { display: flex; flex-direction: column; border: 1px solid var(--gd-border); border-radius: .75rem; background: var(--gd-input); color: var(--gd-text); font-size: .875rem; overflow: hidden; }
+.gd-status { display: flex; align-items: center; gap: .75rem; padding: .45rem .75rem; border-bottom: 1px solid var(--gd-border); min-height: 2.6rem; }
+.gd-notice { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.gd-notice-idle { color: var(--gd-muted); font-weight: 400; }
+.gd-notice-ok { color: var(--gd-ok); }
+.gd-notice-error { color: var(--gd-bad); }
+.gd-notice-hint { color: var(--gd-accent); }
+.gd-tools { display: flex; align-items: center; gap: .4rem; flex-shrink: 0; }
+.gd-tool, .gd-stops > summary {
+    display: inline-flex; align-items: center; gap: .35rem; height: 1.85rem; padding: 0 .6rem; border-radius: .4rem;
+    border: 1px solid var(--gd-border); background: var(--gd-input); color: var(--gd-muted); font-size: .75rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.gd-tool:hover, .gd-stops > summary:hover { color: var(--gd-text); background: var(--gd-surface); }
+.gd-stops { position: relative; }
+.gd-stops > summary { list-style: none; max-width: 22rem; overflow: hidden; text-overflow: ellipsis; }
+.gd-stops > summary::-webkit-details-marker { display: none; }
+.gd-stops > summary strong { color: var(--gd-text); font-weight: 600; }
+.gd-stops-list { position: absolute; z-index: 35; top: calc(100% + .35rem); right: 0; display: grid; gap: .45rem; width: 17rem; padding: .8rem; border: 1px solid var(--gd-border); border-radius: .6rem; background: var(--gd-input); box-shadow: 0 12px 28px rgb(0 0 0 / .15); }
+.gd-stops-list label { display: flex; align-items: center; gap: .5rem; font-weight: 500; }
+.gd-stops-list p { margin-top: .2rem; color: var(--gd-muted); font-size: .72rem; }
+
+/* The grid scrolls inside the desk, so the entry row and the totals stay in view. */
+.gd-scroll { position: relative; overflow: auto; max-height: max(20rem, calc(100dvh - 21rem)); min-height: 12rem; scroll-padding-block: 2.4rem 3.6rem; }
+.gd-grid { width: 100%; min-width: 60rem; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.gd-grid thead th {
+    position: sticky; top: 0; z-index: 5; padding: .5rem .5rem; background: var(--gd-surface); border-bottom: 1px solid var(--gd-border);
+    color: var(--gd-muted); font-size: .68rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-align: right; white-space: nowrap;
+}
+.dark .gd-grid thead th { background: var(--gray-900, #111827); }
+.gd-grid thead th.gd-col-product { text-align: left; width: 34%; min-width: 15rem; }
+.gd-grid thead th.gd-col-num { width: 2.5rem; text-align: center; }
+.gd-grid thead th.gd-col-actions { width: 4.2rem; }
+.gd-grid thead th.is-active { color: var(--gd-accent); box-shadow: inset 0 -2px 0 var(--gd-accent); }
+.gd-grid td { padding: .3rem .35rem; border-bottom: 1px solid var(--gd-line); vertical-align: middle; }
+.gd-grid tbody.is-current > .grn-main-row > td { background: var(--gd-accent-soft); }
+.gd-grid tbody.is-current > .grn-main-row > td:first-child, .gd-grid tbody.is-last > .grn-main-row > td:first-child { box-shadow: inset 3px 0 0 var(--gd-accent); }
+.gd-grid tbody.is-last > .grn-main-row > td:first-child { box-shadow: inset 3px 0 0 color-mix(in oklab, var(--gd-accent) 40%, transparent); }
+.gd-num { width: 2.5rem; text-align: center; color: var(--gd-muted); font-size: .75rem; }
+.gd-num svg { width: 1rem; height: 1rem; margin: auto; color: var(--gd-accent); }
+
+.gd-product { min-width: 15rem; }
+.gd-product-btn { display: block; width: 100%; padding: .3rem .45rem; border-radius: .4rem; text-align: left; outline: none; }
+.gd-product-btn:hover { background: var(--gd-surface); }
+.gd-product-btn:focus-visible, .gd-product-btn:focus { box-shadow: 0 0 0 2px var(--gd-accent); }
+.gd-product-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.gd-product-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-top: .1rem; color: var(--gd-muted); font-size: .7rem; }
+.gd-code { font-family: ui-monospace, SFMono-Regular, monospace; }
+.gd-tag { padding: 0 .35rem; border-radius: .3rem; background: var(--gd-surface); border: 1px solid var(--gd-border); font-size: .65rem; font-weight: 600; line-height: 1.5; }
+.gd-tag-warn { background: var(--gd-warn-soft); border-color: transparent; color: var(--gd-warn); }
+.gd-tag-info { background: var(--gd-accent-soft); border-color: transparent; color: var(--gd-accent); }
+
+/* A typing cell: borderless until the cursor lands in it, then it is ringed. */
+.gd-cell {
+    width: 100%; min-width: 5.2rem; height: 2.1rem; padding: 0 .5rem; border: 1px solid transparent; border-radius: .4rem;
+    background: transparent; color: inherit; font: inherit; font-size: .9rem; text-align: right; font-variant-numeric: tabular-nums; outline: none;
+}
+.gd-cell:hover { border-color: var(--gd-border); }
+.gd-cell:focus { border-color: var(--gd-accent); background: var(--gd-input); box-shadow: 0 0 0 3px var(--gd-accent-soft); }
+.gd-cell::placeholder { color: var(--gd-muted); opacity: .6; }
+.gd-cell.is-locked { color: var(--gd-muted); cursor: pointer; background: repeating-linear-gradient(135deg, transparent 0 6px, var(--gd-line) 6px 7px); }
+.gd-cell.is-wrong { color: var(--gd-bad); }
+.gd-qty { position: relative; }
+.gd-qty .gd-cell { font-weight: 700; }
+.gd-unit { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); color: var(--gd-muted); font-size: .65rem; pointer-events: none; }
+.gd-sell { position: relative; }
+.gd-sell .gd-cell { font-weight: 600; }
+.gd-margin { position: absolute; right: .9rem; bottom: -.05rem; color: var(--gd-ok); font-size: .6rem; pointer-events: none; }
+.gd-margin.is-negative { color: var(--gd-bad); }
+.gd-read { padding-right: .85rem !important; text-align: right; white-space: nowrap; color: var(--gd-muted); }
+.gd-read small { display: block; font-size: .65rem; }
+.gd-total { color: var(--gd-text); font-weight: 600; }
+.gd-actions { width: 4.2rem; text-align: right; white-space: nowrap; }
+.gd-icon {
+    display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; border-radius: .4rem;
+    color: var(--gd-muted); font-size: 1rem; line-height: 1; cursor: pointer;
+}
+.gd-icon svg { width: 1rem; height: 1rem; transition: transform .15s; }
+.gd-icon:hover { background: var(--gd-surface); color: var(--gd-text); }
+.gd-icon:disabled { opacity: .3; cursor: default; }
+.gd-icon.is-on svg { transform: rotate(180deg); }
+.gd-remove:hover { color: var(--gd-bad); }
+.grn-desk .grn-main-row .gd-actions .gd-icon { opacity: .35; }
+.grn-desk tbody:hover .gd-actions .gd-icon, .grn-desk tbody.is-current .gd-actions .gd-icon, .grn-desk .gd-icon.is-on { opacity: 1; }
+
+.grn-desk .grn-warning-row > td { padding: .3rem .5rem !important; border-top: 0 !important; background: var(--gd-warn-soft); color: var(--gd-warn); font-size: .75rem; }
+.grn-desk .grn-detail-row > td { padding: .6rem .5rem .9rem !important; background: var(--gd-surface); }
+
+/* A row's details (F4). */
+.gd-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; align-items: start; }
+.gd-details-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .6rem; }
+.gd-details label, .gd-labels-options label { display: grid; gap: .25rem; font-size: .75rem; font-weight: 600; }
+.gd-details em { color: var(--gd-muted); font-style: normal; font-weight: 400; }
+.gd-serials { grid-column: 1 / -1; }
+.gd-details input, .gd-details select, .gd-details textarea, .gd-discount input, .gd-discount select,
+.gd-labels-options input, .gd-labels-options select, .gd-password {
+    width: 100%; min-width: 0; height: 2.1rem; padding: 0 .5rem; border: 1px solid var(--gd-border); border-radius: .4rem;
+    background: var(--gd-input); color: inherit; font-size: .82rem; font-weight: 400; outline: none;
+}
+.gd-details textarea { height: auto; padding: .4rem .5rem; font-family: ui-monospace, SFMono-Regular, monospace; }
+.gd-details input:focus, .gd-details select:focus, .gd-details textarea:focus, .gd-discount input:focus, .gd-discount select:focus,
+.gd-labels-options input:focus, .gd-labels-options select:focus, .gd-password:focus { border-color: var(--gd-accent); box-shadow: 0 0 0 3px var(--gd-accent-soft); }
+.gd-details-block { display: grid; gap: .5rem; }
+.gd-block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; font-size: .78rem; }
+.gd-block-head span { color: var(--gd-muted); font-size: .72rem; }
+.gd-link { margin-left: auto; color: var(--gd-accent); font-size: .75rem; font-weight: 600; cursor: pointer; }
+.gd-link:hover { text-decoration: underline; }
+.gd-details-empty { color: var(--gd-muted); font-size: .78rem; }
+
+/* Payment amount highlight */
+.payment-amount-highlight {
+    background: var(--gd-accent-soft) !important;
+    border: 2px solid var(--gd-accent) !important;
+    border-radius: .5rem;
+    padding: 1rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--gd-accent) !important;
+}
+.gd-breakdown table { width: 100%; border-collapse: collapse; font-size: .75rem; }
+.gd-breakdown th { padding: .25rem .35rem; color: var(--gd-muted); font-size: .65rem; font-weight: 600; text-align: right; }
+.gd-breakdown th:first-child, .gd-breakdown td:first-child { text-align: left; }
+.gd-breakdown td { padding: .3rem .35rem; border-top: 1px solid var(--gd-border); text-align: right; vertical-align: top; }
+.gd-breakdown small { display: block; color: var(--gd-muted); font-size: .65rem; }
+
+/* Discounts and expenses: one compact row each (grid details and side column). */
+.gd-discounts { display: grid; gap: .4rem; }
+.gd-discount { display: grid; gap: .3rem; padding: .45rem; border: 1px solid var(--gd-border); border-radius: .5rem; background: var(--gd-input); }
+.gd-discount-fields { display: flex; gap: .35rem; align-items: center; }
+.gd-discount-fields > input:first-child { flex: 1 1 8rem; } /* an expense's name */
+.gd-discount-fields > select { flex: 0 0 6.5rem; }
+.gd-discount-fields > label { flex: 1; }
+.gd-discount-value { display: flex; flex: 0 0 8.5rem; }
+.gd-discount-value input { border-top-right-radius: 0; border-bottom-right-radius: 0; text-align: right; }
+.gd-discount-value select { width: 3.4rem; flex: 0 0 3.4rem; margin-left: -1px; padding: 0 .3rem; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.gd-discount-foot { display: flex; align-items: center; justify-content: space-between; color: var(--gd-muted); font-size: .72rem; }
+.gd-discount-actions { display: flex; gap: .1rem; }
+.gd-discount-actions .gd-icon { width: 1.4rem; height: 1.4rem; font-size: .85rem; }
+.gd-conditions { font-size: .72rem; }
+.gd-conditions summary { color: var(--gd-muted); cursor: pointer; }
+.gd-conditions .gd-discount-fields { margin-top: .35rem; }
+.gd-conditions label { display: grid; gap: .2rem; font-weight: 600; }
+.gd-expense .gd-amount { flex: 0 0 7rem; text-align: right; }
+
+/* The entry row: under the last row, stuck to the foot of a long receipt. */
+.gd-entry td { position: sticky; bottom: 0; z-index: 4; padding: .45rem .35rem; background: var(--gd-input); border-top: 2px solid var(--gd-accent); border-bottom: 0; }
+.gd-entry-box { position: relative; display: flex; align-items: center; gap: .5rem; }
+.gd-entry-box input {
+    flex: 1; min-width: 0; height: 2.6rem; padding: 0 .8rem; border: 1px solid var(--gd-border); border-radius: .5rem;
+    background: var(--gd-input); color: inherit; font-size: 1rem; outline: none;
+}
+.gd-entry-box input:focus { border-color: var(--gd-accent); box-shadow: 0 0 0 3px var(--gd-accent-soft); }
+.gd-entry-keys { position: absolute; right: .8rem; color: var(--gd-muted); font-size: .7rem; pointer-events: none; white-space: nowrap; }
+@media (max-width: 80rem) { .gd-entry-keys { display: none; } }
+.gd-mult { flex-shrink: 0; padding: .25rem .55rem; border-radius: .4rem; background: var(--gd-accent); color: #fff; font-weight: 700; }
+.gd-row-search input {
+    width: 100%; height: 2.1rem; padding: 0 .5rem; border: 1px solid var(--gd-accent); border-radius: .4rem;
+    background: var(--gd-input); color: inherit; box-shadow: 0 0 0 3px var(--gd-accent-soft); outline: none;
+}
+.gd-results {
+    position: fixed; z-index: 40; overflow: auto; padding: .25rem; border: 1px solid var(--gd-border); border-radius: .6rem;
+    background: var(--gd-input); box-shadow: 0 16px 40px rgb(0 0 0 / .18);
+}
+.gd-results button { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .45rem .65rem; border-radius: .4rem; text-align: left; }
+.gd-results button.is-highlighted { background: var(--gd-accent-soft); }
+.gd-results button.is-highlighted .gd-result-name { color: var(--gd-accent); }
+.gd-result-name { font-weight: 600; }
+.gd-result-meta { flex-shrink: 0; color: var(--gd-muted); font-family: ui-monospace, SFMono-Regular, monospace; font-size: .7rem; }
+.gd-results p { padding: .6rem .7rem; color: var(--gd-muted); }
+
+.gd-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; padding: .45rem .75rem; border-top: 1px solid var(--gd-border); background: var(--gd-surface); color: var(--gd-muted); font-size: .78rem; }
+.gd-foot strong { color: var(--gd-text); font-variant-numeric: tabular-nums; }
+.gd-foot-total strong { font-size: 1rem; }
+.gd-foot-keys { margin-left: auto; font-size: .7rem; }
+.gd-error { padding: .4rem .75rem; color: var(--gd-bad); font-size: .8rem; }
+
+/* ── Dialogs ── */
+.gd-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgb(3 7 18 / .5); backdrop-filter: blur(2px); }
+.gd-dialog { width: 100%; max-width: 28rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.1rem; border-radius: .9rem; background: var(--gd-input); color: var(--gd-text); box-shadow: 0 24px 60px rgb(0 0 0 / .3); }
+.gd-dialog-wide { max-width: 56rem; }
+.gd-dialog-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+.gd-dialog-head h3 { font-size: 1rem; font-weight: 700; }
+.gd-dialog-text { color: var(--gd-muted); font-size: .85rem; }
+.gd-dialog-foot { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
+.gd-dialog-foot > span:first-child { flex: 1; color: var(--gd-muted); font-size: .8rem; }
+.gd-btn { display: inline-flex; align-items: center; gap: .4rem; height: 2.3rem; padding: 0 .9rem; border-radius: .5rem; border: 1px solid var(--gd-border); background: var(--gd-input); font-weight: 600; font-size: .85rem; cursor: pointer; }
+.gd-btn:hover { background: var(--gd-surface); }
+.gd-btn-primary { border-color: var(--gd-accent); background: var(--gd-accent); color: #fff; }
+.gd-btn-primary:hover { background: var(--gd-accent); filter: brightness(1.08); }
+.gd-btn-primary kbd { border-color: rgb(255 255 255 / .4); background: transparent; }
+.gd-password { height: 3rem; margin-top: .9rem; text-align: center; font-size: 1.4rem; letter-spacing: .2em; }
+.gd-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
+.gd-keys h4 { margin-bottom: .5rem; color: var(--gd-muted); font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.gd-keys dl { display: grid; gap: .45rem; }
+.gd-keys dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .5rem; font-size: .8rem; }
+.gd-keys dt { font-weight: 600; }
+.gd-keys dd { color: var(--gd-muted); }
+.gd-labels-list { max-height: 16rem; overflow: auto; border: 1px solid var(--gd-border); border-radius: .5rem; }
+.gd-labels-list table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.gd-labels-list th { position: sticky; top: 0; padding: .4rem .6rem; background: var(--gd-surface); text-align: left; font-size: .7rem; color: var(--gd-muted); }
+.gd-labels-list td { padding: .35rem .6rem; border-top: 1px solid var(--gd-line); }
+.gd-right { text-align: right !important; }
+.gd-labels-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; align-items: end; margin-top: .9rem; }
+.gd-labels-options .gd-check { display: flex; align-items: center; gap: .45rem; height: 2.1rem; }
+.gd-labels-options .gd-check input { width: auto; height: auto; }
+
+/* ── Side column: the totals ── */
+.grn-summary { color: var(--gd-text); }
+.gs-body { display: grid; gap: .9rem; padding: 1rem; border: 1px solid var(--gd-border); border-radius: .75rem; background: var(--gd-input); }
+.gs-hero { display: grid; gap: .1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--gd-border); }
+.gs-hero-label { color: var(--gd-muted); font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.gs-hero-value { font-size: 1.9rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.gs-hero-meta { color: var(--gd-muted); font-size: .8rem; }
+.gs-lines { display: grid; gap: .35rem; font-size: .84rem; }
+.gs-lines > div { display: flex; justify-content: space-between; gap: 1rem; }
+.gs-lines dt { color: var(--gd-muted); }
+.gs-lines dd { font-variant-numeric: tabular-nums; font-weight: 500; }
+.gs-lines .gs-aside { margin-top: .25rem; padding-top: .35rem; border-top: 1px dashed var(--gd-border); }
+.gs-note { color: var(--gd-muted); font-size: .78rem; }
+.gs-error { color: var(--gd-bad); font-size: .8rem; }
+.gs-free { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .8rem; color: var(--gd-muted); }
+.gs-free select { height: 1.9rem; padding: 0 .4rem; border: 1px solid var(--gd-border); border-radius: .4rem; background: var(--gd-input); color: var(--gd-text); font-size: .8rem; }
+.gs-split { display: grid; gap: .1rem; padding: .55rem .7rem; border-radius: .5rem; font-size: .8rem; }
+.gs-split.is-even { background: color-mix(in oklab, var(--gd-ok) 12%, transparent); color: var(--gd-ok); }
+.gs-split.is-off { background: var(--gd-warn-soft); color: var(--gd-warn); }
+.gs-section { display: grid; gap: .45rem; padding-top: .8rem; border-top: 1px solid var(--gd-border); }
+.gs-section-head { display: flex; align-items: center; justify-content: space-between; }
+.gs-section-head h3 { font-size: .82rem; font-weight: 700; }
+.gs-add { display: inline-flex; align-items: center; gap: .35rem; color: var(--gd-accent); font-size: .78rem; font-weight: 600; cursor: pointer; }
+.gs-add:hover { text-decoration: underline; }
+
+/* The Cost Price's ⓘ and the workings it opens (grn-items-table). */
+.gd-cost { white-space: nowrap; }
+.gd-info {
+    display: inline-flex; align-items: center; justify-content: center; width: 1.1rem; height: 1.1rem; margin-left: .3rem; vertical-align: middle;
+    border: 1px solid var(--gd-border); border-radius: 999px; color: var(--gd-muted); font: italic 700 .65rem/1 Georgia, serif; cursor: pointer;
+}
+.gd-info:hover, .gd-info.is-on { border-color: var(--gd-accent); background: var(--gd-accent); color: #fff; }
+.gd-pop {
+    position: fixed; z-index: 45; max-height: min(28rem, calc(100dvh - 2rem)); overflow: auto; padding: .75rem;
+    border: 1px solid var(--gd-border); border-radius: .7rem; background: var(--gd-input); color: var(--gd-text); box-shadow: 0 18px 44px rgb(0 0 0 / .2);
+}
+.gd-pop-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; font-size: .85rem; }
+.gd-pop table { width: 100%; border-collapse: collapse; font-size: .76rem; font-variant-numeric: tabular-nums; }
+.gd-pop th { padding: .25rem .35rem; color: var(--gd-muted); font-size: .65rem; font-weight: 600; text-align: right; }
+.gd-pop th:first-child, .gd-pop td:first-child { text-align: left; }
+.gd-pop td { padding: .3rem .35rem; border-top: 1px solid var(--gd-border); text-align: right; vertical-align: top; }
+.gd-pop small { display: block; color: var(--gd-muted); font-size: .65rem; }
+.gd-pop .grn-step-minus td:not(:first-child), .gd-pop .grn-step-adjust td:not(:first-child) { color: var(--gd-ok); }
+.gd-pop .grn-step-total td { font-weight: 700; background: var(--gd-surface); }
+.gd-pop .grn-step-subtotal td { font-weight: 600; }
+.gd-pop .grn-step-levels td { color: var(--gd-muted); }
+
+/* A discount's amount, with its Rs./% switch (the % key does the same). */
+.gd-discount-value .gd-unit-toggle {
+    flex: 0 0 2.6rem; margin-left: -1px; border: 1px solid var(--gd-border); border-radius: 0 .4rem .4rem 0;
+    background: var(--gd-surface); color: var(--gd-text); font-size: .75rem; font-weight: 700; cursor: pointer;
+}
+.gd-discount-value .gd-unit-toggle:hover { background: var(--gd-accent-soft); color: var(--gd-accent); }
+.gd-discount-fields > .gd-discount-value + select { flex: 0 0 6.2rem; }
+.gd-discount-fields > input[data-grn-step="label"] { flex: 1 1 8rem; }
+.gd-block-head kbd { font-size: .6rem; }
+
+/* ══ Legacy invoice desk (legacy-invoice-desk) ══════════════════════════════
+   The same desk as the GRN's, for the products of a paper invoice from before
+   the system: the grid, and beside it (below it on a narrower screen) what the
+   invoice comes to, its discounts and what was already settled. */
+.ld-layout { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 80rem) { .ld-layout { grid-template-columns: minmax(0, 1fr) 22rem; } }
+.ld-grid { min-width: 40rem; }
+.ld-product { min-width: 0; padding: .3rem .45rem; }
+.ld-grid .gd-qty { width: 8rem; }
+.ld-grid .gd-sell { width: 9rem; }
+.ld-discount-cell { width: 9rem; min-width: 7.5rem; }
+.ld-discount { display: flex; align-items: center; }
+.ld-discount .gd-cell { min-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ld-toggle {
+    flex: 0 0 2.4rem; height: 2.1rem; border: 1px solid var(--gd-border); border-radius: 0 .4rem .4rem 0; margin-left: -1px;
+    background: var(--gd-surface); color: var(--gd-text); font-size: .75rem; font-weight: 700; cursor: pointer;
+}
+.ld-toggle:hover { background: var(--gd-accent-soft); color: var(--gd-accent); }
+.ld-caption { display: block; padding-right: .5rem; color: var(--gd-ok); font-size: .65rem; text-align: right; white-space: nowrap; }
+.ld-struck { text-decoration: line-through; font-weight: 400; }
+.ld-grid .gd-total { min-width: 7rem; }
+.ld-problems { color: var(--gd-bad); }
+.ld-problems strong { color: inherit; }
+.ld-bad { color: var(--gd-bad); font-weight: 600; }
+.ld-field { display: grid; gap: .3rem; font-size: .78rem; color: var(--gd-muted); }
+.ld-field input {
+    width: 100%; height: 2.3rem; padding: 0 .6rem; border: 1px solid var(--gd-border); border-radius: .4rem; background: var(--gd-input);
+    color: var(--gd-text); font-size: .95rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; outline: none;
+}
+.ld-field input:focus { border-color: var(--gd-accent); box-shadow: 0 0 0 3px var(--gd-accent-soft); }
+.ld-balance { padding-top: .35rem; border-top: 1px solid var(--gd-border); font-weight: 700; }
+.ld-balance dt, .ld-balance dd { color: var(--gd-text); }

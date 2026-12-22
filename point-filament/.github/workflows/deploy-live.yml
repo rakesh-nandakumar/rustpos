@@ -1,0 +1,324 @@
+name: Deploy to Live (pos.vellixglobal.com)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and Deploy (Live)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+
+    env:
+      APP_URL: "http://pos.vellixglobal.com"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore vendor-deployed marker
+        id: vendor-marker
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/vendor.hash
+          key: vendor-hash-live-${{ hashFiles('composer.lock') }}
+
+      - name: Determine if vendor needs to be deployed
+        id: vendor-check
+        run: |
+          if [ "${{ steps.vendor-marker.outputs.cache-hit }}" = "true" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "composer.lock unchanged since the last successful live deploy — vendor/ will be skipped."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "composer.lock changed (or no prior record) — vendor/ will be included in this deploy."
+          fi
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, bcmath, ctype, fileinfo, mysql, gd, zip, intl, exif, pcntl, dom, curl, xml
+          coverage: none
+          tools: composer:v2
+
+      - name: Prepare build-time .env
+        run: cp .env.example .env
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-nodev-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            composer-nodev-
+
+      - name: Install PHP dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      - name: Generate application key (build-time only)
+        run: php artisan key:generate --ansi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Install zip and lftp
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends zip lftp
+
+      - name: Archive project files
+        run: |
+          rm -f deploy.zip
+          EXCLUDES=(
+            -x ".git/*"
+            -x ".github/*"
+            -x "node_modules/*"
+            -x ".env"
+            -x ".env.*"
+            -x "storage/logs/*"
+            -x "bootstrap/cache/filament/*"
+            -x "tests/*"
+            -x "docs/*"
+            -x "ribundu-data/*"
+            -x "leolanka_filament"
+            -x "*.png"
+            -x "README.md"
+            -x "deploy.zip"
+          )
+          if [ "${{ steps.vendor-check.outputs.changed }}" = "false" ]; then
+            EXCLUDES+=(-x "vendor/*")
+            echo "Skipping vendor/ in archive — no dependency changes since last deploy."
+          else
+            echo "Including vendor/ in archive."
+          fi
+          zip -r deploy.zip . "${EXCLUDES[@]}"
+          # Keep the thermal receipt's Om image while excluding other PNG assets.
+          zip -q deploy.zip public/images/file_000000006fe48211863cc2205d04ae68.png
+
+      - name: Create remote extractor script
+        run: |
+          cat << 'EOF' > unzip.php
+          <?php
+          // Target the project root folder (one level above public/)
+          $baseDir = dirname(__DIR__);
+          $zipFile = $baseDir . '/deploy.zip';
+
+          // Finish even if the triggering HTTP client disconnects or the host's
+          // max_execution_time is short. A half-extracted tree mixes old and new
+          // class files (e.g. a new BranchScope calling a method the still-old
+          // CurrentContext lacks) and 500s every request until the next deploy.
+          ignore_user_abort(true);
+          @set_time_limit(0);
+
+          if (!file_exists($zipFile)) {
+              http_response_code(404);
+              echo "Zip file not found at: " . $zipFile;
+              exit;
+          }
+
+          $zip = new ZipArchive;
+          if ($zip->open($zipFile) !== TRUE) {
+              http_response_code(500);
+              echo "Failed to open zip archive.";
+              exit;
+          }
+
+          $zip->extractTo($baseDir);
+
+          // Verify every file landed intact (size + CRC), re-extracting any that
+          // did not. extractTo()'s return value alone can't be trusted for this.
+          $intact = function (string $target, array $stat): bool {
+              clearstatcache(true, $target);
+              return is_file($target)
+                  && filesize($target) === $stat['size']
+                  && hash_file('crc32b', $target) === sprintf('%08x', $stat['crc'] & 0xFFFFFFFF);
+          };
+
+          $failed = [];
+          $phpFiles = [];
+          for ($i = 0; $i < $zip->numFiles; $i++) {
+              $stat = $zip->statIndex($i);
+              $name = $stat['name'];
+              if (substr($name, -1) === '/') {
+                  continue;
+              }
+
+              $target = $baseDir . '/' . $name;
+              if (!$intact($target, $stat)) {
+                  $zip->extractTo($baseDir, $name);
+                  if (!$intact($target, $stat)) {
+                      $failed[] = $name;
+                      continue;
+                  }
+              }
+
+              if (substr($name, -4) === '.php') {
+                  $phpFiles[] = $target;
+              }
+          }
+          $zip->close();
+
+          if ($failed) {
+              // Keep deploy.zip and this script so the workflow's curl --retry
+              // (which retries on HTTP 500) can run the extraction again.
+              http_response_code(500);
+              echo "Extraction incomplete; " . count($failed) . " file(s) failed:\n" . implode("\n", array_slice($failed, 0, 50));
+              exit;
+          }
+
+          // ZIP extraction overwrites files but does not delete retired code.
+          // Remove it before Filament discovery and before retiring its schema.
+          try {
+              require_once $baseDir . '/app/Support/Deployment/RetiredFiles.php';
+              \App\Support\Deployment\RetiredFiles::remove($baseDir);
+          } catch (Throwable $e) {
+              error_log('Deployment cleanup failed: ' . $e);
+              http_response_code(500);
+              echo 'Deployment cleanup failed. Check the server error log.';
+              exit;
+          }
+
+          // Clear Laravel caches (compiled views, bootstrap cache, cached config data)
+          $cachePaths = [
+              $baseDir . '/storage/framework/views/*.php',
+              $baseDir . '/bootstrap/cache/*.php',
+              $baseDir . '/storage/framework/cache/data/*/*',
+          ];
+          foreach ($cachePaths as $path) {
+              foreach (glob($path) ?: [] as $file) {
+                  if (is_file($file)) @unlink($file);
+              }
+          }
+
+          // Drop stale bytecode so PHP can't keep serving an old copy of a
+          // class next to the freshly deployed files that depend on it.
+          if (function_exists('opcache_invalidate')) {
+              foreach ($phpFiles as $file) {
+                  @opcache_invalidate($file, true);
+              }
+          }
+          if (function_exists('opcache_reset')) {
+              opcache_reset();
+          }
+
+          // Use the deployed app and its server-side .env. Running through the
+          // Laravel console kernel also works on hosts without shell access.
+          // Keep the archive and this script if either command fails so the
+          // workflow's HTTP retry can finish the deploy safely.
+          try {
+              if (!file_exists($baseDir . '/vendor/autoload.php')) {
+                  throw new RuntimeException('vendor/autoload.php is missing — vendor/ was not deployed or is incomplete.');
+              }
+              require_once $baseDir . '/vendor/autoload.php';
+              $app = require $baseDir . '/bootstrap/app.php';
+              $console = $app->make(\Illuminate\Contracts\Console\Kernel::class);
+              $console->bootstrap();
+
+              foreach (['migrate', 'menu:sync'] as $command) {
+                  $options = $command === 'migrate'
+                      ? ['--force' => true, '--no-interaction' => true]
+                      : ['--no-interaction' => true];
+                  $exitCode = $console->call($command, $options);
+                  if ($exitCode !== 0) {
+                      throw new RuntimeException($command . ' exited with code ' . $exitCode . ': ' . $console->output());
+                  }
+              }
+          } catch (Throwable $e) {
+              error_log('Deployment maintenance failed: ' . $e);
+              http_response_code(500);
+              $source = str_starts_with($e->getFile(), $baseDir . DIRECTORY_SEPARATOR)
+                  ? substr($e->getFile(), strlen($baseDir) + 1)
+                  : basename($e->getFile());
+              echo 'Deployment maintenance failed: ' . htmlspecialchars(
+                  $e->getMessage() . ' [' . $source . ':' . $e->getLine() . ']',
+                  ENT_QUOTES,
+                  'UTF-8',
+              );
+              exit;
+          }
+
+          @unlink($zipFile);
+          @unlink(__FILE__);
+          echo "DEPLOY_OK: extraction, migration, and menu sync completed.";
+          EOF
+
+      - name: Upload build to cPanel (Live)
+        env:
+          FTP_SERVER: "business196.web-hosting.com"
+          FTP_USERNAME: "pos@pos.vellixglobal.com"
+          FTP_PASSWORD: "0O7J_(?kbuA,@BG0"
+        run: |
+          if [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Missing FTP_USERNAME or FTP_PASSWORD"
+            exit 1
+          fi
+
+          if ! getent hosts "$FTP_SERVER" > /dev/null; then
+            echo "::error::FTP server '$FTP_SERVER' could not be resolved."
+            exit 1
+          fi
+
+          lftp -c "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ftp:passive-mode true;
+            set net:timeout 30;
+            set net:max-retries 3;
+            set net:reconnect-interval-base 5;
+
+            open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
+
+            put deploy.zip;
+            put unzip.php -o public/unzip.php;
+          "
+
+      - name: Trigger remote extraction
+        run: |
+          echo "Triggering remote extraction, migration, and menu sync..."
+          # Do not use curl -f: it exits before printing the PHP error response,
+          # leaving a 500 in Actions with no actionable reason. --fail-with-body
+          # keeps the body while retaining curl's non-zero status for failures.
+          set +e
+          response=$(curl --silent --show-error --location --fail-with-body \
+            --retry 3 --retry-delay 5 --max-time 600 \
+            --write-out '\nHTTP_STATUS:%{http_code}\n' \
+            "${APP_URL}/unzip.php")
+          curl_exit=$?
+          set -e
+
+          http_status=$(printf '%s\n' "$response" | sed -n 's/^HTTP_STATUS://p' | tail -n 1)
+          response_body=$(printf '%s\n' "$response" | sed '/^HTTP_STATUS:/d')
+          printf '%s\n' "$response_body"
+          echo "Remote extractor HTTP status: ${http_status:-unknown}"
+
+          if [ "$curl_exit" -ne 0 ] || ! printf '%s' "$response_body" | grep -Fq "DEPLOY_OK"; then
+            echo "::error::Remote deployment did not complete (curl exit $curl_exit; HTTP ${http_status:-unknown})."
+            exit 1
+          fi
+
+          echo "Deployment to Live complete!"
+
+      - name: Record successful vendor deployment
+        if: steps.vendor-check.outputs.changed == 'true'
+        run: echo "${{ hashFiles('composer.lock') }}" > "${{ runner.temp }}/vendor.hash"

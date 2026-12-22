@@ -1,0 +1,692 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import './profit-reports.css';
+@import './grn-editor.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* Vibrant Dashboard Enhancement */
+:root {
+    --vib-gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --vib-gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --vib-gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --vib-gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    --vib-gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    --vib-gradient-6: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+/* Enhanced widget cards */
+.fi-dashboard-page .fi-wi-stats-overview-stat,
+.fi-dashboard-page .fi-wi-chart,
+.fi-dashboard-page .fi-ta,
+.fi-dashboard-page .fi-section {
+    position: relative;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.fi-dashboard-page .fi-wi-stats-overview-stat:hover,
+.fi-dashboard-page .fi-wi-chart:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow:
+        0 20px 40px -15px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient accent bars */
+.fi-dashboard-page .fi-wi-stats-overview-stat::before,
+.fi-dashboard-page .fi-wi-chart::before,
+.fi-dashboard-page .fi-ta::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: var(--vib-gradient-1);
+}
+
+/* Cycle vibrant gradients through widgets */
+.fi-dashboard-page .fi-wi-stats-overview-stat:nth-child(6n+1) { --vib-gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.fi-dashboard-page .fi-wi-stats-overview-stat:nth-child(6n+2) { --vib-gradient-1: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.fi-dashboard-page .fi-wi-stats-overview-stat:nth-child(6n+3) { --vib-gradient-1: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.fi-dashboard-page .fi-wi-stats-overview-stat:nth-child(6n+4) { --vib-gradient-1: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.fi-dashboard-page .fi-wi-stats-overview-stat:nth-child(6n+5) { --vib-gradient-1: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+.fi-dashboard-page .fi-wi-stats-overview-stat:nth-child(6n+6) { --vib-gradient-1: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+
+.fi-dashboard-page .fi-wi-chart { --vib-gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.fi-dashboard-page .fi-ta { --vib-gradient-1: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+
+/* Enhanced stat values with gradient text */
+.fi-dashboard-page .fi-wi-stats-overview-stat-value {
+    font-weight: 800;
+    font-size: 2rem;
+    background: var(--vib-gradient-1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+}
+
+/* Enhanced stat descriptions */
+.fi-dashboard-page .fi-wi-stats-overview-stat-description {
+    font-weight: 600;
+    color: var(--gray-600);
+    font-size: 0.875rem;
+}
+
+/* Chart widget headers */
+.fi-dashboard-page .fi-section-header-heading,
+.fi-dashboard-page .fi-ta-header-heading {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--gray-800);
+}
+
+/* Enhanced table widget */
+.fi-dashboard-page .fi-ta-table {
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.fi-dashboard-page .fi-ta-table th {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.fi-dashboard-page .fi-ta-table tr:hover td {
+    background: rgba(102, 126, 234, 0.05);
+}
+
+/* Glow effect on widgets */
+.fi-dashboard-page .fi-wi-stats-overview-stat::after,
+.fi-dashboard-page .fi-wi-chart::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 1.3rem;
+    background: var(--vib-gradient-1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    filter: blur(10px);
+}
+
+.fi-dashboard-page .fi-wi-stats-overview-stat:hover::after,
+.fi-dashboard-page .fi-wi-chart:hover::after {
+    opacity: 0.3;
+}
+
+/* Icon enhancements */
+.fi-dashboard-page .fi-wi-stats-overview-stat-icon {
+    background: var(--vib-gradient-1);
+    border-radius: 1rem;
+    padding: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.fi-dashboard-page .fi-wi-stats-overview-stat-icon svg {
+    color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .fi-dashboard-page .fi-wi-stats-overview-stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-dashboard-page .fi-wi-stats-overview-stat,
+    .fi-dashboard-page .fi-wi-chart {
+        transition: none;
+    }
+}
+
+/* Native dropdown popups need explicit option colors as well as select colors. */
+.return-reason-select {
+    color-scheme: light;
+}
+.return-reason-select option {
+    background-color: #ffffff;
+    color: #111827;
+}
+.dark .return-reason-select {
+    color-scheme: dark;
+}
+.dark .return-reason-select option {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+/*
+ * Sidebar collapse/expand polish (desktop rail only — mobile's off-canvas
+ * drawer already animates via the base theme's `transition-all` on
+ * `.fi-sidebar`, see vendor/filament/filament/resources/css/components/
+ * sidebar.css). That same file sets `lg:transition-none`: the desktop rail
+ * resize is a plain, un-animated `width: auto` recalculation, which only
+ * shrinks to an icon-only rail because every row's label hides itself via
+ * x-show (see sidebar/item.blade.php and sidebar/group.blade.php) leaving
+ * icons as the widest remaining content. `interpolate-size` lets a modern
+ * browser animate toward/from that resulting `auto` width instead of
+ * snapping; browsers without it simply keep today's instant snap, so this
+ * is a pure progressive enhancement — nothing to fall back to by hand.
+ *
+ * Written unlayered (not inside a Tailwind `@layer`) so it beats the
+ * imported theme's `layer(components)` rules regardless of selector
+ * specificity — see vendor/filament/filament/resources/css/index.css,
+ * where every component file is imported into that layer.
+ */
+@media (min-width: 1024px) {
+    .fi-body-has-sidebar-collapsible-on-desktop .fi-sidebar,
+    .fi-body-has-sidebar-fully-collapsible-on-desktop .fi-sidebar {
+        interpolate-size: allow-keywords;
+        transition-property: width;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 200ms;
+    }
+}
+
+/*
+ * The topbar's own collapse/expand buttons (.fi-topbar-open-collapse-sidebar-btn
+ * / -close-collapse-sidebar-btn, in their shared .fi-topbar-collapse-sidebar-btn-ctn
+ * wrapper — see vendor/filament/filament/resources/views/livewire/topbar.blade.php)
+ * are replaced by the single rotating button in
+ * filament.partials.sidebar-collapse-toggle, rendered at the same
+ * TOPBAR_LOGO_BEFORE hook by both panel providers.
+ */
+.fi-topbar-collapse-sidebar-btn-ctn {
+    display: none;
+}
+
+/*
+ * Phase 0.6 — application-wide legibility layer. Same unlayered trick as
+ * above: these rules must beat the imported theme's layer(components)
+ * styles regardless of specificity.
+ */
+
+/* Denser table rows so lists read like a till screen, not a form. The base
+ * theme pads each cell py-4; knock the vertical padding down to py-3 while
+ * leaving the horizontal padding (and the mobile stacked layout's p-0)
+ * untouched. */
+.fi-ta-text:not(.fi-inline) {
+    padding-block: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .fi-ta-table-stacked-on-mobile .fi-ta-text {
+        padding-block: 0.75rem;
+    }
+}
+
+/* Tabular figures for money / quantity / serial cells, KPI stat values and
+ * money triad entries so columns of numbers line up digit-for-digit. */
+.fi-ta-text,
+.fi-ta-text-item,
+.fi-in-text,
+.fi-in-text-item,
+.fi-wi-stats-overview-stat-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Status badges: a half-step heavier with a hair of tracking so codes like
+ * "PAID" and "PARTIALLY_PAID" survive at text-xs. */
+.fi-badge {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* ---- Timeline rail (infolists/timeline.blade.php) -----------------------
+ * One row per event: an 8x8 coloured icon node (its bg- and ring- utilities
+ * come from Timeline::classesFor()) punched over a vertical rail, a bold
+ * label, a muted date · detail sub-line, and a right-aligned amount.
+ * Text colours are deliberately left to inherit so light and dark modes
+ * stay in sync with the surrounding section. The rail and node ring use
+ * color-mix() on the inherited text colour (gray-950 in light mode, white
+ * in dark mode) with a plain hex fallback for older browsers. */
+.fi-timeline-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-block-end: 1.5rem;
+}
+
+.fi-timeline-row:last-child {
+    padding-block-end: 0;
+}
+
+.fi-timeline-row:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block: 2rem 0;
+    inset-inline-start: 0.9375rem;
+    width: 1px;
+    background: #e5e7eb;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.fi-timeline-node {
+    display: flex;
+    height: 2rem;
+    width: 2rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 4px rgb(0 0 0 / 0.03);
+    box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.fi-timeline-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+}
+
+.fi-timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin-block-start: 0.125rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: rgb(107 114 128 / 0.9);
+}
+
+:is(.dark) .fi-timeline-meta {
+    color: rgb(156 163 175 / 0.85);
+}
+
+.fi-timeline-date {
+    font-weight: 500;
+}
+
+.fi-timeline-amount {
+    margin-inline-start: auto;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.fi-timeline-empty {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: rgb(107 114 128 / 0.9);
+}
+
+/*
+ * Test-instance topbars pack several controls into .fi-topbar-end (global
+ * search, clock, branch switcher, "Sync from Live"/"Sync Products", user menu)
+ * on top of the sidebar collapse toggle and page heading. The base theme keeps
+ * the bar a single nowrap flex row and the container clips horizontal overflow
+ * (.fi-topbar-ctn { overflow-x-clip }), so on narrower windows the right-most
+ * controls simply vanish off-screen. Letting the bar wrap (and tightening the
+ * end-section gap) guarantees every button stays visible instead of clipped.
+ * Unlayered so it beats the imported theme's `layer(components)` rules.
+ */
+.fi-topbar {
+    flex-wrap: wrap;
+}
+
+.fi-topbar-end {
+    column-gap: 0.5rem;
+}
+
+/* ---- Page header: the actions row must never squeeze the heading --------
+ * The base theme lays the page header out as heading | actions with the
+ * actions container `shrink-0` (vendor/filament/filament/resources/css/
+ * components/header.css). A page with many header actions — Master Control's
+ * tenant edit page has eight — therefore keeps every button on one line at
+ * its full width and takes the space out of the heading, which is squeezed
+ * to a few characters on a laptop; below `sm` the header stacks, but the
+ * row still refuses to shrink and runs off the right edge of a phone.
+ *
+ * Two rules: the heading block keeps a readable minimum and the actions
+ * container is allowed to shrink so its buttons wrap onto further rows
+ * (`.fi-ac` is already flex-wrap); and below `lg` — laptops with the sidebar
+ * open, tablets, phones — the header stacks outright with the buttons
+ * wrapping from the left under the heading, which is the one layout that
+ * fits every button on every width. Unlayered, same reason as above.
+ */
+.fi-header > div:first-child {
+    flex: 1 1 auto;
+    min-width: min(100%, 16rem);
+}
+
+.fi-header-actions-ctn {
+    flex: 0 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.fi-header-actions-ctn > .fi-ac {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+}
+
+@media (max-width: 1023px) {
+    .fi-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fi-header-actions-ctn,
+    .fi-header.fi-header-has-breadcrumbs .fi-header-actions-ctn {
+        margin-top: 0;
+        justify-content: flex-start;
+    }
+
+    .fi-header-actions-ctn > .fi-ac:not(.fi-width-full) {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+}
+
+/* ---- Terminal density: fit the 24" layout onto a laptop -----------------
+ * The POS terminal and the Sales Order create terminal (both `.fi-pos`) were
+ * drawn for a wide desktop monitor. On a laptop the same controls have the
+ * same absolute size but far fewer pixels to sit in: the cart's table view
+ * squeezes its columns until the controls inside them outgrow their cells,
+ * and the checkout sheet's buttons push its own actions below the fold, so
+ * every sale ends in a scroll.
+ *
+ * The fix is one ratio applied to everything at once, which is what the root
+ * font size is: every Tailwind spacing, sizing and type utility in those
+ * screens is expressed in rem, so moving the root moves padding, gaps, font
+ * sizes, control heights and panel widths together, in step, with the design
+ * intact. Percentages and viewport units are deliberately untouched — the
+ * panels keep their proportions and the full-screen overlays keep covering
+ * the screen exactly, which is what a transform or `zoom` on the terminal
+ * would have put at risk.
+ *
+ * Scoped to `:root.fi-pos-scaled`, a class the two terminals put on <html>
+ * for as long as they are mounted (see their Alpine init()/destroy()) — no
+ * other screen in the app changes size.
+ *
+ * The steps below are the three real cases: a large desktop monitor, the
+ * common 1536x864 / 1600x900 laptop, and the small 1366x768 panel.
+ */
+:root.fi-pos-scaled {
+    font-size: 17px;
+}
+
+@media (max-width: 1600px), (max-height: 900px) {
+    :root.fi-pos-scaled {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1400px), (max-height: 820px) {
+    :root.fi-pos-scaled {
+        font-size: 15px;
+    }
+}
+
+/*
+ * The cart/order table view's floor. Its columns are percentages of a panel
+ * that is itself half the window, so on a narrow laptop the Qty column can
+ * fall below the width of the stepper inside it and the controls spill over
+ * the cell borders — the "table isn't aligned" symptom. Below this width the
+ * table keeps its proportions and the panel scrolls horizontally instead,
+ * which reads correctly even when it does not all fit at once. The scroll
+ * container already resolves `overflow-x` to `auto` because it sets
+ * `overflow-y`, so no extra wrapper is needed.
+ */
+.fi-pos-line-table {
+    min-width: 34rem;
+}
+
+/* The POS cart table carries finger-sized steppers, so it needs more room
+ * before it starts squeezing them. */
+.fi-pos-touch .fi-pos-line-table {
+    min-width: 40rem;
+}
+
+/* ---- Terminals under a finger --------------------------------------------
+ * Most tills are touchscreens, and a browser treats a finger as a clumsy
+ * mouse unless told otherwise. Everything below is what a native POS app gets
+ * for free:
+ *
+ * - `touch-action: manipulation` drops double-tap-to-zoom, so tapping "+"
+ *   twice adds two instead of zooming the page (pinch zoom still works).
+ * - No grey tap flash, no text selection when a product card is tapped in
+ *   quick succession, no "save image" callout on a long press.
+ * - The page itself never rubber-bands: on a tablet, pulling down at the top
+ *   of the screen reloads it, and a sideways swipe goes Back — mid-sale. Lists
+ *   inside the terminal keep their own scroll to themselves for the same
+ *   reason, instead of handing the gesture on to the page when they end.
+ *
+ * Unlayered, like the rules above, so the imported theme cannot undo them.
+ */
+:root.fi-pos-scaled,
+:root.fi-pos-scaled body {
+    overscroll-behavior: none;
+}
+
+.fi-pos {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.fi-pos-action-slot {
+    position: relative;
+    display: contents;
+}
+
+.fi-pos-action {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-inline: 0.75rem;
+    white-space: nowrap;
+    transition:
+        flex-basis 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        width 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        color 140ms ease,
+        background-color 140ms ease,
+        border-color 140ms ease;
+}
+
+.fi-pos-action > .fi-icon {
+    flex-shrink: 0;
+}
+
+.fi-pos-action-label {
+    display: block;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    text-align: start;
+    margin-inline-start: 0.5rem;
+    transition:
+        max-width 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 120ms ease 60ms,
+        margin-inline-start 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Collapsed: remove margin so the icon is perfectly centered */
+.fi-pos-action-label {
+    margin-inline-start: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .fi-pos-action:hover {
+        z-index: 20;
+        flex-basis: var(--fi-pos-action-expanded, 10rem);
+        width: var(--fi-pos-action-expanded, 10rem);
+        justify-content: flex-end;
+    }
+
+    .fi-pos-action:hover .fi-pos-action-label {
+        max-width: var(--fi-pos-action-label-width, 7rem);
+        opacity: 1;
+        margin-inline-start: 0.5rem;
+    }
+}
+
+.fi-pos-action:focus-visible {
+    z-index: 20;
+    flex-basis: var(--fi-pos-action-expanded, 10rem);
+    width: var(--fi-pos-action-expanded, 10rem);
+    justify-content: flex-end;
+}
+
+.fi-pos-action:focus-visible .fi-pos-action-label {
+    max-width: var(--fi-pos-action-label-width, 7rem);
+    opacity: 1;
+    margin-inline-start: 0.5rem;
+}
+
+.fi-pos :is(button, a, label, .fi-pos-press) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.fi-pos img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+}
+
+.fi-pos :is(.overflow-auto, .overflow-y-auto, .overflow-x-auto) {
+    overscroll-behavior: contain;
+}
+
+/* Rows of chips that scroll sideways (categories, combos, add-ons): a thin
+ * bar, not a full desktop scrollbar under every row. */
+.fi-pos-strip {
+    scrollbar-width: thin;
+}
+
+/*
+ * Press feedback. A finger has no hover, so without this a tap shows nothing
+ * until the result lands — and a cashier taps again. In the components layer
+ * so any element's own utilities still win over it.
+ */
+@layer components {
+    .fi-pos :is(button, .fi-pos-press):not(:disabled):active {
+        scale: 0.96;
+    }
+
+    /*
+     * Filament draws `input.fi-input` with no border and no focus ring — it
+     * expects a wrapper (`.fi-input-wrp`) to draw the box. The terminal uses
+     * bare fields, which read as plain text: a quantity or a price a finger
+     * has to find needs an edge — and a field nobody can see is a field
+     * nobody fills in, finger or keyboard. Both POS layouts (`.fi-pos-touch`
+     * or `.fi-pos-keyboard` is on the terminal while that layout is up);
+     * fields inside a real Filament wrapper keep their own look. A field's
+     * own utilities still win over this.
+     */
+    :is(.fi-pos-touch, .fi-pos-keyboard)
+        :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea).fi-input:not(
+            .fi-input-wrp *
+        ) {
+        border-width: 1px;
+        border-style: solid;
+        border-color: var(--color-gray-300);
+        background-color: var(--color-white);
+        padding-inline: --spacing(3);
+        padding-block: --spacing(1.5);
+    }
+
+    :is(.fi-pos-touch, .fi-pos-keyboard)
+        :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea).fi-input:not(
+            .fi-input-wrp *
+        ):focus {
+        border-color: var(--color-primary-500);
+        box-shadow: 0 0 0 1px var(--color-primary-500);
+    }
+
+    :is(.dark)
+        :is(.fi-pos-touch, .fi-pos-keyboard)
+        :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea).fi-input:not(
+            .fi-input-wrp *
+        ) {
+        background-color: var(--color-gray-800);
+    }
+}
+
+/* Dark mode: unlayered, because the fields' `border-gray-300` utility (meant
+ * for light mode) would otherwise draw a bright edge on a dark field. */
+:is(.dark)
+    :is(.fi-pos-touch, .fi-pos-keyboard)
+    :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea).fi-input:not(
+        .fi-input-wrp *
+    ):not(:focus) {
+    border-color: rgb(255 255 255 / 0.12);
+}
+
+/*
+ * Filament styles `input.fi-input` only (vendor/filament/support/resources/
+ * css/components/input/index.css), never a textarea. The POS uses `fi-input`
+ * on its <textarea>s too (order notes, cash movement and till notes), which
+ * then got no padding and the browser's own focus outline — a bright white
+ * ring in dark mode. Give them the same look as the inputs beside them. In the
+ * components layer, like Filament's rule, so a textarea's own utility classes
+ * (its background, `resize-none`) still apply on top.
+ */
+@layer components {
+    textarea.fi-input {
+        @apply block w-full appearance-none border-none bg-transparent px-3 py-1.5 text-start text-sm leading-6 text-gray-950 transition duration-75 placeholder:text-gray-400 focus:ring-0 focus:outline-none dark:text-white dark:placeholder:text-gray-500;
+    }
+
+    select.fi-input:not(.fi-input-wrp *) {
+        @apply rounded-lg px-3 py-1.5 text-sm leading-6 text-gray-950 focus:ring-0 focus:outline-none dark:text-white;
+    }
+}
+
+/* Table search bar: the vendor toolbar layout puts `flex-basis: 0%` on every
+ * child and `margin-left: auto` on the second child, so the first child
+ * (the search field) only gets its min-content size — just the magnifying
+ * glass icon — and looks squished. Give it a usable minimum width. */
+.fi-ta-header-toolbar > :nth-child(1) {
+    min-width: 10rem;
+}
+
+/* Limit pagination to show only 5 page numbers at a time for Filament tables */
+.fi-ta-pagination .fi-btn-group button {
+    display: none;
+}
+
+.fi-ta-pagination .fi-btn-group button:first-child,
+.fi-ta-pagination .fi-btn-group button:nth-child(2),
+.fi-ta-pagination .fi-btn-group button:nth-child(3),
+.fi-ta-pagination .fi-btn-group button:nth-child(4),
+.fi-ta-pagination .fi-btn-group button:nth-child(5),
+.fi-ta-pagination .fi-btn-group button:nth-last-child(2),
+.fi-ta-pagination .fi-btn-group button:last-child {
+    display: inline-flex;
+}
+
+/* Limit pagination for Livewire tables (Low Stock, Expiring Stock, etc.) */
+.livewire-pagination .pagination button {
+    display: none;
+}
+
+.livewire-pagination .pagination button:first-child,
+.livewire-pagination .pagination button:nth-child(2),
+.livewire-pagination .pagination button:nth-child(3),
+.livewire-pagination .pagination button:nth-child(4),
+.livewire-pagination .pagination button:nth-child(5),
+.livewire-pagination .pagination button:nth-last-child(2),
+.livewire-pagination .pagination button:last-child {
+    display: inline-flex;
+}
