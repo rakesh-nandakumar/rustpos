@@ -52,11 +52,13 @@ impl Hooks for Currency {
 
 // @end-generated: everything below is hand-written and kept.
 
+use crate::support::text;
+
 impl Currency {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
         Self::scoped()
             .await?
-            .filter(Self::code.eq(code.to_ascii_uppercase()))
+            .filter(text::eq("currencies.code", &code.to_ascii_uppercase())?)
             .first()
             .await
     }

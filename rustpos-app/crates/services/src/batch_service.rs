@@ -9,7 +9,7 @@ use data::models::BranchStock;
 use data::models::catalog::Product;
 use data::models::inventory::{Grn, StockBatch};
 use data::models::lookups::Status;
-use data::services::{cost_tracking, document_number_service, product_tracking_settings};
+use data::services::{cost_tracking, document_number_service};
 use data::support::{clock, exceptions, php, shared};
 use data::tenancy::{Scoped, context, stamps};
 use laravel::db::{Builder, col, values};
@@ -607,18 +607,12 @@ pub async fn reconcile_quantities(fix: bool) -> laravel::Result<Reconciliation> 
 /// Whether a product keeps its lots apart. A deleted product doesn't.
 pub async fn product_is_batch_tracked(product_id: u64) -> laravel::Result<bool> {
     match Product::scoped().await?.find(product_id).await? {
-        Some(product) => is_batch_tracked(&product).await,
+        Some(product) => product.tracks_batches().await,
         None => Ok(false),
     }
 }
 
 /// `$product->is_batch_tracked`, which reads the tenant's fixed tracking over the product's own.
-pub(crate) async fn is_batch_tracked(product: &Product) -> laravel::Result<bool> {
-    let forced = product_tracking_settings::forced_flags().await?;
-
-    Ok(forced.map_or(product.is_batch_tracked, |flags| flags.is_batch_tracked))
-}
-
 /// The newest active lot of a product at a branch, which stands for its pool. Only for products
 /// without batch tracking.
 pub async fn unified_batch_for(product_id: u64, branch_id: u64) -> laravel::Result<Option<StockBatch>> {
@@ -822,12 +816,11 @@ async fn sells_by_expiry(product_id: u64, expiry_tracked: Option<bool>) -> larav
     if let Some(expiry_tracked) = expiry_tracked {
         return Ok(expiry_tracked);
     }
-    let Some(product) = Product::scoped().await?.find(product_id).await? else {
-        return Ok(false);
-    };
-    let forced = product_tracking_settings::forced_flags().await?;
 
-    Ok(forced.map_or(product.is_expiry_tracked, |flags| flags.is_expiry_tracked))
+    match Product::scoped().await?.find(product_id).await? {
+        Some(product) => product.tracks_expiry().await,
+        None => Ok(false),
+    }
 }
 
 /// The branch comes from the caller, who has checked it, and may be another one than the user's.
@@ -932,7 +925,7 @@ async fn blend_receipt_cost(batch: &mut StockBatch, quantity: f64, unit_cost: Op
 }
 
 async fn check_unified_price(product: &Product, sale_price: f64) -> laravel::Result<()> {
-    if is_batch_tracked(product).await? {
+    if product.tracks_batches().await? {
         return Err(exceptions::invalid_argument(format!(
             "Product {} is batch-tracked: its lots are priced per receipt on the GRN, not product-wide.",
             product.name

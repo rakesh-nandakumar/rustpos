@@ -171,6 +171,8 @@ impl Action {
         success_notification_title => "successNotificationTitle";
         failure_notification_title => "failureNotificationTitle";
         success_redirect_url => "successRedirectUrl";
+        /// More attributes of the modal's submit button: `->modalSubmitAction(fn ($action) => ..)`.
+        modal_submit_action_attributes => "modalSubmitActionAttributes";
         /// `->submit('save')`: the button submits the page's form.
         submit => "submit";
     }
@@ -238,7 +240,8 @@ impl Action {
         self
     }
 
-    /// `->using(..)`: creates, saves or deletes the row in place of the kit, and returns it.
+    /// `->using(..)`: creates, saves or deletes the row in place of the kit, and returns it. `None`
+    /// from a delete means that it failed.
     #[must_use]
     pub fn using<F, Fut>(mut self, callback: F) -> Self
     where
@@ -249,6 +252,7 @@ impl Action {
         self
     }
 
+    /// `->fillForm(..)`: the form's data, in place of its defaults or the record's columns.
     #[must_use]
     pub fn fill_form<F, Fut>(mut self, callback: F) -> Self
     where
@@ -259,6 +263,7 @@ impl Action {
         self
     }
 
+    /// `->mountUsing(..)`: runs once the form has its defaults, and changes them with `cx.set(..)`.
     #[must_use]
     pub fn mount_using<F, Fut>(mut self, callback: F) -> Self
     where

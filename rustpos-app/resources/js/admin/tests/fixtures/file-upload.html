@@ -1,0 +1,178 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'VQYptC9n7mkocoAn0x50', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.logo"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.logo',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="VQYptC9n7mkocoAn0x50.form.logo" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <div
+                                                    id="form.logo-label"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Logo                            </span>
+                        
+                        
+
+                                            </div>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div
+            x-load
+            x-load-src="http://localhost/js/filament/forms/components/file-upload.js?v=5.7.5.0"
+            x-data="fileUploadFormComponent({
+                        acceptedFileTypes: JSON.parse('[\u0022image\\\/*\u0022]'),
+                        automaticallyCropImagesAspectRatio: null,
+                        automaticallyOpenImageEditorForAspectRatio: null,
+                        automaticallyResizeImagesMode: null,
+                        automaticallyResizeImagesHeight: null,
+                        automaticallyResizeImagesWidth: null,
+                        cancelUploadUsing: (fileKey) => {
+                            $wire.cancelUpload(`data.logo.${fileKey}`)
+                        },
+                        canEditSvgs: true,
+                        confirmSvgEditingMessage: 'Editing SVG files is not recommended as it can result in quality loss when scaling.\\n Are you sure you want to continue?',
+                        deleteUploadedFileUsing: async (fileKey) => {
+                            return await $wire.callSchemaComponentMethod(
+                                'form.logo',
+                                'deleteUploadedFile',
+                                { fileKey },
+                            )
+                        },
+                        disabledSvgEditingMessage: 'Editing SVG files is disabled as it can result in quality loss when scaling.',
+                        getUploadedFilesUsing: async () => {
+                            return await Livewire.fireAction(
+                                $wire.__instance,
+                                'callSchemaComponentMethod',
+                                ['form.logo', 'getUploadedFiles'],
+                                { async: true },
+                            )
+                        },
+                        hasCircleCropper: false,
+                        hasImageEditor: false,
+                        imageEditorEmptyFillColor: null,
+                        imageEditorMode: 1,
+                        imageEditorViewportHeight: null,
+                        imageEditorViewportWidth: null,
+                        imagePreviewHeight: null,
+                        isAvatar: false,
+                        isDeletable: true,
+                        isDisabled: false,
+                        isDownloadable: false,
+                        isImageEditorExplicitlyEnabled: false,
+                        isMultiple: false,
+                        isOpenable: false,
+                        isPasteable: true,
+                        isPreviewable: true,
+                        isReorderable: false,
+                        isSvgEditingConfirmed: false,
+                        itemPanelAspectRatio: null,
+                        loadingIndicatorPosition: 'right',
+                        locale: 'en',
+                        maxFiles: null,
+                        maxFilesValidationMessage: null,
+                        maxParallelUploads: null,
+                        maxSize: null,
+                        mimeTypeMap: [],
+                        minSize: null,
+                        panelAspectRatio: null,
+                        panelLayout: 'compact',
+                        placeholder: null,
+                        removeUploadedFileButtonPosition: 'left',
+                        removeUploadedFileUsing: async (fileKey) => {
+                            return await $wire.callSchemaComponentMethod(
+                                'form.logo',
+                                'removeUploadedFile',
+                                { fileKey },
+                            )
+                        },
+                        reorderUploadedFilesUsing: async (fileKeys) => {
+                            return await $wire.callSchemaComponentMethod(
+                                'form.logo',
+                                'reorderUploadedFiles',
+                                { fileKeys },
+                            )
+                        },
+                        shouldAppendFiles: false,
+                        shouldAutomaticallyUpscaleImagesWhenResizing: true,
+                        shouldOrientImageFromExif: true,
+                        shouldTransformImage: false,
+                        state: $wire.$entangle('data.logo', false),
+                        uploadButtonPosition: 'right',
+                        uploadingMessage: 'Uploading file...',
+                        downloadActionLabel: 'Download',
+                        openActionLabel: 'Open in new tab',
+                        uploadProgressIndicatorPosition: 'right',
+                        uploadUsing: (fileKey, file, success, error, progress) => {
+                            $wire.upload(
+                                `data.logo.${fileKey}`,
+                                file,
+                                () => {
+                                    success(fileKey)
+                                },
+                                error,
+                                (progressEvent) => {
+                                    progress(true, progressEvent.detail.progress, 100)
+                                },
+                            )
+                        },
+                    })"
+            wire:ignore
+            wire:key="VQYptC9n7mkocoAn0x50.form.logo.a8cf63fecab3eb3edf6760bc02f258a6"
+            aria-labelledby="form.logo-label" id="form.logo" role="group" class="fi-fo-file-upload fi-align-start"        >
+            <div class="fi-fo-file-upload-input-ctn">
+                <input
+                    x-ref="input"
+                    aria-labelledby="form.logo-label" type="file"                />
+            </div>
+            <div
+                x-show="error"
+                x-text="error"
+                x-cloak
+                role="alert"
+                class="fi-fo-file-upload-error-message"
+            ></div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

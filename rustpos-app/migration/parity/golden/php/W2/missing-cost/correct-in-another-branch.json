@@ -1,0 +1,205 @@
+{
+    "id": "W2/missing-cost/correct-in-another-branch",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 17
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "1345.890000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 113
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "4.800088",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 283,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 284,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 17,
+                    "tenant_id": 1,
+                    "invoice_id": 6,
+                    "product_id": 129,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 283,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Mixed Fruit Smoothie",
+                    "product_sku": "CAFE-COLD-005",
+                    "product_barcode": null,
+                    "quantity": "3.0000",
+                    "unit_price": "755.19",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "2265.57",
+                    "gross_total": "2265.57",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "15.000000",
+                    "original_net_sales": "2118.320000"
+                },
+                "relations": {
+                    "product": {
+                        "$model": "App\\Models\\Catalog\\Product",
+                        "attributes": {
+                            "id": 129,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000204",
+                            "name": "Mixed Fruit Smoothie",
+                            "description": null,
+                            "sku": "CAFE-COLD-005",
+                            "barcode": null,
+                            "image_url": null,
+                            "vat_rate": "0.00",
+                            "markup_percentage": null,
+                            "default_supplier_price": null,
+                            "default_selling_price": null,
+                            "label_price": null,
+                            "max_discount": null,
+                            "max_discount_type": "fixed",
+                            "main_category_id": 6,
+                            "sub_category_id": 24,
+                            "supplier_id": null,
+                            "base_unit_id": 1,
+                            "is_active": 1,
+                            "is_batch_tracked": 0,
+                            "is_serial_tracked": 0,
+                            "is_expiry_tracked": 0,
+                            "reorder_level": null,
+                            "reorder_quantity": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "department_id": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "exception": {
+                "class": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+                "message": ""
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#17.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 17,
+                    "context": "{\"invoice\": \"I2612000003\", \"product\": \"Mixed Fruit Smoothie\", \"unit_id\": 1, \"quantity\": \"3.0000\", \"cogs_total\": 15, \"original_purchase_cost_per_sold_unit\": 5}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "invoice_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 17
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "15.000000"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

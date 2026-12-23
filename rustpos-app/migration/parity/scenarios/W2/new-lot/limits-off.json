@@ -5,7 +5,7 @@
   "actor": "admin@vellix.com",
   "now": "2026-06-15 10:00:00",
   "setup": [
-    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE tenant_settings SET discount_limits_enabled = 0 WHERE tenant_id = 1"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE tenant_settings SET pos_discount_limits_enabled = 0 WHERE tenant_id = 1"]},
     {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots","sku":"PAR-LOTS","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
     {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.1.result.id"},"internal_batch_number":"PAR-1","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"discount_limit_price":90,"min_sale_price":85}]}
   ],

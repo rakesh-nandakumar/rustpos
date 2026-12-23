@@ -150,7 +150,7 @@ use laravel::db::Condition;
 use laravel::event::{Event, listener};
 use laravel::model::{Created, Deleted, Updated};
 
-use crate::support::php_cache;
+use crate::support::{php_cache, text};
 use crate::tenancy::context;
 
 #[listener(at_dispatch)]
@@ -200,7 +200,7 @@ impl Status {
         Self::scoped()
             .await?
             .filter(Self::in_context(context))
-            .filter(Self::code.eq(code))
+            .filter(text::eq("statuses.code", code)?)
             .first()
             .await
     }
@@ -209,7 +209,7 @@ impl Status {
         Self::scoped()
             .await?
             .filter(Self::in_context(context))
-            .filter(Self::code.eq(code))
+            .filter(text::eq("statuses.code", code)?)
             .value(Self::id)
             .await
     }

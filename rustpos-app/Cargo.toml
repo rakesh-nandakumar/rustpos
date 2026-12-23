@@ -7,10 +7,12 @@ rust-version = "1.99"
 
 [workspace.dependencies]
 laravel-rust = { version = "0.4", features = ["database-mysql", "database-postgres", "database-sqlite", "redis", "sqs"] }
+rustpos-admin = { path = "crates/admin" }
 rustpos-data = { path = "crates/data" }
 rustpos-services = { path = "crates/services" }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+# PHP reads and writes floats exactly; without `float_roundtrip` serde_json can miss the last digit.
+serde_json = { version = "1", features = ["float_roundtrip"] }
 thiserror = "2"
 tokio = { version = "1", features = ["fs", "io-util", "macros"] }
 tracing = "0.1"

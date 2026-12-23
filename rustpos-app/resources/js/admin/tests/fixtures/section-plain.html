@@ -1,0 +1,93 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'qxhJLa2hjBvWjmBdWPZK', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                                        x-data="filamentSchemaComponent({
+                    path: 'data',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+        <div class="fi-sc-section">
+            <section
+                x-data="{
+                    isCollapsed: false,
+                }"
+                                                                class="fi-section fi-secondary"            >
+                                    <div
+                                                                        class="fi-section-content-ctn"
+                    >
+        <div class="fi-section-content fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.a"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.a',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="qxhJLa2hjBvWjmBdWPZK.form.a" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.a"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                A                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input')?.focus()" class="fi-fo-text-input fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+        <input autocomplete="off" id="form.a" type="text" wire:model="data.a" class="fi-input" />
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+                                            </div>
+                            </section>
+                    </div>
+                        </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

@@ -149,9 +149,10 @@ fn clean_attributes(attributes: &Value) -> laravel::Result<Value> {
         Value::Array(rows) => rows.iter().enumerate().map(|(index, row)| (index.to_string(), row)).collect(),
         Value::Object(rows) => rows.iter().map(|(key, row)| (key.clone(), row)).collect(),
         _ => {
-            let message = format!("The {} field must be an array.", displayed(ATTRIBUTES_FIELD));
-
-            return Err(exceptions::invalid(ATTRIBUTES_FIELD, message));
+            return Err(exceptions::invalid(
+                ATTRIBUTES_FIELD,
+                "The data.settings.pos.default product attributes field must be an array.",
+            ));
         }
     };
 
@@ -171,17 +172,12 @@ fn clean_attributes(attributes: &Value) -> laravel::Result<Value> {
             _ => Some("must be a string"),
         };
         if let Some(problem) = problem {
-            let message = format!("The {} field {problem}.", displayed(&field));
+            let message = format!("The {field} field {problem}.");
             errors = errors.with(field, message);
         }
     }
 
     if errors.is_empty() { Ok(Value::Array(cleaned)) } else { Err(errors.into()) }
-}
-
-/// An attribute's name in Laravel's messages.
-fn displayed(field: &str) -> String {
-    field.replace('_', " ")
 }
 
 /// The symbol comes from the picked currency and is never typed, so what the prints show can't

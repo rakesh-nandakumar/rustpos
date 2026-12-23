@@ -1,0 +1,150 @@
+<div wire:name="fixture"><div id="fx"></div><div id="modals">    <div
+        wire:partial="action-modals"
+        x-data="filamentActionModals({
+                    livewireId: 'OcFnjAYFhE5l5k22fBHs',
+                })"
+        style="height: 0"
+    >
+<div wire:partial="action-modals.0"
+            aria-describedby="fi-OcFnjAYFhE5l5k22fBHs-action-0.description"
+                aria-labelledby="fi-OcFnjAYFhE5l5k22fBHs-action-0.heading"
+        aria-modal="true"
+    id="fi-OcFnjAYFhE5l5k22fBHs-action-0"
+    role="alertdialog"
+    tabindex="-1"
+    x-data="filamentModal({
+                id: 'fi-OcFnjAYFhE5l5k22fBHs-action-0',
+                isScrollLocked: true,
+                shouldRestoreFocus: false,
+            })"
+            data-fi-modal-id="fi-OcFnjAYFhE5l5k22fBHs-action-0"
+        x-on:close-modal.window="if (($event.detail.id === 'fi-OcFnjAYFhE5l5k22fBHs-action-0') && isOpen) close()"
+        x-on:close-modal-quietly.window="if (($event.detail.id === 'fi-OcFnjAYFhE5l5k22fBHs-action-0') && isOpen) closeQuietly()"
+        x-on:open-modal.window="if (($event.detail.id === 'fi-OcFnjAYFhE5l5k22fBHs-action-0') && (! isOpen)) open()"
+        x-bind:class="{
+        'fi-modal-open': isOpen,
+    }"
+    x-cloak
+    x-show="isOpen"
+            x-trap.noreturn="isTrapActive"
+        class="fi-modal fi-absolute-positioning-context" wire:key="OcFnjAYFhE5l5k22fBHs.actions.demo.modal" x-on:modal-closed="if ($event.detail.id === &#039;fi-OcFnjAYFhE5l5k22fBHs-action-0&#039;) $wire.unmountAction(false)"
+>
+            <div
+            aria-hidden="true"
+            x-show="isOpen"
+            x-transition.duration.300ms.opacity
+            class="fi-modal-close-overlay"
+        ></div>
+    <div
+                    x-on:click.self="$dispatch(&#039;close-modal&#039;, { id: &#039;fi-OcFnjAYFhE5l5k22fBHs-action-0&#039; })"
+                class="fi-modal-window-ctn fi-clickable"
+    >
+        <form
+                            x-on:keydown.window.escape="if (isTopmost()) $dispatch(&#039;close-modal&#039;, { id: &#039;fi-OcFnjAYFhE5l5k22fBHs-action-0&#039; })"
+                        x-show="isWindowVisible"
+            x-transition:enter="fi-transition-enter"
+            x-transition:leave="fi-transition-leave"
+                            x-transition:enter-start="fi-transition-enter-start"
+                x-transition:enter-end="fi-transition-enter-end"
+                x-transition:leave-start="fi-transition-leave-start"
+                x-transition:leave-end="fi-transition-leave-end"
+                                        wire:submit.prevent="callMountedAction"
+                                        wire:key="OcFnjAYFhE5l5k22fBHs.modal.fi-OcFnjAYFhE5l5k22fBHs-action-0.window"
+                        class="fi-modal-window fi-modal-window-has-close-btn fi-modal-window-has-footer fi-modal-window-has-icon fi-align-center fi-width-md"
+        >
+                            <div
+                                            wire:key="OcFnjAYFhE5l5k22fBHs.modal.fi-OcFnjAYFhE5l5k22fBHs-action-0.header"
+                                        class="fi-modal-header"
+                >
+                        <button
+                class="fi-icon-btn fi-size-md fi-modal-close-btn" title="Close" aria-label="Close" tabindex="-1" type="button" wire:loading.attr="disabled" x-on:click="$dispatch(&#039;close-modal&#039;, { id: &#039;fi-OcFnjAYFhE5l5k22fBHs-action-0&#039; })"
+>
+    <svg class="fi-icon fi-size-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+</svg>
+    </button>
+                                                                        <div class="fi-modal-icon-ctn">
+                                <div
+                                    class="fi-color fi-color-danger fi-modal-icon-bg"
+                                >
+                                    <svg class="fi-icon fi-size-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/>
+</svg>
+                                </div>
+                            </div>
+                        <div>
+                            <h2
+                                                                    id="fi-OcFnjAYFhE5l5k22fBHs-action-0.heading"
+                                                                class="fi-modal-heading"
+                            >
+                                Delete thing
+                            </h2>
+                                                            <p
+                                                                            id="fi-OcFnjAYFhE5l5k22fBHs-action-0.description"
+                                                                        class="fi-modal-description"
+                                >
+                                    Sure?
+                                </p>
+                                                    </div>
+                                    </div>
+                            <div
+                                            wire:key="OcFnjAYFhE5l5k22fBHs.modal.fi-OcFnjAYFhE5l5k22fBHs-action-0.footer"
+                                        class="fi-modal-footer fi-align-center"
+                >
+                                            <div class="fi-modal-footer-actions">
+        <button                                                            type="button" wire:loading.attr="disabled" x-on:click="close()" class="fi-ac-btn-action fi-btn fi-size-md"        >
+                                                Cancel                            
+                    </button>
+        <button                                                                x-data="filamentFormButton"
+                x-bind:class="{ 'fi-processing': isProcessing }"
+                        type="submit" wire:loading.attr="disabled" wire:target="callMountedAction" x-bind:disabled="isProcessing" class="fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-danger fi-bg-color-600 hover:fi-bg-color-500 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-0 hover:fi-text-color-0 dark:fi-text-color-0 dark:hover:fi-text-color-0"        >
+                                                <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true" wire:loading.delay.default="" wire:target="callMountedAction" class="fi-icon fi-loading-indicator fi-size-md"
+    >
+        <path
+            clip-rule="evenodd"
+            d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+            fill-rule="evenodd"
+            fill="currentColor"
+            opacity="0.2"
+        ></path>
+        <path
+            d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+            fill="currentColor"
+        ></path>
+    </svg>                    <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true" x-cloak="x-cloak" x-show="isProcessing" class="fi-icon fi-loading-indicator fi-size-md"
+    >
+        <path
+            clip-rule="evenodd"
+            d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+            fill-rule="evenodd"
+            fill="currentColor"
+            opacity="0.2"
+        ></path>
+        <path
+            d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+            fill="currentColor"
+        ></path>
+    </svg>            
+                                                <span x-show="! isProcessing">
+                        Confirm                    </span>
+                            <span
+                    x-cloak
+                    x-show="isProcessing"
+                    x-text="processingMessage"
+                ></span>
+                    </button>
+                                                                                    </div>
+                                    </div>
+                    </form>
+    </div>
+</div>
+                        </div>
+    </div></div>

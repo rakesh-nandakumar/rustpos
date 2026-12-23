@@ -1,0 +1,47 @@
+{
+    "id": "W2/missing-cost/invalid-null",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 17
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "1345.890000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "The unit cost field is required.",
+                "errors": {
+                    "unit_cost": [
+                        "The unit cost field is required."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

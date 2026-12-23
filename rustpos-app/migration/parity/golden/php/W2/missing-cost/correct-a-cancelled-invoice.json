@@ -1,0 +1,61 @@
+{
+    "id": "W2/missing-cost/correct-a-cancelled-invoice",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 82
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "10650.800000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 25
+                        },
+                        "changes": {
+                            "order_status_id": [
+                                8,
+                                14
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832,
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Database\\Eloquent\\ModelNotFoundException",
+                "message": "No query results for model [App\\Models\\Sales\\Invoice] 25"
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

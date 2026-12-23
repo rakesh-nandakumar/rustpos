@@ -137,7 +137,7 @@ impl Column {
     }
 
     setters! {
-        /// Without one, the label comes from the name: `customer.name` is "Name".
+        /// Without one, the label comes from the name: `customer.name` is "Customer".
         label => "label";
         placeholder => "placeholder";
         default => "default";

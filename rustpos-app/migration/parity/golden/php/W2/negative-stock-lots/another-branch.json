@@ -1,0 +1,295 @@
+{
+    "id": "W2/negative-stock-lots/another-branch",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Two branches",
+                        "sku": "PAR-TWO-BRANCHES",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "default_selling_price": 9,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "is_serial_tracked": false,
+                        "created_by": 3,
+                        "updated_by": 3,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 155
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\StockBatch",
+                    "attributes": {
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "internal_batch_number": "PAR-1",
+                        "received_quantity": 0,
+                        "available_quantity": 0,
+                        "reserved_quantity": 0,
+                        "damaged_quantity": 0,
+                        "status_id": 40,
+                        "sale_price": 100,
+                        "batch_cost": 60,
+                        "created_by": 3,
+                        "updated_by": 3,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 463
+                    }
+                }
+            }
+        ],
+        "db": {
+            "products": {
+                "inserted": [
+                    {
+                        "id": 155,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Two branches",
+                        "description": null,
+                        "sku": "PAR-TWO-BRANCHES",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": "9.00",
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": null,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 0,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 3,
+                        "updated_by": 3,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    }
+                ]
+            },
+            "stock_batches": {
+                "inserted": [
+                    {
+                        "id": 463,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "internal_batch_number": "PAR-1",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "0.0000",
+                        "available_quantity": "0.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "60.000000",
+                        "sale_price": "100.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 40,
+                        "notes": null,
+                        "created_by": 3,
+                        "updated_by": 3,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 156,
+            "stock_batches": 464
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\StockBatch",
+                "attributes": {
+                    "id": 463,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "internal_batch_number": "PAR-1",
+                    "manufacture_date": null,
+                    "expiry_date": null,
+                    "received_quantity": "0.0000",
+                    "available_quantity": "0.0000",
+                    "reserved_quantity": "0.0000",
+                    "damaged_quantity": "0.0000",
+                    "batch_cost": "60.000000",
+                    "sale_price": "100.00",
+                    "grn_item_id": null,
+                    "grn_id": null,
+                    "status_id": 40,
+                    "notes": null,
+                    "created_by": 3,
+                    "updated_by": 3,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "discount_limit_price": null,
+                    "min_sale_price": null
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\StockBatch",
+                "attributes": {
+                    "branch_id": 3,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000463",
+                    "manufacture_date": null,
+                    "expiry_date": null,
+                    "received_quantity": 0,
+                    "available_quantity": 0,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "batch_cost": null,
+                    "sale_price": 9.0,
+                    "discount_limit_price": null,
+                    "min_sale_price": null,
+                    "grn_item_id": null,
+                    "grn_id": null,
+                    "status_id": 40,
+                    "notes": "Opened by a sale with no stock on file (negative stock), priced from the item master.",
+                    "created_by": 3,
+                    "updated_by": 3,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 464
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\StockBatch",
+                "attributes": {
+                    "id": 464,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "branch_id": 3,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000463",
+                    "manufacture_date": null,
+                    "expiry_date": null,
+                    "received_quantity": "0.0000",
+                    "available_quantity": "0.0000",
+                    "reserved_quantity": "0.0000",
+                    "damaged_quantity": "0.0000",
+                    "batch_cost": null,
+                    "sale_price": "9.00",
+                    "grn_item_id": null,
+                    "grn_id": null,
+                    "status_id": 40,
+                    "notes": "Opened by a sale with no stock on file (negative stock), priced from the item master.",
+                    "created_by": 3,
+                    "updated_by": 3,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "discount_limit_price": null,
+                    "min_sale_price": null
+                }
+            }
+        }
+    ],
+    "db": {
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 6
+                    },
+                    "changes": {
+                        "next_value": [
+                            463,
+                            464
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "inserted": [
+                {
+                    "id": 464,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "branch_id": 3,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000463",
+                    "manufacture_date": null,
+                    "expiry_date": null,
+                    "received_quantity": "0.0000",
+                    "available_quantity": "0.0000",
+                    "reserved_quantity": "0.0000",
+                    "damaged_quantity": "0.0000",
+                    "batch_cost": null,
+                    "sale_price": "9.00",
+                    "grn_item_id": null,
+                    "grn_id": null,
+                    "status_id": 40,
+                    "notes": "Opened by a sale with no stock on file (negative stock), priced from the item master.",
+                    "created_by": 3,
+                    "updated_by": 3,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "discount_limit_price": null,
+                    "min_sale_price": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

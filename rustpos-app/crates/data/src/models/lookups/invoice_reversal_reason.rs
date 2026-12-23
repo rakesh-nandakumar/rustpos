@@ -58,8 +58,10 @@ impl Hooks for InvoiceReversalReason {
 
 // @end-generated: everything below is hand-written and kept.
 
+use crate::support::text;
+
 impl InvoiceReversalReason {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(Self::code.eq(code)).first().await
+        Self::scoped().await?.filter(text::eq("invoice_reversal_reasons.code", code)?).first().await
     }
 }

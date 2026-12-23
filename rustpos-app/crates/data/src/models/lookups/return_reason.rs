@@ -73,8 +73,10 @@ impl Hooks for ReturnReason {
 
 // @end-generated: everything below is hand-written and kept.
 
+use crate::support::text;
+
 impl ReturnReason {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(Self::code.eq(code)).first().await
+        Self::scoped().await?.filter(text::eq("return_reasons.code", code)?).first().await
     }
 }

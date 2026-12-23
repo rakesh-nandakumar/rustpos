@@ -5,6 +5,7 @@ use std::sync::OnceLock;
 use crate::page::Page;
 use crate::record::Record;
 use crate::resource::{Resource, Route};
+use crate::screen::Screen;
 use crate::value::State;
 use crate::widget::Widget;
 
@@ -22,6 +23,10 @@ pub struct Panel {
     pub resources: Vec<&'static dyn Resource>,
     pub pages: Vec<&'static dyn Page>,
     pub widgets: Vec<&'static dyn Widget>,
+    /// Widgets that only a page's own content shows.
+    pub embedded_widgets: Vec<&'static dyn Widget>,
+    /// Screens that no page has: the parts of the POS.
+    pub screens: Vec<&'static dyn Screen>,
     /// `->navigationGroups([..])`, in their order.
     pub navigation_groups: Vec<&'static str>,
 }
@@ -45,6 +50,33 @@ pub fn current() -> laravel::Result<&'static Panel> {
 }
 
 impl Panel {
+    /// The paths of its pages, after the panel's own, with the names of their screens.
+    pub fn routes(&self) -> Vec<(String, String)> {
+        let pages = self.pages.iter().map(|page| {
+            let name = crate::runtime::page_name(*page);
+            (page.slug().to_owned(), format!("pages.{name}"))
+        });
+        let resources = self.resources.iter().flat_map(|resource| {
+            let slug = resource.config().slug;
+            let path = move |route: Route| {
+                let path = format!("{slug}{}", route.path.trim_end_matches('/'));
+                (path, format!("{slug}.{}", route.name))
+            };
+            resource.pages().into_iter().map(path)
+        });
+
+        pages.chain(resources).collect()
+    }
+
+    /// The screen at a path, `departments/5/edit`, with the parameters in it. As in a router, a
+    /// fixed path goes before one with a parameter.
+    pub(crate) fn find(&self, path: &str) -> Option<(String, Vec<(String, String)>)> {
+        let path = path.trim_matches('/');
+        let matches = self.routes().into_iter().filter_map(|(pattern, name)| Some((name, parameters(&pattern, path)?)));
+
+        matches.min_by_key(|(_, parameters)| parameters.len())
+    }
+
     /// The panel's address: `/acme/app`.
     pub async fn url(&self) -> laravel::Result<String> {
         if !self.tenant {
@@ -55,6 +87,24 @@ impl Panel {
 
         Ok(format!("/{}/{}", tenant.slug, self.path))
     }
+}
+
+/// The values of a pattern's `{parameters}` in a path, or `None` when it's another path.
+fn parameters(pattern: &str, path: &str) -> Option<Vec<(String, String)>> {
+    let (pattern, path): (Vec<_>, Vec<_>) = (pattern.split('/').collect(), path.split('/').collect());
+    if pattern.len() != path.len() {
+        return None;
+    }
+    let mut parameters = Vec::new();
+    for (expected, part) in pattern.into_iter().zip(path) {
+        match expected.strip_prefix('{').and_then(|name| name.strip_suffix('}')) {
+            Some(name) if !part.is_empty() => parameters.push((name.to_owned(), part.to_owned())),
+            _ if expected == part => {}
+            _ => return None,
+        }
+    }
+
+    Some(parameters)
 }
 
 /// `Resource::getUrl($page, ['record' => $record])`.

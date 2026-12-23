@@ -40,6 +40,11 @@ pub fn instant(at: DateTime) -> Timestamp {
     timezone.to_timestamp(at).expect("a stored time is within range")
 }
 
+/// `$date->isPast()` of a stored time.
+pub fn is_past(at: DateTime) -> bool {
+    instant(at) < laravel::now().timestamp()
+}
+
 /// PHP's `Y-m-d H:i:s`, as Laravel writes a datetime attribute.
 pub fn format(at: DateTime) -> String {
     at.strftime("%Y-%m-%d %H:%M:%S").to_string()

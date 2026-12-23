@@ -1,0 +1,33 @@
+<div id="fx">
+        <div
+            x-data="notificationComponent({ notification: JSON.parse('{\u0022id\u0022:\u0022n\u0022,\u0022duration\u0022:6000}') })"
+            x-transition:enter-start="fi-transition-enter-start"
+            x-transition:enter-end="fi-transition-enter-end"
+            x-transition:leave-start="fi-transition-leave-start"
+            x-transition:leave-end="fi-transition-leave-end"
+            wire:key="n.notifications.n" x-on:close-notification.window="if ($event.detail.id == 'n') close()" class="fi-no-notification fi-status-success"        >
+            <svg class="fi-color fi-color-success fi-no-notification-icon fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+</svg>
+            <div class="fi-no-notification-main">
+                                    <div class="fi-no-notification-text">
+                                                    <h3 class="fi-no-notification-title">
+                                Saved                            </h3>
+                                                    <div class="fi-no-notification-body">
+                                All good                            </div>
+                                            </div>
+                                    <div class="fi-ac fi-no-notification-actions">
+                                                    <a href="http://x.test" class="fi-ac-link-action fi-link fi-size-sm fi-color fi-color-primary fi-text-color-700 dark:fi-text-color-400"><span class="fi-link-label">See</span></a>                                            </div>
+                            </div>
+            <button
+                type="button"
+                x-on:click="close"
+                aria-label="Close notification"
+                title="Close notification"
+                class="fi-icon-btn fi-no-notification-close-btn"
+            >
+                <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/>
+</svg>            </button>
+        </div>
+        </div>

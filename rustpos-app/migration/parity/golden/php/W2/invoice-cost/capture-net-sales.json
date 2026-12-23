@@ -1,0 +1,188 @@
+{
+    "id": "W2/invoice-cost/capture-net-sales",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1748
+                        },
+                        "changes": {
+                            "quantity": [
+                                "4.0000",
+                                "3.0000"
+                            ],
+                            "line_total": [
+                                "9664.84",
+                                "7000.01"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "return_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 8
+                        },
+                        "changes": {
+                            "verified_cogs_reversal": [
+                                "1816.860000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 12
+                        },
+                        "changes": {
+                            "verified_cogs_reversal": [
+                                "0.000000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "returns": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 10
+                        },
+                        "changes": {
+                            "status_id": [
+                                28,
+                                30
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832,
+            "return_items": 57,
+            "returns": 57
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "invoice_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1748
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "original_net_sales": [
+                            "9664.840000",
+                            "7187.720000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 1749
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "original_net_sales": [
+                            "69208.740000",
+                            "71064.610000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 1750
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "original_net_sales": [
+                            "23167.720000",
+                            "23788.970000"
+                        ]
+                    }
+                }
+            ]
+        },
+        "return_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "net_sales_reversal": [
+                            "4832.420000",
+                            "4791.813333"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 8
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "assumed_cogs_reversal": [
+                            "0.000000",
+                            "2633.130000"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

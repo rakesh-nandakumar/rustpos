@@ -1,0 +1,80 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'Nstx0llVDyUQeyOFiJW5', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.note"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.note',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="Nstx0llVDyUQeyOFiJW5.form.note" class="fi-grid-col" style="--col-span-default: 1 / -1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field fi-fo-textarea-wrp"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.note"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Note                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div class="fi-fo-textarea fi-autosizable fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+        <div wire:ignore.self style="height: 5.25rem">
+            <textarea
+                x-load
+                x-load-src="http://localhost/js/filament/forms/components/textarea.js?v=5.7.5.0"
+                x-data="textareaFormComponent({
+                            initialHeight: 5.25,
+                            shouldAutosize: true,
+                            state: $wire.$entangle('data.note'),
+                        })"
+                                    x-intersect.once="resize()"
+                    x-on:resize.window="resize()"
+                                x-model="state"
+                                                autocomplete="off" id="form.note" placeholder="Note" rows="3" wire:model="data.note"            ></textarea>
+        </div>
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

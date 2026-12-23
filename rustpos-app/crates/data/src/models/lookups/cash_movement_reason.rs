@@ -71,8 +71,10 @@ impl Hooks for CashMovementReason {
 
 // @end-generated: everything below is hand-written and kept.
 
+use crate::support::text;
+
 impl CashMovementReason {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(Self::code.eq(code)).first().await
+        Self::scoped().await?.filter(text::eq("cash_movement_reasons.code", code)?).first().await
     }
 }

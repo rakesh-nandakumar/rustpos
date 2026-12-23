@@ -1,0 +1,965 @@
+{
+    "id": "W2/missing-cost/correct",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 17
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "1345.890000",
+                                null
+                            ],
+                            "original_net_sales": [
+                                "2118.320000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 203
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "740.600000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 326
+                        },
+                        "changes": {
+                            "unit_id": [
+                                5,
+                                2
+                            ],
+                            "cogs_total": [
+                                "3090.360000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 419
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "282.820000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 830
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "2422.480000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1078
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "271954.480000",
+                                null
+                            ],
+                            "original_net_sales": [
+                                "436775.360000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1748
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "5412.320012",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "return_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "net_sales_reversal": [
+                                "4832.420000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 13
+                        },
+                        "changes": {
+                            "invoice_item_id": [
+                                419,
+                                326
+                            ],
+                            "product_id": [
+                                51,
+                                41
+                            ],
+                            "verified_cogs_reversal": [
+                                "282.820000",
+                                null
+                            ],
+                            "assumed_cogs_reversal": [
+                                "0.000000",
+                                "5.000000"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 20
+                        },
+                        "changes": {
+                            "invoice_item_id": [
+                                1805,
+                                326
+                            ],
+                            "product_id": [
+                                132,
+                                41
+                            ],
+                            "unit_id": [
+                                1,
+                                null
+                            ],
+                            "return_reason_id": [
+                                3,
+                                null
+                            ],
+                            "quantity": [
+                                "2.0000",
+                                "9.0000"
+                            ],
+                            "net_sales_reversal": [
+                                "767.410000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 21
+                        },
+                        "changes": {
+                            "net_sales_reversal": [
+                                "109193.840000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832,
+            "return_items": 57
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 1748,
+                    "tenant_id": 1,
+                    "invoice_id": 566,
+                    "product_id": 113,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 421,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": "9664.8400",
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Kids Pajama Set",
+                    "product_sku": "FASH-KIDS-004",
+                    "product_barcode": null,
+                    "quantity": "4.0000",
+                    "unit_price": "2416.21",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "9664.84",
+                    "gross_total": "9664.84",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "5412.320012",
+                    "original_net_sales": "9664.840000"
+                },
+                "relations": {
+                    "product": {
+                        "$model": "App\\Models\\Catalog\\Product",
+                        "attributes": {
+                            "id": 113,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000188",
+                            "name": "Kids Pajama Set",
+                            "description": null,
+                            "sku": "FASH-KIDS-004",
+                            "barcode": null,
+                            "image_url": null,
+                            "vat_rate": "18.00",
+                            "markup_percentage": null,
+                            "default_supplier_price": null,
+                            "default_selling_price": null,
+                            "label_price": null,
+                            "max_discount": null,
+                            "max_discount_type": "fixed",
+                            "main_category_id": 5,
+                            "sub_category_id": 21,
+                            "supplier_id": null,
+                            "base_unit_id": 1,
+                            "is_active": 1,
+                            "is_batch_tracked": 0,
+                            "is_serial_tracked": 0,
+                            "is_expiry_tracked": 0,
+                            "reorder_level": null,
+                            "reorder_quantity": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "department_id": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 830,
+                    "tenant_id": 1,
+                    "invoice_id": 265,
+                    "product_id": 56,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 56,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": "3510.8400",
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Canned Tuna 185g",
+                    "product_sku": "GRO-CAN-001",
+                    "product_barcode": null,
+                    "quantity": "4.0000",
+                    "unit_price": "877.71",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "3510.84",
+                    "gross_total": "3510.84",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "2422.480000",
+                    "original_net_sales": "3510.840000"
+                },
+                "relations": {
+                    "product": {
+                        "$model": "App\\Models\\Catalog\\Product",
+                        "attributes": {
+                            "id": 56,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000131",
+                            "name": "Canned Tuna 185g",
+                            "description": null,
+                            "sku": "GRO-CAN-001",
+                            "barcode": null,
+                            "image_url": null,
+                            "vat_rate": "0.00",
+                            "markup_percentage": null,
+                            "default_supplier_price": null,
+                            "default_selling_price": null,
+                            "label_price": null,
+                            "max_discount": null,
+                            "max_discount_type": "fixed",
+                            "main_category_id": 3,
+                            "sub_category_id": 12,
+                            "supplier_id": null,
+                            "base_unit_id": 1,
+                            "is_active": 1,
+                            "is_batch_tracked": 0,
+                            "is_serial_tracked": 0,
+                            "is_expiry_tracked": 1,
+                            "reorder_level": null,
+                            "reorder_quantity": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "department_id": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 1078,
+                    "tenant_id": 1,
+                    "invoice_id": 346,
+                    "product_id": 30,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 30,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Microwave Oven 20L",
+                    "product_sku": "ELEC-APL-004",
+                    "product_barcode": null,
+                    "quantity": "4.0000",
+                    "unit_price": "109193.84",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "436775.36",
+                    "gross_total": "436775.36",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "0.000000",
+                    "original_net_sales": null
+                },
+                "relations": {
+                    "product": {
+                        "$model": "App\\Models\\Catalog\\Product",
+                        "attributes": {
+                            "id": 30,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000105",
+                            "name": "Microwave Oven 20L",
+                            "description": null,
+                            "sku": "ELEC-APL-004",
+                            "barcode": null,
+                            "image_url": null,
+                            "vat_rate": "18.00",
+                            "markup_percentage": null,
+                            "default_supplier_price": null,
+                            "default_selling_price": null,
+                            "label_price": null,
+                            "max_discount": null,
+                            "max_discount_type": "fixed",
+                            "main_category_id": 2,
+                            "sub_category_id": 8,
+                            "supplier_id": null,
+                            "base_unit_id": 1,
+                            "is_active": 1,
+                            "is_batch_tracked": 0,
+                            "is_serial_tracked": 0,
+                            "is_expiry_tracked": 0,
+                            "reorder_level": null,
+                            "reorder_quantity": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "department_id": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 17,
+                    "tenant_id": 1,
+                    "invoice_id": 6,
+                    "product_id": 129,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 283,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Mixed Fruit Smoothie",
+                    "product_sku": "CAFE-COLD-005",
+                    "product_barcode": null,
+                    "quantity": "3.0000",
+                    "unit_price": "755.19",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "2265.57",
+                    "gross_total": "2265.57",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "0.999999",
+                    "original_net_sales": null
+                },
+                "relations": {
+                    "product": {
+                        "$model": "App\\Models\\Catalog\\Product",
+                        "attributes": {
+                            "id": 129,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000204",
+                            "name": "Mixed Fruit Smoothie",
+                            "description": null,
+                            "sku": "CAFE-COLD-005",
+                            "barcode": null,
+                            "image_url": null,
+                            "vat_rate": "0.00",
+                            "markup_percentage": null,
+                            "default_supplier_price": null,
+                            "default_selling_price": null,
+                            "label_price": null,
+                            "max_discount": null,
+                            "max_discount_type": "fixed",
+                            "main_category_id": 6,
+                            "sub_category_id": 24,
+                            "supplier_id": null,
+                            "base_unit_id": 1,
+                            "is_active": 1,
+                            "is_batch_tracked": 0,
+                            "is_serial_tracked": 0,
+                            "is_expiry_tracked": 0,
+                            "reorder_level": null,
+                            "reorder_quantity": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "department_id": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 326,
+                    "tenant_id": 1,
+                    "invoice_id": 103,
+                    "product_id": 41,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 41,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 2,
+                    "product_name": "Red Lentils (Dhal) 1kg",
+                    "product_sku": "GRO-RICE-005",
+                    "product_barcode": null,
+                    "quantity": "3.0000",
+                    "unit_price": "1492.93",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "4478.79",
+                    "gross_total": "4478.79",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "31.500000",
+                    "original_net_sales": "4478.790000"
+                },
+                "relations": {
+                    "product": {
+                        "$model": "App\\Models\\Catalog\\Product",
+                        "attributes": {
+                            "id": 41,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000116",
+                            "name": "Red Lentils (Dhal) 1kg",
+                            "description": null,
+                            "sku": "GRO-RICE-005",
+                            "barcode": null,
+                            "image_url": null,
+                            "vat_rate": "0.00",
+                            "markup_percentage": null,
+                            "default_supplier_price": null,
+                            "default_selling_price": null,
+                            "label_price": null,
+                            "max_discount": null,
+                            "max_discount_type": "fixed",
+                            "main_category_id": 3,
+                            "sub_category_id": 9,
+                            "supplier_id": null,
+                            "base_unit_id": 5,
+                            "is_active": 1,
+                            "is_batch_tracked": 0,
+                            "is_serial_tracked": 0,
+                            "is_expiry_tracked": 0,
+                            "reorder_level": null,
+                            "reorder_quantity": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "department_id": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 203,
+                    "tenant_id": 1,
+                    "invoice_id": 65,
+                    "product_id": 131,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 131,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Blueberry Muffin",
+                    "product_sku": "CAFE-BAKE-002",
+                    "product_barcode": null,
+                    "quantity": "4.0000",
+                    "unit_price": "341.58",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "1366.32",
+                    "gross_total": "1366.32",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "2.000000",
+                    "original_net_sales": "1366.320000"
+                },
+                "relations": {
+                    "product": {
+                        "$model": "App\\Models\\Catalog\\Product",
+                        "attributes": {
+                            "id": 131,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000206",
+                            "name": "Blueberry Muffin",
+                            "description": null,
+                            "sku": "CAFE-BAKE-002",
+                            "barcode": null,
+                            "image_url": null,
+                            "vat_rate": "0.00",
+                            "markup_percentage": null,
+                            "default_supplier_price": null,
+                            "default_selling_price": null,
+                            "label_price": null,
+                            "max_discount": null,
+                            "max_discount_type": "fixed",
+                            "main_category_id": 6,
+                            "sub_category_id": 25,
+                            "supplier_id": null,
+                            "base_unit_id": 1,
+                            "is_active": 1,
+                            "is_batch_tracked": 0,
+                            "is_serial_tracked": 0,
+                            "is_expiry_tracked": 0,
+                            "reorder_level": null,
+                            "reorder_quantity": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "department_id": null
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#1748.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 1748,
+                    "context": "{\"invoice\": \"I2612000179\", \"product\": \"Kids Pajama Set\", \"unit_id\": 1, \"quantity\": \"4.0000\", \"cogs_total\": 5412.320012, \"original_purchase_cost_per_sold_unit\": \"1353.080003\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#830.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 830,
+                    "context": "{\"invoice\": \"I2612000083\", \"product\": \"Canned Tuna 185g\", \"unit_id\": 1, \"quantity\": \"4.0000\", \"cogs_total\": 2422.48, \"original_purchase_cost_per_sold_unit\": 605.62}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#1078.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 1078,
+                    "context": "{\"invoice\": \"I2612000107\", \"product\": \"Microwave Oven 20L\", \"unit_id\": 1, \"quantity\": \"4.0000\", \"cogs_total\": 0, \"original_purchase_cost_per_sold_unit\": 0}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#17.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 17,
+                    "context": "{\"invoice\": \"I2612000003\", \"product\": \"Mixed Fruit Smoothie\", \"unit_id\": 1, \"quantity\": \"3.0000\", \"cogs_total\": 0.999999, \"original_purchase_cost_per_sold_unit\": \"0.333333\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#326.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 326,
+                    "context": "{\"invoice\": \"I2612000041\", \"product\": \"Red Lentils (Dhal) 1kg\", \"unit_id\": 2, \"quantity\": \"3.0000\", \"cogs_total\": 31.5, \"original_purchase_cost_per_sold_unit\": \"10.5\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#203.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 203,
+                    "context": "{\"invoice\": \"I2612000038\", \"product\": \"Blueberry Muffin\", \"unit_id\": 1, \"quantity\": \"4.0000\", \"cogs_total\": 2, \"original_purchase_cost_per_sold_unit\": \".5\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "invoice_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 17
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "0.999999"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 203
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "2.000000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 326
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "31.500000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 830
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "2422.480000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 1078
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "0.000000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 1748
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "5412.320012"
+                        ]
+                    }
+                }
+            ]
+        },
+        "return_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "net_sales_reversal": [
+                            null,
+                            "4832.420000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 13
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "verified_cogs_reversal": [
+                            null,
+                            "0.875000"
+                        ],
+                        "assumed_cogs_reversal": [
+                            "5.000000",
+                            "0.000000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 15
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "verified_cogs_reversal": [
+                            "740.600000",
+                            "2.000000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 20
+                    },
+                    "changes": {
+                        "unit_id": [
+                            null,
+                            5
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "net_sales_reversal": [
+                            null,
+                            "4478.790000"
+                        ],
+                        "verified_cogs_reversal": [
+                            "573.240000",
+                            "31.500000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 21
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "net_sales_reversal": [
+                            null,
+                            "109193.840000"
+                        ],
+                        "verified_cogs_reversal": [
+                            "67988.620000",
+                            "0.000000"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

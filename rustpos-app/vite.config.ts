@@ -6,14 +6,19 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig(({ isSsrBuild }) => ({
     lint: {
-        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
+        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**', 'resources/js/admin/generated/**'],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
     },
     fmt: {
         printWidth: 120,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**'],
+        ignorePatterns: [
+            '**/*.md',
+            'resources/views/**',
+            'resources/js/admin/generated/**',
+            'resources/js/admin/tests/fixtures/**',
+        ],
     },
     plugins: lazyPlugins(() => [
         laravel({
@@ -28,6 +33,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     ssr: isSsrBuild ? { noExternal: true } : undefined,
     server: {
         host: 'localhost',
-        watch: { ignored: ['**/storage/**', '**/target/**'] },
+        watch: { ignored: ['**/storage/**', '**/target/**', '**/.work/**'] },
     },
 }));

@@ -1,0 +1,18 @@
+{
+  "id": "W2/missing-cost/correct-without-a-product-or-unit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET cogs_total = NULL WHERE id IN (1748, 1078)"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET product_id = NULL WHERE id = 1748"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET unit_id = NULL WHERE id = 1078"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE return_items SET net_sales_reversal = NULL WHERE id IN (2, 21)"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE return_items SET unit_id = NULL WHERE id = 21"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\MissingCostService@correct","args":[1748,100]},
+    {"call":"App\\Services\\MissingCostService@correct","args":[1078,12.5]}
+  ]
+}

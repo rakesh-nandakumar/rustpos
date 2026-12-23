@@ -1,0 +1,404 @@
+<div id="fx"><div wire:name="Filament\Livewire\Sidebar">
+    <div
+        x-data="{}"
+                    x-cloak
+                x-bind:class="{ 'fi-sidebar-open': $store.sidebar.isOpen }"
+        id="fi-main-sidebar"
+        class="fi-sidebar fi-main-sidebar"
+    >
+        <div class="fi-sidebar-header-ctn">
+            <header
+                class="fi-sidebar-header"
+            >
+                <div
+                                            x-show="$store.sidebar.isOpen"
+                                        class="fi-sidebar-header-logo-ctn"
+                >
+                                            <a href="http://localhost/admin">
+                            <style>
+    .fi-logo-with-name { display: inline-flex; align-items: center; gap: 0.625rem; min-width: 0; }
+    .fi-logo-with-name-text {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--sidebar-foreground, inherit);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 14rem;
+    }
+    .fi-simple-header .fi-logo-with-name { flex-direction: column; gap: 0.5rem; }
+    .fi-simple-header .fi-logo-with-name-text { font-size: 1.125rem; font-weight: 700; max-width: 100%; }
+    .fi-topbar .fi-logo-with-name-text { font-size: 1.25rem; font-weight: 700; }
+    @media (max-width: 30rem) {
+        .fi-topbar .fi-logo-with-name-text { display: none; }
+    }
+</style>
+
+                    
+
+        
+            <div class="fi-logo-with-name">
+            <img
+                alt="Laravel logo"
+                src="http://localhost/images/vellix-point-logo.png"
+                style="height: 1.5rem;" class="fi-logo"
+            />
+            <span class="fi-logo-with-name-text">Laravel</span>
+        </div>
+            
+
+                        </a>
+                                    </div>
+            </header>
+        </div>
+        <nav
+            aria-label="Sidebar navigation"
+            class="fi-sidebar-nav"
+        >
+            <ul class="fi-sidebar-nav-groups">
+                    <li
+    x-data="{ label: null }"
+    data-group-label=""
+    x-bind:class="{ 'fi-collapsed': $store.sidebar.groupIsCollapsed(label) }"
+    class="fi-sidebar-group fi-active fi-collapsible"
+>
+    <ul
+                            x-transition:enter="fi-transition-enter"
+            x-transition:enter-start="fi-transition-enter-start"
+            x-transition:enter-end="fi-transition-enter-end"
+                class="fi-sidebar-group-items"
+    >
+            <li
+    class="fi-sidebar-item fi-active fi-sidebar-item-has-url"
+>
+    <a
+        href="http://x.test/dashboard"
+                    aria-current="page"
+                x-on:click="window.matchMedia(`(max-width: 1024px)`).matches && $store.sidebar.close()"
+                    x-bind:aria-label="$store.sidebar.isOpen ? null : 'Dashboard'"
+            x-data="{ tooltip: false }"
+            x-effect="
+                tooltip = $store.sidebar.isOpen
+                    ? false
+                    : {
+                          content: 'Dashboard\n\n                \u003C!--[if BLOCK]\u003E\u003C![endif]--\u003E\u003C!--[if ENDBLOCK]\u003E\u003C![endif]--\u003E\n                \u003C!--[if BLOCK]\u003E\u003C![endif]--\u003E\u003C!--[if ENDBLOCK]\u003E\u003C![endif]--\u003E',
+                          placement: document.dir === 'rtl' ? 'left' : 'right',
+                          theme: $store.theme,
+                      }
+            "
+            x-tooltip.html="tooltip"
+                class="fi-sidebar-item-btn"
+    >
+                    <svg class="fi-sidebar-item-icon fi-icon fi-size-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+</svg>
+        <span
+                            x-show="$store.sidebar.isOpen"
+                x-transition:enter="fi-transition-enter"
+                x-transition:enter-start="fi-transition-enter-start"
+                x-transition:enter-end="fi-transition-enter-end"
+                        class="fi-sidebar-item-label"
+        >
+            Dashboard
+        </span>
+            </a>
+    </li>
+            </ul>
+</li>
+                    <li
+    x-data="{ label: 'Master Data' }"
+    data-group-label="Master Data"
+    x-bind:class="{ 'fi-collapsed': $store.sidebar.groupIsCollapsed(label) }"
+    class="fi-sidebar-group fi-collapsible"
+>
+            <div
+                            x-on:click="$store.sidebar.toggleCollapsedGroup(label)"
+                                        x-show="$store.sidebar.isOpen"
+                x-transition:enter="fi-transition-enter"
+                x-transition:enter-start="fi-transition-enter-start"
+                x-transition:enter-end="fi-transition-enter-end"
+                        class="fi-sidebar-group-btn"
+        >
+            <span class="fi-sidebar-group-label">
+                Master Data
+            </span>
+                            <button
+                class="fi-icon-btn fi-size-md fi-sidebar-group-collapse-btn" title="Master Data" aria-label="Master Data" type="button" wire:loading.attr="disabled" aria-controls="fi-sidebar-group-items-master-data-1c869eee" x-bind:aria-expanded="! $store.sidebar.groupIsCollapsed(label)" x-on:click.stop="$store.sidebar.toggleCollapsedGroup(label)"
+>
+    <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M9.47 6.47a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 8.06l-3.72 3.72a.75.75 0 0 1-1.06-1.06l4.25-4.25Z" clip-rule="evenodd"/>
+</svg>
+    </button>
+                    </div>
+    <ul
+                    id="fi-sidebar-group-items-master-data-1c869eee"
+                            x-show="$store.sidebar.isOpen ? ! $store.sidebar.groupIsCollapsed(label) : ! false"
+                        x-collapse.duration.200ms
+                            x-transition:enter="fi-transition-enter"
+            x-transition:enter-start="fi-transition-enter-start"
+            x-transition:enter-end="fi-transition-enter-end"
+                class="fi-sidebar-group-items"
+    >
+            <li
+    class="fi-sidebar-item fi-sidebar-item-has-url"
+>
+    <a
+        href="http://x.test/departments"
+                x-on:click="window.matchMedia(`(max-width: 1024px)`).matches && $store.sidebar.close()"
+                    x-bind:aria-label="$store.sidebar.isOpen ? null : 'Departments'"
+            x-data="{ tooltip: false }"
+            x-effect="
+                tooltip = $store.sidebar.isOpen
+                    ? false
+                    : {
+                          content: 'Departments\n\n                \u003C!--[if BLOCK]\u003E\u003C![endif]--\u003E\u003C!--[if ENDBLOCK]\u003E\u003C![endif]--\u003E\n                \u003C!--[if BLOCK]\u003E\u003C![endif]--\u003E\u003C!--[if ENDBLOCK]\u003E\u003C![endif]--\u003E',
+                          placement: document.dir === 'rtl' ? 'left' : 'right',
+                          theme: $store.theme,
+                      }
+            "
+            x-tooltip.html="tooltip"
+                class="fi-sidebar-item-btn"
+    >
+                    <svg class="fi-sidebar-item-icon fi-icon fi-size-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z"/>
+</svg>
+        <span
+                            x-show="$store.sidebar.isOpen"
+                x-transition:enter="fi-transition-enter"
+                x-transition:enter-start="fi-transition-enter-start"
+                x-transition:enter-end="fi-transition-enter-end"
+                        class="fi-sidebar-item-label"
+        >
+            Departments
+        </span>
+                    <span
+                                    x-show="$store.sidebar.isOpen"
+                    x-transition:enter="fi-transition-enter"
+                    x-transition:enter-start="fi-transition-enter-start"
+                    x-transition:enter-end="fi-transition-enter-end"
+                                class="fi-sidebar-item-badge-ctn"
+            >
+                <span
+                class="fi-color fi-color-danger fi-text-color-700 dark:fi-text-color-200 fi-badge fi-size-md"
+>
+    <span class="fi-badge-label-ctn">
+        <span class="fi-badge-label">
+            3
+        </span>
+    </span>
+    </span>
+            </span>
+            </a>
+    </li>
+            <li
+    class="fi-sidebar-item fi-sidebar-item-has-url"
+>
+    <a
+        href="http://x.test/units"
+                x-on:click="window.matchMedia(`(max-width: 1024px)`).matches && $store.sidebar.close()"
+                    x-bind:aria-label="$store.sidebar.isOpen ? null : 'Units'"
+            x-data="{ tooltip: false }"
+            x-effect="
+                tooltip = $store.sidebar.isOpen
+                    ? false
+                    : {
+                          content: 'Units\n\n                \u003C!--[if BLOCK]\u003E\u003C![endif]--\u003E\u003C!--[if ENDBLOCK]\u003E\u003C![endif]--\u003E\n                \u003C!--[if BLOCK]\u003E\u003C![endif]--\u003E\u003C!--[if ENDBLOCK]\u003E\u003C![endif]--\u003E',
+                          placement: document.dir === 'rtl' ? 'left' : 'right',
+                          theme: $store.theme,
+                      }
+            "
+            x-tooltip.html="tooltip"
+                class="fi-sidebar-item-btn"
+    >
+                    <svg class="fi-sidebar-item-icon fi-icon fi-size-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z"/>
+</svg>
+        <span
+                            x-show="$store.sidebar.isOpen"
+                x-transition:enter="fi-transition-enter"
+                x-transition:enter-start="fi-transition-enter-start"
+                x-transition:enter-end="fi-transition-enter-end"
+                        class="fi-sidebar-item-label"
+        >
+            Units
+        </span>
+            </a>
+    </li>
+            </ul>
+</li>
+                    <li
+    x-data="{ label: 'Reports' }"
+    data-group-label="Reports"
+    x-bind:class="{ 'fi-collapsed': $store.sidebar.groupIsCollapsed(label) }"
+    class="fi-sidebar-group fi-collapsible"
+>
+            <div
+                            x-on:click="$store.sidebar.toggleCollapsedGroup(label)"
+                                        x-show="$store.sidebar.isOpen"
+                x-transition:enter="fi-transition-enter"
+                x-transition:enter-start="fi-transition-enter-start"
+                x-transition:enter-end="fi-transition-enter-end"
+                        class="fi-sidebar-group-btn"
+        >
+                            <svg class="fi-icon fi-size-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
+</svg>
+            <span class="fi-sidebar-group-label">
+                Reports
+            </span>
+                            <button
+                class="fi-icon-btn fi-size-md fi-sidebar-group-collapse-btn" title="Reports" aria-label="Reports" type="button" wire:loading.attr="disabled" aria-controls="fi-sidebar-group-items-reports-c91c7b93" x-bind:aria-expanded="! $store.sidebar.groupIsCollapsed(label)" x-on:click.stop="$store.sidebar.toggleCollapsedGroup(label)"
+>
+    <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M9.47 6.47a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 8.06l-3.72 3.72a.75.75 0 0 1-1.06-1.06l4.25-4.25Z" clip-rule="evenodd"/>
+</svg>
+    </button>
+                    </div>
+            <div
+    x-data="filamentDropdown"
+    class="fi-dropdown" x-show="! $store.sidebar.isOpen"
+>
+    <div
+        x-on:keyup.enter="toggle($event)"
+        x-on:keyup.space="toggle($event)"
+        x-on:mousedown="if ($event.button === 0) toggle($event)"
+        class="fi-dropdown-trigger"
+    >
+        <button
+                    aria-label="Reports"
+                    x-data="{ tooltip: false }"
+                    x-effect="
+                        tooltip = $store.sidebar.isOpen
+                            ? false
+                            : {
+                                  content: 'Reports',
+                                  placement: document.dir === 'rtl' ? 'left' : 'right',
+                                  theme: $store.theme,
+                              }
+                    "
+                    x-tooltip.html="tooltip"
+                    class="fi-sidebar-group-dropdown-trigger-btn"
+                >
+                    <svg class="fi-icon fi-size-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
+</svg>
+                </button>
+    </div>
+            <div
+            x-cloak
+            x-float.placement.right-start.flip.offset="{ offset: 8,  }"
+            x-ref="panel"
+            x-transition:enter-start="fi-opacity-0"
+            x-transition:leave-end="fi-opacity-0"
+                        class="fi-dropdown-panel "
+            style=""
+        >
+                            <div
+    class="fi-dropdown-header"
+>
+    <span>
+        Reports
+    </span>
+</div>
+                            <div class="fi-dropdown-list">
+<a
+            href="http://x.test/sales"
+                class="fi-dropdown-list-item"
+>
+    <span class="fi-dropdown-list-item-label">
+        Sales
+    </span>
+    </a>
+</div>
+        </div>
+    </div>
+    <ul
+                    id="fi-sidebar-group-items-reports-c91c7b93"
+                            x-show="$store.sidebar.isOpen ? ! $store.sidebar.groupIsCollapsed(label) : ! true"
+                        x-collapse.duration.200ms
+                            x-transition:enter="fi-transition-enter"
+            x-transition:enter-start="fi-transition-enter-start"
+            x-transition:enter-end="fi-transition-enter-end"
+                class="fi-sidebar-group-items"
+    >
+            <li
+    class="fi-sidebar-item fi-sidebar-item-has-url"
+>
+    <a
+        href="http://x.test/sales"
+                x-on:click="window.matchMedia(`(max-width: 1024px)`).matches && $store.sidebar.close()"
+                    x-bind:aria-label="$store.sidebar.isOpen ? null : 'Sales'"
+            x-data="{ tooltip: false }"
+            x-effect="
+                tooltip = $store.sidebar.isOpen
+                    ? false
+                    : {
+                          content: 'Sales\n\n                \u003C!--[if BLOCK]\u003E\u003C![endif]--\u003E\u003C!--[if ENDBLOCK]\u003E\u003C![endif]--\u003E\n                \u003C!--[if BLOCK]\u003E\u003C![endif]--\u003E\u003C!--[if ENDBLOCK]\u003E\u003C![endif]--\u003E',
+                          placement: document.dir === 'rtl' ? 'left' : 'right',
+                          theme: $store.theme,
+                      }
+            "
+            x-tooltip.html="tooltip"
+                class="fi-sidebar-item-btn"
+    >
+                    <div
+                                class="fi-sidebar-item-grouped-border"
+            >
+                <div class="fi-sidebar-item-grouped-border-part"></div>
+            </div>
+        <span
+                            x-show="$store.sidebar.isOpen"
+                x-transition:enter="fi-transition-enter"
+                x-transition:enter-start="fi-transition-enter-start"
+                x-transition:enter-end="fi-transition-enter-end"
+                        class="fi-sidebar-item-label"
+        >
+            Sales
+        </span>
+            </a>
+    </li>
+            </ul>
+</li>
+                            </ul>
+            <script>
+                var collapsedGroups = JSON.parse(
+                    localStorage.getItem('collapsedGroups'),
+                )
+                if (collapsedGroups === null || collapsedGroups === 'null') {
+                    localStorage.setItem(
+                        'collapsedGroups',
+                        JSON.stringify([]),
+                    )
+                }
+                collapsedGroups = JSON.parse(
+                    localStorage.getItem('collapsedGroups'),
+                )
+                document
+                    .querySelectorAll('.fi-sidebar-group')
+                    .forEach((group) => {
+                        if (
+                            !collapsedGroups.includes(group.dataset.groupLabel)
+                        ) {
+                            return
+                        }
+                        // Alpine.js loads too slow, so attempt to hide a
+                        // collapsed sidebar group earlier.
+                        group.querySelector(
+                            '.fi-sidebar-group-items',
+                        ).style.display = 'none'
+                        group.classList.add('fi-collapsed')
+                    })
+            </script>
+        </nav>
+    </div>
+        <div
+        wire:partial="action-modals"
+        x-data="filamentActionModals({
+                    livewireId: 'keIpj4B2Fy2biQdL6GGk',
+                })"
+        style="height: 0"
+    >
+            </div>
+    </div>
+</div>

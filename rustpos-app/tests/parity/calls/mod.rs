@@ -5,15 +5,22 @@ mod audit_log;
 mod batch_service;
 mod branch_stock;
 mod cart_discount_service;
+mod costs;
 mod document_number_service;
 mod documents;
+mod lookups;
 mod model_methods;
+mod negative_stock_lots;
 mod permission_catalog;
 mod pwa;
 mod serial_service;
+mod stock_changes;
+mod settings;
 mod stock_exceptions;
 mod stock_movement_service;
 mod support_helpers;
+mod support_options;
+mod tenancy;
 mod theme;
 
 use serde::Serialize;
@@ -34,11 +41,20 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         "Services\\AuditLog" => audit_log::call(method, args).await,
         "Services\\BatchService" => batch_service::call(method, args).await,
         "Services\\CartDiscountService" => cart_discount_service::call(method, args).await,
+        "Services\\CostBreakdown" => costs::breakdown(method, args).await,
+        "Services\\CurrentContext" if method == "runForTenant" => costs::rows(args).await,
+        "Services\\DamageService" => stock_changes::damage(method, args).await,
         "Services\\DocumentNumberService" => document_number_service::call(method, args).await,
+        "Services\\InvoiceCostService" => costs::invoice(method, args).await,
+        "Services\\MissingCostService" => costs::missing(method, args).await,
+        "Services\\NegativeStockLots" => negative_stock_lots::call(method, args).await,
+        "Services\\NewLotAdjustment" => stock_changes::new_lot(method, args).await,
         "Services\\PermissionCatalog" => permission_catalog::call(method, args).await,
         "Services\\SerialService" => serial_service::call(method, args).await,
         "Services\\StockMovementService" => stock_movement_service::call(method, args).await,
+        "Services\\StockWithdrawalService" => stock_changes::withdrawal(method, args).await,
         "Support\\ColumnWidth" => support_helpers::column_width(method, args).await,
+        "Support\\SerialInput" => stock_changes::serials(method, args).await,
         "Support\\Theme\\TenantTheme" => theme::tenant(method, args).await,
         "Support\\Theme\\ThemePalette" => theme::palette(method, args).await,
         "Support\\Theme\\ThemeFonts" => theme::fonts(method, args).await,
@@ -53,6 +69,28 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         "Support\\Invoice\\ProvisionalReceipt" => documents::receipt(method, args).await,
         "Support\\Pwa\\PwaIcons" => pwa::icons(method, args).await,
         "Support\\Pwa\\PwaManifest" => pwa::manifest(method, args).await,
+        "Models\\Catalog\\Product" if method == "resolveStoredImage" => support_options::stored_image(args.get(0, "value")).await,
+        "Models\\Central\\Tenant" => tenancy::tenant(method, args).await,
+        "Models\\Central\\TenantSetting" => settings::tenant_setting(method, args).await,
+        "Services\\Ai\\AiRecommendationSettings" => settings::ai_recommendations(method, args).await,
+        "Services\\AppSettings" => settings::app(method, args).await,
+        "Services\\CashierMaxDiscount" => settings::max_discount(method, args).await,
+        "Services\\CostTracking" => settings::cost(method, args).await,
+        "Services\\CurrentContext" => tenancy::current_context(method, args).await,
+        "Services\\DiscountLimits" => settings::limits(method, args).await,
+        "Services\\PosSettings" => settings::pos(method, args).await,
+        "Services\\PriceSettings" => settings::price(method, args).await,
+        "Services\\ProductTrackingSettings" => settings::product_tracking(method, args).await,
+        "Services\\TenantSettingsWriter" => settings::writer(method, args).await,
+        "Services\\VatSettings" => settings::vat(method, args).await,
+        "Support\\Locale\\TimezoneOptions" => support_options::timezones(method, args).await,
+        "Support\\Quantity" => support_options::quantity(method, args).await,
+        "Support\\ReasonOptions" => support_options::reason_options(method, args).await,
+        "Support\\TenantFeatures" => settings::features(method, args).await,
+        _ if class.starts_with("Models\\Lookups\\") => lookups::call(&class["Models\\Lookups\\".len()..], method, args).await,
+        _ if class.starts_with("Models\\Reference\\") => {
+            lookups::reference(&class["Models\\Reference\\".len()..], method, args).await
+        }
         _ => None,
     }
 }

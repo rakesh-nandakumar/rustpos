@@ -1,0 +1,212 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'OU9UAcxiENxjYSQrnA7Z', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.tabs::data::tabs"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="OU9UAcxiENxjYSQrnA7Z.form.tabs::data::tabs" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+        <div
+            x-data="tabsSchemaComponent({
+                activeTab: 1,
+                isScrollable: true,
+                isTabPersisted: false,
+                isTabPersistedInQueryString: false,
+                livewireId: 'OU9UAcxiENxjYSQrnA7Z',
+                schemaKey: 'form',
+                tab: null,
+                tabQueryStringKey: null,
+            })"
+            x-load
+            x-load-src="http://localhost/js/filament/schemas/components/tabs.js?v=5.7.5.0"
+            wire:ignore.self
+            id="form.tabs::data::tabs" wire:key="OU9UAcxiENxjYSQrnA7Z.form.tabs::data::tabs.container" class="fi-sc-tabs fi-contained"        >
+            <input
+                type="hidden"
+                value="[&quot;general::data::tab&quot;,&quot;other::data::tab&quot;]"
+                x-ref="tabsData"
+            />
+            <nav x-cloak="x-cloak" aria-label="Tabs" role="tablist" class="fi-tabs fi-contained">
+                                    <button
+                        type="button"
+                        x-bind:class="{
+                            'fi-active': tab === 'general::data::tab',
+                        }"
+                        role="tab" aria-selected="false" data-tab-key="general::data::tab" x-bind:aria-selected="tab === 'general::data::tab'" x-on:click="tab = 'general::data::tab'" class="fi-tabs-item"                    >
+                                                    <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+</svg>                        
+                        <span class="fi-tabs-item-label">
+                            General                        </span>
+                                                            <span
+                        class="fi-badge fi-size-sm fi-color fi-color-primary fi-text-color-700 dark:fi-text-color-400"        >
+            <span class="fi-badge-label-ctn">
+                <span class="fi-badge-label">
+                    2                </span>
+            </span>
+                    </span>
+                                                    </button>
+                                    <button
+                        type="button"
+                        x-bind:class="{
+                            'fi-active': tab === 'other::data::tab',
+                        }"
+                        role="tab" aria-selected="false" data-tab-key="other::data::tab" x-bind:aria-selected="tab === 'other::data::tab'" x-on:click="tab = 'other::data::tab'" class="fi-tabs-item"                    >
+                        <span class="fi-tabs-item-label">
+                            Other                        </span>
+                                            </button>
+                            </nav>
+            <div
+                x-bind:class="{
+                    'fi-active': tab === 'general::data::tab',
+                }"
+                x-on:expand="tab = 'general::data::tab'"
+                aria-labelledby="form.general::data::tab" id="form.general::data::tab" role="tabpanel" wire:key="OU9UAcxiENxjYSQrnA7Z.form.general::data::tab.container" class="fi-sc-tabs-tab"            >
+        <div class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.a"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.a',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="OU9UAcxiENxjYSQrnA7Z.form.a" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.a"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                A                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input')?.focus()" class="fi-fo-text-input fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+        <input autocomplete="off" id="form.a" type="text" wire:model="data.a" class="fi-input" />
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+                    </div>
+            <div
+                x-bind:class="{
+                    'fi-active': tab === 'other::data::tab',
+                }"
+                x-on:expand="tab = 'other::data::tab'"
+                aria-labelledby="form.other::data::tab" id="form.other::data::tab" role="tabpanel" wire:key="OU9UAcxiENxjYSQrnA7Z.form.other::data::tab.container" class="fi-sc-tabs-tab"            >
+        <div class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.b"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.b',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="OU9UAcxiENxjYSQrnA7Z.form.b" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.b"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                B                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input')?.focus()" class="fi-fo-text-input fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+        <input autocomplete="off" id="form.b" type="text" wire:model="data.b" class="fi-input" />
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+                    </div>
+                                    </div>
+                        </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

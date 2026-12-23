@@ -1,0 +1,67 @@
+{
+    "id": "W2/missing-cost/correct-not-allowed",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 17
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "1345.890000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 283,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+                "message": ""
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

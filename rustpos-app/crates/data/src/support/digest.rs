@@ -1,4 +1,5 @@
-//! The hashes that point-filament stores: SHA-256, HMAC under the `APP_KEY`, and bcrypt.
+//! The hashes that point-filament stores (SHA-256, HMAC under the `APP_KEY`, and bcrypt), and the
+//! random codes that they are of.
 
 use std::fmt::Write as _;
 
@@ -34,6 +35,20 @@ pub async fn password_matches(value: &str, hash: Option<&str>) -> laravel::Resul
     }
 
     Ok(laravel::hash::check(value, hash).await)
+}
+
+/// `random_int($min, $max)`: every number in the range is as likely, from the system's secure source.
+pub fn random_int(min: u64, max: u64) -> u64 {
+    let span = max - min + 1;
+    // Numbers past the last whole span would favour the low end of the range.
+    let limit = u64::MAX - u64::MAX % span;
+
+    loop {
+        let number = getrandom::u64().expect("the system has a random source");
+        if number < limit {
+            return min + number % span;
+        }
+    }
 }
 
 fn hex(bytes: &[u8]) -> String {

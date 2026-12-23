@@ -1,0 +1,135 @@
+<div id="fx"><div wire:name="fixture-stats"
+    class="fi-wi-widget fi-grid-col lg:fi-grid-col-span fi-wi-stats-overview" style="--col-span-lg: 1 / -1;" wire:poll.5s=""
+>
+    <div x-data="filamentSchema({ livewireId: 'Do2HPFrLGI0ekgD6cN8Z', schemaKey: 'content' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::content.today::section"
+                                        x-data="filamentSchemaComponent({
+                    path: '',
+                    containerPath: '',
+                    $wire,
+                })"
+                                                        wire:key="Do2HPFrLGI0ekgD6cN8Z.content.today::section" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component fi-grid-ctn"
+                >
+        <div id="content.today::section" class="fi-sc-section">
+            <section
+                x-data="{
+                    isCollapsed: false,
+                }"
+                                                    aria-labelledby="content.today::section-heading"
+                                                class="fi-section fi-section-not-contained fi-section-has-header"            >
+                                    <header
+                                                class="fi-section-header"
+                    >
+                                                    <div class="fi-section-header-text-ctn">
+                                                                    <h2                                        id="content.today::section-heading"                                        class="fi-section-header-heading"
+                                    >
+                                        Today                                    </h2>
+                                                            </div>
+                                            </header>
+                                    <div
+                                                    id="content.today::section-content"
+                                                                        class="fi-section-content-ctn"
+                    >
+        <div class="fi-section-content fi-grid @xl:fi-grid-cols !@lg:fi-grid-cols  fi-sc  fi-sc-has-gap" style="--cols-cxl: repeat(3, minmax(0, 1fr)); --cols-nclg: repeat(3, minmax(0, 1fr)); --cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::content.stats-overview-stat-0"
+                                        x-data="filamentSchemaComponent({
+                    path: '',
+                    containerPath: '',
+                    $wire,
+                })"
+                                                        wire:key="Do2HPFrLGI0ekgD6cN8Z.content.stats-overview-stat-0" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+        class="fi-wi-stats-overview-stat"
+>
+    <div class="fi-wi-stats-overview-stat-content">
+        <div class="fi-wi-stats-overview-stat-label-ctn">
+            <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/>
+</svg>
+            <span class="fi-wi-stats-overview-stat-label">
+                Sales
+            </span>
+        </div>
+        <div class="fi-wi-stats-overview-stat-value">
+            Rs 10
+        </div>
+                    <div
+                class="fi-color fi-color-success fi-text-color-700 dark:fi-text-color-400 fi-wi-stats-overview-stat-description"
+            >
+                <span>
+                    Up
+                </span>
+                                    <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M12.577 4.878a.75.75 0 0 1 .919-.53l4.78 1.281a.75.75 0 0 1 .531.919l-1.281 4.78a.75.75 0 0 1-1.449-.387l.81-3.022a19.407 19.407 0 0 0-5.594 5.203.75.75 0 0 1-1.139.093L7 10.06l-4.72 4.72a.75.75 0 0 1-1.06-1.061l5.25-5.25a.75.75 0 0 1 1.06 0l3.074 3.073a20.923 20.923 0 0 1 5.545-4.931l-3.042-.815a.75.75 0 0 1-.53-.919Z" clip-rule="evenodd"/>
+</svg>
+                            </div>
+            </div>
+        <div x-data="{ statsOverviewStatChart() {} }">
+            <div
+                x-load
+                x-load-src="http://localhost/js/filament/widgets/components/stats-overview/stat/chart.js?v=5.7.5.0"
+                wire:ignore
+                x-data="statsOverviewStatChart({
+                            key: 'stats-overview-stat-0',
+                            labels: JSON.parse('[0,1,2]'),
+                            values: JSON.parse('[1,3,2]'),
+                        })"
+                class="fi-color fi-color-success fi-wi-stats-overview-stat-chart"
+            >
+                <canvas x-ref="canvas" aria-hidden="true"></canvas>
+                <span
+                    x-ref="backgroundColorElement"
+                    class="fi-wi-stats-overview-stat-chart-bg-color"
+                ></span>
+                <span
+                    x-ref="borderColorElement"
+                    class="fi-wi-stats-overview-stat-chart-border-color"
+                ></span>
+            </div>
+        </div>
+    </div>
+                </div>
+                    </div>
+        <div
+                                        x-data="filamentSchemaComponent({
+                    path: '',
+                    containerPath: '',
+                    $wire,
+                })"
+                                                        class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <a
+            href="http://x.test"
+        class="fi-wi-stats-overview-stat"
+>
+    <div class="fi-wi-stats-overview-stat-content">
+        <div class="fi-wi-stats-overview-stat-label-ctn">
+            <span class="fi-wi-stats-overview-stat-label">
+                Bills
+            </span>
+        </div>
+        <div class="fi-wi-stats-overview-stat-value">
+            4
+        </div>
+            </div>
+    </a>
+                </div>
+                    </div>
+                                            </div>
+                                            </div>
+                            </section>
+                    </div>
+                        </div>
+                    </div>
+                                            </div>
+</div>
+</div>

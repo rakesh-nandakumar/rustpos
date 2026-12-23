@@ -1,0 +1,86 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'bSnyBfyaj6tO2W442QiV', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.pay"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.pay',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="bSnyBfyaj6tO2W442QiV.form.pay" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field fi-fo-toggle-buttons-wrp" tabindex="-1"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <div
+                                                    id="form.pay-label"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Pay                            </span>
+                        
+                        
+
+                                            </div>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div aria-labelledby="form.pay-label" role="radiogroup" class="fi-fo-toggle-buttons fi-btn-group">
+                <input
+                                        id="form.pay-cash"
+                                            name="form.pay"
+                                        type="radio"
+                    value="cash"
+                    wire:loading.attr="disabled"
+                    wire:model="data.pay"
+                    class="fi-fo-toggle-buttons-input"                />
+                <label
+                                        for="form.pay-cash" class="fi-btn fi-btn-group-btn fi-size-md fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950"                >
+                                            Cash                                    </label>
+                <input
+                                        id="form.pay-card"
+                                            name="form.pay"
+                                        type="radio"
+                    value="card"
+                    wire:loading.attr="disabled"
+                    wire:model="data.pay"
+                    class="fi-fo-toggle-buttons-input"                />
+                <label
+                                        for="form.pay-card" class="fi-btn fi-btn-group-btn fi-size-md fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950"                >
+                                            Card                                    </label>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

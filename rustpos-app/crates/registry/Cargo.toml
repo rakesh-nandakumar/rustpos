@@ -1,0 +1,18 @@
+[package]
+name = "rustpos-registry"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "registry"
+
+[dependencies]
+laravel-rust.workspace = true
+rustpos-admin.workspace = true
+rustpos-data.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

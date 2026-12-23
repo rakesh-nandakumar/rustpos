@@ -1,3 +1,4 @@
+import '../../css/app.css';
 import { Head } from '@inertiajs/react';
 
 import { RustArtwork } from '../welcome/artwork';

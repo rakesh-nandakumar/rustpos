@@ -1,0 +1,771 @@
+{
+    "id": "W2/damage/manual",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Damaged",
+                        "sku": "PAR-DAMAGED",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "is_batch_tracked": true,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 155
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\StockBatch",
+                    "attributes": {
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "internal_batch_number": "PAR-1",
+                        "received_quantity": 10,
+                        "available_quantity": 10,
+                        "reserved_quantity": 0,
+                        "damaged_quantity": 0,
+                        "status_id": 40,
+                        "sale_price": 100,
+                        "batch_cost": 7,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 463
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\BranchStock",
+                    "attributes": {
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "quantity": 10,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 463
+                    }
+                }
+            }
+        ],
+        "db": {
+            "branch_stock": {
+                "inserted": [
+                    {
+                        "id": 463,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "quantity": "10.0000",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "id": 155,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Damaged",
+                        "description": null,
+                        "sku": "PAR-DAMAGED",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": null,
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": null,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 1,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    }
+                ]
+            },
+            "stock_batches": {
+                "inserted": [
+                    {
+                        "id": 463,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "internal_batch_number": "PAR-1",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "10.0000",
+                        "available_quantity": "10.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "7.000000",
+                        "sale_price": "100.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 40,
+                        "notes": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "branch_stock": 464,
+            "products": 156,
+            "stock_batches": 464
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Damage",
+                "attributes": {
+                    "damage_number": "DMG-202600017",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "unit_id": 1,
+                    "stock_batch_id": 463,
+                    "product_serial_id": null,
+                    "damage_reason_id": null,
+                    "quantity_damaged": 2.0,
+                    "unit_cost": 0.0,
+                    "total_damage_cost": 0.0,
+                    "source_type": "manual",
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 17
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Damage",
+                "attributes": {
+                    "damage_number": "DMG-202600018",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "unit_id": 1,
+                    "stock_batch_id": 463,
+                    "product_serial_id": null,
+                    "damage_reason_id": 4,
+                    "quantity_damaged": 1.23456,
+                    "unit_cost": 12.3456789,
+                    "total_damage_cost": 15.241481342784,
+                    "source_type": "manual",
+                    "note": "Broken",
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 18
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Damage",
+                "attributes": {
+                    "damage_number": "DMG-202600019",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "unit_id": 2,
+                    "stock_batch_id": 463,
+                    "product_serial_id": null,
+                    "damage_reason_id": null,
+                    "quantity_damaged": 2.0,
+                    "unit_cost": 0,
+                    "total_damage_cost": 0.0,
+                    "source_type": "manual",
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 19
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Damage",
+                "attributes": {
+                    "damage_number": "DMG-202600020",
+                    "branch_id": 1,
+                    "product_id": 41,
+                    "unit_id": 2,
+                    "stock_batch_id": 41,
+                    "product_serial_id": null,
+                    "damage_reason_id": null,
+                    "quantity_damaged": 1.0,
+                    "unit_cost": 1030.12,
+                    "total_damage_cost": 1030.12,
+                    "source_type": "manual",
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 20
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Damage",
+                "attributes": {
+                    "damage_number": "DMG-202600021",
+                    "branch_id": 1,
+                    "product_id": 12,
+                    "unit_id": 1,
+                    "stock_batch_id": 12,
+                    "product_serial_id": null,
+                    "damage_reason_id": null,
+                    "quantity_damaged": 1.0,
+                    "unit_cost": 153198.97,
+                    "total_damage_cost": 153198.97,
+                    "source_type": "manual",
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 21
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#155\" at \"Branch#1\" via Damage Write-off: qty 10 → 8 (2 unit(s) out). Reference: DMG-202600017.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#155\", \"movement_code\": \"damage\", \"movement_type\": \"Damage Write-off\", \"quantity_after\": 8, \"quantity_before\": 10, \"quantity_change\": -2, \"reference_number\": \"DMG-202600017\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.recorded",
+                    "description": "Admin User recorded stock damage #DMG-202600017.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 17,
+                    "context": "{\"cost\": \"0\", \"reference\": \"DMG-202600017\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#155\" at \"Branch#1\" via Damage Write-off: qty 8 → 6.76544 (1.23456 unit(s) out). Reference: DMG-202600018.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Broken\", \"branch\": \"Branch#1\", \"product\": \"Product#155\", \"movement_code\": \"damage\", \"movement_type\": \"Damage Write-off\", \"quantity_after\": 6.76544, \"quantity_before\": 8, \"quantity_change\": -1.23456, \"reference_number\": \"DMG-202600018\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.recorded",
+                    "description": "Admin User recorded stock damage #DMG-202600018 — estimated cost: 15.241481342784.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 18,
+                    "context": "{\"cost\": \"15.241481342784\", \"reference\": \"DMG-202600018\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#155\" at \"Branch#1\" via Damage Write-off: qty 6.7654 → 4.7654 (2 unit(s) out). Reference: DMG-202600019.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#155\", \"movement_code\": \"damage\", \"movement_type\": \"Damage Write-off\", \"quantity_after\": 4.7654, \"quantity_before\": 6.7654, \"quantity_change\": -2, \"reference_number\": \"DMG-202600019\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.recorded",
+                    "description": "Admin User recorded stock damage #DMG-202600019.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 19,
+                    "context": "{\"cost\": \"0\", \"reference\": \"DMG-202600019\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4039,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#41\" at \"Branch#1\" via Damage Write-off: qty 25 → 1 (24 unit(s) out). Reference: DMG-202600020.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2976,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#41\", \"movement_code\": \"damage\", \"movement_type\": \"Damage Write-off\", \"quantity_after\": 1, \"quantity_before\": 25, \"quantity_change\": -24, \"reference_number\": \"DMG-202600020\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4040,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.recorded",
+                    "description": "Admin User recorded stock damage #DMG-202600020 — estimated cost: 1030.12.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 20,
+                    "context": "{\"cost\": \"1030.12\", \"reference\": \"DMG-202600020\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4041,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#12\" at \"Branch#1\" via Damage Write-off: qty 20 → 19 (1 unit(s) out). Reference: DMG-202600021.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2977,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#12\", \"movement_code\": \"damage\", \"movement_type\": \"Damage Write-off\", \"quantity_after\": 19, \"quantity_before\": 20, \"quantity_change\": -1, \"reference_number\": \"DMG-202600021\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4042,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.recorded",
+                    "description": "Admin User recorded stock damage #DMG-202600021 — estimated cost: 153198.97.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 21,
+                    "context": "{\"cost\": \"153198.97\", \"reference\": \"DMG-202600021\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 12
+                    },
+                    "changes": {
+                        "quantity": [
+                            "20.0000",
+                            "19.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 41
+                    },
+                    "changes": {
+                        "quantity": [
+                            "25.0000",
+                            "1.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 463
+                    },
+                    "changes": {
+                        "quantity": [
+                            "10.0000",
+                            "4.7654"
+                        ]
+                    }
+                }
+            ]
+        },
+        "damages": {
+            "inserted": [
+                {
+                    "id": 17,
+                    "tenant_id": 1,
+                    "damage_number": "DMG-202600017",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": 463,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "damage_reason_id": null,
+                    "quantity_damaged": "2.0000",
+                    "unit_cost": "0.000000",
+                    "total_damage_cost": "0.00",
+                    "source_type": "manual",
+                    "source_id": null,
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 18,
+                    "tenant_id": 1,
+                    "damage_number": "DMG-202600018",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": 463,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "damage_reason_id": 4,
+                    "quantity_damaged": "1.2346",
+                    "unit_cost": "12.345679",
+                    "total_damage_cost": "15.24",
+                    "source_type": "manual",
+                    "source_id": null,
+                    "note": "Broken",
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 19,
+                    "tenant_id": 1,
+                    "damage_number": "DMG-202600019",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": 463,
+                    "product_serial_id": null,
+                    "unit_id": 2,
+                    "damage_reason_id": null,
+                    "quantity_damaged": "2.0000",
+                    "unit_cost": "0.000000",
+                    "total_damage_cost": "0.00",
+                    "source_type": "manual",
+                    "source_id": null,
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 20,
+                    "tenant_id": 1,
+                    "damage_number": "DMG-202600020",
+                    "branch_id": 1,
+                    "product_id": 41,
+                    "stock_batch_id": 41,
+                    "product_serial_id": null,
+                    "unit_id": 2,
+                    "damage_reason_id": null,
+                    "quantity_damaged": "1.0000",
+                    "unit_cost": "1030.120000",
+                    "total_damage_cost": "1030.12",
+                    "source_type": "manual",
+                    "source_id": null,
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 21,
+                    "tenant_id": 1,
+                    "damage_number": "DMG-202600021",
+                    "branch_id": 1,
+                    "product_id": 12,
+                    "stock_batch_id": 12,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "damage_reason_id": null,
+                    "quantity_damaged": "1.0000",
+                    "unit_cost": "153198.970000",
+                    "total_damage_cost": "153198.97",
+                    "source_type": "manual",
+                    "source_id": null,
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 11
+                    },
+                    "changes": {
+                        "next_value": [
+                            17,
+                            22
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 12
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "22.0000",
+                            "21.0000"
+                        ],
+                        "damaged_quantity": [
+                            "0.0000",
+                            "1.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 41
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "25.0000",
+                            "1.0000"
+                        ],
+                        "damaged_quantity": [
+                            "0.0000",
+                            "24.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 463
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "10.0000",
+                            "4.7654"
+                        ],
+                        "damaged_quantity": [
+                            "0.0000",
+                            "5.2346"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": 463,
+                    "movement_type_id": 20,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 17,
+                    "reference_number": "DMG-202600017",
+                    "quantity_before": "10.0000",
+                    "quantity_change": "-2.0000",
+                    "quantity_after": "8.0000",
+                    "unit_id": 1,
+                    "unit_cost": "0.000000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": 463,
+                    "movement_type_id": 20,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 18,
+                    "reference_number": "DMG-202600018",
+                    "quantity_before": "8.0000",
+                    "quantity_change": "-1.2346",
+                    "quantity_after": "6.7654",
+                    "unit_id": 1,
+                    "unit_cost": "12.345679",
+                    "note": "Broken",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": 463,
+                    "movement_type_id": 20,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 19,
+                    "reference_number": "DMG-202600019",
+                    "quantity_before": "6.7654",
+                    "quantity_change": "-2.0000",
+                    "quantity_after": "4.7654",
+                    "unit_id": 1,
+                    "unit_cost": "0.000000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2976,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 41,
+                    "stock_batch_id": 41,
+                    "movement_type_id": 20,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 20,
+                    "reference_number": "DMG-202600020",
+                    "quantity_before": "25.0000",
+                    "quantity_change": "-24.0000",
+                    "quantity_after": "1.0000",
+                    "unit_id": 5,
+                    "unit_cost": "1030.120000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2977,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 12,
+                    "stock_batch_id": 12,
+                    "movement_type_id": 20,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 21,
+                    "reference_number": "DMG-202600021",
+                    "quantity_before": "20.0000",
+                    "quantity_change": "-1.0000",
+                    "quantity_after": "19.0000",
+                    "unit_id": 1,
+                    "unit_cost": "153198.970000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,77 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'Vr3PakrbItJzXe8POrgQ', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.active"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.active',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="Vr3PakrbItJzXe8POrgQ.form.active" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.active"
+                                                class="fi-fo-field-label"
+                    >
+        <button
+            x-data="{ state: $wire.$entangle('data.active', false) }"
+            x-bind:aria-checked="state ? 'true' : 'false'"
+            x-on:click="state = ! state"
+            x-bind:class="state ? 'fi-toggle-on fi-color fi-color-primary fi-bg-color-600 fi-text-color-600 dark:fi-bg-color-600' : 'fi-toggle-off'"
+                            x-cloak
+                        role="switch"
+            type="button"
+            aria-checked="true" id="form.active" wire:loading.attr="disabled" wire:target="data.active" class="fi-fo-toggle fi-toggle"        >
+            <div>
+                <div aria-hidden="true"></div>
+                <div aria-hidden="true"></div>
+            </div>
+        </button>
+                    <div
+                x-cloak="inline-flex"
+                wire:ignore
+                wire:key="Vr3PakrbItJzXe8POrgQ.form.active.placeholder"
+                class="fi-toggle fi-toggle-on fi-hidden fi-color fi-color-primary fi-bg-color-600 fi-text-color-600 dark:fi-bg-color-600"            >
+                <div>
+                    <div aria-hidden="true"></div>
+                    <div aria-hidden="true"></div>
+                </div>
+            </div>
+        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Active                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

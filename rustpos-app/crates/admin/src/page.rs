@@ -289,7 +289,8 @@ pub trait RelationManager: Send + Sync + 'static {
         Ok(true)
     }
 
-    /// Whether create, edit and delete are off. Filament's default is on a view page.
+    /// Whether create, edit and delete are off. The PHP app gives its actions an authorization of their
+    /// own, which goes before this, so it changes nothing; it keeps what the PHP class says.
     fn is_read_only(&self, page: PageKind) -> bool {
         page == PageKind::ViewRecord
     }

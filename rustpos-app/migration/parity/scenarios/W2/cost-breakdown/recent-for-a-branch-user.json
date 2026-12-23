@@ -4,6 +4,9 @@
   "tenant": "vellix",
   "actor": "kandy.branch.manager@vellix.lk",
   "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"]}
+  ],
   "steps": [
     {"call":"App\\Services\\CostBreakdown@recentFor","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":12}}]},
     {"call":"App\\Services\\CostBreakdown@recentFor","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":41}},100]}

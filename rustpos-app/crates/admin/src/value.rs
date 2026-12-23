@@ -222,3 +222,16 @@ pub fn pairs<K: Into<Value>, L: Into<Value>>(options: impl IntoIterator<Item = (
         .map(|(value, label)| Value::Array(vec![value.into(), label.into()]))
         .collect()
 }
+
+/// HTML that a closure returns in place of a text: PHP's `new HtmlString($html)`.
+pub fn html(text: impl Into<String>) -> Value {
+    serde_json::json!({ "html": text.into() })
+}
+
+/// The HTML of [`html`], or `None` for any other value.
+pub fn html_text(value: &Value) -> Option<&str> {
+    match value {
+        Value::Object(map) if map.len() == 1 => map.get("html")?.as_str(),
+        _ => None,
+    }
+}

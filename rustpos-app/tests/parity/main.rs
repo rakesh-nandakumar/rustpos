@@ -118,6 +118,8 @@ async fn run_shard(shard: usize) -> laravel::Result<()> {
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([
             ("APP_ENV", "testing"),
+            // What the PHP app that recorded the goldens runs with.
+            ("APP_URL", "http://localhost"),
             ("CACHE_STORE", "memory"),
             ("LOG_LEVEL", "error"),
             ("QUEUE_CONNECTION", "sync"),

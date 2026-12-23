@@ -5,12 +5,13 @@
   "actor": "kandy.branch.manager@vellix.lk",
   "now": "2026-06-15 10:00:00",
   "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"]},
     {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Two branches","sku":"PAR-TWO-BRANCHES","base_unit_id":1,"is_active":true,"default_selling_price":9}]},
-    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]}
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.1.result.id"},"internal_batch_number":"PAR-1","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]}
   ],
   "steps": [
-    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},1,true]},
-    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},3,true]},
-    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},3,false]}
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.1.result.id"},1,true]},
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.1.result.id"},3,true]},
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.1.result.id"},3,false]}
   ]
 }

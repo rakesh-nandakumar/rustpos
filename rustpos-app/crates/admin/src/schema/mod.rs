@@ -16,9 +16,12 @@ use crate::record::Record;
 /// A form or an infolist.
 #[derive(Clone)]
 pub struct Schema {
+    /// The first part of its components' keys: `form`, or `mountedActionSchema0` for a modal's.
+    pub name: String,
     pub components: Vec<Component>,
     /// Where its state lives in the screen: `data` for a page's form.
     pub state_path: String,
+    /// `columns`, and `disabled` for a form that only shows: a view page's.
     pub props: Props,
     /// The PHP class of the records that relationships start from.
     pub model: &'static str,
@@ -30,6 +33,7 @@ impl Schema {
     /// `$schema->components([..])`.
     pub fn components(components: impl IntoIterator<Item = Component>) -> Self {
         Self {
+            name: "form".to_owned(),
             components: components.into_iter().collect(),
             state_path: String::new(),
             props: Props::default(),
@@ -44,6 +48,24 @@ impl Schema {
     pub fn columns(mut self, columns: impl Into<Value>) -> Self {
         self.props.set("columns", crate::dynamic::Dynamic::Fixed(columns.into()));
         self
+    }
+
+    #[must_use]
+    pub(crate) fn named(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+
+    /// Whether the property at `path` is in its state.
+    pub(crate) fn holds(&self, path: &str) -> bool {
+        self.state_path.is_empty()
+            || path.strip_prefix(&self.state_path).is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
+    }
+
+    /// Two columns, unless it says otherwise: a page's form, and the resource's form in a modal.
+    #[must_use]
+    pub(crate) fn with_two_columns(self) -> Self {
+        if self.props.has("columns") { self } else { self.columns(2) }
     }
 
     #[must_use]

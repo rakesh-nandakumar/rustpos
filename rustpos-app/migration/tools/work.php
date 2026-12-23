@@ -126,8 +126,9 @@ function own_build_folder(string $main, string $work): int
         }
     }
     @mkdir("{$work}/.cargo");
+    // Four jobs: seven copies on every thread at once ran the computer out of memory.
     // No line tables: they take a third of the disk space, and a panic names its line without them.
-    file_put_contents("{$work}/.cargo/config.toml", "[build]\ntarget-dir = \"{$target}\"\n\n[profile.dev]\ndebug = 0\n");
+    file_put_contents("{$work}/.cargo/config.toml", "[build]\njobs = 4\ntarget-dir = \"{$target}\"\n\n[profile.dev]\ndebug = 0\n");
     echo "builds into {$target}\n";
 
     return 0;

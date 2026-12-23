@@ -3645,6 +3645,7 @@ dependencies = [
 name = "rustpos-data"
 version = "0.1.0"
 dependencies = [
+ "getrandom 0.4.4",
  "hmac",
  "laravel-rust",
  "serde",
@@ -3653,6 +3654,17 @@ dependencies = [
  "thiserror",
  "tokio",
  "tracing",
+]
+
+[[package]]
+name = "rustpos-registry"
+version = "0.1.0"
+dependencies = [
+ "laravel-rust",
+ "rustpos-admin",
+ "rustpos-data",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]

@@ -99,4 +99,10 @@ impl Hooks for ReturnItem {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): scopeFromActiveReturn() app/Models/Returns/ReturnItem.php:100-103
+impl ReturnItem {
+    /// `fromActiveReturn()`: lines of a return that wasn't cancelled or deleted.
+    pub async fn from_active_return() -> laravel::Result<laravel::db::Condition> {
+        // TODO(port): scopeFromActiveReturn() app/Models/Returns/ReturnItem.php:100-103
+        crate::support::exceptions::not_ported("App\\Models\\Returns\\ReturnItem::fromActiveReturn")
+    }
+}

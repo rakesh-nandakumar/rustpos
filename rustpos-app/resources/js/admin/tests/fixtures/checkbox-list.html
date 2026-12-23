@@ -1,0 +1,171 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'BMcf2ox5Qh9LIlM9XExx', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.pays"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.pays',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="BMcf2ox5Qh9LIlM9XExx.form.pays" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <div
+                                                    id="form.pays-label"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Pays                            </span>
+                        
+                        
+
+                                            </div>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div
+            aria-labelledby="form.pays-label"
+            role="group"
+            x-load
+            x-load-src="http://localhost/js/filament/forms/components/checkbox-list.js?v=5.7.5.0"
+            x-data="checkboxListFormComponent({
+                        livewireId: 'BMcf2ox5Qh9LIlM9XExx',
+                    })"
+            class="fi-fo-checkbox-list"        >
+                                                <div class="fi-input-wrp fi-fo-checkbox-list-search-input-wrp">
+                        <div class="fi-input-wrp-prefix fi-input-wrp-prefix-has-content fi-inline">
+                            <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" clip-rule="evenodd"/>
+</svg>                        </div>
+                        <div class="fi-input-wrp-content-ctn">
+                            <input
+                                aria-label="Start typing to search..."
+                                placeholder="Start typing to search..."
+                                type="search"
+                                x-model.debounce.0="search"
+                                class="fi-input fi-input-has-inline-prefix"
+                            />
+                        </div>
+                    </div>
+                                    <div
+                        x-cloak
+                        class="fi-fo-checkbox-list-actions"
+                        wire:key="BMcf2ox5Qh9LIlM9XExx.form.pays.actions"
+                    >
+                        <span
+                            x-show="! areAllCheckboxesChecked"
+                            x-on:click="toggleAllCheckboxes()"
+                            wire:key="BMcf2ox5Qh9LIlM9XExx.form.pays.actions.select-all"
+                        >
+        <button                                                type="button" wire:loading.attr="disabled" class="fi-ac-link-action fi-link fi-size-sm  fi-color fi-color-primary fi-text-color-700 dark:fi-text-color-400"        >
+                            <span class="fi-link-label">
+                    Select all                </span>
+                    </button>
+                                </span>
+                        <span
+                            x-show="areAllCheckboxesChecked"
+                            x-on:click="toggleAllCheckboxes()"
+                            wire:key="BMcf2ox5Qh9LIlM9XExx.form.pays.actions.deselect-all"
+                        >
+        <button                                                type="button" wire:loading.attr="disabled" class="fi-ac-link-action fi-link fi-size-sm  fi-color fi-color-primary fi-text-color-700 dark:fi-text-color-400"        >
+                            <span class="fi-link-label">
+                    Deselect all                </span>
+                    </button>
+                                </span>
+                    </div>
+            <div x-show="visibleCheckboxListOptions.length" class="fi-grid fi-grid-direction-col lg:fi-grid-cols  fi-fo-checkbox-list-options" style="--cols-lg: 2; --cols-default: 1;">
+                                                            <div
+                            wire:key="BMcf2ox5Qh9LIlM9XExx.form.pays.options.cash"
+                                                            x-show="
+                                    $el
+                                        .querySelector('.fi-fo-checkbox-list-option-label')
+                                        ?.innerText.toLowerCase()
+                                        .includes(search.toLowerCase()) ||
+                                        $el
+                                            .querySelector('.fi-fo-checkbox-list-option-description')
+                                            ?.innerText.toLowerCase()
+                                            .includes(search.toLowerCase())
+                                "
+                                                        class="fi-fo-checkbox-list-option-ctn"
+                        >
+                            <label class="fi-fo-checkbox-list-option">
+                                <input
+                                    type="checkbox"
+                                    value="cash" wire:loading.attr="disabled" wire:model="data.pays" x-on:change="checkIfAllCheckboxesAreChecked()" class="fi-checkbox-input fi-valid"                                />
+                                <div class="fi-fo-checkbox-list-option-text">
+                                    <span class="fi-fo-checkbox-list-option-label">
+                                                                                    Cash                                                                            </span>
+                                                                    </div>
+                            </label>
+                        </div>
+                                            <div
+                            wire:key="BMcf2ox5Qh9LIlM9XExx.form.pays.options.card"
+                                                            x-show="
+                                    $el
+                                        .querySelector('.fi-fo-checkbox-list-option-label')
+                                        ?.innerText.toLowerCase()
+                                        .includes(search.toLowerCase()) ||
+                                        $el
+                                            .querySelector('.fi-fo-checkbox-list-option-description')
+                                            ?.innerText.toLowerCase()
+                                            .includes(search.toLowerCase())
+                                "
+                                                        class="fi-fo-checkbox-list-option-ctn"
+                        >
+                            <label class="fi-fo-checkbox-list-option">
+                                <input
+                                    type="checkbox"
+                                    value="card" wire:loading.attr="disabled" wire:model="data.pays" x-on:change="checkIfAllCheckboxesAreChecked()" class="fi-checkbox-input fi-valid"                                />
+                                <div class="fi-fo-checkbox-list-option-text">
+                                    <span class="fi-fo-checkbox-list-option-label">
+                                                                                    Card                                                                            </span>
+                                                                    </div>
+                            </label>
+                        </div>
+                                                </div>
+                            <div
+                    x-cloak
+                    x-show="search && ! visibleCheckboxListOptions.length"
+                    role="status"
+                    aria-live="polite"
+                    class="fi-fo-checkbox-list-no-search-results-message"
+                >
+                    No options match your search.                </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

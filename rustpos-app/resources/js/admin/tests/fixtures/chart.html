@@ -1,0 +1,116 @@
+<div id="fx"><div wire:name="fixture-chart"
+    class="fi-wi-widget fi-grid-col lg:fi-grid-col-span fi-wi-chart" style="--col-span-lg: span 1 / span 1;"
+>
+    <section
+    x-data="{
+        isCollapsed:  false ,
+    }"
+        class="fi-section fi-section-has-header"
+>
+            <header
+                        class="fi-section-header"
+        >
+                            <div class="fi-section-header-text-ctn">
+                                            <h2 class="fi-section-header-heading">
+                            Sales
+                        </h2>
+                                            <p class="fi-section-header-description">
+                            By day
+                        </p>
+                                    </div>
+                            <div class="fi-section-header-after-ctn">
+                                        <div
+        class="fi-input-wrp fi-wi-chart-filter"
+>
+            <div
+                            wire:loading.delay.default.flex
+                wire:target="filter"
+                wire:key="Uv0CRmv4y9VQNPvG" 
+                                    class="fi-input-wrp-prefix fi-inline"
+        >
+                                <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true" class="fi-icon fi-loading-indicator fi-size-md"
+    >
+        <path
+            clip-rule="evenodd"
+            d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+            fill-rule="evenodd"
+            fill="currentColor"
+            opacity="0.2"
+        ></path>
+        <path
+            d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+            fill="currentColor"
+        ></path>
+    </svg>
+                    </div>
+    <div
+                                    wire:loading.delay.default.class.remove="ps-3"
+            wire:target="filter"
+                class="fi-input-wrp-content-ctn fi-input-wrp-content-ctn-ps"
+    >
+        <select
+    class="fi-select-input fi-select-input-has-inline-prefix" aria-label="Filter chart data" wire:model.live="filter"
+>
+                                    <option value="week">
+                                    Week
+                                </option>
+                                                            <option value="month">
+                                    Month
+                                </option>
+</select>
+    </div>
+    </div>
+                </div>
+                    </header>
+            <div
+                        class="fi-section-content-ctn"
+        >
+                            <div class="fi-section-content">
+        <div
+                            wire:poll.5s="updateChartData"
+                                >
+            <div
+                x-load
+                x-load-src="http://localhost/js/filament/widgets/components/chart.js?v=5.7.5.0"
+                wire:ignore
+                data-chart-type="line"
+                x-data="chart({
+                            cachedData: JSON.parse('{\u0022datasets\u0022:[{\u0022label\u0022:\u0022S\u0022,\u0022data\u0022:[1,2]}],\u0022labels\u0022:[\u0022a\u0022,\u0022b\u0022]}'),
+                            options: null,
+                            type: 'line',
+                        })"
+                class="fi-color fi-color-primary fi-wi-chart-frame fi-wi-chart-canvas-ctn"
+            >
+                <canvas
+                    x-ref="canvas"
+                                            role="img"
+                        aria-label="Sales. By day"
+                                        style="width: 100%; height: 100%; max-height: 100%;"
+                ></canvas>
+                <span
+                    x-ref="backgroundColorElement"
+                    class="fi-wi-chart-bg-color"
+                ></span>
+                <span
+                    x-ref="borderColorElement"
+                    class="fi-wi-chart-border-color"
+                ></span>
+                <span
+                    x-ref="gridColorElement"
+                    class="fi-wi-chart-grid-color"
+                ></span>
+                <span
+                    x-ref="textColorElement"
+                    class="fi-wi-chart-text-color"
+                ></span>
+            </div>
+        </div>
+                </div>
+                    </div>
+    </section>
+</div>
+</div>

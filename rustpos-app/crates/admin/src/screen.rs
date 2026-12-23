@@ -59,3 +59,51 @@ pub trait Screen: Send + Sync + 'static {
     /// The tree that the browser draws.
     async fn render(&self, cx: &Cx) -> laravel::Result<Value>;
 }
+
+/// A screen that the panel keeps, such as a part of the POS.
+#[async_trait]
+impl Screen for &'static dyn Screen {
+    fn name(&self) -> String {
+        (**self).name()
+    }
+
+    fn operation(&self) -> &'static str {
+        (**self).operation()
+    }
+
+    async fn authorize(&self, cx: &Cx) -> laravel::Result<()> {
+        (**self).authorize(cx).await
+    }
+
+    async fn boot(&self, cx: &Cx) -> laravel::Result<()> {
+        (**self).boot(cx).await
+    }
+
+    async fn mount(&self, cx: &Cx) -> laravel::Result<()> {
+        (**self).mount(cx).await
+    }
+
+    async fn schemas(&self, cx: &Cx) -> laravel::Result<Vec<(&'static str, Schema)>> {
+        (**self).schemas(cx).await
+    }
+
+    async fn table(&self, cx: &Cx) -> laravel::Result<Option<Table>> {
+        (**self).table(cx).await
+    }
+
+    async fn actions(&self, cx: &Cx) -> laravel::Result<Vec<Action>> {
+        (**self).actions(cx).await
+    }
+
+    async fn updated(&self, cx: &Cx, path: &str) -> laravel::Result<()> {
+        (**self).updated(cx, path).await
+    }
+
+    async fn call(&self, cx: &Cx, method: &str, arguments: &[Value]) -> laravel::Result<()> {
+        (**self).call(cx, method, arguments).await
+    }
+
+    async fn render(&self, cx: &Cx) -> laravel::Result<Value> {
+        (**self).render(cx).await
+    }
+}

@@ -5,6 +5,7 @@
   "actor": "kandy.branch.manager@vellix.lk",
   "now": "2026-06-15 10:00:00",
   "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"]},
     {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 283, 'allow')"]},
     {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET cogs_total = NULL WHERE id IN (17, 113)"]}
   ],

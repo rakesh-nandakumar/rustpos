@@ -1,0 +1,47 @@
+{
+    "id": "W2/missing-cost/invalid-just-too-big",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 17
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "1345.890000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "The unit cost field must not be greater than 9999999999.999999.",
+                "errors": {
+                    "unit_cost": [
+                        "The unit cost field must not be greater than 9999999999.999999."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

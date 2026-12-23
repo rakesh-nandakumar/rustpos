@@ -66,8 +66,10 @@ impl Hooks for DamageReason {
 
 // @end-generated: everything below is hand-written and kept.
 
+use crate::support::text;
+
 impl DamageReason {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(Self::code.eq(code)).first().await
+        Self::scoped().await?.filter(text::eq("damage_reasons.code", code)?).first().await
     }
 }

@@ -24,6 +24,8 @@ The PHP app is the specification. When this file and `point-filament/vendor/fila
 - `cx.state()` is `$state`, and also whatever single value a closure is about: the typed search, the sort direction, the repeater's row.
 - Options are `pairs([("cash", "Cash")])`: a JSON list of `[value, label]`, so their order and their integer keys survive.
 - A protected property of a PHP page (`$this->originalValues`) is `cx.keep("originalValues", ..)`; a public one is `cx.set_property(..)`, which the browser sees.
+- An `HtmlString` that a closure returns is `value::html(..)`. It works for a cell's text, description and tooltip, and for a group's title; the node then has the property with `Html` after its name, and an item has `html`.
+- An accessor (`getTotalAttribute`) isn't a column: give the column or entry a `state(..)`.
 - `$record->customer` in a table's closure is `cx.related::<Customer>("customer")`, after `Table::with(["customer"])`.
 
 ## State
@@ -182,16 +184,16 @@ A property that has no value is left out. Texts are plain unless the name ends i
 ```json
 {
   "type": "TextColumn",
-  "items": [{ "text": "Tea", "html": null, "color": null, "icon": null, "iconColor": null, "copy": null }],
-  "placeholder": null, "badge": false, "size": null, "weight": null, "font": null, "wrap": false,
+  "items": [{ "text": "Tea", "html": null, "color": null, "icon": null, "iconColor": null, "copy": { "text": "Tea", "message": "Copied" } }],
+  "placeholder": null, "badge": false, "size": null, "weight": null, "font": null, "wrap": false, "iconPosition": null,
   "listWithLineBreaks": false, "bulleted": false, "lineClamp": null,
-  "description": null, "descriptionAbove": null, "tooltip": null, "prefix": null, "suffix": null,
+  "description": null, "descriptionAbove": null, "tooltip": null,
   "url": null, "newTab": false, "alignment": "start", "attributes": {},
-  "state": null, "options": null, "disabled": false, "html": null
+  "state": null, "options": null, "selectablePlaceholder": true, "disabled": false, "html": null
 }
 ```
 
-An `IconColumn` has items with only `icon` and `color`. A `ToggleColumn` or `SelectColumn` has the raw value in `state`. A `ViewColumn` has `html`. The server formats every text: money, numbers, dates, limits.
+The server formats every text: money, numbers, dates, limits, with the prefix and suffix in it. A blank value has no `items`, only the `placeholder`. Several values that aren't badges or on lines of their own come as one item, joined with commas. An `IconColumn`'s items have `icon` and `color`, and in `text` what a screen reader says. A `ToggleColumn` or `SelectColumn` has the raw value in `state`. A `ViewColumn` has `html`: its Jinja view gets `record` (the attributes and what `with(..)` loaded), `state` and its `viewData`.
 
 ### View
 

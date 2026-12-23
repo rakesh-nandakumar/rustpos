@@ -1,0 +1,1307 @@
+{
+    "id": "W2/cost-breakdown/free-goods-across-the-bill",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\Grn",
+                    "attributes": {
+                        "grn_number": "PAR-GRN",
+                        "branch_id": 1,
+                        "supplier_id": 1,
+                        "grn_status_id": 2,
+                        "confirmed_at": "2026-06-01 09:30:00",
+                        "free_goods_allocation": "bill",
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 82
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Costed",
+                        "sku": "PAR-COSTED",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "is_serial_tracked": false,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 155
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 10,
+                        "sale_price": 150,
+                        "unit_cost": 100,
+                        "net_total": 1000,
+                        "effective_unit_cost": 100,
+                        "calculated_unit_cost": 100,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1032
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 1210.5,
+                        "sale_price": 150,
+                        "unit_cost": 1234.5,
+                        "free_quantity": 2,
+                        "discounts": "[{\"scope\":\"unit\",\"type\":\"percentage\",\"value\":12.5,\"basis\":1234.5,\"amount\":100,\"label\":\"Season\"},{\"scope\":\"line\",\"type\":\"fixed\",\"value\":50,\"amount\":50},{\"scope\":\"unit\",\"type\":\"fixed\",\"value\":2.5,\"amount\":20,\"label\":\" \"},{\"type\":\"percentage\",\"value\":\"10\",\"basis\":\"900\",\"amount\":\"90\",\"label\":\"VIP\"},[]]",
+                        "bill_discount_total": 5.55,
+                        "expense_total": 12.34,
+                        "net_total": 9876.54,
+                        "effective_unit_cost": 98.7654,
+                        "calculated_unit_cost": 98.7654,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1033
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 10,
+                        "sale_price": 150,
+                        "unit_cost": 100,
+                        "batch_cost": 90,
+                        "net_total": 900,
+                        "calculated_unit_cost": 90,
+                        "cost_override": 95.123456,
+                        "effective_unit_cost": 95.123456,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1034
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 3,
+                        "sale_price": 150,
+                        "cost_override": 45.5,
+                        "effective_unit_cost": 45.5,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1035
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 10,
+                        "sale_price": null,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1036
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 10,
+                        "sale_price": 150,
+                        "unit_cost": 100,
+                        "discounts": "[]",
+                        "bill_discount_total": 3,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1037
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 4,
+                        "sale_price": 150,
+                        "unit_cost": 100,
+                        "free_quantity": 4,
+                        "net_total": 0,
+                        "calculated_unit_cost": 12.345678,
+                        "effective_unit_cost": 12.345678,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1038
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 0,
+                        "sale_price": 150,
+                        "unit_cost": 100,
+                        "net_total": 10,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1039
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 10,
+                        "sale_price": 150,
+                        "unit_cost": 100,
+                        "net_total": 333.33,
+                        "discounts": "[{\"scope\":\"unit\",\"type\":\"percentage\",\"value\":12.5,\"basis\":1234.5,\"amount\":100,\"label\":\"Season\"}]",
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1040
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 41,
+                        "unit_id": 2,
+                        "quantity": 10,
+                        "sale_price": 130,
+                        "unit_cost": 2400,
+                        "net_total": 24000,
+                        "effective_unit_cost": 2400,
+                        "calculated_unit_cost": 2400,
+                        "markup_percentage": 25,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1041
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 10,
+                        "sale_price": 150,
+                        "unit_cost": 100,
+                        "net_total": 1000,
+                        "effective_unit_cost": 100,
+                        "calculated_unit_cost": 100,
+                        "markup_percentage": 0,
+                        "min_sale_price": 120.5,
+                        "min_sale_price_entered": true,
+                        "discount_limit_price": 140,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1042
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 10,
+                        "sale_price": 0,
+                        "unit_cost": 100,
+                        "net_total": 1000,
+                        "effective_unit_cost": 100,
+                        "calculated_unit_cost": 100,
+                        "min_sale_price": 120.5,
+                        "min_sale_price_entered": false,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1043
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\GrnItem",
+                    "attributes": {
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "quantity": 10,
+                        "sale_price": 150,
+                        "unit_cost": 200,
+                        "net_total": 2000,
+                        "effective_unit_cost": 200,
+                        "calculated_unit_cost": 200,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1044
+                    }
+                }
+            }
+        ],
+        "db": {
+            "grn_items": {
+                "inserted": [
+                    {
+                        "id": 1032,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "1000.00",
+                        "effective_unit_cost": "100.000000",
+                        "cost_override": null,
+                        "calculated_unit_cost": "100.000000",
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1033,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "1210.5000",
+                        "unit_cost": "1234.50",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "2.0000",
+                        "discounts": "[{\"type\": \"percentage\", \"basis\": 1234.5, \"label\": \"Season\", \"scope\": \"unit\", \"value\": 12.5, \"amount\": 100}, {\"type\": \"fixed\", \"scope\": \"line\", \"value\": 50, \"amount\": 50}, {\"type\": \"fixed\", \"label\": \" \", \"scope\": \"unit\", \"value\": 2.5, \"amount\": 20}, {\"type\": \"percentage\", \"basis\": \"900\", \"label\": \"VIP\", \"value\": \"10\", \"amount\": \"90\"}, []]",
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": "5.55",
+                        "expense_total": "12.34",
+                        "net_total": "9876.54",
+                        "effective_unit_cost": "98.765400",
+                        "cost_override": null,
+                        "calculated_unit_cost": "98.765400",
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1034,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": "90.00",
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "900.00",
+                        "effective_unit_cost": "95.123456",
+                        "cost_override": "95.123456",
+                        "calculated_unit_cost": "90.000000",
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1035,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "3.0000",
+                        "unit_cost": null,
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": null,
+                        "effective_unit_cost": "45.500000",
+                        "cost_override": "45.500000",
+                        "calculated_unit_cost": null,
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1036,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": null,
+                        "sale_price": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": null,
+                        "effective_unit_cost": null,
+                        "cost_override": null,
+                        "calculated_unit_cost": null,
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1037,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": "[]",
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": "3.00",
+                        "expense_total": "0.00",
+                        "net_total": null,
+                        "effective_unit_cost": null,
+                        "cost_override": null,
+                        "calculated_unit_cost": null,
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1038,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "4.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "4.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "0.00",
+                        "effective_unit_cost": "12.345678",
+                        "cost_override": null,
+                        "calculated_unit_cost": "12.345678",
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1039,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "0.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "10.00",
+                        "effective_unit_cost": null,
+                        "cost_override": null,
+                        "calculated_unit_cost": null,
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1040,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": "[{\"type\": \"percentage\", \"basis\": 1234.5, \"label\": \"Season\", \"scope\": \"unit\", \"value\": 12.5, \"amount\": 100}]",
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "333.33",
+                        "effective_unit_cost": null,
+                        "cost_override": null,
+                        "calculated_unit_cost": null,
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1041,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 41,
+                        "unit_id": 2,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": "2400.00",
+                        "sale_price": "130.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "24000.00",
+                        "effective_unit_cost": "2400.000000",
+                        "cost_override": null,
+                        "calculated_unit_cost": "2400.000000",
+                        "cost_total": null,
+                        "markup_percentage": "25.00",
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1042,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "1000.00",
+                        "effective_unit_cost": "100.000000",
+                        "cost_override": null,
+                        "calculated_unit_cost": "100.000000",
+                        "cost_total": null,
+                        "markup_percentage": "0.00",
+                        "min_sale_price": "120.50",
+                        "discount_limit_price": "140.00",
+                        "min_sale_price_entered": 1
+                    },
+                    {
+                        "id": 1043,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "0.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "1000.00",
+                        "effective_unit_cost": "100.000000",
+                        "cost_override": null,
+                        "calculated_unit_cost": "100.000000",
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": "120.50",
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    },
+                    {
+                        "id": 1044,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 155,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "10.0000",
+                        "unit_cost": "200.00",
+                        "sale_price": "150.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expense_total": "0.00",
+                        "net_total": "2000.00",
+                        "effective_unit_cost": "200.000000",
+                        "cost_override": null,
+                        "calculated_unit_cost": "200.000000",
+                        "cost_total": null,
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    }
+                ]
+            },
+            "grns": {
+                "inserted": [
+                    {
+                        "id": 82,
+                        "tenant_id": 1,
+                        "grn_number": "PAR-GRN",
+                        "branch_id": 1,
+                        "supplier_document_id": null,
+                        "supplier_id": 1,
+                        "purchase_order_id": null,
+                        "grn_status_id": 2,
+                        "reference": null,
+                        "grn_date": null,
+                        "note": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "confirmed_by": null,
+                        "confirmed_at": "2026-06-01 09:30:00",
+                        "discounts": null,
+                        "gross_total": null,
+                        "free_discount_total": null,
+                        "line_discount_total": null,
+                        "bill_discount_total": null,
+                        "expenses": null,
+                        "expense_total": "0.00",
+                        "net_total": null,
+                        "total_cost": null,
+                        "free_goods_allocation": "bill",
+                        "payment_details": null,
+                        "prn_credit_details": null,
+                        "supplier_adjustment_reason": null,
+                        "supplier_adjustment_other_reason": null,
+                        "supplier_adjustment_amount": "0.00"
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "id": 155,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Costed",
+                        "description": null,
+                        "sku": "PAR-COSTED",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": null,
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": null,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 0,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "grn_items": 1045,
+            "grns": 83,
+            "products": 156
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "10 charged",
+                        "line": 1000.0,
+                        "unit": 100.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": 1000.0,
+                        "unit": 100.0,
+                        "kind": "total"
+                    }
+                ],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": 100.0,
+                "markup": null,
+                "minimum": 100.0,
+                "minimum_entered": false,
+                "limit": 125.0,
+                "selling": 150.0,
+                "margin": 50.0,
+                "margin_percent": 33.33
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "1,208.5 charged (plus 2 free)",
+                        "line": 1491893.25,
+                        "unit": 1234.5,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Unit discount",
+                        "detail": "Season — 12.5% of 1,234.50",
+                        "line": -100.0,
+                        "unit": -0.082747,
+                        "kind": "minus"
+                    },
+                    {
+                        "label": "Line discount",
+                        "detail": "50.00 off the line",
+                        "line": -50.0,
+                        "unit": -0.041374,
+                        "kind": "minus"
+                    },
+                    {
+                        "label": "Unit discount",
+                        "detail": "2.50 a unit",
+                        "line": -20.0,
+                        "unit": -0.016549,
+                        "kind": "minus"
+                    },
+                    {
+                        "label": "Line discount",
+                        "detail": "VIP — 10% of 900.00",
+                        "line": -90.0,
+                        "unit": -0.074472,
+                        "kind": "minus"
+                    },
+                    {
+                        "label": "Line discount",
+                        "detail": "0.00 off the line",
+                        "line": -0.0,
+                        "unit": -0.0,
+                        "kind": "minus"
+                    },
+                    {
+                        "label": "Bill discounts",
+                        "detail": "This line's share",
+                        "line": -5.55,
+                        "unit": -0.004592,
+                        "kind": "minus"
+                    },
+                    {
+                        "label": "Expenses",
+                        "detail": "This line's share",
+                        "line": 12.34,
+                        "unit": 0.010211,
+                        "kind": "add"
+                    },
+                    {
+                        "label": "Net price",
+                        "detail": "After every discount, per unit paid for",
+                        "line": 9876.54,
+                        "unit": 8.172561,
+                        "kind": "subtotal"
+                    },
+                    {
+                        "label": "Free goods across the bill",
+                        "detail": "The net bill is shared over every unit on it, free goods included",
+                        "line": 109678.98,
+                        "unit": 90.592839,
+                        "kind": "adjust"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": 119555.52,
+                        "unit": 98.7654,
+                        "kind": "total"
+                    }
+                ],
+                "received": 1210.5,
+                "free": 2.0,
+                "charged": 1208.5,
+                "cost": 98.7654,
+                "markup": null,
+                "minimum": 98.77,
+                "minimum_entered": false,
+                "limit": 124.39,
+                "selling": 150.0,
+                "margin": 51.23,
+                "margin_percent": 34.16
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "10 charged",
+                        "line": 900.0,
+                        "unit": 90.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Calculated cost",
+                        "detail": null,
+                        "line": 900.0,
+                        "unit": 90.0,
+                        "kind": "subtotal"
+                    },
+                    {
+                        "label": "Cost Price entered",
+                        "detail": "Entered on the GRN in place of the calculated cost",
+                        "line": 951.23,
+                        "unit": 95.123456,
+                        "kind": "total"
+                    }
+                ],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": 95.123456,
+                "markup": null,
+                "minimum": 95.12,
+                "minimum_entered": false,
+                "limit": 122.56,
+                "selling": 150.0,
+                "margin": 54.88,
+                "margin_percent": 36.58
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Cost Price entered",
+                        "detail": "No Supplier Price was given, so there was nothing to calculate.",
+                        "line": 136.5,
+                        "unit": 45.5,
+                        "kind": "total"
+                    }
+                ],
+                "received": 3.0,
+                "free": 0.0,
+                "charged": 3.0,
+                "cost": 45.5,
+                "markup": null,
+                "minimum": 45.5,
+                "minimum_entered": false,
+                "limit": 97.75,
+                "selling": 150.0,
+                "margin": 104.5,
+                "margin_percent": 69.67
+            }
+        },
+        {
+            "result": {
+                "steps": [],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": null,
+                "markup": null,
+                "minimum": null,
+                "minimum_entered": false,
+                "limit": null,
+                "selling": null,
+                "margin": null,
+                "margin_percent": null
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "10 charged",
+                        "line": 1000.0,
+                        "unit": 100.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Bill discounts",
+                        "detail": "This line's share",
+                        "line": -3.0,
+                        "unit": -0.3,
+                        "kind": "minus"
+                    }
+                ],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": null,
+                "markup": null,
+                "minimum": null,
+                "minimum_entered": false,
+                "limit": null,
+                "selling": 150.0,
+                "margin": null,
+                "margin_percent": null
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "0 charged (plus 4 free)",
+                        "line": 0.0,
+                        "unit": 100.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Free goods across the bill",
+                        "detail": "The net bill is shared over every unit on it, free goods included",
+                        "line": 49.38,
+                        "unit": 12.345678,
+                        "kind": "adjust"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": 49.38,
+                        "unit": 12.345678,
+                        "kind": "total"
+                    }
+                ],
+                "received": 4.0,
+                "free": 4.0,
+                "charged": 0.0,
+                "cost": 12.345678,
+                "markup": null,
+                "minimum": 12.35,
+                "minimum_entered": false,
+                "limit": 81.18,
+                "selling": 150.0,
+                "margin": 137.65,
+                "margin_percent": 91.77
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "0 charged",
+                        "line": 0.0,
+                        "unit": 100.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": null,
+                        "unit": null,
+                        "kind": "total"
+                    }
+                ],
+                "received": 0.0,
+                "free": 0.0,
+                "charged": 0.0,
+                "cost": null,
+                "markup": null,
+                "minimum": null,
+                "minimum_entered": false,
+                "limit": null,
+                "selling": 150.0,
+                "margin": null,
+                "margin_percent": null
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "10 charged",
+                        "line": 1000.0,
+                        "unit": 100.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Unit discount",
+                        "detail": "Season — 12.5% of 1,234.50",
+                        "line": -100.0,
+                        "unit": -10.0,
+                        "kind": "minus"
+                    },
+                    {
+                        "label": "Net price",
+                        "detail": "After every discount, per unit paid for",
+                        "line": 333.33,
+                        "unit": 33.333,
+                        "kind": "subtotal"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": 333.33,
+                        "unit": 33.333,
+                        "kind": "total"
+                    }
+                ],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": null,
+                "markup": null,
+                "minimum": null,
+                "minimum_entered": false,
+                "limit": null,
+                "selling": 150.0,
+                "margin": null,
+                "margin_percent": null
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "10 charged",
+                        "line": 24000.0,
+                        "unit": 2400.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": 24000.0,
+                        "unit": 2400.0,
+                        "kind": "total"
+                    }
+                ],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": 100.0,
+                "markup": 25.0,
+                "minimum": 125.0,
+                "minimum_entered": false,
+                "limit": 127.5,
+                "selling": 130.0,
+                "margin": 30.0,
+                "margin_percent": 23.08
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "10 charged",
+                        "line": 1000.0,
+                        "unit": 100.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": 1000.0,
+                        "unit": 100.0,
+                        "kind": "total"
+                    }
+                ],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": 100.0,
+                "markup": 0.0,
+                "minimum": 120.5,
+                "minimum_entered": true,
+                "limit": 140.0,
+                "selling": 150.0,
+                "margin": 50.0,
+                "margin_percent": 33.33
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "10 charged",
+                        "line": 1000.0,
+                        "unit": 100.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": 1000.0,
+                        "unit": 100.0,
+                        "kind": "total"
+                    }
+                ],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": 100.0,
+                "markup": null,
+                "minimum": 120.5,
+                "minimum_entered": false,
+                "limit": 0.0,
+                "selling": 0.0,
+                "margin": -100.0,
+                "margin_percent": null
+            }
+        },
+        {
+            "result": {
+                "steps": [
+                    {
+                        "label": "Supplier Price",
+                        "detail": "10 charged",
+                        "line": 2000.0,
+                        "unit": 200.0,
+                        "kind": "start"
+                    },
+                    {
+                        "label": "Cost Price",
+                        "detail": null,
+                        "line": 2000.0,
+                        "unit": 200.0,
+                        "kind": "total"
+                    }
+                ],
+                "received": 10.0,
+                "free": 0.0,
+                "charged": 10.0,
+                "cost": 200.0,
+                "markup": null,
+                "minimum": 200.0,
+                "minimum_entered": false,
+                "limit": 150.0,
+                "selling": 150.0,
+                "margin": -50.0,
+                "margin_percent": -33.33
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,109 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'T1dEkYXOh8IhUlopiRJ4', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.color"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.color',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="T1dEkYXOh8IhUlopiRJ4.form.color" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.color"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Color                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input')?.focus()" class="fi-fo-color-picker fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+        <div
+            x-load
+            x-load-src="http://localhost/js/filament/forms/components/color-picker.js?v=5.7.5.0"
+            x-data="colorPickerFormComponent({
+                        isAutofocused: false,
+                        isDisabled: false,
+                        isLive: false,
+                        isLiveDebounced: false,
+                        isLiveOnBlur: false,
+                        liveDebounce: null,
+                        state: $wire.$entangle('data.color'),
+                    })"
+            x-on:keydown.esc="isOpen() && $event.stopPropagation()"
+            x-on:focusout="if (isOpen() && ! $el.contains($event.relatedTarget)) $refs.panel.close()"
+            class="fi-input-wrp-content"        >
+            <input
+                x-on:focus="$refs.panel.open($refs.input)"
+                x-on:keydown.enter.prevent.stop="togglePanelVisibility()"
+                x-ref="input"
+                aria-controls="form.color-panel" autocomplete="off" id="form.color" type="text" x-model="state" class="fi-input"            />
+            <div
+                aria-hidden="true"
+                class="fi-fo-color-picker-preview my-auto me-3 size-5 shrink-0 rounded-full select-none"
+                x-on:click="togglePanelVisibility()"
+                x-bind:class="{
+                    'fi-empty': ! state,
+                }"
+                x-bind:style="{ 'background-color': state }"
+            ></div>
+            <div
+                wire:ignore.self
+                wire:key="T1dEkYXOh8IhUlopiRJ4.form.color.panel"
+                x-cloak
+                x-float.placement.bottom-start.offset.flip.shift="{ offset: 8 }"
+                x-ref="panel"
+                id="form.color-panel"
+                role="dialog"
+                aria-label="Color picker"
+                class="fi-fo-color-picker-panel"
+            >
+                <hex-color-picker x-ref="picker" color="" />
+            </div>
+        </div>
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

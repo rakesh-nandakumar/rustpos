@@ -133,7 +133,7 @@ impl DiscountAuthorization {
             Self::REVOKED
         } else if self.used_count >= self.max_uses {
             Self::USED
-        } else if self.expires_at.is_some_and(|at| at < clock::now()) {
+        } else if self.expires_at.is_some_and(clock::is_past) {
             Self::EXPIRED
         } else {
             Self::ACTIVE

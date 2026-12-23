@@ -1,3 +1,4 @@
+import '../../css/app.css';
 interface Props {
     error: {
         status: number;

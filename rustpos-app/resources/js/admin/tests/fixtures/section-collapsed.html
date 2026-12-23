@@ -1,0 +1,172 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'KzS3Jmsk8sDppK0EH6Xt', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.more::data::section"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="KzS3Jmsk8sDppK0EH6Xt.form.more::data::section" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+        <div id="form.more::data::section" class="fi-sc-section">
+            <section
+                x-data="{
+                    isCollapsed: true,
+                }"
+                                    x-on:collapse-section.window="if ($event.detail.id == ('form.more::data::section' ?? $el.id)) isCollapsed = true"
+                    x-on:expand="isCollapsed = false"
+                    x-on:expand-section.window="if ($event.detail.id == ('form.more::data::section' ?? $el.id)) isCollapsed = false"
+                    x-on:open-section.window="if ($event.detail.id == ('form.more::data::section' ?? $el.id)) isCollapsed = false"
+                    x-on:toggle-section.window="if ($event.detail.id == ('form.more::data::section' ?? $el.id)) isCollapsed = ! isCollapsed"
+                                            x-on:reset-schema-component-state.window="if (($event.detail.livewireId === 'KzS3Jmsk8sDppK0EH6Xt') && ($event.detail.schemaKey === 'form')) $nextTick(() => isCollapsed = true)"
+                                        x-bind:class="isCollapsed && 'fi-collapsed'"
+                                                    aria-labelledby="form.more::data::section-heading"
+                                                class="fi-section fi-section-has-header fi-compact fi-collapsible"            >
+                                    <header
+                                                    x-on:click="if (! $event.target.closest('.fi-section-header-after-ctn')) isCollapsed = ! isCollapsed"
+                                                class="fi-section-header"
+                    >
+                                                    <div class="fi-section-header-text-ctn">
+                                                                    <h2                                        id="form.more::data::section-heading"                                        class="fi-section-header-heading"
+                                    >
+                                        More                                    </h2>
+                                                            </div>
+                                                    <div class="fi-section-header-after-ctn">
+        <div class="fi-sc fi-inline fi-align-end fi-sc-has-gap fi-sc-dense">
+                                                <div class="fi-sc-action">
+        <button                                                            type="button" wire:loading.attr="disabled" wire:click="mountAction('x', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form\u0022}'))" class="fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950"        >
+                                                <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true" wire:loading.delay.default="" wire:target="mountAction('x', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form\u0022}'))" class="fi-icon fi-loading-indicator fi-size-md"
+    >
+        <path
+            clip-rule="evenodd"
+            d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+            fill-rule="evenodd"
+            fill="currentColor"
+            opacity="0.2"
+        ></path>
+        <path
+            d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+            fill="currentColor"
+        ></path>
+    </svg>                            
+                                                Do                            
+                    </button>
+                                                    </div>
+                                    </div>
+                                    </div>
+                            <button type="button" wire:loading.attr="disabled" x-on:click.stop="isCollapsed = ! isCollapsed" aria-label="Expand section" x-bind:aria-label="isCollapsed ? 'Expand section' : 'Collapse section'" aria-expanded="false" x-bind:aria-expanded="(! isCollapsed).toString()" aria-controls="form.more::data::section-content" class="fi-icon-btn fi-size-md fi-section-collapse-btn">
+                                <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M9.47 6.47a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 8.06l-3.72 3.72a.75.75 0 0 1-1.06-1.06l4.25-4.25Z" clip-rule="evenodd"/>
+</svg>                            </button>
+                                            </header>
+                                    <div
+                                                    id="form.more::data::section-content"
+                                                                            x-cloak
+                                                class="fi-section-content-ctn"
+                    >
+        <div class="fi-section-content fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.a"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.a',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="KzS3Jmsk8sDppK0EH6Xt.form.a" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.a"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                A                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input')?.focus()" class="fi-fo-text-input fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+        <input autocomplete="off" id="form.a" type="text" wire:model="data.a" class="fi-input" />
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+                                                    <footer class="fi-section-footer">
+        <div class="fi-sc fi-inline fi-align-start fi-sc-has-gap fi-sc-dense">
+                                                <div class="fi-sc-action">
+        <button                                                            type="button" wire:loading.attr="disabled" wire:click="mountAction('y', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form\u0022}'))" class="fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950"        >
+                                                <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true" wire:loading.delay.default="" wire:target="mountAction('y', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form\u0022}'))" class="fi-icon fi-loading-indicator fi-size-md"
+    >
+        <path
+            clip-rule="evenodd"
+            d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+            fill-rule="evenodd"
+            fill="currentColor"
+            opacity="0.2"
+        ></path>
+        <path
+            d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+            fill="currentColor"
+        ></path>
+    </svg>                            
+                                                Y                            
+                    </button>
+                                                    </div>
+                                    </div>
+                                    </footer>
+                                            </div>
+                            </section>
+                    </div>
+                        </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

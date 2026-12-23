@@ -1,0 +1,77 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'BckJmkxZnVf1Edu5wfc6', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.active"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.active',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="BckJmkxZnVf1Edu5wfc6.form.active" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.active"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Active                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <button
+            x-data="{ state: $wire.$entangle('data.active', false) }"
+            x-bind:aria-checked="state ? 'true' : 'false'"
+            x-on:click="state = ! state"
+            x-bind:class="state ? 'fi-toggle-on fi-color fi-color-primary fi-bg-color-600 fi-text-color-600 dark:fi-bg-color-600' : 'fi-toggle-off fi-color fi-color-danger fi-bg-color-500 fi-text-color-500 dark:fi-bg-color-400'"
+                        role="switch"
+            type="button"
+            aria-checked="false" id="form.active" wire:loading.attr="disabled" wire:target="data.active" class="fi-fo-toggle fi-toggle"        >
+            <div>
+                <div aria-hidden="true"></div>
+                <div aria-hidden="true"><svg class="fi-icon fi-size-xs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/>
+</svg></div>
+            </div>
+        </button>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

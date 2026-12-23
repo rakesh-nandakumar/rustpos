@@ -1,0 +1,111 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'g26QZpUkh3zQVCcjAldw', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.code"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.code',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="g26QZpUkh3zQVCcjAldw.form.code" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.code"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Code                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-data="{ code: $wire.$entangle('data.code', false), }">
+            <div
+                x-data="filamentOneTimeCodeInput"
+                x-modelable="state"
+                x-model="code"
+                role="group"
+                class="fi-one-time-code-input-ctn"            >
+                                                            <input
+                            autocomplete="one-time-code"
+                            inputmode="numeric"
+                            type="text"
+                            id="form.code" class="fi-one-time-code-input-digit"                        />
+                                                                                <input
+                            aria-label="Character 2 of 6"
+                            autocomplete="off"
+                            inputmode="numeric"
+                            type="text"
+                                                                                    class="fi-one-time-code-input-digit"
+                        />
+                                                                                <input
+                            aria-label="Character 3 of 6"
+                            autocomplete="off"
+                            inputmode="numeric"
+                            type="text"
+                                                                                    class="fi-one-time-code-input-digit"
+                        />
+                                                                                <input
+                            aria-label="Character 4 of 6"
+                            autocomplete="off"
+                            inputmode="numeric"
+                            type="text"
+                                                                                    class="fi-one-time-code-input-digit"
+                        />
+                                                                                <input
+                            aria-label="Character 5 of 6"
+                            autocomplete="off"
+                            inputmode="numeric"
+                            type="text"
+                                                                                    class="fi-one-time-code-input-digit"
+                        />
+                                                                                <input
+                            aria-label="Character 6 of 6"
+                            autocomplete="off"
+                            inputmode="numeric"
+                            type="text"
+                                                                                    class="fi-one-time-code-input-digit"
+                        />
+                                                </div>
+        </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

@@ -1,0 +1,174 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'vDLxKBcsSD7Lc5ZfVjXH', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.tags"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.tags',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="vDLxKBcsSD7Lc5ZfVjXH.form.tags" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <div
+                                                    id="form.tags-label"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Tags                            </span>
+                        
+                        
+
+                                            </div>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div aria-labelledby="form.tags-label" id="form.tags" role="group" class="fi-fo-simple-repeater">
+                            <ul x-sortable data-sortable-animation-duration="300" x-on:end.stop="$wire.mountAction('reorder', { items: $event.target.sortable.toArray() }, { schemaComponent: 'form.tags' })" class="fi-grid  fi-fo-simple-repeater-items" style="--cols-default: repeat(1, minmax(0, 1fr));">
+                        <li
+                            wire:key="vDLxKBcsSD7Lc5ZfVjXH.form.tags.f84e6665-5955-479c-b1e8-70abce9f3c60.item"
+                            x-sortable-item="f84e6665-5955-479c-b1e8-70abce9f3c60"
+                            class="fi-fo-simple-repeater-item"
+                        >
+                            <div class="fi-fo-simple-repeater-item-content">
+        <div class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.tags.f84e6665-5955-479c-b1e8-70abce9f3c60.tag"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.tags.f84e6665-5955-479c-b1e8-70abce9f3c60.tag',
+                    containerPath: 'data.tags.f84e6665-5955-479c-b1e8-70abce9f3c60',
+                    $wire,
+                })"
+                                                        wire:key="vDLxKBcsSD7Lc5ZfVjXH.form.tags.f84e6665-5955-479c-b1e8-70abce9f3c60.tag" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+            <label
+                            for="form.tags.f84e6665-5955-479c-b1e8-70abce9f3c60.tag"
+                        class="fi-fo-field-label fi-sr-only"
+        >
+            Tag
+        </label>
+    
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input')?.focus()" class="fi-fo-text-input fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+        <input autocomplete="off" id="form.tags.f84e6665-5955-479c-b1e8-70abce9f3c60.tag" type="text" wire:model="data.tags.f84e6665-5955-479c-b1e8-70abce9f3c60.tag" class="fi-input" />
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+                                    </div>
+                                                            <ul class="fi-fo-simple-repeater-item-actions">
+                                                                            <li x-on:click.stop>
+        <button                                                title="Move" aria-label="Move" type="button" wire:loading.attr="disabled" x-sortable-handle="x-sortable-handle" class="fi-ac-icon-btn-action fi-icon-btn fi-size-sm"        >
+            <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M2.24 6.8a.75.75 0 0 0 1.06-.04l1.95-2.1v8.59a.75.75 0 0 0 1.5 0V4.66l1.95 2.1a.75.75 0 1 0 1.1-1.02l-3.25-3.5a.75.75 0 0 0-1.1 0L2.2 5.74a.75.75 0 0 0 .04 1.06Zm8 6.4a.75.75 0 0 0-.04 1.06l3.25 3.5a.75.75 0 0 0 1.1 0l3.25-3.5a.75.75 0 1 0-1.1-1.02l-1.95 2.1V6.75a.75.75 0 0 0-1.5 0v8.59l-1.95-2.1a.75.75 0 0 0-1.06-.04Z" clip-rule="evenodd"/>
+</svg>            
+                    </button>
+                                                </li>
+                                                                            <li x-on:click.stop>
+        <button                                                title="Delete" aria-label="Delete" type="button" wire:loading.attr="disabled" wire:click="mountAction('delete', JSON.parse('{\u0022item\u0022:\u0022f84e6665-5955-479c-b1e8-70abce9f3c60\u0022}'), JSON.parse('{\u0022schemaComponent\u0022:\u0022form.tags\u0022}'))" class="fi-ac-icon-btn-action fi-icon-btn fi-size-sm fi-color fi-color-danger fi-text-color-600 hover:fi-text-color-500 dark:fi-text-color-400 dark:hover:fi-text-color-300"        >
+            <svg wire:loading.remove.delay.default="1" wire:target="mountAction('delete', JSON.parse('{\u0022item\u0022:\u0022f84e6665-5955-479c-b1e8-70abce9f3c60\u0022}'), JSON.parse('{\u0022schemaComponent\u0022:\u0022form.tags\u0022}'))" class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 0 0 6 3.75v.443c-.795.077-1.584.176-2.365.298a.75.75 0 1 0 .23 1.482l.149-.022.841 10.518A2.75 2.75 0 0 0 7.596 19h4.807a2.75 2.75 0 0 0 2.742-2.53l.841-10.52.149.023a.75.75 0 0 0 .23-1.482A41.03 41.03 0 0 0 14 4.193V3.75A2.75 2.75 0 0 0 11.25 1h-2.5ZM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4ZM8.58 7.72a.75.75 0 0 0-1.5.06l.3 7.5a.75.75 0 1 0 1.5-.06l-.3-7.5Zm4.34.06a.75.75 0 1 0-1.5-.06l-.3 7.5a.75.75 0 1 0 1.5.06l.3-7.5Z" clip-rule="evenodd"/>
+</svg>                <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true" wire:loading.delay.default="" wire:target="mountAction('delete', JSON.parse('{\u0022item\u0022:\u0022f84e6665-5955-479c-b1e8-70abce9f3c60\u0022}'), JSON.parse('{\u0022schemaComponent\u0022:\u0022form.tags\u0022}'))" class="fi-icon fi-loading-indicator fi-size-md"
+    >
+        <path
+            clip-rule="evenodd"
+            d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+            fill-rule="evenodd"
+            fill="currentColor"
+            opacity="0.2"
+        ></path>
+        <path
+            d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+            fill="currentColor"
+        ></path>
+    </svg>
+                    </button>
+                                                </li>
+                                                                    </ul>
+                                                    </li>
+                                    </ul>
+                            <div
+                    class="fi-fo-simple-repeater-add"                >
+        <button                                                            type="button" wire:loading.attr="disabled" wire:click="mountAction('add', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form.tags\u0022}'))" class="fi-ac-btn-action fi-btn fi-size-sm"        >
+                                                <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true" wire:loading.delay.default="" wire:target="mountAction('add', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form.tags\u0022}'))" class="fi-icon fi-loading-indicator fi-size-sm"
+    >
+        <path
+            clip-rule="evenodd"
+            d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+            fill-rule="evenodd"
+            fill="currentColor"
+            opacity="0.2"
+        ></path>
+        <path
+            d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+            fill="currentColor"
+        ></path>
+    </svg>                            
+                                                Add to tags                            
+                    </button>
+                        </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

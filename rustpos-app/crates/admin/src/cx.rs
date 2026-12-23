@@ -10,12 +10,20 @@ use serde_json::{Value, json};
 
 use crate::notification::Notification;
 use crate::record::{Record, Related};
+use crate::runtime::Host;
 use crate::value::{self, State};
 
 /// Stops an action or a save without an error message: Filament's `Halt` and `$action->halt()`.
 #[derive(Clone, Copy, Debug, thiserror::Error)]
 #[error("halted")]
 pub struct Halt;
+
+/// How an action ended, when it says so itself.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Status {
+    Success,
+    Failure,
+}
 
 /// Closes the open action without running the rest of it: `$action->cancel()`.
 #[derive(Clone, Copy, Debug, thiserror::Error)]
@@ -50,6 +58,7 @@ pub struct Shared {
     operation: &'static str,
     /// What the screen remembers until the request ends: its PHP class's protected properties.
     kept: Mutex<BTreeMap<&'static str, Value>>,
+    status: Mutex<Option<Status>>,
 }
 
 /// See the module's documentation. Cloning it is cheap.
@@ -60,13 +69,16 @@ pub struct Cx {
     container: Arc<str>,
     /// The component's own state path.
     path: Arc<str>,
-    record: Option<Record>,
+    /// The record in place of the screen's, or `Some(None)` where there's none: a repeater's new row.
+    record: Option<Option<Record>>,
     /// A bulk action's rows.
     records: Arc<Vec<Record>>,
     state: Option<Value>,
     data: Arc<Value>,
     arguments: Arc<Value>,
     operation: &'static str,
+    /// The page or relation manager that everything belongs to.
+    host: Arc<Host>,
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -93,6 +105,7 @@ impl Cx {
                 params,
                 operation,
                 kept: Mutex::default(),
+                status: Mutex::default(),
             }),
             container: "".into(),
             path: "".into(),
@@ -102,6 +115,7 @@ impl Cx {
             data: Arc::new(Value::Null),
             arguments: Arc::new(Value::Null),
             operation,
+            host: Arc::default(),
         }
     }
 
@@ -189,7 +203,7 @@ impl Cx {
     }
 
     pub fn any_record(&self) -> Option<Record> {
-        self.record.clone().or_else(|| lock(&self.shared.record).clone())
+        self.record.clone().unwrap_or_else(|| lock(&self.shared.record).clone())
     }
 
     /// `$records` of a bulk action, as their models.
@@ -215,6 +229,20 @@ impl Cx {
             Some(Related::Many(records)) => records.iter().filter_map(Record::model).collect(),
             _ => Vec::new(),
         }
+    }
+
+    /// The screen's own record, whichever row this handle is about: a relation manager's owner.
+    pub(crate) fn screen_record(&self) -> Option<Record> {
+        lock(&self.shared.record).clone()
+    }
+
+    /// Back to a page without a record: "Create & create another".
+    pub(crate) fn forget_record(&self) {
+        *lock(&self.shared.record) = None;
+    }
+
+    pub(crate) fn params(&self) -> &Value {
+        &self.shared.params
     }
 
     /// The screen's own record, from now on.
@@ -293,6 +321,16 @@ impl Cx {
         Cancel.into()
     }
 
+    /// `$action->failure()`: the action ran, but didn't do its work.
+    pub fn failure(&self) {
+        *lock(&self.shared.status) = Some(Status::Failure);
+    }
+
+    /// How the last action ended. An action that doesn't say so did its work.
+    pub(crate) fn take_status(&self) -> Status {
+        lock(&self.shared.status).take().unwrap_or(Status::Success)
+    }
+
     // Errors.
 
     /// `$this->addError($path, $message)`.
@@ -354,7 +392,16 @@ impl Cx {
     #[must_use]
     pub fn with_record(&self, record: Record) -> Self {
         Self {
-            record: Some(record),
+            record: Some(Some(record)),
+            ..self.clone()
+        }
+    }
+
+    /// Without a record: a row that isn't in the database yet.
+    #[must_use]
+    pub(crate) fn without_record(&self) -> Self {
+        Self {
+            record: Some(None),
             ..self.clone()
         }
     }
@@ -382,6 +429,18 @@ impl Cx {
             operation,
             ..self.clone()
         }
+    }
+
+    #[must_use]
+    pub(crate) fn hosted(self, host: Host) -> Self {
+        Self {
+            host: Arc::new(host),
+            ..self
+        }
+    }
+
+    pub(crate) fn host(&self) -> &Host {
+        &self.host
     }
 
     pub(crate) fn snapshot(&self) -> Value {

@@ -1,0 +1,146 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: '7DQA1BKVsLE1uaee9p6U', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.price"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.price',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="7DQA1BKVsLE1uaee9p6U.form.price" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.price"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Price                            </span>
+                        
+                        
+
+                                            </label>
+                
+        <div class="fi-sc fi-inline fi-align-end fi-sc-has-gap fi-sc-dense">
+        <div
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.price',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                                >
+                            <div
+                    class="fi-sc-component"
+                >
+        <span
+                                    class="fi-color fi-color-danger fi-text-color-600 dark:fi-text-color-300 fi-sc-text"        >
+            Gross        </span>
+                        </div>
+                    </div>
+        <div
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.price',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                                >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <svg class="fi-color fi-color-danger fi-sc-icon fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM8.94 6.94a.75.75 0 1 1-1.061-1.061 3 3 0 1 1 2.871 5.026v.345a.75.75 0 0 1-1.5 0v-.5c0-.72.57-1.172 1.081-1.287A1.5 1.5 0 1 0 8.94 6.94ZM10 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd"/>
+</svg>                </div>
+                    </div>
+                                            </div>
+        
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input')?.focus()" class="fi-fo-text-input fi-input-wrp fi-invalid">
+                            <div x-on:click="$dispatch('focus-input')" class="fi-input-wrp-prefix fi-input-wrp-prefix-has-content fi-input-wrp-prefix-has-label">
+                    <svg class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/>
+</svg>
+                                            <span class="fi-input-wrp-label">
+                            Rs                        </span>
+                                    </div>
+                        <div class="fi-input-wrp-content-ctn">
+        <input autocomplete="off" id="form.price" inputmode="decimal" step="any" type="number" wire:model="data.price" class="fi-input" />
+                    </div>
+                            <div x-on:click="$dispatch('focus-input')" class="fi-input-wrp-suffix fi-input-wrp-suffix-has-label">
+                                            <span class="fi-input-wrp-label">
+                            .00                        </span>
+                                            <div
+                            class="fi-input-wrp-actions"
+                            x-on:click.stop                        >
+        <button                                                title="Calc" aria-label="Calc" type="button" wire:loading.attr="disabled" wire:click="mountAction('calc', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form.price\u0022}'))" class="fi-ac-icon-btn-action fi-icon-btn fi-size-sm fi-color fi-color-primary fi-text-color-600 hover:fi-text-color-700 dark:fi-text-color-500 dark:hover:fi-text-color-400"        >
+            <svg wire:loading.remove.delay.default="1" wire:target="mountAction('calc', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form.price\u0022}'))" class="fi-icon fi-size-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z"/>
+  <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z"/>
+</svg>                <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true" wire:loading.delay.default="" wire:target="mountAction('calc', {}, JSON.parse('{\u0022schemaComponent\u0022:\u0022form.price\u0022}'))" class="fi-icon fi-loading-indicator fi-size-md"
+    >
+        <path
+            clip-rule="evenodd"
+            d="M12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19ZM12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+            fill-rule="evenodd"
+            fill="currentColor"
+            opacity="0.2"
+        ></path>
+        <path
+            d="M2 12C2 6.47715 6.47715 2 12 2V5C8.13401 5 5 8.13401 5 12H2Z"
+            fill="currentColor"
+        ></path>
+    </svg>
+                    </button>
+                                                            </div>
+                                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                            
+
+                                    <p
+                        data-validation-error
+                        class="fi-fo-field-wrp-error-message"
+                    >
+                        The price field is required.
+                    </p>
+                
+                
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

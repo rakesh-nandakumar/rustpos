@@ -1,0 +1,117 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: '13U2WHC5csIhV7X1Eok3', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.tags"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.tags',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="13U2WHC5csIhV7X1Eok3.form.tags" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field fi-fo-tags-input-wrp"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.tags"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Tags                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input')?.focus()" class="fi-fo-tags-input fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+        <div
+            x-load
+            x-load-src="http://localhost/js/filament/forms/components/tags-input.js?v=5.7.5.0"
+            x-data="tagsInputFormComponent({
+                        state: $wire.$entangle('data.tags', false),
+                        splitKeys: [],
+                        tagAddedMessage: 'Added: :tag',
+                        tagRemovedMessage: 'Removed: :tag',
+                    })"
+                    >
+            <input autocomplete="off" id="form.tags" list="form.tags-suggestions" placeholder="New tag" type="text" x-bind="input" class="fi-input" />
+            <div x-ref="liveRegion" aria-live="polite" class="fi-sr-only"></div>
+            <datalist id="form.tags-suggestions">
+                                    <template
+                        x-bind:key="'a'"
+                        x-if="! (state?.includes('a') ?? true)"
+                    >
+                        <option value="a" />
+                    </template>
+                            </datalist>
+            <div wire:ignore>
+                <template x-cloak x-if="state?.length">
+                    <div
+                                                class="fi-fo-tags-input-tags-ctn"
+                    >
+                        <template
+                            x-for="(tag, index) in state"
+                            x-bind:key="`${tag}-${index}`"
+                        >
+                            <span
+                                                                class="fi-badge fi-size-md fi-color fi-color-primary fi-text-color-700 dark:fi-text-color-400"                            >
+                                <span class="fi-badge-label-ctn">
+                                    <span class="fi-badge-label">
+                                                                                <span x-text="tag"></span>
+                                                                            </span>
+                                </span>
+                                <button
+                                    type="button"
+                                    x-on:click.stop="deleteTag(tag)"
+                                    x-bind:aria-label="'Delete: ' + tag"
+                                    class="fi-badge-delete-btn"
+                                >
+                                    <svg class="fi-icon fi-size-xs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z"/>
+</svg>                                </button>
+                            </span>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

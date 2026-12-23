@@ -7,6 +7,7 @@ use std::sync::Arc;
 use data::tenancy::Scoped;
 use serde_json::Value;
 
+use crate::registry;
 use crate::value::{self, State};
 
 /// A model, seen without its type.
@@ -16,6 +17,7 @@ pub trait AnyRecord: Send + Sync + 'static {
     fn key(&self) -> Value;
     /// A column's value, or `None` when the model has no such column.
     fn attribute(&self, name: &str) -> Option<Value>;
+    /// Every column but the `$hidden` ones.
     fn attributes(&self) -> Value;
     fn into_any(self: Arc<Self>) -> Arc<dyn Any + Send + Sync>;
 }
@@ -32,14 +34,18 @@ impl<M: Scoped + Send + Sync + 'static> AnyRecord for M {
     fn attribute(&self, name: &str) -> Option<Value> {
         let field = M::META.columns.iter().find(|field| field.name == name)?;
 
-        Some(value::from_db(&(field.value)(self)))
+        Some(registry::cast(M::PHP_CLASS, name, value::from_db(&(field.value)(self))))
     }
 
     fn attributes(&self) -> Value {
         M::META
             .columns
             .iter()
-            .map(|field| (field.name.to_owned(), value::from_db(&(field.value)(self))))
+            .filter(|field| !registry::is_hidden(M::PHP_CLASS, field.name))
+            .map(|field| {
+                let value = value::from_db(&(field.value)(self));
+                (field.name.to_owned(), registry::cast(M::PHP_CLASS, field.name, value))
+            })
             .collect()
     }
 
@@ -135,6 +141,23 @@ impl Record {
         }
     }
 
+    /// The attributes with what was loaded next to them, for a view.
+    pub fn to_json(&self) -> Value {
+        let mut json = self.attributes();
+        if let Value::Object(map) = &mut json {
+            for (name, related) in &*self.related {
+                let value = match related {
+                    Related::Value(value) => value.clone(),
+                    Related::One(record) => record.as_ref().map_or(Value::Null, Self::to_json),
+                    Related::Many(records) => records.iter().map(Self::to_json).collect(),
+                };
+                map.insert(name.clone(), value);
+            }
+        }
+
+        json
+    }
+
     pub fn related(&self, name: &str) -> Option<&Related> {
         self.related.get(name)
     }
@@ -142,6 +165,15 @@ impl Record {
     /// The model, when it's an `M`.
     pub fn model<M: Send + Sync + 'static>(&self) -> Option<Arc<M>> {
         self.model.clone().into_any().downcast().ok()
+    }
+
+    /// The row as it's now, with what was loaded next to it.
+    #[must_use]
+    pub(crate) fn replaced(self, model: impl AnyRecord) -> Self {
+        Self {
+            model: Arc::new(model),
+            ..self
+        }
     }
 
     /// The same record, with more loaded next to it.

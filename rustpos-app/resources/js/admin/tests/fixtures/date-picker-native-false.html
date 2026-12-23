@@ -1,0 +1,157 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: '4JEuH9m39SSYaMHnL8si', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.at"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.at',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="4JEuH9m39SSYaMHnL8si.form.at" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.at"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                At                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('input:not([type=hidden])')?.focus()" class="fi-fo-date-time-picker fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+                                    <div
+                        x-load
+                        x-load-src="http://localhost/js/filament/forms/components/date-time-picker.js?v=5.7.5.0"
+                        x-data="dateTimePickerFormComponent({
+                                    defaultFocusedDate: null,
+                                    displayFormat: 'MMM D, YYYY HH:mm',
+                                    firstDayOfWeek: 1,
+                                    isAutofocused: false,
+                                    locale: 'en',
+                                    shouldCloseOnDateSelection: false,
+                                    state: $wire.$entangle('data.at', false),
+                                })"
+                        wire:ignore
+                        wire:key="4JEuH9m39SSYaMHnL8si.form.at.8a474177948a617a8094e51f9c28ae15"
+                        x-on:keydown.esc="isOpen() && $event.stopPropagation()"
+                                            >
+                        <input x-ref="maxDate" type="hidden" value="" />
+                        <input x-ref="minDate" type="hidden" value="" />
+                        <input x-ref="disabledDates" type="hidden" value="[]" />
+                        <button
+                            x-ref="button"
+                            x-on:click="togglePanelVisibility()"
+                            x-on:keydown.enter.prevent.stop="if (! $el.disabled) { isOpen() ? selectDate() : togglePanelVisibility() }"
+                            x-on:keydown.arrow-left.prevent.stop="if (! $el.disabled) focusPreviousDay()"
+                            x-on:keydown.arrow-right.prevent.stop="if (! $el.disabled) focusNextDay()"
+                            x-on:keydown.arrow-up.prevent.stop="if (! $el.disabled) focusPreviousWeek()"
+                            x-on:keydown.arrow-down.prevent.stop="if (! $el.disabled) focusNextWeek()"
+                            x-on:keydown.backspace.prevent.stop="if (! $el.disabled) clearState()"
+                            x-on:keydown.clear.prevent.stop="if (! $el.disabled) clearState()"
+                            x-on:keydown.delete.prevent.stop="if (! $el.disabled) clearState()"
+                            aria-label=""
+                            type="button"
+                            tabindex="-1"
+                                                        class="fi-fo-date-time-picker-trigger"                        >
+                            <input
+                                                                readonly
+                                placeholder=""
+                                wire:key="4JEuH9m39SSYaMHnL8si.form.at.display-text"
+                                x-model="displayText"
+                                 id="form.at"                                 class="fi-fo-date-time-picker-display-text-input"
+                            />
+                        </button>
+                        <div
+                            x-ref="panel"
+                            x-cloak
+                            x-float.placement.bottom-start.offset.flip.shift="{ offset: 8 }"
+                            wire:ignore
+                            wire:key="4JEuH9m39SSYaMHnL8si.form.at.panel"
+                            class="fi-fo-date-time-picker-panel"
+                        >
+                                                            <div class="fi-fo-date-time-picker-panel-header">
+                                    <select aria-label="Month" x-model="focusedMonth" class="fi-fo-date-time-picker-month-select">
+                                        <template x-for="(month, index) in months">
+                                            <option x-bind:value="index" x-text="month"></option>
+                                        </template>
+                                    </select>
+                                    <input type="number" inputmode="numeric" aria-label="Year" x-model.debounce="focusedYear" class="fi-fo-date-time-picker-year-input" />
+                                </div>
+                                <div class="fi-fo-date-time-picker-calendar-header">
+                                    <template x-for="(day, index) in dayLabels" x-bind:key="index">
+                                        <div x-text="day" class="fi-fo-date-time-picker-calendar-header-day"></div>
+                                    </template>
+                                </div>
+                                <div role="grid" class="fi-fo-date-time-picker-calendar">
+                                    <template x-for="day in emptyDaysInFocusedMonth" x-bind:key="day">
+                                        <div></div>
+                                    </template>
+                                    <template x-for="day in daysInFocusedMonth" x-bind:key="day">
+                                        <div
+                                            x-text="day"
+                                            x-on:click="dayIsDisabled(day) || selectDate(day)"
+                                            x-on:mouseenter="setFocusedDay(day)"
+                                            role="option"
+                                            x-bind:aria-selected="focusedDate.date() === day"
+                                            x-bind:class="{
+                                                'fi-fo-date-time-picker-calendar-day-today': dayIsToday(day),
+                                                'fi-focused': focusedDate.date() === day,
+                                                'fi-selected': dayIsSelected(day),
+                                                'fi-disabled': dayIsDisabled(day),
+                                            }"
+                                            class="fi-fo-date-time-picker-calendar-day"
+                                        ></div>
+                                    </template>
+                                </div>
+                                                            <div class="fi-fo-date-time-picker-time-inputs">
+                                    <input max="23" min="0" step="1" type="number" inputmode="numeric" aria-label="Hour" x-on:blur="checkTimeInputValidity" x-on:invalid="timeInputInvalid" x-model.debounce="hour" />
+                                    <span class="fi-fo-date-time-picker-time-input-separator">:</span>
+                                    <input max="59" min="0" step="1" type="number" inputmode="numeric" aria-label="Minute" x-on:blur="checkTimeInputValidity" x-on:invalid="timeInputInvalid" x-model.debounce="minute" />
+                                                                    </div>
+                                                    </div>
+                    </div>
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

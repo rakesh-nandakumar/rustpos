@@ -1,0 +1,76 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'JOhDWsMJvjVwTqoTurAr', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.pay"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.pay',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="JOhDWsMJvjVwTqoTurAr.form.pay" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <div
+                                                    id="form.pay-label"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Pay                            </span>
+                        
+                        
+
+                                            </div>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div aria-labelledby="form.pay-label" role="radiogroup" class="fi-fo-radio fi-inline">
+                <label class="fi-fo-radio-label">
+                    <input type="radio" id="form.pay-1" name="form.pay" value="1" wire:model="data.pay" class="fi-radio-input fi-valid" />
+                    <div class="fi-fo-radio-label-text">
+                        <p>Yes</p>
+                                            </div>
+                </label>
+                <label class="fi-fo-radio-label">
+                    <input type="radio" id="form.pay-0" name="form.pay" value="0" wire:model="data.pay" class="fi-radio-input fi-valid" />
+                    <div class="fi-fo-radio-label-text">
+                        <p>No</p>
+                                            </div>
+                </label>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

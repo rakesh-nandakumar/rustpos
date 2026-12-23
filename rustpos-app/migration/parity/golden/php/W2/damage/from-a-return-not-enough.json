@@ -1,0 +1,42 @@
+{
+    "id": "W2/damage/from-a-return-not-enough",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "branch_stock": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 421
+                        },
+                        "changes": {
+                            "quantity": [
+                                "115.1200",
+                                "0.0000"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "branch_stock": 463
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\InsufficientStockException",
+                "message": "Insufficient stock for product #113 at branch #3 (available 0, requested 2)."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

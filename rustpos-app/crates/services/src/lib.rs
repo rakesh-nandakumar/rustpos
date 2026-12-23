@@ -32,11 +32,17 @@ mod provider;
 pub use provider::ServicesServiceProvider;
 
 pub mod batch_service;
+pub mod cost_breakdown;
+pub mod damage_service;
 pub mod invoice_cost_service;
+pub mod missing_cost_service;
+pub mod negative_stock_lots;
+pub mod new_lot_adjustment;
 pub mod serial_service;
 pub mod stock_columns;
 pub mod stock_exceptions;
 pub mod stock_movement_service;
+pub mod stock_withdrawal_service;
 
 pub mod bundle_service;
 pub mod category_sku_service;
@@ -56,6 +62,17 @@ pub mod barcode_slots;
 pub mod cash_movement_service;
 pub mod pos_session_service;
 pub mod till_cash;
-pub mod voucher_service;pub mod barcode_label_service;
+pub mod voucher_service;
+
+pub mod discount_authorization_service;
+pub mod device_sessions;
+pub mod device_token_service;
+pub mod login_otp_service;
+pub mod login_throttle;
+pub mod mail;
+pub mod menu_renderer;
+pub mod menu_sync;
+pub mod user_landing;
+pub mod barcode_label_service;
 pub mod opening_stock_service;
 pub mod bulk_product_barcode_print;

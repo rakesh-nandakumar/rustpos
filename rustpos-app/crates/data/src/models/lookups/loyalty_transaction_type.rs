@@ -64,12 +64,14 @@ impl Hooks for LoyaltyTransactionType {
 
 // @end-generated: everything below is hand-written and kept.
 
+use crate::support::text;
+
 impl LoyaltyTransactionType {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(Self::code.eq(code)).first().await
+        Self::scoped().await?.filter(text::eq("loyalty_transaction_types.code", code)?).first().await
     }
 
     pub async fn id_of(code: &str) -> laravel::Result<Option<u64>> {
-        Self::scoped().await?.filter(Self::code.eq(code)).value(Self::id).await
+        Self::scoped().await?.filter(text::eq("loyalty_transaction_types.code", code)?).value(Self::id).await
     }
 }

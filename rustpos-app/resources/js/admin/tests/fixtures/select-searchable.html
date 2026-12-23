@@ -1,0 +1,155 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'TJXy5pa6uPW1EDcv3PVX', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.pay"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.pay',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="TJXy5pa6uPW1EDcv3PVX.form.pay" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field fi-fo-select-wrp"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.pay"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Pay                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('.fi-select-input-btn')?.focus()" class="fi-fo-select fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+                    <div
+                        class="fi-hidden"
+                        x-data="{
+                            isDisabled: false,
+                            init() {
+                                const container = $el.nextElementSibling
+                                container.dispatchEvent(
+                                    new CustomEvent('set-select-property', {
+                                        detail: { isDisabled: this.isDisabled },
+                                    }),
+                                )
+                            },
+                        }"
+                    ></div>
+                    <div
+                        x-load
+                        x-load-src="http://localhost/js/filament/forms/components/select.js?v=5.7.5.0"
+                        x-data="selectFormComponent({
+                                    canOptionLabelsWrap: true,
+                                    canSelectPlaceholder: true,
+                                    getOptionLabelUsing: async () => {
+                                        return await Livewire.fireAction(
+                                            $wire.__instance,
+                                            'callSchemaComponentMethod',
+                                            ['form.pay', 'getOptionLabel'],
+                                            { async: true },
+                                        )
+                                    },
+                                    getOptionLabelsUsing: async () => {
+                                        return await Livewire.fireAction(
+                                            $wire.__instance,
+                                            'callSchemaComponentMethod',
+                                            ['form.pay', 'getOptionLabelsForJs'],
+                                            { async: true },
+                                        )
+                                    },
+                                    getOptionsUsing: async () => {
+                                        return await Livewire.fireAction(
+                                            $wire.__instance,
+                                            'callSchemaComponentMethod',
+                                            ['form.pay', 'getOptionsForJs'],
+                                            { async: true },
+                                        )
+                                    },
+                                    getSearchResultsUsing: async (search) => {
+                                        return await Livewire.fireAction(
+                                            $wire.__instance,
+                                            'callSchemaComponentMethod',
+                                            ['form.pay', 'getSearchResultsForJs', { search }],
+                                            { async: true },
+                                        )
+                                    },
+                                    hasDynamicOptions: false,
+                                    hasDynamicSearchResults: false,
+                                    hasInitialNoOptionsMessage: true,
+                                    id: 'form.pay',
+                                    initialOptionLabel: null,
+                                    initialOptionLabels: [],
+                                    initialState: [],
+                                    isAutofocused: false,
+                                    isDisabled: false,
+                                    isHtmlAllowed: false,
+                                    isMultiple: true,
+                                    isReorderable: false,
+                                    isSearchable: true,
+                                    livewireId: 'TJXy5pa6uPW1EDcv3PVX',
+                                    loadingMessage: 'Loading...',
+                                    maxItems: null,
+                                    maxItemsMessage: 'Only  can be selected.',
+                                    noOptionsMessage: 'No options available.',
+                                    noSearchResultsMessage: 'No options match your search.',
+                                    options: JSON.parse('[{\u0022label\u0022:\u0022Cash\u0022,\u0022value\u0022:\u0022cash\u0022,\u0022isDisabled\u0022:false},{\u0022label\u0022:\u0022Card\u0022,\u0022value\u0022:\u0022card\u0022,\u0022isDisabled\u0022:false}]'),
+                                    optionsLimit: 50,
+                                    placeholder: 'Select an option',
+                                    position: null,
+                                    searchDebounce: 1000,
+                                    searchingMessage: 'Searching...',
+                                    searchPrompt: 'Start typing to search...',
+                                    searchableOptionFields: JSON.parse('[\u0022label\u0022]'),
+                                    state: $wire.$entangle('data.pay', false),
+                                    statePath: 'data.pay',
+                                })"
+                        wire:ignore
+                        wire:key="TJXy5pa6uPW1EDcv3PVX.form.pay.198b0c1f825b7d54462bd9e5f2c97db9"
+                        x-on:keydown.esc="select.dropdown.isActive && $event.stopPropagation()"
+                        x-on:set-select-property="$event.detail.isDisabled ? select.disable() : select.enable()"
+                        class="fi-select-input"                    >
+                        <div x-ref="select"></div>
+                    </div>
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

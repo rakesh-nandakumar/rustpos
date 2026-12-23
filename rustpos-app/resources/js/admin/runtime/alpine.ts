@@ -1,0 +1,157 @@
+/** Alpine, only for Filament's own JavaScript and the Alpine in HTML from the server. */
+import type { AlpineLike } from '../globals';
+import type { Json } from '../types';
+import { sidebar } from './sidebar';
+import type { ScreenStore } from './store';
+
+const screens = new WeakMap<Element, ScreenStore>();
+
+/** `$wire` and `wire:*` inside `element` talk to `store`. */
+export function registerScreen(element: Element, store: ScreenStore): void {
+    screens.set(element, store);
+}
+
+export function screenOf(element: Element): ScreenStore | undefined {
+    for (let at: Element | null = element; at; at = at.parentElement) {
+        const store = screens.get(at);
+        if (store) return store;
+    }
+    return undefined;
+}
+
+const clone = <T>(value: T): T => (value === undefined ? value : (JSON.parse(JSON.stringify(value)) as T));
+
+export interface Uploader {
+    (file: File): Promise<string>;
+}
+
+let uploader: Uploader | null = null;
+
+export const setUploader = (next: Uploader): void => {
+    uploader = next;
+};
+
+function wire(element: Element): unknown {
+    const store = screenOf(element);
+    if (!store) return undefined;
+    const alpine = window.Alpine as AlpineLike;
+
+    const entangle = (path: string, live?: boolean) =>
+        alpine.interceptor((_initial, getter, setter) => {
+            let last = JSON.stringify(store.get(path) ?? null);
+            setter(clone(store.get(path) ?? null));
+            const stop = store.subscribe(() => {
+                if (!element.isConnected) return stop();
+                const next = JSON.stringify(store.get(path) ?? null);
+                if (next !== last) {
+                    last = next;
+                    setter(JSON.parse(next));
+                }
+            });
+            queueMicrotask(() =>
+                alpine.effect(() => {
+                    const value = JSON.stringify(getter() ?? null);
+                    if (value !== last) {
+                        last = value;
+                        store.set(path, JSON.parse(value) as Json, live ? 'change' : undefined);
+                    }
+                }),
+            );
+            return clone(store.get(path) ?? null);
+        })(null);
+
+    const known: Record<string, unknown> = {
+        $entangle: entangle,
+        entangle,
+        $get: (path: string) => store.get(path),
+        get: (path: string) => store.get(path),
+        $set: (path: string, value: Json, live = true) => store.set(path, value, live ? 'change' : undefined),
+        set: (path: string, value: Json, live = true) => store.set(path, value, live ? 'change' : undefined),
+        $watch: (path: string, callback: (value: unknown) => void) => {
+            let last = store.get(path);
+            const stop = store.subscribe(() => {
+                if (!element.isConnected) return stop();
+                const next = store.get(path);
+                if (next !== last) callback((last = next));
+            });
+        },
+        $call: (method: string, ...args: Json[]) => store.call(method, args),
+        call: (method: string, ...args: Json[]) => store.call(method, args),
+        $refresh: () => store.call('$refresh'),
+        $commit: () => store.commit(),
+        $dispatch: (name: string, detail?: unknown) => window.dispatchEvent(new CustomEvent(name, { detail })),
+        callSchemaComponentMethod: (key: string, method: string, args: Json[] = []) =>
+            store.call('callSchemaComponent', [key, method, ...args], `callSchemaComponent:${key}`),
+        upload: (path: string, file: File, done: (name: string) => void = () => {}, failed: () => void = () => {}) => {
+            if (!uploader) return failed();
+            uploader(file).then(
+                (name) => {
+                    store.set(path, `livewire-file:${name}`);
+                    done(name);
+                },
+                () => failed(),
+            );
+        },
+        cancelUpload: () => {},
+    };
+
+    return new Proxy(known, {
+        get(target, property) {
+            if (typeof property !== 'string') return undefined;
+            if (property in target) return target[property];
+            if (property === 'then') return undefined;
+            const value = store.get(property);
+            return value !== undefined ? value : (...args: Json[]) => store.call(property, args);
+        },
+    });
+}
+
+let booted: Promise<void> | null = null;
+
+const loadScript = (source: string) =>
+    new Promise<void>((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = source;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error(`Couldn't load ${source}`));
+        document.head.appendChild(script);
+    });
+
+/** Once per page, in the browser. */
+export function bootAlpine(): Promise<void> {
+    booted ??= (async () => {
+        // `support.js` expects these of Livewire.
+        window.Livewire = {
+            interceptMessage: () => () => {},
+            hook: () => () => {},
+            on: () => () => {},
+            dispatch: (name: string, detail?: unknown) => window.dispatchEvent(new CustomEvent(name, { detail })),
+        };
+        window.filamentData = window.filamentData ?? {};
+        const source = '/admin/alpine.js';
+        const { Alpine } = (await import(/* @vite-ignore */ source)) as { Alpine: AlpineLike };
+        window.Alpine = Alpine;
+        await loadScript('/js/filament/support/support.js');
+        document.dispatchEvent(new CustomEvent('alpine:init'));
+        Alpine.magic('wire', wire);
+        Alpine.store('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        window.addEventListener('theme-changed', () =>
+            Alpine.store('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'),
+        );
+        Alpine.store('sidebar', {
+            isOpen: sidebar.get().open,
+            collapsedGroups: [...sidebar.get().collapsed],
+            open: () => sidebar.setOpen(true),
+            close: () => sidebar.setOpen(false),
+            groupIsCollapsed: (label: string) => sidebar.get().collapsed.includes(label),
+            toggleCollapsedGroup: (label: string) => sidebar.toggleGroup(label),
+        });
+        sidebar.subscribe(() => {
+            const store = Alpine.store('sidebar') as { isOpen: boolean; collapsedGroups: string[] };
+            store.isOpen = sidebar.get().open;
+            store.collapsedGroups = [...sidebar.get().collapsed];
+        });
+        Alpine.start();
+    })();
+    return booted;
+}

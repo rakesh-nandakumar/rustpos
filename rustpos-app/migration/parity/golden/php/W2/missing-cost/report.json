@@ -1,0 +1,1391 @@
+{
+    "id": "W2/missing-cost/report",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 17
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "1345.890000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 82
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "10650.800000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 113
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "4.800088",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 114
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "153198.970000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1023
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "555.450000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1748
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "5412.320012",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1749
+                        },
+                        "changes": {
+                            "cogs_total": [
+                                "51906.560084",
+                                null
+                            ],
+                            "original_net_sales": [
+                                "69208.740000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 25
+                        },
+                        "changes": {
+                            "order_status_id": [
+                                8,
+                                14
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832,
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "result": true
+        },
+        {
+            "result": {
+                "$object": "Illuminate\\Database\\Eloquent\\Builder",
+                "props": {
+                    "pendingAttributes": []
+                }
+            }
+        },
+        {
+            "result": [
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "attributes": {
+                        "id": 17,
+                        "tenant_id": 1,
+                        "invoice_id": 6,
+                        "product_id": 129,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "voucher_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "stock_batch_id": 283,
+                        "product_serial_id": null,
+                        "product_bundle_id": null,
+                        "deal_id": null,
+                        "deal_name": null,
+                        "deal_discount_amount": "0.00",
+                        "loyalty_points": null,
+                        "bundle_group_key": null,
+                        "unit_id": 1,
+                        "product_name": "Mixed Fruit Smoothie",
+                        "product_sku": "CAFE-COLD-005",
+                        "product_barcode": null,
+                        "quantity": "3.0000",
+                        "unit_price": "755.19",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "2265.57",
+                        "gross_total": "2265.57",
+                        "discount_type": null,
+                        "discount_value": "0.00000000000000",
+                        "discount_amount": "0.00",
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "cogs_total": null,
+                        "original_net_sales": "2118.320000"
+                    },
+                    "relations": {
+                        "invoice": {
+                            "$model": "App\\Models\\Sales\\Invoice",
+                            "attributes": {
+                                "id": 6,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000001789",
+                                "invoice_number": "I2612000003",
+                                "physical_reference": null,
+                                "offline_reference": null,
+                                "offline_sold_at": null,
+                                "branch_id": 2,
+                                "customer_id": 56,
+                                "delivery_address_id": null,
+                                "till_id": null,
+                                "pos_session_id": null,
+                                "amended_from_invoice_id": null,
+                                "sales_rep_id": null,
+                                "channel": "sales",
+                                "is_legacy": 0,
+                                "order_status_id": 8,
+                                "payment_status_id": 16,
+                                "subtotal": "15386.25",
+                                "vat_total": "0.00",
+                                "total": "15386.25",
+                                "discount": "1000.00",
+                                "cart_discount_amount": "0.00",
+                                "cart_discount_name": null,
+                                "net_total": "14386.25",
+                                "invoice_payable": "14386.25",
+                                "paid_amount": "11221.28",
+                                "tendered_amount": null,
+                                "change_amount": null,
+                                "balance": "3164.97",
+                                "note": null,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-11-09 10:04:50",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null,
+                                "is_ta_invoice": 0
+                            },
+                            "relations": {
+                                "items": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    }
+                                ],
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 2,
+                                        "tenant_id": 1,
+                                        "name": "Kandy Branch",
+                                        "phone": "0812234567",
+                                        "email": "kandy.branch@vellix.lk",
+                                        "address": "No. 11, Main Street",
+                                        "city": "Kandy",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 3,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        "unit": {
+                            "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000001000000001",
+                                "code": "EACH",
+                                "name": "Each",
+                                "is_fractional": 0,
+                                "default_is_batch_tracked": 1,
+                                "default_is_serial_tracked": 0,
+                                "default_is_expiry_tracked": 0,
+                                "sort_order": 0,
+                                "is_active": 1,
+                                "created_by": null,
+                                "updated_by": null,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "attributes": {
+                        "id": 113,
+                        "tenant_id": 1,
+                        "invoice_id": 33,
+                        "product_id": 140,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "voucher_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "stock_batch_id": 140,
+                        "product_serial_id": null,
+                        "product_bundle_id": null,
+                        "deal_id": null,
+                        "deal_name": null,
+                        "deal_discount_amount": "0.00",
+                        "loyalty_points": null,
+                        "bundle_group_key": null,
+                        "unit_id": 1,
+                        "product_name": "Small Shopping Bag",
+                        "product_sku": "PKG-BAGS-001",
+                        "product_barcode": null,
+                        "quantity": "4.0000",
+                        "unit_price": "1.98",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "7.92",
+                        "gross_total": "7.92",
+                        "discount_type": null,
+                        "discount_value": "0.00000000000000",
+                        "discount_amount": "0.00",
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "cogs_total": null,
+                        "original_net_sales": "7.910000"
+                    },
+                    "relations": {
+                        "invoice": {
+                            "$model": "App\\Models\\Sales\\Invoice",
+                            "attributes": {
+                                "id": 33,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000001842",
+                                "invoice_number": "I2612000024",
+                                "physical_reference": null,
+                                "offline_reference": null,
+                                "offline_sold_at": null,
+                                "branch_id": 1,
+                                "customer_id": 24,
+                                "delivery_address_id": null,
+                                "till_id": null,
+                                "pos_session_id": null,
+                                "amended_from_invoice_id": null,
+                                "sales_rep_id": null,
+                                "channel": "sales",
+                                "is_legacy": 0,
+                                "order_status_id": 8,
+                                "payment_status_id": 16,
+                                "subtotal": "524453.56",
+                                "vat_total": "0.00",
+                                "total": "524453.56",
+                                "discount": "500.00",
+                                "cart_discount_amount": "0.00",
+                                "cart_discount_name": null,
+                                "net_total": "523953.56",
+                                "invoice_payable": "523953.56",
+                                "paid_amount": "461079.13",
+                                "tendered_amount": null,
+                                "change_amount": null,
+                                "balance": "62874.43",
+                                "note": null,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-06-29 08:46:05",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null,
+                                "is_ta_invoice": 0
+                            },
+                            "relations": {
+                                "items": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    }
+                                ],
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Colombo City Store",
+                                        "phone": "0112345678",
+                                        "email": "colombo.city.store@vellix.lk",
+                                        "address": "No. 149, Main Street",
+                                        "city": "Colombo",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 2,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        "unit": {
+                            "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000001000000001",
+                                "code": "EACH",
+                                "name": "Each",
+                                "is_fractional": 0,
+                                "default_is_batch_tracked": 1,
+                                "default_is_serial_tracked": 0,
+                                "default_is_expiry_tracked": 0,
+                                "sort_order": 0,
+                                "is_active": 1,
+                                "created_by": null,
+                                "updated_by": null,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "attributes": {
+                        "id": 114,
+                        "tenant_id": 1,
+                        "invoice_id": 33,
+                        "product_id": 12,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "voucher_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "stock_batch_id": 12,
+                        "product_serial_id": 384,
+                        "product_bundle_id": null,
+                        "deal_id": null,
+                        "deal_name": null,
+                        "deal_discount_amount": "0.00",
+                        "loyalty_points": null,
+                        "bundle_group_key": null,
+                        "unit_id": 1,
+                        "product_name": "Ridgeline Workstation 16 Laptop",
+                        "product_sku": "ELEC-LAP-004",
+                        "product_barcode": null,
+                        "quantity": "1.0000",
+                        "unit_price": "218533.82",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "218533.82",
+                        "gross_total": "218533.82",
+                        "discount_type": null,
+                        "discount_value": "0.00000000000000",
+                        "discount_amount": "0.00",
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "cogs_total": null,
+                        "original_net_sales": "218325.480000"
+                    },
+                    "relations": {
+                        "invoice": {
+                            "$model": "App\\Models\\Sales\\Invoice",
+                            "attributes": {
+                                "id": 33,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000001842",
+                                "invoice_number": "I2612000024",
+                                "physical_reference": null,
+                                "offline_reference": null,
+                                "offline_sold_at": null,
+                                "branch_id": 1,
+                                "customer_id": 24,
+                                "delivery_address_id": null,
+                                "till_id": null,
+                                "pos_session_id": null,
+                                "amended_from_invoice_id": null,
+                                "sales_rep_id": null,
+                                "channel": "sales",
+                                "is_legacy": 0,
+                                "order_status_id": 8,
+                                "payment_status_id": 16,
+                                "subtotal": "524453.56",
+                                "vat_total": "0.00",
+                                "total": "524453.56",
+                                "discount": "500.00",
+                                "cart_discount_amount": "0.00",
+                                "cart_discount_name": null,
+                                "net_total": "523953.56",
+                                "invoice_payable": "523953.56",
+                                "paid_amount": "461079.13",
+                                "tendered_amount": null,
+                                "change_amount": null,
+                                "balance": "62874.43",
+                                "note": null,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-06-29 08:46:05",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null,
+                                "is_ta_invoice": 0
+                            },
+                            "relations": {
+                                "items": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    }
+                                ],
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Colombo City Store",
+                                        "phone": "0112345678",
+                                        "email": "colombo.city.store@vellix.lk",
+                                        "address": "No. 149, Main Street",
+                                        "city": "Colombo",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 2,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        "unit": {
+                            "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000001000000001",
+                                "code": "EACH",
+                                "name": "Each",
+                                "is_fractional": 0,
+                                "default_is_batch_tracked": 1,
+                                "default_is_serial_tracked": 0,
+                                "default_is_expiry_tracked": 0,
+                                "sort_order": 0,
+                                "is_active": 1,
+                                "created_by": null,
+                                "updated_by": null,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "attributes": {
+                        "id": 1023,
+                        "tenant_id": 1,
+                        "invoice_id": 327,
+                        "product_id": 131,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "voucher_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "stock_batch_id": 285,
+                        "product_serial_id": null,
+                        "product_bundle_id": null,
+                        "deal_id": null,
+                        "deal_name": null,
+                        "deal_discount_amount": "0.00",
+                        "loyalty_points": null,
+                        "bundle_group_key": null,
+                        "unit_id": 1,
+                        "product_name": "Blueberry Muffin",
+                        "product_sku": "CAFE-BAKE-002",
+                        "product_barcode": null,
+                        "quantity": "3.0000",
+                        "unit_price": "319.23",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "957.69",
+                        "gross_total": "957.69",
+                        "discount_type": null,
+                        "discount_value": "0.00000000000000",
+                        "discount_amount": "0.00",
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "cogs_total": null,
+                        "original_net_sales": "957.690000"
+                    },
+                    "relations": {
+                        "invoice": {
+                            "$model": "App\\Models\\Sales\\Invoice",
+                            "attributes": {
+                                "id": 327,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000002185",
+                                "invoice_number": "I2612000097",
+                                "physical_reference": null,
+                                "offline_reference": null,
+                                "offline_sold_at": null,
+                                "branch_id": 2,
+                                "customer_id": 5,
+                                "delivery_address_id": null,
+                                "till_id": null,
+                                "pos_session_id": null,
+                                "amended_from_invoice_id": null,
+                                "sales_rep_id": 1,
+                                "channel": "sales",
+                                "is_legacy": 0,
+                                "order_status_id": 8,
+                                "payment_status_id": 16,
+                                "subtotal": "2211.69",
+                                "vat_total": "0.00",
+                                "total": "2211.69",
+                                "discount": "0.00",
+                                "cart_discount_amount": "0.00",
+                                "cart_discount_name": null,
+                                "net_total": "2211.69",
+                                "invoice_payable": "2211.69",
+                                "paid_amount": "1017.38",
+                                "tendered_amount": null,
+                                "change_amount": null,
+                                "balance": "1194.31",
+                                "note": null,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-11-05 19:34:53",
+                                "updated_at": "2026-11-05 19:34:53",
+                                "deleted_at": null,
+                                "is_ta_invoice": 0
+                            },
+                            "relations": {
+                                "items": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    }
+                                ],
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 2,
+                                        "tenant_id": 1,
+                                        "name": "Kandy Branch",
+                                        "phone": "0812234567",
+                                        "email": "kandy.branch@vellix.lk",
+                                        "address": "No. 11, Main Street",
+                                        "city": "Kandy",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 3,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        "unit": {
+                            "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000001000000001",
+                                "code": "EACH",
+                                "name": "Each",
+                                "is_fractional": 0,
+                                "default_is_batch_tracked": 1,
+                                "default_is_serial_tracked": 0,
+                                "default_is_expiry_tracked": 0,
+                                "sort_order": 0,
+                                "is_active": 1,
+                                "created_by": null,
+                                "updated_by": null,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "attributes": {
+                        "id": 1748,
+                        "tenant_id": 1,
+                        "invoice_id": 566,
+                        "product_id": 113,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "voucher_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "stock_batch_id": 421,
+                        "product_serial_id": null,
+                        "product_bundle_id": null,
+                        "deal_id": null,
+                        "deal_name": null,
+                        "deal_discount_amount": "0.00",
+                        "loyalty_points": "9664.8400",
+                        "bundle_group_key": null,
+                        "unit_id": 1,
+                        "product_name": "Kids Pajama Set",
+                        "product_sku": "FASH-KIDS-004",
+                        "product_barcode": null,
+                        "quantity": "4.0000",
+                        "unit_price": "2416.21",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "9664.84",
+                        "gross_total": "9664.84",
+                        "discount_type": null,
+                        "discount_value": "0.00000000000000",
+                        "discount_amount": "0.00",
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "cogs_total": null,
+                        "original_net_sales": "9664.840000"
+                    },
+                    "relations": {
+                        "invoice": {
+                            "$model": "App\\Models\\Sales\\Invoice",
+                            "attributes": {
+                                "id": 566,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000002458",
+                                "invoice_number": "I2612000179",
+                                "physical_reference": null,
+                                "offline_reference": null,
+                                "offline_sold_at": null,
+                                "branch_id": 3,
+                                "customer_id": 24,
+                                "delivery_address_id": null,
+                                "till_id": null,
+                                "pos_session_id": null,
+                                "amended_from_invoice_id": null,
+                                "sales_rep_id": null,
+                                "channel": "sales",
+                                "is_legacy": 0,
+                                "order_status_id": 8,
+                                "payment_status_id": 17,
+                                "subtotal": "102041.30",
+                                "vat_total": "0.00",
+                                "total": "102041.30",
+                                "discount": "0.00",
+                                "cart_discount_amount": "0.00",
+                                "cart_discount_name": null,
+                                "net_total": "102041.30",
+                                "invoice_payable": "102041.30",
+                                "paid_amount": "102041.30",
+                                "tendered_amount": null,
+                                "change_amount": null,
+                                "balance": "0.00",
+                                "note": null,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-10-21 10:59:28",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null,
+                                "is_ta_invoice": 0
+                            },
+                            "relations": {
+                                "items": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    }
+                                ],
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 3,
+                                        "tenant_id": 1,
+                                        "name": "Galle Branch",
+                                        "phone": "0912345678",
+                                        "email": "galle.branch@vellix.lk",
+                                        "address": "No. 183, Main Street",
+                                        "city": "Galle",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 4,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        "unit": {
+                            "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000001000000001",
+                                "code": "EACH",
+                                "name": "Each",
+                                "is_fractional": 0,
+                                "default_is_batch_tracked": 1,
+                                "default_is_serial_tracked": 0,
+                                "default_is_expiry_tracked": 0,
+                                "sort_order": 0,
+                                "is_active": 1,
+                                "created_by": null,
+                                "updated_by": null,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "attributes": {
+                        "id": 1749,
+                        "tenant_id": 1,
+                        "invoice_id": 566,
+                        "product_id": 28,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "voucher_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "stock_batch_id": 336,
+                        "product_serial_id": null,
+                        "product_bundle_id": null,
+                        "deal_id": null,
+                        "deal_name": null,
+                        "deal_discount_amount": "0.00",
+                        "loyalty_points": "69208.7400",
+                        "bundle_group_key": null,
+                        "unit_id": 1,
+                        "product_name": "Rice Cooker 1.8L",
+                        "product_sku": "ELEC-APL-002",
+                        "product_barcode": null,
+                        "quantity": "2.0000",
+                        "unit_price": "34604.37",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "69208.74",
+                        "gross_total": "69208.74",
+                        "discount_type": null,
+                        "discount_value": "0.00000000000000",
+                        "discount_amount": "0.00",
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "cogs_total": null,
+                        "original_net_sales": null
+                    },
+                    "relations": {
+                        "invoice": {
+                            "$model": "App\\Models\\Sales\\Invoice",
+                            "attributes": {
+                                "id": 566,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000002458",
+                                "invoice_number": "I2612000179",
+                                "physical_reference": null,
+                                "offline_reference": null,
+                                "offline_sold_at": null,
+                                "branch_id": 3,
+                                "customer_id": 24,
+                                "delivery_address_id": null,
+                                "till_id": null,
+                                "pos_session_id": null,
+                                "amended_from_invoice_id": null,
+                                "sales_rep_id": null,
+                                "channel": "sales",
+                                "is_legacy": 0,
+                                "order_status_id": 8,
+                                "payment_status_id": 17,
+                                "subtotal": "102041.30",
+                                "vat_total": "0.00",
+                                "total": "102041.30",
+                                "discount": "0.00",
+                                "cart_discount_amount": "0.00",
+                                "cart_discount_name": null,
+                                "net_total": "102041.30",
+                                "invoice_payable": "102041.30",
+                                "paid_amount": "102041.30",
+                                "tendered_amount": null,
+                                "change_amount": null,
+                                "balance": "0.00",
+                                "note": null,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-10-21 10:59:28",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null,
+                                "is_ta_invoice": 0
+                            },
+                            "relations": {
+                                "items": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    }
+                                ],
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 3,
+                                        "tenant_id": 1,
+                                        "name": "Galle Branch",
+                                        "phone": "0912345678",
+                                        "email": "galle.branch@vellix.lk",
+                                        "address": "No. 183, Main Street",
+                                        "city": "Galle",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 4,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        "unit": {
+                            "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000001000000001",
+                                "code": "EACH",
+                                "name": "Each",
+                                "is_fractional": 0,
+                                "default_is_batch_tracked": 1,
+                                "default_is_serial_tracked": 0,
+                                "default_is_expiry_tracked": 0,
+                                "sort_order": 0,
+                                "is_active": 1,
+                                "created_by": null,
+                                "updated_by": null,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "result": {
+                "$object": "Illuminate\\Database\\Eloquent\\Builder",
+                "props": {
+                    "pendingAttributes": []
+                }
+            }
+        },
+        {
+            "result": [
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "attributes": {
+                        "id": 17,
+                        "tenant_id": 1,
+                        "invoice_id": 6,
+                        "product_id": 129,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "voucher_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "stock_batch_id": 283,
+                        "product_serial_id": null,
+                        "product_bundle_id": null,
+                        "deal_id": null,
+                        "deal_name": null,
+                        "deal_discount_amount": "0.00",
+                        "loyalty_points": null,
+                        "bundle_group_key": null,
+                        "unit_id": 1,
+                        "product_name": "Mixed Fruit Smoothie",
+                        "product_sku": "CAFE-COLD-005",
+                        "product_barcode": null,
+                        "quantity": "3.0000",
+                        "unit_price": "755.19",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "2265.57",
+                        "gross_total": "2265.57",
+                        "discount_type": null,
+                        "discount_value": "0.00000000000000",
+                        "discount_amount": "0.00",
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "cogs_total": null,
+                        "original_net_sales": "2118.320000"
+                    },
+                    "relations": {
+                        "invoice": {
+                            "$model": "App\\Models\\Sales\\Invoice",
+                            "attributes": {
+                                "id": 6,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000001789",
+                                "invoice_number": "I2612000003",
+                                "physical_reference": null,
+                                "offline_reference": null,
+                                "offline_sold_at": null,
+                                "branch_id": 2,
+                                "customer_id": 56,
+                                "delivery_address_id": null,
+                                "till_id": null,
+                                "pos_session_id": null,
+                                "amended_from_invoice_id": null,
+                                "sales_rep_id": null,
+                                "channel": "sales",
+                                "is_legacy": 0,
+                                "order_status_id": 8,
+                                "payment_status_id": 16,
+                                "subtotal": "15386.25",
+                                "vat_total": "0.00",
+                                "total": "15386.25",
+                                "discount": "1000.00",
+                                "cart_discount_amount": "0.00",
+                                "cart_discount_name": null,
+                                "net_total": "14386.25",
+                                "invoice_payable": "14386.25",
+                                "paid_amount": "11221.28",
+                                "tendered_amount": null,
+                                "change_amount": null,
+                                "balance": "3164.97",
+                                "note": null,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-11-09 10:04:50",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null,
+                                "is_ta_invoice": 0
+                            },
+                            "relations": {
+                                "items": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    }
+                                ],
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 2,
+                                        "tenant_id": 1,
+                                        "name": "Kandy Branch",
+                                        "phone": "0812234567",
+                                        "email": "kandy.branch@vellix.lk",
+                                        "address": "No. 11, Main Street",
+                                        "city": "Kandy",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 3,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        "unit": {
+                            "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000001000000001",
+                                "code": "EACH",
+                                "name": "Each",
+                                "is_fractional": 0,
+                                "default_is_batch_tracked": 1,
+                                "default_is_serial_tracked": 0,
+                                "default_is_expiry_tracked": 0,
+                                "sort_order": 0,
+                                "is_active": 1,
+                                "created_by": null,
+                                "updated_by": null,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "attributes": {
+                        "id": 1023,
+                        "tenant_id": 1,
+                        "invoice_id": 327,
+                        "product_id": 131,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "voucher_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "stock_batch_id": 285,
+                        "product_serial_id": null,
+                        "product_bundle_id": null,
+                        "deal_id": null,
+                        "deal_name": null,
+                        "deal_discount_amount": "0.00",
+                        "loyalty_points": null,
+                        "bundle_group_key": null,
+                        "unit_id": 1,
+                        "product_name": "Blueberry Muffin",
+                        "product_sku": "CAFE-BAKE-002",
+                        "product_barcode": null,
+                        "quantity": "3.0000",
+                        "unit_price": "319.23",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "957.69",
+                        "gross_total": "957.69",
+                        "discount_type": null,
+                        "discount_value": "0.00000000000000",
+                        "discount_amount": "0.00",
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "cogs_total": null,
+                        "original_net_sales": "957.690000"
+                    },
+                    "relations": {
+                        "invoice": {
+                            "$model": "App\\Models\\Sales\\Invoice",
+                            "attributes": {
+                                "id": 327,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000002185",
+                                "invoice_number": "I2612000097",
+                                "physical_reference": null,
+                                "offline_reference": null,
+                                "offline_sold_at": null,
+                                "branch_id": 2,
+                                "customer_id": 5,
+                                "delivery_address_id": null,
+                                "till_id": null,
+                                "pos_session_id": null,
+                                "amended_from_invoice_id": null,
+                                "sales_rep_id": 1,
+                                "channel": "sales",
+                                "is_legacy": 0,
+                                "order_status_id": 8,
+                                "payment_status_id": 16,
+                                "subtotal": "2211.69",
+                                "vat_total": "0.00",
+                                "total": "2211.69",
+                                "discount": "0.00",
+                                "cart_discount_amount": "0.00",
+                                "cart_discount_name": null,
+                                "net_total": "2211.69",
+                                "invoice_payable": "2211.69",
+                                "paid_amount": "1017.38",
+                                "tendered_amount": null,
+                                "change_amount": null,
+                                "balance": "1194.31",
+                                "note": null,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-11-05 19:34:53",
+                                "updated_at": "2026-11-05 19:34:53",
+                                "deleted_at": null,
+                                "is_ta_invoice": 0
+                            },
+                            "relations": {
+                                "items": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\InvoiceItem",
+                                        "attributes": "<too deep>",
+                                        "relations": "<too deep>"
+                                    }
+                                ],
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 2,
+                                        "tenant_id": 1,
+                                        "name": "Kandy Branch",
+                                        "phone": "0812234567",
+                                        "email": "kandy.branch@vellix.lk",
+                                        "address": "No. 11, Main Street",
+                                        "city": "Kandy",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 3,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        "unit": {
+                            "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000001000000001",
+                                "code": "EACH",
+                                "name": "Each",
+                                "is_fractional": 0,
+                                "default_is_batch_tracked": 1,
+                                "default_is_serial_tracked": 0,
+                                "default_is_expiry_tracked": 0,
+                                "sort_order": 0,
+                                "is_active": 1,
+                                "created_by": null,
+                                "updated_by": null,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "result": {
+                "net_sales": 9664.84,
+                "assumed_cogs": 9664.84
+            }
+        },
+        {
+            "result": {
+                "net_sales": 69208.74,
+                "assumed_cogs": 69208.74
+            }
+        },
+        {
+            "result": {
+                "net_sales": 7.91,
+                "assumed_cogs": 7.91
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

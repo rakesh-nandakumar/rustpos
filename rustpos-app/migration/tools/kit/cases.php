@@ -27,7 +27,7 @@ $table = function (array $extra = [], ?array $rows = null) {
 
 return [
     'text-input' => $form([F\TextInput::make('name')->required()->helperText('Help text')->maxLength(100)]),
-    'text-input-affixes' => $form([F\TextInput::make('price')->numeric()->prefix('Rs')->suffix('.00')->prefixIcon('heroicon-o-banknotes')->suffixAction(Action::make('calc')->icon('heroicon-m-calculator'))->hint('Gross')->hintIcon('heroicon-m-question-mark-circle')->hintColor('danger')], [], ['errors' => ['data.price' => 'The price field is required.']]),
+    'text-input-affixes' => $form([F\TextInput::make('price')->numeric()->prefix('Rs')->suffix('.00')->prefixIcon('heroicon-o-banknotes')->suffixAction(Action::make('calc')->icon('heroicon-m-pencil-square'))->hint('Gross')->hintIcon('heroicon-m-question-mark-circle')->hintColor('danger')], [], ['errors' => ['data.price' => 'The price field is required.']]),
     'text-input-disabled' => $form([F\TextInput::make('code')->disabled()->placeholder('Auto')->readOnly()->password()->revealable()]),
     'textarea' => $form([F\Textarea::make('note')->rows(3)->columnSpanFull()->placeholder('Note')->autosize()]),
     'checkbox' => $form([F\Checkbox::make('agree')->label('I agree')->accepted()]),

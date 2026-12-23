@@ -1,0 +1,17 @@
+{
+  "id": "W2/batch/reconcile-fix-number-taken",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots","sku":"PAR-LOTS","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"BATCH-000463","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE stock_batches SET deleted_at = NOW() WHERE id < 0"]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Stock only","sku":"PAR-STOCK-ONLY","base_unit_id":1,"is_active":true}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO branch_stock (tenant_id, branch_id, product_id, quantity, created_at, updated_at) SELECT 1, 2, id, 7.5, '2026-06-01 08:00:00', '2026-06-01 08:00:00' FROM products WHERE sku = 'PAR-STOCK-ONLY'"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@reconcileQuantities","args":[true]}
+  ]
+}

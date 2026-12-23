@@ -1,0 +1,329 @@
+{
+    "id": "W2/missing-cost/correct-without-a-product-or-unit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1078
+                        },
+                        "changes": {
+                            "unit_id": [
+                                1,
+                                null
+                            ],
+                            "cogs_total": [
+                                "271954.480000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1748
+                        },
+                        "changes": {
+                            "product_id": [
+                                113,
+                                null
+                            ],
+                            "cogs_total": [
+                                "5412.320012",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "return_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "net_sales_reversal": [
+                                "4832.420000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 21
+                        },
+                        "changes": {
+                            "unit_id": [
+                                1,
+                                null
+                            ],
+                            "net_sales_reversal": [
+                                "109193.840000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832,
+            "return_items": 57
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 1748,
+                    "tenant_id": 1,
+                    "invoice_id": 566,
+                    "product_id": null,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 421,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": "9664.8400",
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Kids Pajama Set",
+                    "product_sku": "FASH-KIDS-004",
+                    "product_barcode": null,
+                    "quantity": "4.0000",
+                    "unit_price": "2416.21",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "9664.84",
+                    "gross_total": "9664.84",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "400.000000",
+                    "original_net_sales": "9664.840000"
+                },
+                "relations": {
+                    "product": null
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\InvoiceItem",
+                "attributes": {
+                    "id": 1078,
+                    "tenant_id": 1,
+                    "invoice_id": 346,
+                    "product_id": 30,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 30,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": null,
+                    "product_name": "Microwave Oven 20L",
+                    "product_sku": "ELEC-APL-004",
+                    "product_barcode": null,
+                    "quantity": "4.0000",
+                    "unit_price": "109193.84",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "436775.36",
+                    "gross_total": "436775.36",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "50.000000",
+                    "original_net_sales": "436775.360000"
+                },
+                "relations": {
+                    "product": {
+                        "$model": "App\\Models\\Catalog\\Product",
+                        "attributes": {
+                            "id": 30,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000105",
+                            "name": "Microwave Oven 20L",
+                            "description": null,
+                            "sku": "ELEC-APL-004",
+                            "barcode": null,
+                            "image_url": null,
+                            "vat_rate": "18.00",
+                            "markup_percentage": null,
+                            "default_supplier_price": null,
+                            "default_selling_price": null,
+                            "label_price": null,
+                            "max_discount": null,
+                            "max_discount_type": "fixed",
+                            "main_category_id": 2,
+                            "sub_category_id": 8,
+                            "supplier_id": null,
+                            "base_unit_id": 1,
+                            "is_active": 1,
+                            "is_batch_tracked": 0,
+                            "is_serial_tracked": 0,
+                            "is_expiry_tracked": 0,
+                            "reorder_level": null,
+                            "reorder_quantity": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "department_id": null
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#1748.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 1748,
+                    "context": "{\"invoice\": \"I2612000179\", \"product\": \"Kids Pajama Set\", \"unit_id\": 1, \"quantity\": \"4.0000\", \"cogs_total\": 400, \"original_purchase_cost_per_sold_unit\": 100}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice_item.cost_corrected",
+                    "description": "Invoice Item - Cost Corrected on InvoiceItem#1078.",
+                    "subject_type": "App\\Models\\Sales\\InvoiceItem",
+                    "subject_id": 1078,
+                    "context": "{\"invoice\": \"I2612000107\", \"product\": \"Microwave Oven 20L\", \"unit_id\": null, \"quantity\": \"4.0000\", \"cogs_total\": 50, \"original_purchase_cost_per_sold_unit\": 12.5}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "invoice_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1078
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "50.000000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 1748
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "cogs_total": [
+                            null,
+                            "400.000000"
+                        ]
+                    }
+                }
+            ]
+        },
+        "return_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "net_sales_reversal": [
+                            null,
+                            "4832.420000"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 21
+                    },
+                    "changes": {
+                        "unit_id": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "net_sales_reversal": [
+                            null,
+                            "109193.840000"
+                        ],
+                        "verified_cogs_reversal": [
+                            "67988.620000",
+                            "12.500000"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

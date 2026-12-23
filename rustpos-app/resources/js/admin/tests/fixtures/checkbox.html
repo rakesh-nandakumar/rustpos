@@ -1,0 +1,53 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'M7hyhTOfj9GcQ4X4iXqi', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.agree"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.agree',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="M7hyhTOfj9GcQ4X4iXqi.form.agree" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.agree"
+                                                class="fi-fo-field-label"
+                    >
+                        <input type="checkbox" id="form.agree" wire:loading.attr="disabled" wire:model="data.agree" class="fi-checkbox-input fi-valid" />
+
+                                                    <span class="fi-fo-field-label-content">
+                                I agree                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

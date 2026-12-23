@@ -5,7 +5,7 @@
   "actor": "admin@vellix.com",
   "now": "2026-06-15 10:00:00",
   "setup": [
-    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE tenant_settings SET cost_calculation_mode = 'entered', cashier_discount_share = 25 WHERE tenant_id = 1"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE tenant_settings SET inventory_cost_price_mode = 'entered', pos_cashier_discount_share = 25 WHERE tenant_id = 1"]},
     {"call":"App\\Models\\Inventory\\Grn::create","args":[{"grn_number":"PAR-GRN","branch_id":1,"supplier_id":1,"grn_status_id":2,"confirmed_at":"2026-06-01 09:30:00","free_goods_allocation":"item","discounts":[{"label":"Loyalty","amount":1},{"label":"Loyalty","amount":1},{"label":"No","eligible":false},{"label":""},{"eligible":true}],"expenses":[{"name":"Transport"},{"name":"Transport"},{},{"name":" "}]}]},
     {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Costed","sku":"PAR-COSTED","base_unit_id":1,"is_active":true}]},
     {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.1.result.id"},"product_id":{"$ref":"setup.2.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":100,"net_total":1000,"effective_unit_cost":100,"calculated_unit_cost":100}]},

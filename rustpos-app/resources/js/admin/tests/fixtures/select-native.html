@@ -1,0 +1,80 @@
+<div wire:name="fixture"><div id="fx">
+        <div x-data="filamentSchema({ livewireId: 'l8n2lylbk2pn75gOAMyD', schemaKey: 'form' })" x-on:form-validation-error.window="handleFormValidationError" x-on:reset-schema-component-state.window="handleClientSideStateReset" class="fi-grid  fi-sc  fi-sc-has-gap" style="--cols-default: repeat(1, minmax(0, 1fr));">
+        <div
+                            wire:partial="schema-component::form.pay"
+                                        x-data="filamentSchemaComponent({
+                    path: 'data.pay',
+                    containerPath: 'data',
+                    $wire,
+                })"
+                                                        wire:key="l8n2lylbk2pn75gOAMyD.form.pay" class="fi-grid-col" style="--col-span-default: span 1 / span 1;"        >
+                            <div
+                    class="fi-sc-component"
+                >
+                    <div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    class="fi-fo-field fi-fo-select-wrp"
+>
+    
+            <div
+            class="fi-fo-field-label-col"
+        >
+            
+
+            <div
+                class="fi-fo-field-label-ctn "
+            >
+                
+
+                                    <label
+                                                    for="form.pay"
+                                                class="fi-fo-field-label"
+                    >
+                        
+
+                                                    <span class="fi-fo-field-label-content">
+                                Pay<sup class="fi-fo-field-label-required-mark">*</sup>
+                                                            </span>
+                        
+                        
+
+                                            </label>
+                
+                
+            </div>
+
+            
+        </div>
+    
+            <div class="fi-fo-field-content-col">
+            
+
+        <div x-on:focus-input.stop="$el.querySelector('select')?.focus()" class="fi-fo-select fi-fo-select-native fi-input-wrp">
+                        <div class="fi-input-wrp-content-ctn">
+                    <select
+                        id="form.pay" required="required" wire:model="data.pay" class="fi-select-input"                    >
+                                                    <option value="">
+                                                                    Select an option                                                            </option>
+                                                                                    <option
+                                                                        value="cash"
+                                >
+                                    Cash                                </option>
+                                                                                                                <option
+                                                                        value="card"
+                                >
+                                    Card                                </option>
+                                                                        </select>
+                    </div>
+                    </div>
+        
+            
+                            
+            
+            
+                    </div>
+    </div>
+                </div>
+                    </div>
+                                            </div>
+        </div><div id="modals"></div></div>

@@ -1,0 +1,54 @@
+{
+    "id": "W2/missing-cost/correct-nothing-sold",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 17
+                        },
+                        "changes": {
+                            "quantity": [
+                                "3.0000",
+                                "0.0000"
+                            ],
+                            "cogs_total": [
+                                "1345.890000",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "The quantity or resulting total cost is invalid.",
+                "errors": {
+                    "unit_cost": [
+                        "The quantity or resulting total cost is invalid."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}
