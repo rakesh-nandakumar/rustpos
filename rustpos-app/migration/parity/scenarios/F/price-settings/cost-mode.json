@@ -1,0 +1,40 @@
+{
+    "id": "F/price-settings/cost-mode",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PriceSettings::costMode",
+            "args": [
+                "calculated"
+            ]
+        },
+        {
+            "call": "App\\Services\\PriceSettings::costMode",
+            "args": [
+                "entered"
+            ]
+        },
+        {
+            "call": "App\\Services\\PriceSettings::costMode",
+            "args": [
+                "Calculated"
+            ]
+        },
+        {
+            "call": "App\\Services\\PriceSettings::costMode",
+            "args": [
+                ""
+            ]
+        },
+        {
+            "call": "App\\Services\\PriceSettings::costMode",
+            "args": [
+                null
+            ]
+        }
+    ]
+}

@@ -1,0 +1,45 @@
+{
+    "id": "F/tenant-setting/as-seeded",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Models\\Central\\TenantSetting",
+                {
+                    "$model": "App\\Models\\Central\\TenantSetting",
+                    "where": {
+                        "tenant_id": 1
+                    }
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Models\\Central\\TenantSetting@toNestedArray"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@branchList"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@posSection"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@salesOrderSection"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@inventorySection"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@aiSection"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@customerDisplayMediaUrl"
+        }
+    ]
+}

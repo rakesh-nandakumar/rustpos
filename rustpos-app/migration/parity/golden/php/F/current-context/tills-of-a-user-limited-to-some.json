@@ -1,0 +1,84 @@
+{
+    "id": "F/current-context/tills-of-a-user-limited-to-some",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tills": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            },
+            "user_till_access": {
+                "inserted": [
+                    {
+                        "user_id": 2,
+                        "till_id": 2
+                    },
+                    {
+                        "user_id": 2,
+                        "till_id": 3
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tills": 7
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                2,
+                3
+            ]
+        },
+        {
+            "result": [
+                {
+                    "$model": "App\\Models\\Sales\\Till",
+                    "attributes": {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "identifier": "COL-TILL-02",
+                        "name": "Colombo Mobile Sales Device",
+                        "branch_id": 1,
+                        "is_active": 1,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "deleted_at": null
+                    }
+                }
+            ]
+        },
+        {
+            "result": []
+        },
+        {
+            "result": []
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

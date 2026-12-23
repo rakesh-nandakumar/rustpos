@@ -1,0 +1,14 @@
+{
+  "id": "W2/missing-cost/correct-a-cancelled-invoice",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET cogs_total = NULL WHERE id IN (82)"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoices SET order_status_id = 14 WHERE id = 25"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\MissingCostService@correct","args":[82,5]}
+  ]
+}

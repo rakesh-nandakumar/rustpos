@@ -1,0 +1,164 @@
+{
+    "id": "W1/supplier-pricing/mirror-defaults",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-A",
+                    "sku": "PAR-A",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-B",
+                    "sku": "PAR-B",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-C",
+                    "sku": "PAR-C",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1,
+                    "default_supplier_price": 60,
+                    "default_selling_price": 100,
+                    "max_discount": 7.5,
+                    "max_discount_type": "percentage"
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-D",
+                    "sku": "PAR-D",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-E",
+                    "sku": "PAR-E",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1,
+                    "default_supplier_price": 60,
+                    "default_selling_price": 100,
+                    "max_discount": 7.5,
+                    "max_discount_type": "percentage"
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET default_supplier_price=50, default_selling_price=80, max_discount=5 WHERE sku='PAR-A'"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET default_supplier_price=50, default_selling_price=80 WHERE sku='PAR-B'"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET default_supplier_price=55, default_selling_price=90, max_discount=NULL WHERE sku='PAR-C'"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET default_supplier_price=55 WHERE sku='PAR-D'"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET default_supplier_price=NULL, default_selling_price=NULL, max_discount=NULL WHERE sku='PAR-E'"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@mirrorDefaults",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@mirrorDefaults",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-B"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@mirrorDefaults",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-C"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@mirrorDefaults",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-D"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@mirrorDefaults",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-E"
+                    }
+                }
+            ]
+        }
+    ]
+}

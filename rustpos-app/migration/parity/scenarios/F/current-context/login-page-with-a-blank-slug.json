@@ -1,0 +1,40 @@
+{
+    "id": "F/current-context/login-page-with-a-blank-slug",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "requested": "  "
+    },
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "request",
+                {
+                    "$new": "Illuminate\\Http\\Request",
+                    "args": [
+                        {
+                            "slug": "  "
+                        },
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ]
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@forgetTenant"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@brandingTenant"
+        }
+    ]
+}

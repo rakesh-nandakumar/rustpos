@@ -1,0 +1,32 @@
+{
+  "id": "W6/pos-checkout/stale-client-price",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "session": { "pos_till_id": 1 },
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    { "call": "App\\Models\\People\\Employee::firstOrCreate", "args": [
+        { "employee_id": "TEST-EMP-001" }, { "first_name": "Test", "last_name": "Cashier" }] }
+  ],
+  "steps": [
+    { "call": "App\\Services\\Pos\\PosCheckoutService@checkout", "args": [
+        {
+          "items": [{
+            "product_id": 15, "bundle_id": null, "is_unlisted": false, "unit_id": null,
+            "name": "Wireless Earbuds", "quantity": 2, "price": 10096.36, "vat_rate": 18.0,
+            "batch_id": 15, "serial_ids": [], "discount_type": null, "discount_value": 0
+          }],
+          "payments": [{ "method": "cash", "amount": 13001.58 }],
+          "employee_ids": ["TEST-EMP-001"]
+        },
+        { "$new": "App\\Services\\Pos\\PosCheckoutContext", "args": {
+            "user": { "$model": "App\\Models\\User", "where": { "email": "admin@vellix.com" } },
+            "branchId": 1,
+            "session": { "$model": "App\\Models\\Sales\\PosSession", "where": { "id": 13 } },
+            "uuid": "01j00000000000000000000001"
+        } }
+    ] }
+  ]
+}

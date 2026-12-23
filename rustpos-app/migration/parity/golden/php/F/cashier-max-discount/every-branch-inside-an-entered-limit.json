@@ -1,0 +1,191 @@
+{
+    "id": "F/cashier-max-discount/every-branch-inside-an-entered-limit",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 2
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_suppliers": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "product_id": 1,
+                        "supplier_id": 4,
+                        "supplier_price": null,
+                        "sale_price": "1000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 00:00:00",
+                        "updated_at": "2026-06-01 00:00:00",
+                        "max_discount": "5.00",
+                        "max_discount_type": "percentage"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "product_id": 2,
+                        "supplier_id": 12,
+                        "supplier_price": null,
+                        "sale_price": "1000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 00:00:00",
+                        "updated_at": "2026-06-01 00:00:00",
+                        "max_discount": "2.50",
+                        "max_discount_type": "percentage"
+                    },
+                    {
+                        "id": 3,
+                        "tenant_id": 1,
+                        "product_id": 3,
+                        "supplier_id": 4,
+                        "supplier_price": null,
+                        "sale_price": "1000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 00:00:00",
+                        "updated_at": "2026-06-01 00:00:00",
+                        "max_discount": "99999999.00",
+                        "max_discount_type": "fixed"
+                    }
+                ]
+            },
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "12.50"
+                            ],
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "10.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "discount_limit_price": [
+                                null,
+                                "150000.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "discount_limit_price": [
+                                null,
+                                "59000.00"
+                            ],
+                            "min_sale_price": [
+                                null,
+                                "60000.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_suppliers": 4,
+            "products": 155,
+            "stock_batches": 463,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "1": 6435.53,
+                "3": 32825.78
+            }
+        },
+        {
+            "result": {
+                "1": 6435.53
+            }
+        },
+        {
+            "result": []
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

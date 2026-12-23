@@ -1,0 +1,9 @@
+{
+  "id": "F/audit-log/toggle-without-its-state",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {"call":"App\\Services\\AuditLog::record","args":["role.toggled_active",{"$model":"App\\Models\\Sales\\Till","where":{"id":3}},{"name":"Cashier"}]}
+  ]
+}

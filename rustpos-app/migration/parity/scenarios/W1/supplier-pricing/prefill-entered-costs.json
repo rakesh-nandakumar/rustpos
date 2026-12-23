@@ -1,0 +1,495 @@
+{
+    "id": "W1/supplier-pricing/prefill-entered-costs",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-A",
+                    "sku": "PAR-A",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1,
+                    "default_supplier_price": 60,
+                    "default_selling_price": 100,
+                    "max_discount": 7.5,
+                    "max_discount_type": "percentage"
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-B",
+                    "sku": "PAR-B",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-C",
+                    "sku": "PAR-C",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-D",
+                    "sku": "PAR-D",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-E",
+                    "sku": "PAR-E",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-F",
+                    "sku": "PAR-F",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$ref": "setup.1.result"
+                },
+                {
+                    "supplier_price": 41,
+                    "sale_price": 81,
+                    "max_discount": 3,
+                    "max_discount_type": "fixed"
+                },
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$ref": "setup.3.result"
+                },
+                {
+                    "supplier_price": 42,
+                    "sale_price": null,
+                    "max_discount": null,
+                    "max_discount_type": "fixed"
+                },
+                false
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\StockBatch::create",
+            "now": "2026-06-10 08:00:00",
+            "args": [
+                {
+                    "sale_price": 100,
+                    "discount_limit_price": 90,
+                    "min_sale_price": 80,
+                    "branch_id": 1,
+                    "product_id": {
+                        "$ref": "setup.0.result.id"
+                    },
+                    "internal_batch_number": "PAR-L1",
+                    "received_quantity": 10,
+                    "available_quantity": 10,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "status_id": 40,
+                    "batch_cost": 60
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\StockBatch::create",
+            "now": "2026-06-10 08:00:00",
+            "args": [
+                {
+                    "sale_price": 82,
+                    "discount_limit_price": 75,
+                    "min_sale_price": 70,
+                    "batch_cost": 40,
+                    "branch_id": 1,
+                    "product_id": {
+                        "$ref": "setup.1.result.id"
+                    },
+                    "internal_batch_number": "PAR-L2",
+                    "received_quantity": 10,
+                    "available_quantity": 10,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "status_id": 40
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\StockBatch::create",
+            "now": "2026-06-10 08:00:00",
+            "args": [
+                {
+                    "sale_price": 50,
+                    "discount_limit_price": 45,
+                    "min_sale_price": 40,
+                    "batch_cost": 30,
+                    "branch_id": 1,
+                    "product_id": {
+                        "$ref": "setup.2.result.id"
+                    },
+                    "internal_batch_number": "PAR-L3",
+                    "received_quantity": 10,
+                    "available_quantity": 10,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "status_id": 40
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\StockBatch::create",
+            "now": "2026-06-11 08:00:00",
+            "args": [
+                {
+                    "sale_price": 55,
+                    "discount_limit_price": 60,
+                    "min_sale_price": 41,
+                    "batch_cost": 31,
+                    "branch_id": 2,
+                    "product_id": {
+                        "$ref": "setup.2.result.id"
+                    },
+                    "internal_batch_number": "PAR-L4",
+                    "received_quantity": 10,
+                    "available_quantity": 10,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "status_id": 40
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\StockBatch::create",
+            "now": "2026-06-12 08:00:00",
+            "args": [
+                {
+                    "sale_price": 99,
+                    "status_id": 1,
+                    "branch_id": 1,
+                    "product_id": {
+                        "$ref": "setup.2.result.id"
+                    },
+                    "internal_batch_number": "PAR-L5",
+                    "received_quantity": 10,
+                    "available_quantity": 10,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "batch_cost": 60
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\StockBatch::create",
+            "now": "2026-06-10 08:00:00",
+            "args": [
+                {
+                    "sale_price": 60,
+                    "discount_limit_price": null,
+                    "min_sale_price": 44,
+                    "batch_cost": 33,
+                    "branch_id": 1,
+                    "product_id": {
+                        "$ref": "setup.3.result.id"
+                    },
+                    "internal_batch_number": "PAR-L6",
+                    "received_quantity": 10,
+                    "available_quantity": 10,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "status_id": 40
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\StockBatch::create",
+            "now": "2026-06-10 08:00:00",
+            "args": [
+                {
+                    "sale_price": 70,
+                    "discount_limit_price": 65,
+                    "min_sale_price": 50,
+                    "branch_id": 1,
+                    "product_id": {
+                        "$ref": "setup.4.result.id"
+                    },
+                    "internal_batch_number": "PAR-L7",
+                    "received_quantity": 10,
+                    "available_quantity": 10,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "status_id": 40,
+                    "batch_cost": 60
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\StockBatch::create",
+            "now": "2026-06-10 08:00:00",
+            "args": [
+                {
+                    "sale_price": 71,
+                    "discount_limit_price": 65,
+                    "min_sale_price": 50,
+                    "branch_id": 1,
+                    "product_id": {
+                        "$ref": "setup.5.result.id"
+                    },
+                    "internal_batch_number": "PAR-L8",
+                    "received_quantity": 10,
+                    "available_quantity": 10,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "status_id": 40,
+                    "batch_cost": 60
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET default_selling_price=70 WHERE sku IN ('PAR-E','PAR-F')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE grn_items SET batch_cost = 98000 WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE grn_items SET batch_cost = NULL, unit_cost = NULL WHERE id = 775"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@prefill",
+            "args": [
+                [
+                    1,
+                    2,
+                    3,
+                    121,
+                    {
+                        "$query": "select id from products where sku='PAR-A'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-B'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-C'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-D'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-E'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-F'"
+                    },
+                    0,
+                    1,
+                    999999
+                ],
+                1,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@prefill",
+            "args": [
+                [
+                    1,
+                    2,
+                    3,
+                    121,
+                    {
+                        "$query": "select id from products where sku='PAR-A'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-B'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-C'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-D'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-E'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-F'"
+                    },
+                    0,
+                    1,
+                    999999
+                ],
+                4,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@prefill",
+            "args": [
+                [
+                    1,
+                    2,
+                    3,
+                    121,
+                    {
+                        "$query": "select id from products where sku='PAR-A'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-B'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-C'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-D'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-E'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-F'"
+                    },
+                    0,
+                    1,
+                    999999
+                ],
+                1,
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@prefill",
+            "args": [
+                [
+                    1,
+                    2,
+                    3,
+                    121,
+                    {
+                        "$query": "select id from products where sku='PAR-A'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-B'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-C'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-D'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-E'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-F'"
+                    },
+                    0,
+                    1,
+                    999999
+                ],
+                null,
+                2
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@prefill",
+            "args": [
+                [
+                    1,
+                    2,
+                    3,
+                    121,
+                    {
+                        "$query": "select id from products where sku='PAR-A'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-B'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-C'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-D'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-E'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-F'"
+                    },
+                    0,
+                    1,
+                    999999
+                ],
+                6,
+                3
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@prefill",
+            "args": [
+                [],
+                1,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@prefill",
+            "args": [
+                [
+                    0
+                ],
+                1,
+                1
+            ]
+        }
+    ]
+}

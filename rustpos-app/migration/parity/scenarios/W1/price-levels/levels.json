@@ -1,0 +1,477 @@
+{
+    "id": "W1/price-levels/levels",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                60,
+                20
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                "60",
+                "20"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                null,
+                20
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                60,
+                null
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                0,
+                20
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                -1,
+                20
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                "x",
+                20
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                60,
+                "x"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                60,
+                -5
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                33.333,
+                12.5
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::minimumPrice",
+            "args": [
+                60,
+                0
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::markup",
+            "args": [
+                20
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::markup",
+            "args": [
+                "20"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::markup",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::markup",
+            "args": [
+                ""
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::markup",
+            "args": [
+                -1
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::markup",
+            "args": [
+                "x"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::markup",
+            "args": [
+                12.345
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::markup",
+            "args": [
+                0
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                0
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                100
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                150
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                -10
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                90,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                50,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                130,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                null,
+                20,
+                null,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                null,
+                20,
+                90,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                null,
+                60,
+                20,
+                90,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                95,
+                20,
+                null,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                95,
+                20,
+                99,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                50,
+                80
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                50,
+                120
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                75,
+                50,
+                80
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                null,
+                null,
+                null,
+                50,
+                80
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                "100",
+                "60",
+                "20",
+                "90",
+                50,
+                "70"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                "x",
+                60,
+                20,
+                null,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                "x",
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                50,
+                ""
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                0,
+                0,
+                0,
+                0,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                -5,
+                60,
+                20,
+                null,
+                50
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                99.99,
+                33.33,
+                33.333,
+                null,
+                33.3
+            ]
+        },
+        {
+            "call": "App\\Support\\Pricing\\PriceLevels::resolve",
+            "args": [
+                100,
+                60,
+                20,
+                null,
+                50,
+                0
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$new": "App\\Support\\Pricing\\PriceLevels",
+                        "args": [
+                            100,
+                            null,
+                            null
+                        ]
+                    },
+                    "governed"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$new": "App\\Support\\Pricing\\PriceLevels",
+                        "args": [
+                            100,
+                            90,
+                            null
+                        ]
+                    },
+                    "governed"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$new": "App\\Support\\Pricing\\PriceLevels",
+                        "args": [
+                            100,
+                            null,
+                            80
+                        ]
+                    },
+                    "governed"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$new": "App\\Support\\Pricing\\PriceLevels",
+                        "args": [
+                            100,
+                            90,
+                            80
+                        ]
+                    },
+                    "governed"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$new": "App\\Support\\Pricing\\PriceLevels",
+                        "args": [
+                            null,
+                            null,
+                            null
+                        ]
+                    },
+                    "governed"
+                ],
+                {}
+            ]
+        }
+    ]
+}

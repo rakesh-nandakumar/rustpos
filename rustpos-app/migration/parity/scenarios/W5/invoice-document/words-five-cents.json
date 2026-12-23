@@ -1,0 +1,55 @@
+{
+    "id": "W5/invoice-document/words-five-cents",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Support\\Invoice\\InvoiceDocument",
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceDocument",
+                    "args": {
+                        "business": {
+                            "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                            "args": {}
+                        },
+                        "number": "N",
+                        "physicalReference": null,
+                        "issuedAt": "",
+                        "customer": [],
+                        "meta": [],
+                        "lines": [],
+                        "vatBreakdown": [],
+                        "discountBreakdown": [],
+                        "payments": [],
+                        "grossSubtotal": 0.0,
+                        "lineDiscountTotal": 0.0,
+                        "invoiceDiscountTotal": 0.0,
+                        "vatTotal": 0.0,
+                        "netTotal": 2500.05,
+                        "paidAmount": 0.0,
+                        "balance": 0.0,
+                        "tenderedAmount": null,
+                        "changeAmount": null,
+                        "currencySymbol": "Rs.",
+                        "note": null
+                    }
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@amountInWords",
+            "args": [
+                {
+                    "netTotal": 2500.05
+                }
+            ]
+        }
+    ]
+}

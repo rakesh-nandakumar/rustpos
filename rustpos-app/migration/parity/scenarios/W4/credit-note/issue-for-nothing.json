@@ -1,0 +1,11 @@
+{
+  "id": "W4/credit-note/issue-for-nothing",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "branch": 1,
+  "steps": [
+    {"call":"App\\Services\\CreditNoteService@issueForOverpayment","args":[1,0,7]}
+  ]
+}

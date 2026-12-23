@@ -1,0 +1,221 @@
+{
+    "id": "W5/invoice-document/general-employee",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "branch_id": [
+                                2,
+                                1
+                            ],
+                            "customer_id": [
+                                36,
+                                null
+                            ],
+                            "discount": [
+                                "1000.00",
+                                "0.00"
+                            ],
+                            "created_at": [
+                                "2026-12-09 13:48:49",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_employee_commission_enabled": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoices": 603,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$object": "App\\Support\\Invoice\\InvoiceDocument",
+                "props": {
+                    "business": {
+                        "$object": "App\\Support\\Invoice\\InvoiceBusiness",
+                        "props": {
+                            "name": "Vellix",
+                            "logo": null,
+                            "address": null,
+                            "phone": null,
+                            "email": null,
+                            "website": null,
+                            "registrationNo": null,
+                            "taxRegistrationNo": "V-1",
+                            "tin": null,
+                            "description": null,
+                            "branches": [
+                                {
+                                    "label": "colombo city store ",
+                                    "address": "Listed",
+                                    "phone": null
+                                }
+                            ],
+                            "vatEnabled": true,
+                            "footerNote": null
+                        }
+                    },
+                    "number": "I2612000002",
+                    "physicalReference": null,
+                    "issuedAt": "",
+                    "customer": {
+                        "name": "Walk-in customer",
+                        "isRegistered": false
+                    },
+                    "meta": {
+                        "branch": "Colombo City Store",
+                        "branchAddress": "No. 149, Main Street",
+                        "branchPhone": "0112345678",
+                        "channel": "sales",
+                        "till": null,
+                        "rep": null,
+                        "offlineReference": null,
+                        "offlineSoldAt": null
+                    },
+                    "lines": [
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Jigsaw 500W",
+                                "sku": "HW-POWER-003",
+                                "quantity": 2.0,
+                                "unit": "EACH",
+                                "unitPrice": 26901.11,
+                                "grossTotal": 53802.22,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 53802.22,
+                                "vatRate": 0.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Women's Maxi Dress",
+                                "sku": "FASH-WOMEN-002",
+                                "quantity": 4.0,
+                                "unit": "EACH",
+                                "unitPrice": 1848.03,
+                                "grossTotal": 7392.12,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 7392.12,
+                                "vatRate": 0.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Corrugated Carton — Large",
+                                "sku": "PKG-OTHR-003",
+                                "quantity": 2.0,
+                                "unit": "EACH",
+                                "unitPrice": 171.0,
+                                "grossTotal": 342.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 342.0,
+                                "vatRate": 0.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        }
+                    ],
+                    "vatBreakdown": [
+                        {
+                            "rate": 0.0,
+                            "base": 61536.34,
+                            "vat": 0.0
+                        }
+                    ],
+                    "discountBreakdown": [],
+                    "payments": [],
+                    "grossSubtotal": 61536.34,
+                    "lineDiscountTotal": 0.0,
+                    "invoiceDiscountTotal": 0.0,
+                    "vatTotal": 0.0,
+                    "netTotal": 60536.34,
+                    "paidAmount": 33294.99,
+                    "balance": 27241.35,
+                    "tenderedAmount": null,
+                    "changeAmount": null,
+                    "currencySymbol": "Rs.",
+                    "note": null,
+                    "isSample": false,
+                    "paymentStatus": "Partial",
+                    "orderStatus": "Invoiced",
+                    "amendedFrom": null,
+                    "loyalty": null,
+                    "employees": [
+                        {
+                            "name": "General",
+                            "id": 0
+                        }
+                    ],
+                    "exchange": null
+                }
+            }
+        },
+        {
+            "result": ""
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

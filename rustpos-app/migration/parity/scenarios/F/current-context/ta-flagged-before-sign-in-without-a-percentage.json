@@ -1,0 +1,73 @@
+{
+    "id": "F/current-context/ta-flagged-before-sign-in-without-a-percentage",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "colombo.city.store.manager@vellix.lk",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenants SET is_ta_enabled = 1, ta_percentage = NULL WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE users SET is_ta_user = 1 WHERE id = 2"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\Auth::setUser",
+            "args": [
+                {
+                    "$model": "App\\Models\\User",
+                    "where": {
+                        "email": "colombo.city.store.manager@vellix.lk"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@setTenant",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@isTaEnabled"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@isTaQuarantined"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@isTaUser"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@taPercentage"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@taSettings"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@applyTa",
+            "args": [
+                200
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@applyTa",
+            "args": [
+                "99.99"
+            ]
+        }
+    ]
+}

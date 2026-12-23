@@ -1,0 +1,19 @@
+{
+  "id": "W2/invoice-cost/capture-net-sales",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET quantity = 3, line_total = 7000.01 WHERE id = 1748"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE return_items SET verified_cogs_reversal = NULL WHERE id IN (8, 12)"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE returns SET status_id = 30 WHERE id = 10"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\InvoiceCostService@captureNetSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":566}}]},
+    {"call":"App\\Services\\InvoiceCostService@captureNetSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":265}}]},
+    {"call":"App\\Services\\InvoiceCostService@captureNetSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":25}}]},
+    {"call":"App\\Services\\InvoiceCostService@captureNetSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":201}}]},
+    {"call":"App\\Services\\InvoiceCostService@captureNetSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":33}}]}
+  ]
+}

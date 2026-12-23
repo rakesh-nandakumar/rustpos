@@ -1,0 +1,47 @@
+{
+    "id": "F/current-context/nobody-signed-in",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@accessibleTillIds"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                2
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                99
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@accessibleBranchIds"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@branchId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@branches"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@soleBranchId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@hasUnrestrictedBranchAccess"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@isTaUser"
+        }
+    ]
+}

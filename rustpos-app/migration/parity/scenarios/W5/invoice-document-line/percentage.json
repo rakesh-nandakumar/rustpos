@@ -1,0 +1,138 @@
+{
+    "id": "W5/invoice-document-line/percentage",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Support\\Invoice\\InvoiceDocumentLine",
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                    "args": {
+                        "discountType": "percentage",
+                        "discountValue": 12.5,
+                        "discountAmount": 5.0,
+                        "unit": "KG",
+                        "quantity": 1.25,
+                        "serialNumber": "S1",
+                        "batchNumber": "B1",
+                        "batchExpiry": "01 Jan 2027",
+                        "name": "n",
+                        "sku": null,
+                        "unitPrice": 1.0,
+                        "grossTotal": 1.0,
+                        "lineTotal": 1.0,
+                        "vatRate": 0.0,
+                        "vatAmount": 0.0
+                    }
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocumentLine@discountLabel",
+            "args": [
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                    "args": {
+                        "discountType": "percentage",
+                        "discountValue": 12.5,
+                        "discountAmount": 5.0,
+                        "unit": "KG",
+                        "quantity": 1.25,
+                        "serialNumber": "S1",
+                        "batchNumber": "B1",
+                        "batchExpiry": "01 Jan 2027",
+                        "name": "n",
+                        "sku": null,
+                        "unitPrice": 1.0,
+                        "grossTotal": 1.0,
+                        "lineTotal": 1.0,
+                        "vatRate": 0.0,
+                        "vatAmount": 0.0
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocumentLine@hasDiscount",
+            "args": [
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                    "args": {
+                        "discountType": "percentage",
+                        "discountValue": 12.5,
+                        "discountAmount": 5.0,
+                        "unit": "KG",
+                        "quantity": 1.25,
+                        "serialNumber": "S1",
+                        "batchNumber": "B1",
+                        "batchExpiry": "01 Jan 2027",
+                        "name": "n",
+                        "sku": null,
+                        "unitPrice": 1.0,
+                        "grossTotal": 1.0,
+                        "lineTotal": 1.0,
+                        "vatRate": 0.0,
+                        "vatAmount": 0.0
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocumentLine@quantityLabel",
+            "args": [
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                    "args": {
+                        "discountType": "percentage",
+                        "discountValue": 12.5,
+                        "discountAmount": 5.0,
+                        "unit": "KG",
+                        "quantity": 1.25,
+                        "serialNumber": "S1",
+                        "batchNumber": "B1",
+                        "batchExpiry": "01 Jan 2027",
+                        "name": "n",
+                        "sku": null,
+                        "unitPrice": 1.0,
+                        "grossTotal": 1.0,
+                        "lineTotal": 1.0,
+                        "vatRate": 0.0,
+                        "vatAmount": 0.0
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocumentLine@traceLines",
+            "args": [
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                    "args": {
+                        "discountType": "percentage",
+                        "discountValue": 12.5,
+                        "discountAmount": 5.0,
+                        "unit": "KG",
+                        "quantity": 1.25,
+                        "serialNumber": "S1",
+                        "batchNumber": "B1",
+                        "batchExpiry": "01 Jan 2027",
+                        "name": "n",
+                        "sku": null,
+                        "unitPrice": 1.0,
+                        "grossTotal": 1.0,
+                        "lineTotal": 1.0,
+                        "vatRate": 0.0,
+                        "vatAmount": 0.0
+                    }
+                }
+            ]
+        }
+    ]
+}

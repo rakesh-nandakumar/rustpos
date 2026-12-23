@@ -1,0 +1,80 @@
+{
+    "id": "W8/tenant-theme/defaults",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Support\\Theme\\TenantTheme",
+                {
+                    "$new": "App\\Support\\Theme\\TenantTheme",
+                    "args": [
+                        [],
+                        []
+                    ]
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@presetKey",
+            "args": [
+                {},
+                {}
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@tokens",
+            "args": [
+                {},
+                {}
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@typography",
+            "args": [
+                {},
+                {}
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@fontUrl",
+            "args": [
+                {},
+                {}
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@filamentColors",
+            "args": [
+                {},
+                {}
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@previewVariables",
+            "args": [
+                {},
+                {}
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@css",
+            "args": [
+                {},
+                {}
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@toArray",
+            "args": [
+                {},
+                {}
+            ]
+        }
+    ]
+}

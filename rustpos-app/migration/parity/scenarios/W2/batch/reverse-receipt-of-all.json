@@ -1,0 +1,14 @@
+{
+  "id": "W2/batch/reverse-receipt-of-all",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Pool","sku":"PAR-POOL","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":10,"available_quantity":10,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":10}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@reverseReceipt","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.1.result.id"}}},10,100]}
+  ]
+}

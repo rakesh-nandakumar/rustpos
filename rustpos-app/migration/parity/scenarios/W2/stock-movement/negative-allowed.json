@@ -1,0 +1,18 @@
+{
+  "id": "W2/stock-movement/negative-allowed",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Oversold","sku":"PAR-OVERSOLD","base_unit_id":1,"is_active":true}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":{"$ref":"setup.0.result.id"},"movementTypeCode":"sale","quantityChange":-5,"allowNegativeStock":true}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":{"$ref":"setup.0.result.id"},"movementTypeCode":"sale","quantityChange":-1.5,"allowNegativeStock":true}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":{"$ref":"setup.0.result.id"},"movementTypeCode":"purchase","quantityChange":2.25}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":{"$ref":"setup.0.result.id"},"movementTypeCode":"purchase","quantityChange":10}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":{"$ref":"setup.0.result.id"},"movementTypeCode":"sale","quantityChange":-6,"allowNegativeStock":true}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":{"$ref":"setup.0.result.id"},"movementTypeCode":"sale","quantityChange":-0.5}}
+  ]
+}

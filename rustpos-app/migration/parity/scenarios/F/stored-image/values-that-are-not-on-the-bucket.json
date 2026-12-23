@@ -1,0 +1,88 @@
+{
+    "id": "F/stored-image/values-that-are-not-on-the-bucket",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                ""
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "  "
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "https://cdn.test/a.png"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                " HTTP://cdn.test/a.png"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "//cdn.test/a.png"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "data:image/png;base64,AA"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "/images/a.png"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "storage/products/a.jpg"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "/storage//storage/products/a.jpg"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "/storage///storage/a.jpg"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "https://x.test/storage//storage/a.jpg"
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::resolveStoredImage",
+            "args": [
+                "/storage//other/a.jpg"
+            ]
+        }
+    ]
+}

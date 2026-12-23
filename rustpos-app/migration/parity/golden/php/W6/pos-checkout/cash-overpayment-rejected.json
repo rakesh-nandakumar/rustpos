@@ -1,0 +1,61 @@
+{
+    "id": "W6/pos-checkout/cash-overpayment-rejected",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\People\\Employee",
+                    "attributes": {
+                        "employee_id": "TEST-EMP-001",
+                        "first_name": "Test",
+                        "last_name": "Cashier",
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    }
+                }
+            }
+        ],
+        "db": {
+            "employees": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "employee_id": "TEST-EMP-001",
+                        "first_name": "Test",
+                        "middle_name": null,
+                        "last_name": "Cashier",
+                        "date_of_birth": null,
+                        "gender": null,
+                        "marital_status": null,
+                        "nic": null,
+                        "nationality": null,
+                        "religion": null,
+                        "blood_group": null,
+                        "is_active": 1,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "employees": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Payment of Rs. 25,000.00 exceeds the outstanding balance of Rs. 13,001.58 on invoice I2606000001. Overpayment is not allowed."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

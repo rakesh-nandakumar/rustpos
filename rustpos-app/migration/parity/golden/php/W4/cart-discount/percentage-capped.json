@@ -1,0 +1,110 @@
+{
+    "id": "W4/cart-discount/percentage-capped",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "10% off, capped at 750",
+                        "is_active": true,
+                        "min_cart_value": 1000,
+                        "discount_type_id": 1,
+                        "discount_value": 10,
+                        "max_discount_amount": 750,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    }
+                }
+            }
+        ],
+        "db": {
+            "cart_discounts": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "10% off, capped at 750",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "1000.00",
+                        "discount_type_id": 1,
+                        "discount_value": "10.00",
+                        "max_discount_amount": "750.00",
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cart_discounts": 2
+        }
+    },
+    "steps": [
+        {
+            "result": 500.0
+        },
+        {
+            "result": 750.0
+        },
+        {
+            "result": 0.0
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Promotions\\CartDiscount",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "name": "10% off, capped at 750",
+                    "description": null,
+                    "is_active": 1,
+                    "starts_at": null,
+                    "ends_at": null,
+                    "min_cart_value": "1000.00",
+                    "discount_type_id": 1,
+                    "discount_value": "10.00",
+                    "max_discount_amount": "750.00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "discountType": {
+                        "$model": "App\\Models\\Lookups\\DiscountType",
+                        "attributes": {
+                            "id": 1,
+                            "tenant_id": 1,
+                            "code": "percentage",
+                            "name": "Percentage",
+                            "sort_order": 10,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

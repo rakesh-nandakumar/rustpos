@@ -1,0 +1,38 @@
+{
+    "id": "F/tenant-settings-writer/invoice",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\TenantSettingsWriter@write",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                },
+                "invoice",
+                {
+                    "business_name": "New Name",
+                    "vat_enabled": true,
+                    "invoice_note": "Thank you",
+                    "template": "classic",
+                    "branches": {
+                        "k1": {
+                            "label": " Main ",
+                            "address": "",
+                            "phone": "011"
+                        },
+                        "k2": {
+                            "label": " "
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

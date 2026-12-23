@@ -1,0 +1,15 @@
+{
+  "id": "W4/credit-note/claim-more-than-is-left",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE invoices SET customer_id = 24 WHERE id = 3",[]]},
+    {"call":"App\\Services\\CustomerCreditService@credit","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":24}},100000]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\CreditNoteService@claim","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":3}},{"$model":"App\\Models\\Sales\\Invoice","where":{"id":3}},60000]},
+    {"call":"App\\Services\\CreditNoteService@claim","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":3}},{"$model":"App\\Models\\Sales\\Invoice","where":{"id":3}},12345.678]}
+  ]
+}

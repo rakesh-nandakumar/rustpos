@@ -1,0 +1,45 @@
+{
+    "id": "F/current-context/branch-from-request-without-access",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "colombo.city.store.manager@vellix.lk",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@resolveFromRequest",
+            "args": [
+                {
+                    "$new": "Illuminate\\Http\\Request",
+                    "args": [
+                        {
+                            "branch_id": "3"
+                        },
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ]
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@branchId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@hasExplicitBranch"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@branches"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@hasMultipleBranches"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@soleBranchId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@accessibleBranchIds"
+        }
+    ]
+}

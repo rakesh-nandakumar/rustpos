@@ -1,0 +1,51 @@
+{
+    "id": "F/cost-tracking/disabled",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET cost_tracking_mode = ? WHERE tenant_id = 1",
+                [
+                    "disabled"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CostTracking@mode"
+        },
+        {
+            "call": "App\\Services\\CostTracking@enabled"
+        },
+        {
+            "call": "App\\Services\\CostTracking@validateReceipt",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\CostTracking@validateReceipt",
+            "args": [
+                "5"
+            ]
+        },
+        {
+            "call": "App\\Services\\CostTracking@validateReceipt",
+            "args": [
+                "abc"
+            ]
+        },
+        {
+            "call": "App\\Services\\CostTracking@validateReceipt",
+            "args": [
+                -1
+            ]
+        }
+    ]
+}

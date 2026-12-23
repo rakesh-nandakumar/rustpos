@@ -1,0 +1,171 @@
+{
+    "id": "W1/supplier-pricing/sync",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-A",
+                    "sku": "PAR-A",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                {
+                    "supplier_price": 60,
+                    "sale_price": 100,
+                    "max_discount": 10,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                {
+                    "supplier_price": 60,
+                    "sale_price": 100,
+                    "max_discount": 10,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                {
+                    "supplier_price": "61.005",
+                    "sale_price": " 100.10 ",
+                    "max_discount": 5,
+                    "max_discount_type": "percentage"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@formState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                {
+                    "supplier_price": null,
+                    "sale_price": 100,
+                    "max_discount": null,
+                    "max_discount_type": "other"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                {
+                    "supplier_price": "",
+                    "sale_price": "",
+                    "max_discount": "",
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                {
+                    "supplier_price": "",
+                    "sale_price": "",
+                    "max_discount": "",
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@formState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                }
+            ]
+        }
+    ]
+}

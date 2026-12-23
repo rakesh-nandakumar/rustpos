@@ -1,0 +1,429 @@
+id	wave	model	status	note
+00b442bf1b78				passkey options (auth foundation)
+016c62037d5e	F			framework/app config
+01cca731ad43		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). imports App\Filament\Pages\Reports\SalesItemSummaryReport, which does not exist (grep -rn SalesItemSummaryReport app routes resources database finds only this test)
+01f9b4e66142	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). no references and no table: grep -rnw Project app finds only the file; the Task class it points to does not exist; no projects table in migration/schema/shared-schema dump or database/migrations
+02406bbb06d6	F			login OTP email (OtpMail)
+02454782d90a	F			generic Filament support used across resources in many waves
+02516e5b38ea	F			framework/app config
+0352bb05a70a	F			local-disk file serving (storage foundation)
+044f04604e59	F			DraftKey / draft storage (F)
+0465fcdcda06				Master Control tenant data purge page
+0475f7431a36	F			menu sync
+04cb00ef7fdc	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+05c3cf2c0660				DraftKey / draft storage (F)
+08d49d6642e3	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). byte-identical (ignoring line endings) to the stock Laravel framework view of the same name, and no ->links( or pagination:: call exists in app/resources/routes. Evidence: diff --strip-trailing-cr against vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+09c2656a904e	F			seed entry point
+0a4c04cfb024		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+0a731e03b572	W1			product cost breakdowns (W1) and ViewGrn (W3): earliest user
+0ae96742e744	W3			WhatsApp gateway interface used by SendChequeReminders (cheque reminders)
+0c7fff20fe6f	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+0dea02e8c5e4	W9			Master Control platform copy
+0ec005f422e7	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+10af6f5ea1e5	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+10ea0a0fb88d		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+13bf64f5baef		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl ProductBundleExporter app routes resources tests config database docs finds only its own file
+13fb7726151c	W9			Master Control database export progress page
+145c8d50544b	F			shared money helper: used by CostBreakdown, DiscountLimits, GrnService, DiscountLimitCheck, TenantSetting, grn-editor.js
+160ba7ed7676				DraftKey / draft storage (F)
+165d8bbecf14				passkey options (auth foundation)
+166fba43fc54	W9			Master Control tenant-form live preview script (CentralPanelProvider.php:96)
+16da645f441b	W3			GRN and purchase-order drafts
+17bd277049be	F			framework/app config
+1976f6059e69		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl StockBatchExporter app routes resources tests config database docs finds only its own file
+198fc5cdb360	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+19cca5acb91e	F			LiveTableFilters (F)
+1caa2f3a66cf	W8			PWA offline page served by sw.js
+1cc738757339	W9			Master Control tenant data purge page
+1dd5b2696878				menu sync
+1e2222f6aa81	W9			default Master Control branding_logo_url (set in migration 2026_07_08_000002)
+1ede70b6baa8	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+1f876f155d30	F			Filament import failure CSV download
+201fb085c32c	W5			Sales Order create page
+20fa8726a2a0	F			framework/app config
+220f0c0f9927	F			generic Filament support used across resources in many waves
+22792d71cf10	W9			Master Control tenant data purge page
+22fa3984d154	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). reads and hash-checks the first VISVAM JSON data set (suppliers and products); touches no database
+2380f957ef7a	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). restarts VISVAM tenants afresh on the 2026-12-15 item sheet: purges products, stock and all transactions, reloads catalogue and stock
+24e5d8b1fe10	F			framework/app config
+26907da61cb0	F			table PDF export view (HasStandardTableFeatures)
+26bf1f6533ae	F			framework/app config
+297df0cd3466	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). byte-identical (ignoring line endings) to the stock Laravel framework view of the same name, and no ->links( or pagination:: call exists in app/resources/routes. Evidence: diff --strip-trailing-cr against vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+29db9654f42f	F			path tenancy (F)
+2a5ed060efbc	F			passkey options (auth foundation)
+2ae0837acbf2				DraftKey / draft storage (F)
+2bf6c5cf6706	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+2ca8848b84b4	W1			used by Product and ProductBundle
+2cacde2b9348	F			AccessControlSeeder (F)
+2ecb7bcbf49a	F			rendered by an AppServiceProvider render hook
+321cdbacda7e				passkey options (auth foundation)
+32d9c9bfacc7				shared test helper
+33ddb9d7a741		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). not registered: InvoiceTemplateResource::getPages() lists only ManageInvoiceTemplate; zero references. Evidence: grep -rnw ListInvoiceTemplates app routes resources tests finds only its own file
+34d1ae18fc16	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+3540fcf1ed76	W3			PurchaseOrderResource
+356293da466e	F			storage layer (TenantStorage)
+3626836ec361	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+376623d614a2		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). only user is StubReport ($view), which has no subclass. Evidence: grep -rn "reports.stub" app resources tests
+3780c6c60b90	W9			Master Control platform copy
+379638d674c8	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). byte-identical (ignoring line endings) to the stock Laravel framework view of the same name, and no ->links( or pagination:: call exists in app/resources/routes. Evidence: diff --strip-trailing-cr against vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+387ba3f23361	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+391450f7751a	F			LiveTableFilters (F)
+3adfd9fa0fff	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+3b385394c244		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). imports App\Filament\Pages\Reports\SalesItemSummaryReport, which does not exist (grep -rn SalesItemSummaryReport app routes resources database finds only this test)
+3e6e0e6a3cb6	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). PHP overlay-ZIP deploy helper (and its tests); v2 ships as a Rust binary with its own deploy. Evidence: referenced only by .github deploy workflows
+3e831139ea4f	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+3fb4e24b35fd	F			menu sync
+4015c4a42ba6	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). byte-identical (ignoring line endings) to the stock Laravel framework view of the same name, and no ->links( or pagination:: call exists in app/resources/routes. Evidence: diff --strip-trailing-cr against vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+40494039e395	W5			used by CreateInvoice/ViewInvoice (W5) and PosCheckoutService (W6): build with invoices
+41d3f7fee409	W1			currencies/locales/reference data
+4237332d8675	W9			Master Control platform copy
+426f0c2d32dd	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+42f1b217155b				DraftKey / draft storage (F)
+4476718940cb	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+4500743f0ab8	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+45d71b485edc	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+468ee940274b	F			middleware, routing and panel wiring
+47cfc714fe65	F			shared quantity formatting helper (many reports/pages)
+494cebfd36ba		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). one-off debug script for hard-coded user id 156. Evidence: grep -rIl check_user over the repo (excluding vendor, node_modules, storage) finds no reference; not in composer.json or .github
+497489eb4964	W3			WhatsApp gateway used by SendChequeReminders (cheque reminders)
+49f69948bfc2	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+4a26c1b8e423				menu sync
+4a41f4fc6d5a	F			vendor password-reset (auth foundation)
+4b21ccdb5a9a				shared test helper
+4bc995561543				AccessControlSeeder (F)
+4c77ae1bad31	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+4cd2e20dabd7	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). PHP overlay-ZIP deploy helper (and its tests); v2 ships as a Rust binary with its own deploy. Evidence: referenced only by .github deploy workflows
+4ceada3f41d8	W9			tenant create form + provisioning CLI
+4e1194d0579d		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). abstract base with no subclass. Evidence: grep -rn StubReport app resources tests routes finds only its own file
+4e1584ddb3d3	F			shared: thrown by GrnService/CustomerCreditLimitService, caught by OpeningStockService, CreateInvoice, QueuedSaleProcessor
+4e6ae3a7e56d				shared table filter panel (F)
+4ebef01f3940	F			AccessControlSeeder (F)
+4f1ff8f1c018		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). superseded: AppSettings service now reads tenant_settings (its docblock says so); zero references to the model. Evidence: grep -rnw AppSetting app routes resources tests database finds only its own file. The app_settings table stays (config/tenancy-purge.php lists it)
+4f6930c5d38b	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+501ac4de5304	F			framework/app config
+50573aecf079	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). PHP overlay-ZIP deploy helper (and its tests); v2 ships as a Rust binary with its own deploy. Evidence: referenced only by .github deploy workflows
+507bf4480026	F			shared draft storage script
+50ccf833d2f0	F			shared table filter panel (F)
+50cfe0fd4f8b	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). PHP overlay-ZIP deploy helper (and its tests); v2 ships as a Rust binary with its own deploy. Evidence: referenced only by .github deploy workflows
+5236e1c854d4	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+53c80f68b294	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+540380f45c50	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+559e3252b1e0	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+583115fc0562				Master Control platform copy
+584293abec9b	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). only code use is @vite in welcome.blade.php (itself dead) and the vite.config.js input. Evidence: grep -rn "app\.js" app resources routes config
+586a1ee8ccd9	F			DraftKey / draft storage (F)
+5b003af596a3		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). browser maintenance route (MaintenanceController) duplicating an artisan command (migrate, menu:sync, documents:resync-sequences, migrate:tenant); landlord-only, no in-app link. Evidence: grep -rn "/migrate" app resources finds only audit-log text and comments
+5b6c78c065ed	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+5bdcad278247	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). byte-identical (ignoring line endings) to the stock Laravel framework view of the same name, and no ->links( or pagination:: call exists in app/resources/routes. Evidence: diff --strip-trailing-cr against vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+5bef5ac4512a	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+5ca953d2a23a	F			shared clock partial (many pages/widgets)
+5d8a046139fd	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+5dcde802eb93	F			provider list
+5e641ddeb3a8	F			passkey options (auth foundation)
+5e6f9cf55fa7	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+5e719ae89856	F			Quick PIN device token (auth)
+5e86b2f4468f	F			framework/app config
+5f311671b483	F			framework/app config
+5f55950e7672	F			shared barcode scan capture (ProductResource, TableFilters, editors)
+5f67cfda7ee3	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+5f733120bf57		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). browser maintenance route (MaintenanceController) duplicating an artisan command (migrate, menu:sync, documents:resync-sequences, migrate:tenant); landlord-only, no in-app link. Evidence: grep -rn "/migrate" app resources finds only audit-log text and comments
+5fb00980a4a9	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+60313a37009a	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+603172c2838e	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+60ef5bebfcfd	F			framework/app config
+60ff7f0c91c9	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+610b0b570004	F			vendor password-reset (auth foundation)
+613b8c719a4a	W7			income-statement report retirement (same wave as its other cases)
+626015dba898				shared table filter panel (F)
+62c2ea49ad82	F			shared reason lists (POS, card machines, credit notes, serials, PO, GRN returns)
+62e6a47293a7	F			generic Filament support used across resources in many waves
+6515129e05b8	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+651a6c75f3b4	W1			lookup/status reference data
+65cf813632a1	W9			Master Control platform copy
+6622947a1744	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+66e9a49ef984		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl StockTransferExporter app routes resources tests config database docs finds only its own file
+66f4e61d3695				passkey options (auth foundation)
+67917c0520d6	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+681ebcb6ae78	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). byte-identical (ignoring line endings) to the stock Laravel framework view of the same name, and no ->links( or pagination:: call exists in app/resources/routes. Evidence: diff --strip-trailing-cr against vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+69ed3ed171d9	F			menu sync
+6a5695686d18	W7			income-statement report retirement (same wave as its other cases)
+6ab682c79294	F			CUSTOMISED copy of the framework default pagination (differs from stock); no ->links( caller found, so check before porting
+6af3451d4ed9				path tenancy (F)
+6c0b2beb7415		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). browser maintenance route (MaintenanceController) duplicating an artisan command (migrate, menu:sync, documents:resync-sequences, migrate:tenant); landlord-only, no in-app link. Evidence: grep -rn "/migrate" app resources finds only audit-log text and comments
+6d4c49ab9a1d	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+6ddb2646767e	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+6ea9f021b03f				name is cut at an apostrophe in the ledger; one case drives GET /migrate/tenant (browser route): HTTP part goes if the route is retired
+6f17c59b8e78	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+6fb8a928588a	W7			income-statement report retirement (same wave as its other cases)
+708b69d73a27	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). reads and hash-checks the 2026-12-15 VISVAM item sheet; touches no database
+708ee96905c6	W8			SiteSettings page
+70b750633185	F			Filament field wrapper override (auto-resolved)
+713cf2d8a561	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+718a4332f9d4	F			roles/permissions/superadmin seeding
+71ff89c4e391	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+722fbb18b47f		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). not registered: TillResource::getPages() lists only index and edit; zero references. Evidence: grep -rnw CreateTill app routes resources tests finds only its own file
+730d2b38dd00	W7			income-statement report retirement (same wave as its other cases)
+7435c82a6c57	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). no references: grep -rn MoneyTriad app resources tests routes config database finds only its own file
+749fa83898c9	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+759948ca0fe7				DraftKey / draft storage (F)
+7599df10d426	F			health check
+75d8afb09ee6	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). `visvams:import`: replaces VISVAM TRADERS tenants 13/14 catalogue, suppliers and opening stock from database/data/visvam-traders (skips a tenant already loaded)
+769fbf4b7be5		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+77b69c59e0f7	W1			provinces/districts/cities reference data
+79b5492f21d8	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). only imported by resources/js/app.js (axios global; stock Laravel skeleton). Evidence: grep -rn bootstrap resources/js
+7a93edb00418	F			generic Filament support used across resources in many waves
+7aef5ed8ad60	W9			Master Control platform copy
+7beea9a45af6	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+7d0f8e08d04a	W9			per-tenant data migration folders (migrate:tenant, MaintenanceController)
+7d57f7f455e1	F			shared table filter panel (F)
+7d9d57e0fc04		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). imports App\Filament\Pages\Reports\SalesItemSummaryReport, which does not exist (grep -rn SalesItemSummaryReport app routes resources database finds only this test)
+7d9f8afda384	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+7db82b290bee	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+7e734afd5366	W9			timezone picker for tenant form + reference seeder
+7e92a16f15da	F			central panel login (auth foundation)
+7f607bb25201	W5			Sales Order create terminal
+8096fb554ec8	F			test support
+817b42fbcbe2	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+83aa8566b061				Master Control platform copy
+85086606aa43	W9			Master Control tenant data purge page
+85f953efe476	F			shared table filter panel (F)
+8604582b9bef	F			Filament export download (used by exporters across resources)
+860b58fe65c9	F			framework/app config
+89a1d78beec5	F			shared test helper
+8a01a40d8d6f	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+8ab33d2436b7				shared table filter panel (F)
+8c6a24e2b1bd	F			path tenancy (F)
+8d1990b820e0				shared table filter panel (F)
+8d2887946fda	F			vendor password-reset (auth foundation)
+8d4a5c225c7c	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). no references: grep -rn "styled-filter" app resources tests finds only the file itself (no view() call, include, JS or CSS hook)
+8e69bf8e55f8	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+8e7eb9ef04a2	W8			PWA home-screen icon (pwa-head.blade.php, GeneratePwaIcons)
+8e9f72ff88e3				menu sync
+8fe3fe9200df	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). byte-identical (ignoring line endings) to the stock Laravel framework view of the same name, and no ->links( or pagination:: call exists in app/resources/routes. Evidence: diff --strip-trailing-cr against vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+923a7cbae54f	F			DraftKey / draft storage (F)
+92cc1b9cc6dc	F			path tenancy (F)
+9366801c4f7c		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). page of the stub CashMovementResource (class does not exist); zero references: grep -rnw ListCashMovements app routes resources tests finds only its own file
+93f409e1ad34		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl ReturnDocExporter app routes resources tests config database docs finds only its own file
+93f922b61dd5				menu sync
+943c08767355	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+945b4743fe36	W9			Master Control platform copy
+9502d3000f0b	F			shared WhatsApp target helper (AppSettings, SiteSettings, PurchaseOrderResource, SendChequeReminders)
+967986e483b7	W9			tenant database export/transfer limits (Master Control)
+975b05743b82				shared table filter panel (F)
+98123ada7df0	W5			ViewInvoice
+984be9d6a140	F			tenancy: binds the tenant inside queued jobs
+988512695743	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+99497a834c8d		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl SubCategoryExporter app routes resources tests config database docs finds only its own file
+995c568df5db	W9			Master Control tenant data purge page
+9a7476a186f3	W6			ViewQueuedSale
+9b56546e5608		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+9c2980f68ea8	W9	OPUS		creates a tenant (Master Control)
+9c95526ee439	W5			SalesOrderResource card
+9cd098ade35b	F			generic Filament support used across resources in many waves
+9d0250d280fc		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). browser maintenance route (MaintenanceController) duplicating an artisan command (migrate, menu:sync, documents:resync-sequences, migrate:tenant); landlord-only, no in-app link. Evidence: grep -rn "/migrate" app resources finds only audit-log text and comments
+9d776660dfee	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+9dc88e9088dd	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+9de061a6d1c9	F			path tenancy (F)
+9e59365679bd				income-statement report retirement (same wave as its other cases)
+9edd709c8b39	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+a0851aa8d121	F			shared table filter panel (F)
+a158f0565887				LiveTableFilters (F)
+a209e6e0a3c3		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+a33ac3a8db76	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). ledger row of a VISVAM import run (kept across backups and test clones)
+a352f668ee89	W6			used by the POS page and PosSaleSyncController only
+a5dc5a1471f0	F			Timeline support
+a6a1981080f6	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+a740be4d63a6	W9			tenant create form + provisioning CLI
+a7a756773b63	F			storage layer (TenantStorage/StorageConfig)
+a84aabad5981		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). trait used by nobody. Evidence: grep -rnw ResolvesOrderProductLots app routes resources tests finds only its own file
+a96ce8a97c5b	F			path tenancy (F)
+a9f97b3a5cb0	W9			storage orphan cleanup, platform-peer aware (Master Control)
+aa6e8080288c	W9			tenant entitlements (ManageTenantEntitlements)
+ab34129f248c	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+ab4b539c2d4f		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). browser wrappers over artisan migrate / menu:sync / documents:resync-sequences / migrate:tenant "for hosts without shell access"; each has a CLI command. Evidence: only callers are routes/web.php lines 55-80 and tests; Rust never migrates the PHP DB (AGENT_GUIDE rule 1)
+abab27f7fea9	F			panel chrome (both panels)
+ae0bc2246f1f	W5			SalesOrderCreated mail
+ae0cef1dc65e	W9			Master Control tenant data purge page
+ae92262673ae	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+af988d8df4e0	W3			ViewGrn
+af98f81c90e8	F			menu table model (menu sync/renderer)
+b06d30825415	F			panel chrome (both panels)
+b09333071967	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+b0ccdfb33dc4	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+b15e70babbae	W9			Master Control tenant data purge page
+b1e4a2978f37	F			shared table filter panel (F)
+b2a61e7d2da5	F			base controller
+b2c098685c16		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl LoyaltyProgramExporter app routes resources tests config database docs finds only its own file
+b385ca782615	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+b3a449dc3ad4		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+b40d8b1032da		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl ProductSerialExporter app routes resources tests config database docs finds only its own file
+b5cdea896133	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unauthenticated browser cache-clear (config, cache, route, view). Evidence: grep -rn "/clear" and route(clear) in app resources routes tests docs .github find no caller; Rust has no PHP caches to clear
+b6bbd79a99de				shared table filter panel (F)
+b6d3f35bafd1	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+b7f399d4dd51	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+b8329c2d7cd6	F			HasStandardTableFeatures
+b87f228ef103	W5			thrown by InvoiceService (W5); also used by POS and queued sales (W6)
+b9305c53c352	F			static file
+ba6fab66584d	F			framework/app config
+bad198c4907d	F			framework/app config
+bce870291c51	F			generic Filament support used across resources in many waves
+bdc2c486a901	F			site favicon; shared
+be7f7c363d6a	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). one-time load of the PBI Food City barcode workbook and price list into the `ribundu` tenant; off by default (config/ribundu.php)
+bee665c9128c				shared table filter panel (F)
+bf88b13f0d1c				Master Control tenant data purge page
+c078ba6f81ae	W4			customer phone column widths (Customer, CustomerContact, QuickCustomerCreate)
+c0b90f8c1dfd	F			panel brand logo + PWA icon source (both panel providers, GeneratePwaIcons)
+c1b6ac3e4236	F			shared barcode scan select (rendered with scan-capture)
+c1e8a4fc0617				income-statement report retirement (same wave as its other cases)
+c242c8e07923	F			menu sync
+c32c9948ea07	W9			Master Control platform copy
+c38e8574b508	F			site home redirect (tenancy routing)
+c3e7768c1d7d		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). stub: file holds only a namespace and a docblock saying "DISABLED: Converted to CashMovementsReport page"; no class is declared. Evidence: wc -c = 755; grep -rn CashMovementResource finds only comments and its own Pages folder
+c41d79681eb8				Master Control tenant data purge page
+c4c40c707fdd	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). `legacy:migrate`: rebuilds the product catalogue and opening stock (one confirmed GRN per branch) from latest-data/*.json (GNJ, JMC, OE auto parts)
+c4e1e1003770	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+c5345c8a2c22		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl MainCategoryExporter app routes resources tests config database docs finds only its own file
+c870289257ff	W5			only mention: InvoicePrintTest asserts this old logo path is NOT printed; check no DB row still points at it
+caeedbe14123				shared table filter panel (F)
+caf09b8a09a7	W1			category sort codes (Main/SubCategoryResource)
+cb05b0ba7f21	W5			shared by Sales Order create/edit (W5) and POS (W6): earliest user
+cb9a7884f3ed	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+cc06e6b7eb07	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). no references: grep -rnw Kpi app resources tests routes config database finds only its own file (HasKpiHeader does not use it)
+cc16f1c51e51	W5			Returns module page script
+cc3b88f945af	F			AccessControlSeeder (F)
+cd0c3840bb3d	F			AccessControlSeeder (F)
+cdf9f74ea02e	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+ce21172833a8		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl StockAdjustmentExporter app routes resources tests config database docs finds only its own file
+ce22a2b3a910	F			generic timeline infolist helper (customer view, supplier resource)
+ce2faf894721	F			menu sync
+ce7fe07e2e41	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). byte-identical (ignoring line endings) to the stock Laravel framework view of the same name, and no ->links( or pagination:: call exists in app/resources/routes. Evidence: diff --strip-trailing-cr against vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+ce9a53988dc1	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+d077a90230d9		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). imports App\Filament\Pages\Reports\SalesItemSummaryReport, which does not exist (grep -rn SalesItemSummaryReport app routes resources database finds only this test)
+d09010cab743		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+d1601a6b151e	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+d1747b2815ac	F			login one-time-code mail (LoginOtpService)
+d1b8a9a4b6d9		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). builds a cPanel release zip of the PHP app (Laravel + vendor + .env). Evidence: grep -rIl "release:build|BuildRelease" finds only the file and a comment in StorageSettings.php:49; not in composer.json scripts or .github/workflows
+d212caab6e3e	W9			Master Control platform copy
+d2235871faeb	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+d2591dc50fb5	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). only user is tests/Feature/Reports/SalesItemSummaryTest.php, which imports App\Filament\Pages\Reports\SalesItemSummaryReport; that class does not exist (grep -rn SalesItemSummaryReport app routes resources database finds nothing)
+d25d9036ee60	W9			Master Control platform copy
+d3ce349ae40f	F			panel footer (both panel providers)
+d40b6317744f		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+d57a1916009b	F			shared script rendered into every tenant page
+d5c06e2fb84e	W9			data purge/transfer table topology (Master Control)
+d708548f7824	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). model for DB view daily_sales_summary; no references: grep -rnw DailySalesSummary app routes resources tests finds only its own file (the view stays PHP-owned schema)
+d7f1241bdf26				DraftKey / draft storage (F)
+d80929ce0698	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+d833986b8af6				shared table filter panel (F)
+d88c1b573dcc	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+d8c89f3533bd	F			test support
+d93a054af007	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). category taxonomy data for RibunduCatalogueSeeder only (its only reference)
+d9e2cb2c73e7	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+da3741f666e2		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). tests the /migrate browser route; goes if that route is retired
+dad98ef4efdd	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). stock Laravel skeleton test (asserts true is true; touches no app code). Evidence: file content
+daeda0245472	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+dbf97f63c64a		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). imports App\Filament\Pages\Reports\SalesItemSummaryReport, which does not exist (grep -rn SalesItemSummaryReport app routes resources database finds only this test)
+dcad2cd01f70	F			path tenancy (F)
+dd6efd4b39d9	F			generic Filament support used across resources in many waves
+ddaa5ec42b42	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+ddbfb21e3235	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). only code use is @vite in welcome.blade.php (itself dead) and the vite.config.js input; TenantTheme/ThemePalette only mention it in comments. Evidence: grep -rn "app\.css" app resources routes config
+ddedf02f1b47	F			generic Filament support used across resources in many waves
+de082d1980b6	F			path tenancy (F)
+ded03f7b1715	W4			credit notes (customers)
+def8cfb7e8d5		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+dffe993e1ef9	F			path tenancy (F)
+e3555eb350eb	F			tenant panel login (auth foundation)
+e454b7b3395f	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). purges VISVAM tenants 13/14 (data-purge engine, with backup) then loads suppliers, categories, products and opening stock from the visvam-traders JSON, one transaction per tenant
+e45c4cbb807d	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+e50dea175e6a		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). browser maintenance route (MaintenanceController) duplicating an artisan command (migrate, menu:sync, documents:resync-sequences, migrate:tenant); landlord-only, no in-app link. Evidence: grep -rn "/migrate" app resources finds only audit-log text and comments
+e700805c3de0	W9			Master Control tenant data purge page
+e91ebf7ab0b2	W3			WhatsApp gateway used by SendChequeReminders (cheque reminders)
+e98258bab3aa	W9	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). published copy: identical (ignoring line endings) to resources/js/preview-bridge.js, which CentralPanelProvider.php:96 registers with Js::make; filament:assets writes this copy. Evidence: diff --strip-trailing-cr shows no difference
+e9cde2d34eba				LiveTableFilters (F)
+e9d3050330d0		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). imports App\Filament\Pages\Reports\SalesItemSummaryReport, which does not exist (grep -rn SalesItemSummaryReport app routes resources database finds only this test)
+edb47b205fad	W9			Master Control tenant data purge page
+eee37ca02921	W1			barcode label / product barcode print options (BarcodeLabelResource, ListProducts)
+ef9b703718fc	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+eff023d1e4d5	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+f0f4c2dc92aa	W9			prunes Master Control data-purge backups
+f0ffb90dd80b	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+f168a9539543	W8			people/employee-side model; referenced by Customer, Invoice, SalesOrder
+f2e6ae2b7e25	W9			Master Control platform copy
+f3697be7c890	W9			platform link/peer descriptor (Master Control platform copy)
+f38827720d34	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Filament package asset written by filament:assets (composer.json:69 runs filament:upgrade); not byte-equal to current vendor/dist, so a stale generated copy; app-owned assets live in public/{js,css}/app
+f3c521465e70	W9			tenant create form + provisioning CLI
+f46e3d8641b9	W9	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). published copy: identical (ignoring line endings) to resources/css/filament/central/tenant-preview.css, which CentralPanelProvider.php:95 registers with Css::make; filament:assets writes this copy. Evidence: diff --strip-trailing-cr shows no difference
+f48fdcdf74b5	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). `visvams:review`: exports the VISVAM source rows flagged for review, scoped to tenant 13 or 14
+f4d59833a208	F			vendor password-reset (auth foundation)
+f55e6985b87f		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+f5a488080aa0	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). Master Control "seed stock" action: adds ~100 units to every priced lot without a GRN (adjustment movement); test/demo tooling
+f5c4e6942615	F			test support
+f5f3e39b4e15	F			local-disk file serving (storage foundation)
+f78cae820acb		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). imports App\Filament\Pages\Reports\SalesItemSummaryReport, which does not exist (grep -rn SalesItemSummaryReport app routes resources database finds only this test)
+f7c81d38bc09	W10	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). dev-only demo data generators; nothing calls them. Evidence: grep -rn "Seeders.Demo|Demo.*Seeder" app routes config tests database .github docs composer.json finds no caller outside the folder; DatabaseSeeder does not call them; migration/tools/demo-seeders already keeps a harness copy
+f9d0d5f23429				shared table filter panel (F)
+f9e27a4d20f9	F			LiveTableFilters (F)
+fa7bff282986	W8			PWA service worker (pwa-script.blade.php)
+fa7c487221aa	W7			outstanding dashboard widget charts
+fb2349bd7ad6	F			Filament panel logo override (auto-resolved)
+fc35f81ef917		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). zero references (no $exporter or ->exporter() use). Evidence: grep -rIl CashMovementExporter app routes resources tests config database docs finds only its own file
+fdf2d918061c	W10	OPUS	todo	Port: owner decision at Checkpoint 1 (2026-12-23). kill-switch config for the one-off Ribundu (PBI Food City) catalogue seeder; port or retire with RibunduCatalogueSeeder
+fe62d9aa28b4	W10		todo	Port: owner decision at Checkpoint 1 (2026-12-23). tests the one-off VISVAM import; follows the owner decision on the Visvams services Port the service-level assertions; the PHP migration steps these tests run stay PHP-owned.
+fea593812f01	F	-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). Laravel skeleton welcome page, never rendered: route "/" redirects, and grep -rn "view(.welcome" app routes finds nothing
+fef67e99cb0d	F			shared draft-storage key (Pos, GRN, PO, SalesOrder forms)
+6bee45087407		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unused view: no view("barcode-labels.product-print") call; ProductBarcodePrintController reuses barcode-labels.print. Evidence: grep -rnI "product-print" app resources routes config tests database docs finds nothing
+55f0c9434a10		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unused view: nothing renders filament.central.tenant.theme-preview (EditTenant uses logo-preview, invoice-preview and partials.preview-bridge only). Evidence: grep -rnI "theme-preview" app resources routes config tests database docs finds nothing
+fb5ed1a50ba2		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unused view: no Page sets it as $view (report pages inherit filament.pages.reports.report). Evidence: grep -rnI "sales-summary-report" app resources routes config tests finds nothing
+9a316e9ee2a0		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unused view: nothing renders filament.resources.supplier.view. Evidence: grep -rnIE "supplier[./]view" app resources routes config tests finds nothing
+13ec1e468681		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unused view: BarcodeLabelResource uses filament.tables.columns.barcode-label-image instead. Evidence: grep -rnI "barcode-image" app resources routes config tests finds nothing
+ba00d42f13d9		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unused view: the Livewire component NonMovingStockTable renders livewire.non-moving-stock-table; nothing renders filament.pages.analysis.non-moving-stock-table. Evidence: grep -rnI "pages.analysis.non-moving" app resources routes tests finds nothing
+4c779c8d4da5		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unused view: the Livewire component ZeroStockTable renders livewire.zero-stock-table; nothing renders filament.pages.analysis.zero-stock-table. Evidence: grep -rnI "pages.analysis.zero" app resources routes tests finds nothing
+327027ff6d6e		-	retire	Retired at Checkpoint 1 (owner, 2026-12-23). unused view: 2-line @extends of the report base; ReturnBox page does not set $view, so it uses filament.pages.reports.report. Evidence: grep -rnI "reports.return-box" app resources routes tests finds nothing
+fc6b6cf64cc3		OPUS		plan §4 names it OPUS
+e678794e68e8		OPUS		plan §4 names it OPUS
+ab526a333828		OPUS		plan §4 names it OPUS
+9b0852c5ae04		OPUS		plan §4 names it OPUS
+4892d071a202		OPUS		plan §4 names it OPUS
+e4888185cbf9		OPUS		plan §4 names it OPUS
+7134c162da67		OPUS		plan §4 names it OPUS
+6c5a4312944b		OPUS		plan §4 names it OPUS
+6a13d046e1ce		OPUS		plan §4 names it OPUS
+4d1a7818f77c		OPUS		plan §4 names it OPUS
+46b79bacfb8b		OPUS		plan §4 names it OPUS
+acdb60424481		OPUS		plan §4 names it OPUS
+c9894c591693		OPUS		plan §4 names it OPUS
+80b924082807		OPUS		plan §4 names it OPUS
+ac61ae9c2d19		OPUS		plan §4 names it OPUS
+8cdb1c1b321e		OPUS		plan §4 names it OPUS
+7a6e647d0dec		OPUS		plan §4 names it OPUS
+3d07f0f5b393		OPUS		plan §4 names it OPUS
+3b99846d2073		OPUS		plan §4 names it OPUS
+2466458d136d		OPUS		plan §4 names it OPUS
+c881cb72fefe		OPUS		plan §4 names it OPUS
+409d0d6211a2		OPUS		plan §4 names it OPUS
+3c3912fb2c92		OPUS		plan §4 names it OPUS
+1ca52eadafc3		OPUS		plan §4 names it OPUS
+024210f131ab		OPUS		plan §4 names it OPUS
+bd815d2f624e		OPUS		plan §4 names it OPUS
+bd7765bee178		OPUS		plan §4 names it OPUS
+b8ca7266b8dd		OPUS		plan §4 names it OPUS
+87dd4b269374		OPUS		plan §4 names it OPUS
+8745cd2d3b26		OPUS		plan §4 names it OPUS
+6a340a869e27		OPUS		plan §4 names it OPUS
+42327c06d07d		OPUS		plan §4 names it OPUS
+39eb9b15c7bb		OPUS		plan §4 names it OPUS
+09dd4c055bdb		OPUS		plan §4 names it OPUS
+f806fdb61d18		OPUS		plan §4 names it OPUS
+4c37ce241233		OPUS		plan §4 names it OPUS
+268e3bd3264f		OPUS		plan §4 names it OPUS
+f4237e019de7		OPUS		plan §4 names it OPUS
+bfa90ba830eb		OPUS		plan §4 names it OPUS
+bf33facf51dd		OPUS		plan §4 names it OPUS
+9b600f66eebf		OPUS		plan §4 names it OPUS
+8d4134a461c0		OPUS		plan §4 names it OPUS
+57b430a2b0b5		OPUS		plan §4 names it OPUS
+1123426ce897		OPUS		plan §4 names it OPUS
+f144fb7653b5		OPUS		plan §4 names it OPUS
+8b8a07fdb96e		OPUS		plan §4 names it OPUS
+180f13c7f0f7		OPUS		plan §4 names it OPUS
+047590f786da		OPUS		plan §4 names it OPUS

@@ -1,0 +1,94 @@
+{
+    "id": "F/ai-recommendation-settings/changed",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "ai_recommendations_enabled": [
+                                1,
+                                0
+                            ],
+                            "ai_default_lead_time_days": [
+                                7,
+                                21
+                            ],
+                            "ai_safety_stock_days": [
+                                3,
+                                0
+                            ],
+                            "ai_order_cover_days": [
+                                14,
+                                45
+                            ],
+                            "ai_velocity_window_days": [
+                                30,
+                                90
+                            ],
+                            "ai_slow_moving_days": [
+                                60,
+                                120
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "recommendations_enabled": false,
+                "default_lead_time_days": 21,
+                "safety_stock_days": 0,
+                "order_cover_days": 45,
+                "velocity_window_days": 90,
+                "slow_moving_days": 120
+            }
+        },
+        {
+            "result": false
+        },
+        {
+            "result": 21
+        },
+        {
+            "result": 0
+        },
+        {
+            "result": 45
+        },
+        {
+            "result": 90
+        },
+        {
+            "result": 120
+        },
+        {
+            "result": {
+                "recommendations_enabled": false,
+                "default_lead_time_days": 21,
+                "safety_stock_days": 0,
+                "order_cover_days": 45,
+                "velocity_window_days": 90,
+                "slow_moving_days": 120
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

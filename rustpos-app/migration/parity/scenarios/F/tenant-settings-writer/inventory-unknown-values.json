@@ -1,0 +1,42 @@
+{
+    "id": "F/tenant-settings-writer/inventory-unknown-values",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET inventory_tracking_mode = ?, cost_tracking_mode = ?, inventory_cost_price_mode = ?, inventory_free_goods_allocation = ? WHERE tenant_id = 1",
+                [
+                    "batch",
+                    "required",
+                    "calculated",
+                    "bill"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\TenantSettingsWriter@write",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                },
+                "inventory",
+                {
+                    "tracking_mode": "cartons",
+                    "cost_tracking_mode": "maybe",
+                    "cost_price_mode": 5,
+                    "free_goods_allocation": null
+                }
+            ]
+        }
+    ]
+}

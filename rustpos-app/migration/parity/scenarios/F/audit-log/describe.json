@@ -1,0 +1,22 @@
+{
+  "id": "F/audit-log/describe",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {"call":"App\\Models\\AuditLog::create","args":[{"action":"user.login","description":"Signed in. ..","context":[],"created_at":"2026-06-15 10:00:00"}]},
+    {"call":"App\\Models\\AuditLog::create","args":[{"action":"user.login","description":null,"context":[],"actor_id":6,"created_at":"2026-06-15 10:00:00"}]},
+    {"call":"App\\Models\\AuditLog::create","args":[{"action":"user.login","description":"","context":[],"actor_id":null,"created_at":"2026-06-15 10:00:00"}]},
+    {"call":"App\\Models\\AuditLog::create","args":[{"action":"invoice.created","description":"0","context":{"total":12.5},"actor_id":6,"subject_type":"App\\Models\\Sales\\Invoice","subject_id":9,"created_at":"2026-06-15 10:00:00"}]},
+    {"call":"App\\Models\\AuditLog::create","args":[{"action":"invoice.created","description":null,"context":{"total":"12.50"},"actor_id":6,"subject_type":"App\\Models\\Sales\\Invoice","created_at":"2026-06-15 10:00:00"}]},
+    {"call":"App\\Models\\AuditLog::create","args":[{"action":"customer.restored","description":null,"context":{"name":"Ann"},"subject_type":"Customer","subject_id":4,"created_at":"2026-06-15 10:00:00"}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\AuditLog::describe","args":[{"$ref":"setup.0.result"}]},
+    {"call":"App\\Services\\AuditLog::describe","args":[{"$ref":"setup.1.result"}]},
+    {"call":"App\\Services\\AuditLog::describe","args":[{"$ref":"setup.2.result"}]},
+    {"call":"App\\Services\\AuditLog::describe","args":[{"$ref":"setup.3.result"}]},
+    {"call":"App\\Services\\AuditLog::describe","args":[{"$ref":"setup.4.result"}]},
+    {"call":"App\\Services\\AuditLog::describe","args":[{"$ref":"setup.5.result"}]}
+  ]
+}

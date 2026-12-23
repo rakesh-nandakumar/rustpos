@@ -1,0 +1,59 @@
+{
+    "id": "F/cost-tracking/required",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "cost_tracking_mode": [
+                                "optional",
+                                "required"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": "required"
+        },
+        {
+            "result": true
+        },
+        {
+            "result": 0.0
+        },
+        {
+            "result": 3.25
+        },
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "A purchase cost is required. Enter 0 for verified zero cost.",
+                "errors": {
+                    "unit_cost": [
+                        "A purchase cost is required. Enter 0 for verified zero cost."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

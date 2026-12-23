@@ -1,0 +1,50 @@
+{
+    "id": "F/ai-recommendation-settings/no-row",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::delete",
+            "args": [
+                "DELETE FROM tenant_settings WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@forCurrentTenant"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@enabled"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@defaultLeadTimeDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@safetyStockDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@orderCoverDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@velocityWindowDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@slowMovingDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@forTenant",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        }
+    ]
+}

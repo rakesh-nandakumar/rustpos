@@ -1,0 +1,25 @@
+{
+    "id": "F/tenant-settings-writer/pos-layout-is-stamped",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\TenantSettingsWriter@write",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                },
+                "pos",
+                {
+                    "default_layout": "keyboard"
+                }
+            ]
+        }
+    ]
+}

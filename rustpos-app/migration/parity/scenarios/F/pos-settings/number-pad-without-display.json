@@ -1,0 +1,27 @@
+{
+    "id": "F/pos-settings/number-pad-without-display",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET pos_customer_display_numpad_enabled = ? WHERE tenant_id = 1",
+                [
+                    1
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PosSettings@customerDisplayNumpadEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@creditSalesEnabled"
+        }
+    ]
+}

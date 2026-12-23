@@ -1,0 +1,51 @@
+{
+    "id": "W1/supplier-pricing/sync-to-another-supplier",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-A",
+                    "sku": "PAR-A",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1,
+                    "default_supplier_price": 60,
+                    "default_selling_price": 100,
+                    "max_discount": 7.5,
+                    "max_discount_type": "percentage"
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET supplier_id=2 WHERE sku='PAR-A'"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                {
+                    "supplier_price": 60,
+                    "sale_price": 100,
+                    "max_discount": 10,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        }
+    ]
+}

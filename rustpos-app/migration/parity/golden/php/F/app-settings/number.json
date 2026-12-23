@@ -1,0 +1,63 @@
+{
+    "id": "F/app-settings/number",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "sales_order_deadline_warning_days": [
+                                null,
+                                10
+                            ],
+                            "sales_order_auto_invoice": [
+                                null,
+                                0
+                            ],
+                            "sales_order_whatsapp_target": [
+                                null,
+                                "0771234567"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "deadline_warning_days": 10,
+                "auto_invoice": false,
+                "whatsapp_target": "0771234567"
+            }
+        },
+        {
+            "result": 10
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "0771234567"
+        },
+        {
+            "result": false
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

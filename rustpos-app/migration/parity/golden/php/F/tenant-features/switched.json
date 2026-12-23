@@ -1,0 +1,101 @@
+{
+    "id": "F/tenant-features/switched",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_walkin_only": [
+                                0,
+                                1
+                            ],
+                            "pos_loyalty_enabled": [
+                                1,
+                                0
+                            ],
+                            "pos_vouchers_enabled": [
+                                1,
+                                0
+                            ],
+                            "pos_unlisted_items_enabled": [
+                                0,
+                                1
+                            ],
+                            "pos_customer_display_enabled": [
+                                0,
+                                1
+                            ],
+                            "pos_customer_display_numpad_enabled": [
+                                0,
+                                1
+                            ],
+                            "ai_recommendations_enabled": [
+                                1,
+                                0
+                            ],
+                            "pos_employee_commission_enabled": [
+                                0,
+                                1
+                            ],
+                            "pos_allow_negative_stock": [
+                                0,
+                                1
+                            ],
+                            "pos_approval_passwords_enabled": [
+                                0,
+                                1
+                            ],
+                            "pos_show_extended_close_report": [
+                                0,
+                                1
+                            ],
+                            "pos_steady_cash_float": [
+                                0,
+                                1
+                            ],
+                            "pos_credit_sales_enabled": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "loyalty": false,
+                "vouchers": false,
+                "employee_commission": true,
+                "customer_display": true,
+                "customer_display_numpad": true,
+                "walkin_only": true,
+                "credit_sales": true,
+                "unlisted_items": true,
+                "negative_stock": true,
+                "approval_passwords": true,
+                "extended_close_report": true,
+                "steady_cash_float": true,
+                "ai_recommendations": false
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

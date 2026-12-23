@@ -1,0 +1,169 @@
+{
+    "id": "F/discount-limits/every-branch-deleted-product",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET inventory_cost_price_mode = ? WHERE tenant_id = 1",
+                [
+                    "calculated"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET markup_percentage = 10 WHERE id IN (1, 3)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET markup_percentage = 12.5, is_batch_tracked = 1 WHERE id = 2"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_batches SET discount_limit_price = 150000 WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_batches SET min_sale_price = 60000, discount_limit_price = 59000 WHERE id = 3"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET deleted_at = '2026-06-01 00:00:00' WHERE id IN (1, 2)"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\DiscountLimits@enabled"
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@forLots",
+            "args": [
+                [
+                    {
+                        "$model": "App\\Models\\Inventory\\StockBatch",
+                        "where": {
+                            "id": 1
+                        }
+                    },
+                    {
+                        "$model": "App\\Models\\Inventory\\StockBatch",
+                        "where": {
+                            "id": 2
+                        }
+                    },
+                    {
+                        "$model": "App\\Models\\Inventory\\StockBatch",
+                        "where": {
+                            "id": 3
+                        }
+                    },
+                    {
+                        "$model": "App\\Models\\Inventory\\StockBatch",
+                        "where": {
+                            "id": 155
+                        }
+                    },
+                    {
+                        "$model": "App\\Models\\Inventory\\StockBatch",
+                        "where": {
+                            "id": 156
+                        }
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@forLot",
+            "args": [
+                {
+                    "$model": "App\\Models\\Inventory\\StockBatch",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@shelfLimit",
+            "args": [
+                1,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@shelfLimit",
+            "args": [
+                2,
+                2
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@shelfLimit",
+            "args": [
+                3,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@shelfLimit",
+            "args": [
+                1,
+                99
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@shelfMinimum",
+            "args": [
+                3,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@shelfMinimum",
+            "args": [
+                1,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@poolCosts",
+            "args": [
+                [
+                    1,
+                    2,
+                    2,
+                    3,
+                    999
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@poolCosts",
+            "args": [
+                [],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\DiscountLimits@forLots",
+            "args": [
+                []
+            ]
+        }
+    ]
+}

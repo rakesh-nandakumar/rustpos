@@ -1,0 +1,11 @@
+{
+  "id": "W2/cost-breakdown/recent-for-a-branch-user",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-06-15 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\CostBreakdown@recentFor","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":12}}]},
+    {"call":"App\\Services\\CostBreakdown@recentFor","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":41}},100]}
+  ]
+}

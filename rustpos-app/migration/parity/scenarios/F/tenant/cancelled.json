@@ -1,0 +1,36 @@
+{
+    "id": "F/tenant/cancelled",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenants SET status = 'cancelled' WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Models\\Central\\Tenant",
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Models\\Central\\Tenant@isActive"
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@isSuspended"
+        }
+    ]
+}

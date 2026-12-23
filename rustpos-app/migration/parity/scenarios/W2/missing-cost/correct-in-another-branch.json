@@ -1,0 +1,16 @@
+{
+  "id": "W2/missing-cost/correct-in-another-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 283, 'allow')"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 284, 'allow')"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET cogs_total = NULL WHERE id IN (113, 17)"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\MissingCostService@correct","args":[17,5]},
+    {"call":"App\\Services\\MissingCostService@correct","args":[113,5]}
+  ]
+}

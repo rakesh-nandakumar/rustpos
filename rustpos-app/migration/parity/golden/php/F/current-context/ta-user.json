@@ -1,0 +1,87 @@
+{
+    "id": "F/current-context/ta-user",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": null
+            }
+        ],
+        "db": {
+            "tenants": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "is_ta_enabled": [
+                                0,
+                                1
+                            ],
+                            "ta_percentage": [
+                                null,
+                                "40.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "users": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "is_ta_user": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenants": 2,
+            "users": 11
+        }
+    },
+    "steps": [
+        {
+            "result": true
+        },
+        {
+            "result": false
+        },
+        {
+            "result": false
+        },
+        {
+            "result": 40.0
+        },
+        {
+            "result": {
+                "enabled": true,
+                "is_ta_user": false,
+                "percentage": 40.0
+            }
+        },
+        {
+            "result": 200.0
+        },
+        {
+            "result": 99.99
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

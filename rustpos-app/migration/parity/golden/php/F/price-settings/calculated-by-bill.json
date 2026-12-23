@@ -1,0 +1,59 @@
+{
+    "id": "F/price-settings/calculated-by-bill",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ],
+                            "inventory_free_goods_allocation": [
+                                "item",
+                                "bill"
+                            ],
+                            "pos_cashier_discount_share": [
+                                "50.00",
+                                "0.00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": true
+        },
+        {
+            "result": "bill"
+        },
+        {
+            "result": true
+        },
+        {
+            "result": false
+        },
+        {
+            "result": 0.0
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

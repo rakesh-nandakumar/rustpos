@@ -1,0 +1,48 @@
+{
+    "id": "F/tenant-settings-writer/pos-attributes",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\TenantSettingsWriter@write",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                },
+                "pos",
+                {
+                    "default_product_attributes": {
+                        "u1": {
+                            "key": " Colour ",
+                            "extra": 1
+                        },
+                        "u2": {
+                            "key": "Size"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\TenantSettingsWriter@write",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                },
+                "pos",
+                {
+                    "default_product_attributes": null
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "id": "W4/credit-note/claim-for-a-walk-in",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "customer_id": [
+                                36,
+                                null
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Credit note belongs to a different customer."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

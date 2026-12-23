@@ -1,0 +1,203 @@
+{
+    "id": "F/discount-limits/every-branch-pool-with-a-negative-cost",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 2
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "12.50"
+                            ],
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "10.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 4
+                        },
+                        "changes": {
+                            "product_id": [
+                                4,
+                                1
+                            ],
+                            "available_quantity": [
+                                "11.0000",
+                                "5.0000"
+                            ],
+                            "batch_cost": [
+                                "73173.160000",
+                                "-1.000000"
+                            ],
+                            "sale_price": [
+                                "119956.00",
+                                "140000.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "stock_batches": 463,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": true
+        },
+        {
+            "result": {
+                "1": {
+                    "$object": "App\\Support\\Pricing\\PriceLevels",
+                    "props": {
+                        "selling": 156435.53,
+                        "limit": null,
+                        "minimum": null
+                    }
+                },
+                "2": {
+                    "$object": "App\\Support\\Pricing\\PriceLevels",
+                    "props": {
+                        "selling": 168175.76,
+                        "limit": 142739.18,
+                        "minimum": 117302.59
+                    }
+                },
+                "3": {
+                    "$object": "App\\Support\\Pricing\\PriceLevels",
+                    "props": {
+                        "selling": 92825.78,
+                        "limit": 77555.94,
+                        "minimum": 62286.1
+                    }
+                },
+                "155": {
+                    "$object": "App\\Support\\Pricing\\PriceLevels",
+                    "props": {
+                        "selling": 156435.53,
+                        "limit": 132422.68,
+                        "minimum": 108409.82
+                    }
+                },
+                "156": {
+                    "$object": "App\\Support\\Pricing\\PriceLevels",
+                    "props": {
+                        "selling": 161448.73,
+                        "limit": 139375.66,
+                        "minimum": 117302.59
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$object": "App\\Support\\Pricing\\PriceLevels",
+                "props": {
+                    "selling": 156435.53,
+                    "limit": null,
+                    "minimum": null
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": 139375.66
+        },
+        {
+            "result": 77555.94
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "1": null,
+                "2": 104268.96999999999,
+                "3": 56623.73
+            }
+        },
+        {
+            "result": []
+        },
+        {
+            "result": []
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,95 @@
+{
+    "id": "F/current-context/ta-flagged-before-sign-in-with-a-percentage",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": {
+                    "$object": "Illuminate\\Auth\\SessionGuard",
+                    "props": {
+                        "name": "web"
+                    }
+                }
+            },
+            {
+                "result": null
+            }
+        ],
+        "db": {
+            "tenants": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "is_ta_enabled": [
+                                0,
+                                1
+                            ],
+                            "ta_percentage": [
+                                null,
+                                "40.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "users": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "is_ta_user": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenants": 2,
+            "users": 11
+        }
+    },
+    "steps": [
+        {
+            "result": true
+        },
+        {
+            "result": false
+        },
+        {
+            "result": true
+        },
+        {
+            "result": 40.0
+        },
+        {
+            "result": {
+                "enabled": true,
+                "is_ta_user": true,
+                "percentage": 40.0
+            }
+        },
+        {
+            "result": 80.0
+        },
+        {
+            "result": 39.996
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

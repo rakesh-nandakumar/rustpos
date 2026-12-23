@@ -1,0 +1,27 @@
+{
+  "id": "W2/batch/costs-off",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE tenant_settings SET cost_tracking_mode = 'disabled' WHERE tenant_id = 1"]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots","sku":"PAR-LOTS","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.1.result.id"},"internal_batch_number":"PAR-1","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Pool","sku":"PAR-POOL","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.3.result.id"},"internal_batch_number":"PAR-2","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.3.result.id"},"internal_batch_number":"PAR-3","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE stock_batches SET batch_cost = 60, updated_by = 2 WHERE internal_batch_number = 'PAR-1'"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE stock_batches SET batch_cost = 60, updated_by = 2 WHERE internal_batch_number = 'PAR-2'"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE stock_batches SET batch_cost = 80, updated_by = 2 WHERE internal_batch_number = 'PAR-3'"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@createFromGrn","args":[{"branch_id":1,"product_id":{"$ref":"setup.1.result.id"},"manufacture_date":"2026-05-01","expiry_date":"2027-05-01","received_quantity":12.34567,"batch_cost":45.1234567,"sale_price":99.995,"discount_limit_price":90.004,"min_sale_price":80,"grn_item_id":1,"grn_id":1,"notes":"From GRN"}]},
+    {"call":"App\\Services\\BatchService@updateFromGrn","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.2.result.id"}}},{"branch_id":1,"product_id":{"$ref":"setup.1.result.id"},"manufacture_date":"2026-05-01","expiry_date":"2027-05-01","received_quantity":12.34567,"batch_cost":45.1234567,"sale_price":99.995,"discount_limit_price":90.004,"min_sale_price":80,"grn_item_id":1,"grn_id":1,"notes":"From GRN"}]},
+    {"call":"App\\Services\\BatchService@updateFromGrn","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.2.result.id"}}},{"branch_id":1,"product_id":{"$ref":"setup.1.result.id"},"manufacture_date":"2026-05-01","expiry_date":"2027-05-01","received_quantity":12.34567,"batch_cost":1,"sale_price":99.995,"discount_limit_price":90.004,"min_sale_price":80,"grn_item_id":1,"grn_id":1,"notes":"From GRN"}]},
+    {"call":"App\\Services\\BatchService@consume","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.4.result.id"}}},1]},
+    {"call":"App\\Services\\BatchService@restock","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.5.result.id"}}},2,10]},
+    {"call":"App\\Services\\BatchService@upsertUnifiedFromGrn","args":[{"branch_id":1,"product_id":{"$ref":"setup.3.result.id"},"received_quantity":4,"batch_cost":9,"sale_price":20,"grn_item_id":null,"grn_id":null}]},
+    {"call":"App\\Services\\BatchService@reverseReceipt","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.4.result.id"}}},2,100]}
+  ]
+}

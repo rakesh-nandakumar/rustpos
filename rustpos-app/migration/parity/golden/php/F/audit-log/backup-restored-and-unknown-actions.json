@@ -1,0 +1,164 @@
+{
+    "id": "F/audit-log/backup-restored-and-unknown-actions",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\AuditLog",
+                "attributes": {
+                    "actor_id": 1,
+                    "action": "tenant.data_backup_downloaded",
+                    "description": "Backup of purge 14 downloaded by central admin Ann. Copied 5 product(s), 6 customer(s), 7 invoice(s), 1 branch(es), 2 user(s) — 1234567 rows in 1.25s.",
+                    "subject_type": "App\\Models\\Sales\\Till",
+                    "subject_id": 3,
+                    "context": "{\"purge\":14,\"central_admin\":\"Ann\",\"products\":5,\"customers\":\"6\",\"invoices\":7,\"branches\":1,\"users\":2,\"total_rows\":1234567,\"seconds\":1.25}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 4033
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\AuditLog",
+                "attributes": {
+                    "actor_id": 1,
+                    "action": "customer.restored",
+                    "description": "Admin User restored Till#3 \"Ann Perera\". It is available for use again.",
+                    "subject_type": "App\\Models\\Sales\\Till",
+                    "subject_id": 3,
+                    "context": "{\"name\":\"Ann Perera\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 4034
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\AuditLog",
+                "attributes": {
+                    "actor_id": 1,
+                    "action": "some_module.did_something",
+                    "description": "A text from the context.",
+                    "subject_type": "App\\Models\\Sales\\Till",
+                    "subject_id": 3,
+                    "context": "{\"description\":\"A text from the context.\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 4035
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\AuditLog",
+                "attributes": {
+                    "actor_id": 1,
+                    "action": "some_module.did_something",
+                    "description": "Some Module - Did Something on Till#3.",
+                    "subject_type": "App\\Models\\Sales\\Till",
+                    "subject_id": 3,
+                    "context": "{\"other\":1}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 4036
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\AuditLog",
+                "attributes": {
+                    "actor_id": 1,
+                    "action": "role.deleted",
+                    "description": "Admin User deleted role \"Old\\\" which had 3 assigned user(s).",
+                    "subject_type": null,
+                    "subject_id": null,
+                    "context": "{\"name\":\"Old\",\"users_affected\":3}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 4037
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "tenant.data_backup_downloaded",
+                    "description": "Backup of purge 14 downloaded by central admin Ann. Copied 5 product(s), 6 customer(s), 7 invoice(s), 1 branch(es), 2 user(s) — 1234567 rows in 1.25s.",
+                    "subject_type": "App\\Models\\Sales\\Till",
+                    "subject_id": 3,
+                    "context": "{\"purge\": 14, \"users\": 2, \"seconds\": 1.25, \"branches\": 1, \"invoices\": 7, \"products\": 5, \"customers\": \"6\", \"total_rows\": 1234567, \"central_admin\": \"Ann\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "customer.restored",
+                    "description": "Admin User restored Till#3 \"Ann Perera\". It is available for use again.",
+                    "subject_type": "App\\Models\\Sales\\Till",
+                    "subject_id": 3,
+                    "context": "{\"name\": \"Ann Perera\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "some_module.did_something",
+                    "description": "A text from the context.",
+                    "subject_type": "App\\Models\\Sales\\Till",
+                    "subject_id": 3,
+                    "context": "{\"description\": \"A text from the context.\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "some_module.did_something",
+                    "description": "Some Module - Did Something on Till#3.",
+                    "subject_type": "App\\Models\\Sales\\Till",
+                    "subject_id": 3,
+                    "context": "{\"other\": 1}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "role.deleted",
+                    "description": "Admin User deleted role \"Old\\\" which had 3 assigned user(s).",
+                    "subject_type": null,
+                    "subject_id": null,
+                    "context": "{\"name\": \"Old\", \"users_affected\": 3}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

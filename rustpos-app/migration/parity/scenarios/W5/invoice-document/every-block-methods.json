@@ -1,0 +1,311 @@
+{
+    "id": "W5/invoice-document/every-block-methods",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE invoices SET discount = 1500.55, cart_discount_amount = 120.25, cart_discount_name = 'Spend & Save', physical_reference = 'BK-1', offline_reference = 'T1261200001', offline_sold_at = '2026-06-14 17:05:00', tendered_amount = 40000, change_amount = 2312.75, note = 'Thanks', amended_from_invoice_id = 3, till_id = (SELECT MIN(id) FROM tills WHERE branch_id = 1), is_legacy = 1, created_at = '2026-06-14 00:00:00' WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE customers SET street_line1 = '12 Road', street_line2 = '0', city_id = NULL, legacy_city = 'Oldtown' WHERE id = 55"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO invoice_items (tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, unit_id, discount_type, discount_value, discount_amount, vat_rate, vat_amount, product_serial_id) VALUES (1, 1, 'Serial thing', 1, 1000, 900, 1000, 1, 'percentage', 10, 100, 18, 162, 1)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO invoice_items (tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, stock_batch_id, discount_type, discount_amount, deal_discount_amount, vat_rate, vat_amount, unit_id) VALUES (1, 1, 'Batch thing', 2.5, 40.4, 91, 101, (SELECT MIN(id) FROM stock_batches WHERE expiry_date IS NOT NULL), 'percentage', 7.5, 2.5, 8, 7.28, 8)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO invoice_items (tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, product_bundle_id, bundle_group_key, discount_type, discount_amount) VALUES (1, 1, 'Part A', 1, 10, 9, 10, 1, 'BND-1', 'fixed', 1)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO invoice_items (tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, product_bundle_id, bundle_group_key) VALUES (1, 1, 'Part B', 1, 10, 10, 10, 1, 'BND-1')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO transactions (id, tenant_id, transaction_number, customer_id, branch_id, payment_method_id, status_id, amount, created_at, updated_at , cheque_number, cheque_bank, reference) VALUES (9001, 1, 'TX-9001', NULL, 1, 4, 18, 100, '2026-06-14 18:45:00', '2026-06-14 18:45:00' , '004417', 'Sampath', 'REF 1')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO transactions (id, tenant_id, transaction_number, customer_id, branch_id, payment_method_id, status_id, amount, created_at, updated_at , custom_fields) VALUES (9002, 1, 'TX-9002', NULL, 1, 2, 19, 100, '2026-06-14 18:45:00', '2026-06-14 18:45:00' , '{\"card_number\": \"4192\"}')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO transactions (id, tenant_id, transaction_number, customer_id, branch_id, payment_method_id, status_id, amount, created_at, updated_at , deleted_at, reference) VALUES (9003, 1, 'TX-9003', NULL, 1, 1, 20, 100, '2026-06-14 18:45:00', '2026-06-14 18:45:00' , '2026-06-14 18:45:00', '0')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO transactions (id, tenant_id, transaction_number, customer_id, branch_id, payment_method_id, status_id, amount, created_at, updated_at ) VALUES (9004, 1, 'TX-9004', NULL, 2, 1, 21, 100, '2026-06-14 18:45:00', '2026-06-14 18:45:00' )"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO transaction_claims (tenant_id, claim_number, transaction_id, invoice_id, amount, created_at, updated_at) VALUES (1, 'CL-T1', 9001, 1, 100.50, '2026-06-14 18:45:00', '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO transaction_claims (tenant_id, claim_number, transaction_id, invoice_id, amount, created_at, updated_at) VALUES (1, 'CL-T2', 9002, 1, 200, '2026-06-14 18:45:00', '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO transaction_claims (tenant_id, claim_number, transaction_id, invoice_id, amount, created_at, updated_at) VALUES (1, 'CL-T3', 9003, 1, 300, '2026-06-14 18:45:00', '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO transaction_claims (tenant_id, claim_number, transaction_id, invoice_id, amount, created_at, updated_at) VALUES (1, 'CL-T4', 9004, 1, 400, '2026-06-14 18:45:00', '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO loyalty_point_transactions (tenant_id, uuid, customer_id, program_id, invoice_id, loyalty_transaction_type_id, points, balance_after, expires_at, is_reversed, created_at) VALUES (1, 'aaaaaaaaaaaaaaaaaaaaaaaaa1', 55, 1, 1, 3, -2500, 0, NULL, 0, '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO loyalty_point_transactions (tenant_id, uuid, customer_id, program_id, invoice_id, loyalty_transaction_type_id, points, balance_after, expires_at, is_reversed, created_at) VALUES (1, 'aaaaaaaaaaaaaaaaaaaaaaaaa2', 55, 1, 1, 3, -100, 0, NULL, 1, '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO loyalty_point_transactions (tenant_id, uuid, customer_id, program_id, invoice_id, loyalty_transaction_type_id, points, balance_after, expires_at, is_reversed, created_at) VALUES (1, 'aaaaaaaaaaaaaaaaaaaaaaaaa3', 55, 1, 1, 1, -5, 0, NULL, 0, '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO loyalty_point_transactions (tenant_id, uuid, customer_id, program_id, invoice_id, loyalty_transaction_type_id, points, balance_after, expires_at, is_reversed, created_at) VALUES (1, 'aaaaaaaaaaaaaaaaaaaaaaaaa4', 55, 1, 1, 2, 12.5, 0, '2027-03-01', 0, '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO loyalty_point_transactions (tenant_id, uuid, customer_id, program_id, invoice_id, loyalty_transaction_type_id, points, balance_after, expires_at, is_reversed, created_at) VALUES (1, 'aaaaaaaaaaaaaaaaaaaaaaaaa5', 55, 1, 1, 2, 7.25, 0, '2026-09-30', 0, '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO loyalty_point_transactions (tenant_id, uuid, customer_id, program_id, invoice_id, loyalty_transaction_type_id, points, balance_after, expires_at, is_reversed, created_at) VALUES (1, 'aaaaaaaaaaaaaaaaaaaaaaaaa6', 55, 1, 1, 2, 3, 0, NULL, 0, '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO loyalty_point_transactions (tenant_id, uuid, customer_id, program_id, invoice_id, loyalty_transaction_type_id, points, balance_after, expires_at, is_reversed, created_at) VALUES (1, 'aaaaaaaaaaaaaaaaaaaaaaaaa7', 55, 1, 1, 2, 99, 0, NULL, 1, '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO employees (id, tenant_id, employee_id, first_name, middle_name, last_name) VALUES (1, 1, 'E-1', 'Nimal', 'K', 'Perera'), (2, 1, 'E-2', 'Amali', NULL, NULL)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO invoice_employees (tenant_id, invoice_id, employee_id, contributor_count) VALUES (1, 1, 2, 2), (1, 1, 1, 2)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO returns (id, tenant_id, return_number, branch_id, status_id, total, refund_amount, exchange_invoice_id, exchange_cash_back, created_at, updated_at) VALUES (9001, 1, 'RT-EX1', 2, (SELECT MIN(id) FROM statuses WHERE context = 'return'), 500, 500.255, 1, 12.5, '2026-06-14 18:45:00', '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO return_items (tenant_id, return_id, invoice_id, invoice_item_id, product_id, quantity, unit_price, line_total, grand_total, created_at, updated_at) VALUES (1, 9001, 3, (SELECT MIN(id) FROM invoice_items WHERE invoice_id = 3), 1, 2, 10, 20, 20, '2026-06-14 18:45:00', '2026-06-14 18:45:00'), (1, 9001, 3, NULL, 2, 1, 10, 10, 10, '2026-06-14 18:45:00', '2026-06-14 18:45:00'), (1, 9001, NULL, NULL, NULL, 0.5, 10, 5, 5, '2026-06-14 18:45:00', '2026-06-14 18:45:00')"
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument::fromInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {
+                        "name": "Vellix",
+                        "vatEnabled": true,
+                        "taxRegistrationNo": "V-1",
+                        "branches": [
+                            {
+                                "label": "colombo city store ",
+                                "address": "Listed",
+                                "phone": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Support\\Invoice\\InvoiceDocument",
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@amountInWords",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@groupedLines",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@netSubtotal",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@totalDiscount",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@discountDetails",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@hasVatBreakdown",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@hasPendingTender",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@hasChangeReturned",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@isFullyPaid",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@printedBranches",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@title",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@barcodeSvg",
+            "args": [
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@money",
+            "args": [
+                1234567.891,
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@money",
+            "args": [
+                -0.001,
+                {
+                    "$ref": "setup.25.result"
+                }
+            ]
+        }
+    ]
+}

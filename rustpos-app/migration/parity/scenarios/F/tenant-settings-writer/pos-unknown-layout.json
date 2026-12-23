@@ -1,0 +1,37 @@
+{
+    "id": "F/tenant-settings-writer/pos-unknown-layout",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET pos_default_layout = ?, pos_default_layout_set_at = ? WHERE tenant_id = 1",
+                [
+                    "keyboard",
+                    "2026-06-01 00:00:00"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\TenantSettingsWriter@write",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                },
+                "pos",
+                {
+                    "default_layout": "desktop"
+                }
+            ]
+        }
+    ]
+}

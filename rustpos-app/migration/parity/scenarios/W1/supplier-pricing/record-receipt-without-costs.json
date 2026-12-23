@@ -1,0 +1,158 @@
+{
+    "id": "W1/supplier-pricing/record-receipt-without-costs",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-A",
+                    "sku": "PAR-A",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1,
+                    "default_supplier_price": 60,
+                    "default_selling_price": 100,
+                    "max_discount": 7.5,
+                    "max_discount_type": "percentage"
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-B",
+                    "sku": "PAR-B",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-C",
+                    "sku": "PAR-C",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET cost_tracking_mode = ? WHERE tenant_id = 1",
+                [
+                    "disabled"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-A'"
+                },
+                70,
+                140
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-A'"
+                },
+                70,
+                140
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-A'"
+                },
+                null,
+                0
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-A'"
+                },
+                0,
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-A'"
+                },
+                -1,
+                -1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-A'"
+                },
+                "x",
+                ""
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-A'"
+                },
+                "71.005",
+                "141.115"
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-B'"
+                },
+                70,
+                140
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                {
+                    "$query": "select id from products where sku='PAR-C'"
+                },
+                70,
+                140
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@recordReceipt",
+            "args": [
+                999999,
+                70,
+                140
+            ]
+        }
+    ]
+}

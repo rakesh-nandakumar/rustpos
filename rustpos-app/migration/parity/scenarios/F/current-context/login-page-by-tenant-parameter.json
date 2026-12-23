@@ -1,0 +1,40 @@
+{
+    "id": "F/current-context/login-page-by-tenant-parameter",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "requested": "vellix"
+    },
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "request",
+                {
+                    "$new": "Illuminate\\Http\\Request",
+                    "args": [
+                        {
+                            "tenant": "vellix"
+                        },
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ]
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@forgetTenant"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@brandingTenant"
+        }
+    ]
+}

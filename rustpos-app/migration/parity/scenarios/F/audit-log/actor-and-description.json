@@ -1,0 +1,14 @@
+{
+  "id": "F/audit-log/actor-and-description",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "colombo.city.store.manager@vellix.lk",
+  "steps": [
+    {"call":"App\\Services\\AuditLog::record","args":["user.login",{"$model":"App\\Models\\User","where":{"email":"nimal.perera@vellix.lk"}},[]]},
+    {"call":"App\\Services\\AuditLog::record","args":["user.login",{"$model":"App\\Models\\User","where":{"email":"nimal.perera@vellix.lk"}},[],6]},
+    {"call":"App\\Services\\AuditLog::record","args":["user.login",{"$model":"App\\Models\\User","where":{"email":"nimal.perera@vellix.lk"}},[],999999]},
+    {"call":"App\\Services\\AuditLog::record","args":["role.updated",{"$model":"App\\Models\\Role","where":{"name":"Cashier"}},{"name":"Cashier","added":["pos.access"]},null,"A text of its own"]},
+    {"call":"App\\Services\\AuditLog::record","args":["role.updated",{"$model":"App\\Models\\Role","where":{"name":"Cashier"}},{"nested":{"deep":[1,2.5,null,true]},"text":"Tab\tand \"quotes\" / slash"}]},
+    {"call":"App\\Services\\AuditLog::record","args":["role.updated"]}
+  ]
+}

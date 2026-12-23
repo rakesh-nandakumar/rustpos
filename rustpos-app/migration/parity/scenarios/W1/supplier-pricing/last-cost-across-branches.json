@@ -1,0 +1,113 @@
+{
+    "id": "W1/supplier-pricing/last-cost-across-branches",
+    "branch": 2,
+    "actor": "kandy.branch.manager@vellix.lk",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                null,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                0
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                4
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                12
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 121
+                    }
+                },
+                9
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 121
+                    }
+                },
+                7
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 3
+                    }
+                },
+                6
+            ]
+        }
+    ]
+}

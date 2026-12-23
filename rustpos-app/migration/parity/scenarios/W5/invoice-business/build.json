@@ -1,0 +1,83 @@
+{
+    "id": "W5/invoice-business/build",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness::fromSettings",
+            "args": [
+                {}
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness::fromSettings",
+            "args": [
+                {
+                    "invoice": {
+                        "business_name": "  ölmart  ",
+                        "business_logo": "",
+                        "business_address": "1 Main St",
+                        "business_phone": "011",
+                        "business_email": "a@b.lk",
+                        "business_website": "b.lk",
+                        "business_registration_no": "PV1",
+                        "tax_registration_no": "VAT-9",
+                        "tin": "T-1",
+                        "business_description": "Things",
+                        "vat_enabled": "1",
+                        "invoice_note": " ta ",
+                        "branches": {
+                            "x": {
+                                "label": " Colombo City Store ",
+                                "address": "A1",
+                                "phone": ""
+                            },
+                            "y": {
+                                "label": "",
+                                "address": " ",
+                                "phone": null
+                            },
+                            "z": "junk"
+                        }
+                    },
+                    "branding": {
+                        "logo_url": "/logo.png"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness::fromSettings",
+            "args": [
+                {
+                    "invoice": {
+                        "business_name": 5,
+                        "vat_enabled": "0",
+                        "branches": "no",
+                        "tax_registration_no": "V"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness::forTenant",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness::forTenant",
+            "args": [
+                null
+            ]
+        }
+    ]
+}

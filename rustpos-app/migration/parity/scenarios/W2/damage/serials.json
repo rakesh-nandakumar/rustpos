@@ -1,0 +1,18 @@
+{
+  "id": "W2/damage/serials",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Serials","sku":"PAR-SERIALS","base_unit_id":1,"is_active":true,"is_batch_tracked":true,"is_serial_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":4,"available_quantity":4,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\BranchStock::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"quantity":4}]},
+    {"call":"App\\Services\\SerialService@createFromGrn","args":[{"$ref":"setup.0.result.id"},{"$ref":"setup.1.result.id"},1,["PAR-1","PAR-2","PAR-3","PAR-4"]]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":2,"product_id":{"$ref":"setup.0.result.id"},"serial_ids":[{"$ref":"setup.3.result.0.id"},{"$ref":"setup.3.result.2.id"},{"$ref":"setup.3.result.0.id"}],"unit_cost":5,"note":"Dropped"}]},
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":2,"product_id":{"$ref":"setup.0.result.id"},"stock_batch_id":{"$ref":"setup.1.result.id"},"serial_ids":[{"$ref":"setup.3.result.1.id"}]}]},
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":1,"product_id":{"$ref":"setup.0.result.id"},"stock_batch_id":{"$ref":"setup.1.result.id"},"serial_ids":[]}]}
+  ]
+}

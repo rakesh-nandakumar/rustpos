@@ -1,0 +1,23 @@
+{
+  "id": "W2/damage/last-cost",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Bought","sku":"PAR-BOUGHT","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":10,"available_quantity":10,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\BranchStock::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"quantity":10}]},
+    {"call":"App\\Models\\Inventory\\Grn::create","args":[{"grn_number":"PAR-A","branch_id":1,"supplier_id":1,"grn_status_id":2,"confirmed_at":"2026-06-01 09:30:00","free_goods_allocation":"item"}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.3.result.id"},"product_id":{"$ref":"setup.0.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":10}]},
+    {"call":"App\\Models\\Inventory\\Grn::create","args":[{"grn_number":"PAR-B","branch_id":1,"supplier_id":1,"grn_status_id":1,"confirmed_at":"2026-06-01 09:30:00","free_goods_allocation":"item"}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.5.result.id"},"product_id":{"$ref":"setup.0.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":20}]},
+    {"call":"App\\Models\\Inventory\\Grn::create","args":[{"grn_number":"PAR-C","branch_id":1,"supplier_id":1,"grn_status_id":3,"confirmed_at":"2026-06-01 09:30:00","free_goods_allocation":"item"}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.7.result.id"},"product_id":{"$ref":"setup.0.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":30}]},
+    {"call":"App\\Models\\Inventory\\Grn::create","args":[{"grn_number":"PAR-D","branch_id":1,"supplier_id":1,"grn_status_id":2,"confirmed_at":"2026-06-01 09:30:00","free_goods_allocation":"item"}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.9.result.id"},"product_id":{"$ref":"setup.0.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":null}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":2,"product_id":{"$ref":"setup.0.result.id"},"stock_batch_id":{"$ref":"setup.1.result.id"}}]}
+  ]
+}

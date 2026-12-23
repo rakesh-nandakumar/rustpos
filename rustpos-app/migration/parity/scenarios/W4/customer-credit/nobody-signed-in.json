@@ -1,0 +1,10 @@
+{
+  "id": "W4/customer-credit/nobody-signed-in",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "now": "2026-12-23 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\CustomerCreditService@credit","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":2}},5]},
+    {"call":"App\\Services\\CustomerCreditService@debit","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":2}},5]}
+  ]
+}

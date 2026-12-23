@@ -1,0 +1,747 @@
+{
+    "id": "W4/cart-discount/live-rules",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "Fixed 500 over 5,000",
+                        "is_active": true,
+                        "min_cart_value": 5000,
+                        "discount_type_id": 2,
+                        "discount_value": 500,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "Same threshold, later id",
+                        "is_active": true,
+                        "min_cart_value": 5000,
+                        "discount_type_id": 1,
+                        "discount_value": 33.33,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 2
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "Ends this second",
+                        "is_active": true,
+                        "min_cart_value": 10000,
+                        "ends_at": "2026-06-15 10:00:00",
+                        "discount_type_id": 1,
+                        "discount_value": 7.25,
+                        "max_discount_amount": 0,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000004",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 3
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "Starts this second",
+                        "is_active": true,
+                        "min_cart_value": 99.99,
+                        "starts_at": "2026-06-15 10:00:00",
+                        "discount_type_id": 2,
+                        "discount_value": 250,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000005",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 4
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "Ended a second ago",
+                        "is_active": true,
+                        "min_cart_value": 20000,
+                        "ends_at": "2026-06-15 09:59:59",
+                        "discount_type_id": 2,
+                        "discount_value": 1000,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000006",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 5
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "Starts in a second",
+                        "is_active": true,
+                        "min_cart_value": 20000,
+                        "starts_at": "2026-06-15 10:00:01",
+                        "discount_type_id": 2,
+                        "discount_value": 1000,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000007",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 6
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "Switched off",
+                        "is_active": false,
+                        "min_cart_value": 20000,
+                        "discount_type_id": 2,
+                        "discount_value": 1000,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000008",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 7
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "name": "Nothing off",
+                        "is_active": true,
+                        "min_cart_value": 50000,
+                        "discount_type_id": 1,
+                        "discount_value": 0,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000009",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 8
+                    }
+                }
+            }
+        ],
+        "db": {
+            "cart_discounts": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Fixed 500 over 5,000",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "5000.00",
+                        "discount_type_id": 2,
+                        "discount_value": "500.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "name": "Same threshold, later id",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "5000.00",
+                        "discount_type_id": 1,
+                        "discount_value": "33.33",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 3,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000004",
+                        "name": "Ends this second",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": "2026-06-15 10:00:00",
+                        "min_cart_value": "10000.00",
+                        "discount_type_id": 1,
+                        "discount_value": "7.25",
+                        "max_discount_amount": "0.00",
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 4,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000005",
+                        "name": "Starts this second",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": "2026-06-15 10:00:00",
+                        "ends_at": null,
+                        "min_cart_value": "99.99",
+                        "discount_type_id": 2,
+                        "discount_value": "250.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 5,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000006",
+                        "name": "Ended a second ago",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": "2026-06-15 09:59:59",
+                        "min_cart_value": "20000.00",
+                        "discount_type_id": 2,
+                        "discount_value": "1000.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 6,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000007",
+                        "name": "Starts in a second",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": "2026-06-15 10:00:01",
+                        "ends_at": null,
+                        "min_cart_value": "20000.00",
+                        "discount_type_id": 2,
+                        "discount_value": "1000.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 7,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000008",
+                        "name": "Switched off",
+                        "description": null,
+                        "is_active": 0,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "20000.00",
+                        "discount_type_id": 2,
+                        "discount_value": "1000.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 8,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000009",
+                        "name": "Nothing off",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "50000.00",
+                        "discount_type_id": 1,
+                        "discount_value": "0.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cart_discounts": 9
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "id": 8,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000009",
+                        "name": "Nothing off",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "50000.00",
+                        "discount_type_id": 1,
+                        "discount_value": "0.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "discountType": {
+                            "$model": "App\\Models\\Lookups\\DiscountType",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "code": "percentage",
+                                "name": "Percentage",
+                                "sort_order": 10,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00"
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "id": 3,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000004",
+                        "name": "Ends this second",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": "2026-06-15 10:00:00",
+                        "min_cart_value": "10000.00",
+                        "discount_type_id": 1,
+                        "discount_value": "7.25",
+                        "max_discount_amount": "0.00",
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "discountType": {
+                            "$model": "App\\Models\\Lookups\\DiscountType",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "code": "percentage",
+                                "name": "Percentage",
+                                "sort_order": 10,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00"
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Fixed 500 over 5,000",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "5000.00",
+                        "discount_type_id": 2,
+                        "discount_value": "500.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "discountType": {
+                            "$model": "App\\Models\\Lookups\\DiscountType",
+                            "attributes": {
+                                "id": 2,
+                                "tenant_id": 1,
+                                "code": "fixed",
+                                "name": "Fixed Amount",
+                                "sort_order": 20,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00"
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "name": "Same threshold, later id",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "5000.00",
+                        "discount_type_id": 1,
+                        "discount_value": "33.33",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "discountType": {
+                            "$model": "App\\Models\\Lookups\\DiscountType",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "code": "percentage",
+                                "name": "Percentage",
+                                "sort_order": 10,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00"
+                            }
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Promotions\\CartDiscount",
+                    "attributes": {
+                        "id": 4,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000005",
+                        "name": "Starts this second",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": "2026-06-15 10:00:00",
+                        "ends_at": null,
+                        "min_cart_value": "99.99",
+                        "discount_type_id": 2,
+                        "discount_value": "250.00",
+                        "max_discount_amount": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "discountType": {
+                            "$model": "App\\Models\\Lookups\\DiscountType",
+                            "attributes": {
+                                "id": 2,
+                                "tenant_id": 1,
+                                "code": "fixed",
+                                "name": "Fixed Amount",
+                                "sort_order": 20,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Promotions\\CartDiscount",
+                "attributes": {
+                    "id": 4,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000005",
+                    "name": "Starts this second",
+                    "description": null,
+                    "is_active": 1,
+                    "starts_at": "2026-06-15 10:00:00",
+                    "ends_at": null,
+                    "min_cart_value": "99.99",
+                    "discount_type_id": 2,
+                    "discount_value": "250.00",
+                    "max_discount_amount": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "discountType": {
+                        "$model": "App\\Models\\Lookups\\DiscountType",
+                        "attributes": {
+                            "id": 2,
+                            "tenant_id": 1,
+                            "code": "fixed",
+                            "name": "Fixed Amount",
+                            "sort_order": 20,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Promotions\\CartDiscount",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "name": "Fixed 500 over 5,000",
+                    "description": null,
+                    "is_active": 1,
+                    "starts_at": null,
+                    "ends_at": null,
+                    "min_cart_value": "5000.00",
+                    "discount_type_id": 2,
+                    "discount_value": "500.00",
+                    "max_discount_amount": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "discountType": {
+                        "$model": "App\\Models\\Lookups\\DiscountType",
+                        "attributes": {
+                            "id": 2,
+                            "tenant_id": 1,
+                            "code": "fixed",
+                            "name": "Fixed Amount",
+                            "sort_order": 20,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Promotions\\CartDiscount",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "name": "Fixed 500 over 5,000",
+                    "description": null,
+                    "is_active": 1,
+                    "starts_at": null,
+                    "ends_at": null,
+                    "min_cart_value": "5000.00",
+                    "discount_type_id": 2,
+                    "discount_value": "500.00",
+                    "max_discount_amount": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "discountType": {
+                        "$model": "App\\Models\\Lookups\\DiscountType",
+                        "attributes": {
+                            "id": 2,
+                            "tenant_id": 1,
+                            "code": "fixed",
+                            "name": "Fixed Amount",
+                            "sort_order": 20,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Promotions\\CartDiscount",
+                "attributes": {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "name": "Ends this second",
+                    "description": null,
+                    "is_active": 1,
+                    "starts_at": null,
+                    "ends_at": "2026-06-15 10:00:00",
+                    "min_cart_value": "10000.00",
+                    "discount_type_id": 1,
+                    "discount_value": "7.25",
+                    "max_discount_amount": "0.00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "discountType": {
+                        "$model": "App\\Models\\Lookups\\DiscountType",
+                        "attributes": {
+                            "id": 1,
+                            "tenant_id": 1,
+                            "code": "percentage",
+                            "name": "Percentage",
+                            "sort_order": 10,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Promotions\\CartDiscount",
+                "attributes": {
+                    "id": 8,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000009",
+                    "name": "Nothing off",
+                    "description": null,
+                    "is_active": 1,
+                    "starts_at": null,
+                    "ends_at": null,
+                    "min_cart_value": "50000.00",
+                    "discount_type_id": 1,
+                    "discount_value": "0.00",
+                    "max_discount_amount": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "discountType": {
+                        "$model": "App\\Models\\Lookups\\DiscountType",
+                        "attributes": {
+                            "id": 1,
+                            "tenant_id": 1,
+                            "code": "percentage",
+                            "name": "Percentage",
+                            "sort_order": 10,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": 500.0
+        },
+        {
+            "result": 500.0
+        },
+        {
+            "result": 1666.52
+        },
+        {
+            "result": 0.0
+        },
+        {
+            "result": 725.02
+        },
+        {
+            "result": 0.0
+        },
+        {
+            "result": 0.0
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

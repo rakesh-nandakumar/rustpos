@@ -1,0 +1,10 @@
+{
+  "id": "W2/missing-cost/amounts-of-a-hidden-invoice",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-06-15 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\MissingCostService@amounts","args":[{"$model":"App\\Models\\Sales\\InvoiceItem","where":{"id":113}}]}
+  ]
+}

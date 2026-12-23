@@ -1,0 +1,709 @@
+{
+    "id": "W5/sample-invoice/build",
+    "steps": [
+        {
+            "result": {
+                "$object": "App\\Support\\Invoice\\InvoiceDocument",
+                "props": {
+                    "business": {
+                        "$object": "App\\Support\\Invoice\\InvoiceBusiness",
+                        "props": {
+                            "name": "Vellix",
+                            "logo": null,
+                            "address": null,
+                            "phone": null,
+                            "email": null,
+                            "website": null,
+                            "registrationNo": null,
+                            "taxRegistrationNo": "V-1",
+                            "tin": null,
+                            "description": null,
+                            "branches": [
+                                {
+                                    "label": "colombo city store ",
+                                    "address": "Listed",
+                                    "phone": null
+                                }
+                            ],
+                            "vatEnabled": true,
+                            "footerNote": null
+                        }
+                    },
+                    "number": "I2611004182",
+                    "physicalReference": "BK-14/0291",
+                    "issuedAt": "15/06/2026 10:00",
+                    "customer": {
+                        "name": "Ranaweera Motors & Hardware Supplies (Pvt) Ltd",
+                        "phone": "077 418 2260",
+                        "email": "accounts@ranaweeramotors.lk",
+                        "nic": "199014302617",
+                        "address": "No 118/4A, Kandy Road, Katugastota, Kandy",
+                        "deliveryAddress": "Site store — Digana Industrial Estate, Unit 7",
+                        "isRegistered": true
+                    },
+                    "meta": {
+                        "branch": "Badulla Main",
+                        "channel": "till",
+                        "till": "Counter 02",
+                        "rep": "M. Fernando"
+                    },
+                    "lines": [
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Bosch S4 Silver 12V 74Ah Maintenance-Free Automotive Battery with 3-Year Replacement Warranty",
+                                "sku": "BAT-BSH-S4-074",
+                                "quantity": 2.0,
+                                "unit": "EACH",
+                                "unitPrice": 28500.0,
+                                "grossTotal": 57000.0,
+                                "discountType": "percentage",
+                                "discountValue": 7.5,
+                                "discountAmount": 4275.0,
+                                "lineTotal": 52725.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 9490.5,
+                                "serialNumber": "BSH74-2026-0041827",
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Castrol GTX 20W-50 Engine Oil",
+                                "sku": "OIL-CTL-GTX-4L",
+                                "quantity": 3.0,
+                                "unit": "BOX",
+                                "unitPrice": 9450.0,
+                                "grossTotal": 28350.0,
+                                "discountType": "fixed",
+                                "discountValue": 2000.0,
+                                "discountAmount": 6000.0,
+                                "lineTotal": 22350.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 4023.0,
+                                "serialNumber": null,
+                                "batchNumber": "CTL-B2291",
+                                "batchExpiry": "14 Mar 2028",
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Front Brake Pad Set — ceramic",
+                                "sku": "BRK-PAD-CER-11",
+                                "quantity": 4.0,
+                                "unit": "SET",
+                                "unitPrice": 6800.0,
+                                "grossTotal": 27200.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 27200.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 4896.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Radiator Coolant Concentrate",
+                                "sku": "CLT-GRN-005",
+                                "quantity": 2.5,
+                                "unit": "LTR",
+                                "unitPrice": 2240.0,
+                                "grossTotal": 5600.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 5600.0,
+                                "vatRate": 8.0,
+                                "vatAmount": 448.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Service Kit — Filters & Plugs",
+                                "sku": "BND-SVC-KIT-A",
+                                "quantity": 1.0,
+                                "unit": "SET",
+                                "unitPrice": 7900.0,
+                                "grossTotal": 7900.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 7900.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 1422.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": "Full Service Bundle",
+                                "bundleGroupKey": "BND1",
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Wiper Blade Pair 22\"",
+                                "sku": "WPR-22-PR",
+                                "quantity": 1.0,
+                                "unit": "PAIR",
+                                "unitPrice": 3100.0,
+                                "grossTotal": 3100.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 3100.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 558.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": "Full Service Bundle",
+                                "bundleGroupKey": "BND1",
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Workshop Labour — 1.5 hours",
+                                "sku": "LAB-WRK-STD",
+                                "quantity": 1.5,
+                                "unit": "MTR",
+                                "unitPrice": 3500.0,
+                                "grossTotal": 5250.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 5250.0,
+                                "vatRate": 0.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Microfibre Cloth (complimentary)",
+                                "sku": "ACC-MF-CLTH",
+                                "quantity": 1.0,
+                                "unit": "EACH",
+                                "unitPrice": 850.0,
+                                "grossTotal": 850.0,
+                                "discountType": "percentage",
+                                "discountValue": 100.0,
+                                "discountAmount": 850.0,
+                                "lineTotal": 0.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Heavy-duty crate packaging",
+                                "sku": "PKG-OTHR-001",
+                                "quantity": 1.0,
+                                "unit": "EACH",
+                                "unitPrice": 1250.0,
+                                "grossTotal": 1250.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 1250.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 225.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Pallet wrap & strapping",
+                                "sku": "PKG-OTHR-002",
+                                "quantity": 2.0,
+                                "unit": "EACH",
+                                "unitPrice": 320.0,
+                                "grossTotal": 640.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 640.0,
+                                "vatRate": 0.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        }
+                    ],
+                    "vatBreakdown": [
+                        {
+                            "rate": 0.0,
+                            "base": 5890.0,
+                            "vat": 0.0
+                        },
+                        {
+                            "rate": 8.0,
+                            "base": 5600.0,
+                            "vat": 448.0
+                        },
+                        {
+                            "rate": 18.0,
+                            "base": 114525.0,
+                            "vat": 20614.5
+                        }
+                    ],
+                    "discountBreakdown": [
+                        {
+                            "label": "Voucher NEWYEAR25",
+                            "amount": 1500.0
+                        },
+                        {
+                            "label": "Loyalty points redeemed (2,400 pts)",
+                            "amount": 240.0
+                        },
+                        {
+                            "label": "Invoice discount",
+                            "amount": 750.0
+                        }
+                    ],
+                    "payments": [
+                        {
+                            "method": "Cash",
+                            "reference": null,
+                            "amount": 20000.0,
+                            "status": "Approved",
+                            "pending": false
+                        },
+                        {
+                            "method": "Card",
+                            "reference": "VISA ****4192 · auth 8830QK",
+                            "amount": 15000.0,
+                            "status": "Approved",
+                            "pending": false
+                        },
+                        {
+                            "method": "Cheque",
+                            "reference": "Cheque 004417 · Sampath Bank",
+                            "amount": 10000.0,
+                            "status": "Pending",
+                            "pending": true
+                        }
+                    ],
+                    "grossSubtotal": 137140.0,
+                    "lineDiscountTotal": 11125.0,
+                    "invoiceDiscountTotal": 2490.0,
+                    "vatTotal": 21062.5,
+                    "netTotal": 144587.5,
+                    "paidAmount": 35000.0,
+                    "balance": 109587.5,
+                    "tenderedAmount": null,
+                    "changeAmount": null,
+                    "currencySymbol": "Rs.",
+                    "note": "Goods remain the property of the seller until paid in full. None of the items are refundable except damaged items. Warranty claims require this invoice.",
+                    "isSample": true,
+                    "paymentStatus": "Partial",
+                    "orderStatus": "Completed",
+                    "amendedFrom": "I2611004108",
+                    "loyalty": null,
+                    "employees": null,
+                    "exchange": null
+                }
+            }
+        },
+        {
+            "result": {
+                "$object": "App\\Support\\Invoice\\InvoiceDocument",
+                "props": {
+                    "business": {
+                        "$object": "App\\Support\\Invoice\\InvoiceBusiness",
+                        "props": {
+                            "name": null,
+                            "logo": null,
+                            "address": null,
+                            "phone": null,
+                            "email": null,
+                            "website": null,
+                            "registrationNo": null,
+                            "taxRegistrationNo": null,
+                            "tin": null,
+                            "description": null,
+                            "branches": [],
+                            "vatEnabled": false,
+                            "footerNote": null
+                        }
+                    },
+                    "number": "I2611004182",
+                    "physicalReference": "BK-14/0291",
+                    "issuedAt": "15/06/2026 10:00",
+                    "customer": {
+                        "name": "Ranaweera Motors & Hardware Supplies (Pvt) Ltd",
+                        "phone": "077 418 2260",
+                        "email": "accounts@ranaweeramotors.lk",
+                        "nic": "199014302617",
+                        "address": "No 118/4A, Kandy Road, Katugastota, Kandy",
+                        "deliveryAddress": "Site store — Digana Industrial Estate, Unit 7",
+                        "isRegistered": true
+                    },
+                    "meta": {
+                        "branch": "Badulla Main",
+                        "channel": "till",
+                        "till": "Counter 02",
+                        "rep": "M. Fernando"
+                    },
+                    "lines": [
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Bosch S4 Silver 12V 74Ah Maintenance-Free Automotive Battery with 3-Year Replacement Warranty",
+                                "sku": "BAT-BSH-S4-074",
+                                "quantity": 2.0,
+                                "unit": "EACH",
+                                "unitPrice": 28500.0,
+                                "grossTotal": 57000.0,
+                                "discountType": "percentage",
+                                "discountValue": 7.5,
+                                "discountAmount": 4275.0,
+                                "lineTotal": 52725.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 9490.5,
+                                "serialNumber": "BSH74-2026-0041827",
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Castrol GTX 20W-50 Engine Oil",
+                                "sku": "OIL-CTL-GTX-4L",
+                                "quantity": 3.0,
+                                "unit": "BOX",
+                                "unitPrice": 9450.0,
+                                "grossTotal": 28350.0,
+                                "discountType": "fixed",
+                                "discountValue": 2000.0,
+                                "discountAmount": 6000.0,
+                                "lineTotal": 22350.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 4023.0,
+                                "serialNumber": null,
+                                "batchNumber": "CTL-B2291",
+                                "batchExpiry": "14 Mar 2028",
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Front Brake Pad Set — ceramic",
+                                "sku": "BRK-PAD-CER-11",
+                                "quantity": 4.0,
+                                "unit": "SET",
+                                "unitPrice": 6800.0,
+                                "grossTotal": 27200.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 27200.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 4896.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Radiator Coolant Concentrate",
+                                "sku": "CLT-GRN-005",
+                                "quantity": 2.5,
+                                "unit": "LTR",
+                                "unitPrice": 2240.0,
+                                "grossTotal": 5600.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 5600.0,
+                                "vatRate": 8.0,
+                                "vatAmount": 448.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Service Kit — Filters & Plugs",
+                                "sku": "BND-SVC-KIT-A",
+                                "quantity": 1.0,
+                                "unit": "SET",
+                                "unitPrice": 7900.0,
+                                "grossTotal": 7900.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 7900.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 1422.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": "Full Service Bundle",
+                                "bundleGroupKey": "BND1",
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Wiper Blade Pair 22\"",
+                                "sku": "WPR-22-PR",
+                                "quantity": 1.0,
+                                "unit": "PAIR",
+                                "unitPrice": 3100.0,
+                                "grossTotal": 3100.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 3100.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 558.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": "Full Service Bundle",
+                                "bundleGroupKey": "BND1",
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Workshop Labour — 1.5 hours",
+                                "sku": "LAB-WRK-STD",
+                                "quantity": 1.5,
+                                "unit": "MTR",
+                                "unitPrice": 3500.0,
+                                "grossTotal": 5250.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 5250.0,
+                                "vatRate": 0.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Microfibre Cloth (complimentary)",
+                                "sku": "ACC-MF-CLTH",
+                                "quantity": 1.0,
+                                "unit": "EACH",
+                                "unitPrice": 850.0,
+                                "grossTotal": 850.0,
+                                "discountType": "percentage",
+                                "discountValue": 100.0,
+                                "discountAmount": 850.0,
+                                "lineTotal": 0.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Heavy-duty crate packaging",
+                                "sku": "PKG-OTHR-001",
+                                "quantity": 1.0,
+                                "unit": "EACH",
+                                "unitPrice": 1250.0,
+                                "grossTotal": 1250.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 1250.0,
+                                "vatRate": 18.0,
+                                "vatAmount": 225.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        },
+                        {
+                            "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                            "props": {
+                                "name": "Pallet wrap & strapping",
+                                "sku": "PKG-OTHR-002",
+                                "quantity": 2.0,
+                                "unit": "EACH",
+                                "unitPrice": 320.0,
+                                "grossTotal": 640.0,
+                                "discountType": null,
+                                "discountValue": 0.0,
+                                "discountAmount": 0.0,
+                                "lineTotal": 640.0,
+                                "vatRate": 0.0,
+                                "vatAmount": 0.0,
+                                "serialNumber": null,
+                                "batchNumber": null,
+                                "batchExpiry": null,
+                                "bundleName": null,
+                                "bundleGroupKey": null,
+                                "dealDiscountAmount": 0.0
+                            }
+                        }
+                    ],
+                    "vatBreakdown": [
+                        {
+                            "rate": 0.0,
+                            "base": 5890.0,
+                            "vat": 0.0
+                        },
+                        {
+                            "rate": 8.0,
+                            "base": 5600.0,
+                            "vat": 448.0
+                        },
+                        {
+                            "rate": 18.0,
+                            "base": 114525.0,
+                            "vat": 20614.5
+                        }
+                    ],
+                    "discountBreakdown": [
+                        {
+                            "label": "Voucher NEWYEAR25",
+                            "amount": 1500.0
+                        },
+                        {
+                            "label": "Loyalty points redeemed (2,400 pts)",
+                            "amount": 240.0
+                        },
+                        {
+                            "label": "Invoice discount",
+                            "amount": 750.0
+                        }
+                    ],
+                    "payments": [
+                        {
+                            "method": "Cash",
+                            "reference": null,
+                            "amount": 20000.0,
+                            "status": "Approved",
+                            "pending": false
+                        },
+                        {
+                            "method": "Card",
+                            "reference": "VISA ****4192 · auth 8830QK",
+                            "amount": 15000.0,
+                            "status": "Approved",
+                            "pending": false
+                        },
+                        {
+                            "method": "Cheque",
+                            "reference": "Cheque 004417 · Sampath Bank",
+                            "amount": 10000.0,
+                            "status": "Pending",
+                            "pending": true
+                        }
+                    ],
+                    "grossSubtotal": 137140.0,
+                    "lineDiscountTotal": 11125.0,
+                    "invoiceDiscountTotal": 2490.0,
+                    "vatTotal": 21062.5,
+                    "netTotal": 144587.5,
+                    "paidAmount": 35000.0,
+                    "balance": 109587.5,
+                    "tenderedAmount": null,
+                    "changeAmount": null,
+                    "currencySymbol": "LKR",
+                    "note": "Goods remain the property of the seller until paid in full. None of the items are refundable except damaged items. Warranty claims require this invoice.",
+                    "isSample": true,
+                    "paymentStatus": "Partial",
+                    "orderStatus": "Completed",
+                    "amendedFrom": "I2611004108",
+                    "loyalty": null,
+                    "employees": null,
+                    "exchange": null
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

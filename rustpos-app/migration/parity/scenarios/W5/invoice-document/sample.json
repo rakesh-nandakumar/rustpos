@@ -1,0 +1,155 @@
+{
+    "id": "W5/invoice-document/sample",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Support\\Invoice\\SampleInvoice::build",
+            "args": [
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {
+                        "name": "Vellix",
+                        "vatEnabled": true,
+                        "taxRegistrationNo": "V-1",
+                        "branches": [
+                            {
+                                "label": "colombo city store ",
+                                "address": "Listed",
+                                "phone": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Support\\Invoice\\InvoiceDocument",
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@amountInWords",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@groupedLines",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@netSubtotal",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@totalDiscount",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@discountDetails",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@hasVatBreakdown",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@hasPendingTender",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@hasChangeReturned",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@isFullyPaid",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@printedBranches",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@title",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@barcodeSvg",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@money",
+            "args": [
+                1234567.891,
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument@money",
+            "args": [
+                -0.001,
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        }
+    ]
+}

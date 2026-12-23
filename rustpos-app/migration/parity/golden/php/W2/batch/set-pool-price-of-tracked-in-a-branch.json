@@ -1,0 +1,83 @@
+{
+    "id": "W2/batch/set-pool-price-of-tracked-in-a-branch",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Tracked",
+                        "sku": "PAR-TRACKED",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "is_batch_tracked": true,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 155
+                    }
+                }
+            }
+        ],
+        "db": {
+            "products": {
+                "inserted": [
+                    {
+                        "id": 155,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Tracked",
+                        "description": null,
+                        "sku": "PAR-TRACKED",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": null,
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": null,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 1,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 156
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "InvalidArgumentException",
+                "message": "Product Tracked is batch-tracked: its lots are priced per receipt on the GRN, not product-wide."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

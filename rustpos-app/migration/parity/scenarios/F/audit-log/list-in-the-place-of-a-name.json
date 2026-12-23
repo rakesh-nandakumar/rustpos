@@ -1,0 +1,9 @@
+{
+  "id": "F/audit-log/list-in-the-place-of-a-name",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {"call":"App\\Services\\AuditLog::record","args":["product.created",{"$model":"App\\Models\\Sales\\Till","where":{"id":3}},{"name":["a","b"]}]}
+  ]
+}

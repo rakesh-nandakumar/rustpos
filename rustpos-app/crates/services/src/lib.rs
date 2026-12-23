@@ -1,0 +1,61 @@
+//! Business logic: point-filament's `app/Services`, one module per PHP class.
+//!
+//! It's a crate of its own so that a change to a screen doesn't compile it again. Services that
+//! a model's hooks call live in the `data` crate, and are listed here too.
+
+pub use data::services::*;
+pub use data::{models, support, tenancy};
+
+pub mod ai;
+pub mod ai_brand;
+pub mod cashier_max_discount;
+pub mod column_width;
+pub mod discount_limits;
+pub mod tenant_settings_writer;
+pub mod theme;
+pub mod unit_conversion_service;
+pub mod vat_settings;
+pub mod whats_app;
+
+pub mod cart_discount_service;
+pub mod credit_note_service;
+pub mod customer_credit_limit_service;
+pub mod customer_credit_service;
+pub mod deal_price_check;
+pub mod deal_service;
+pub mod loyalty_service;
+pub mod customer_widths;
+pub mod documents;
+pub mod pwa;
+
+mod provider;
+pub use provider::ServicesServiceProvider;
+
+pub mod batch_service;
+pub mod invoice_cost_service;
+pub mod serial_service;
+pub mod stock_columns;
+pub mod stock_exceptions;
+pub mod stock_movement_service;
+
+pub mod bundle_service;
+pub mod category_sku_service;
+pub mod line_category;
+pub mod lot_pricing;
+pub mod lot_pricing_service;
+pub mod product_attribute_sync;
+pub mod product_print_label;
+pub mod sort_code_generator;
+pub mod supplier_products;
+pub mod supplier_service;
+pub mod barcode_generator;
+pub mod in_house_barcodes;
+pub mod product_search;
+pub mod barcode_slots;
+
+pub mod cash_movement_service;
+pub mod pos_session_service;
+pub mod till_cash;
+pub mod voucher_service;pub mod barcode_label_service;
+pub mod opening_stock_service;
+pub mod bulk_product_barcode_print;

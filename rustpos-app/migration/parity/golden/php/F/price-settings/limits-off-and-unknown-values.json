@@ -1,0 +1,63 @@
+{
+    "id": "F/price-settings/limits-off-and-unknown-values",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "guessed"
+                            ],
+                            "inventory_free_goods_allocation": [
+                                "item",
+                                "other"
+                            ],
+                            "pos_discount_limits_enabled": [
+                                1,
+                                0
+                            ],
+                            "pos_cashier_discount_share": [
+                                "50.00",
+                                "33.33"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": false
+        },
+        {
+            "result": "item"
+        },
+        {
+            "result": false
+        },
+        {
+            "result": false
+        },
+        {
+            "result": 33.33
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

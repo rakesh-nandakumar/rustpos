@@ -1,0 +1,24 @@
+{
+  "id": "W2/missing-cost/correct",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET cogs_total = NULL WHERE id IN (1748, 830, 1078, 419, 17, 326, 203)"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET original_net_sales = NULL WHERE id = 17"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE return_items SET net_sales_reversal = NULL WHERE id IN (2, 21)"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET unit_id = 2 WHERE id = 326"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET original_net_sales = NULL WHERE id = 1078"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE return_items SET invoice_item_id = 326, product_id = 41, unit_id = 1, verified_cogs_reversal = NULL, assumed_cogs_reversal = 5 WHERE id = 13"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE return_items SET invoice_item_id = 326, product_id = 41, unit_id = NULL, return_reason_id = NULL, net_sales_reversal = NULL, quantity = 9 WHERE id = 20"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\MissingCostService@correct","args":[1748,"1353.080003"]},
+    {"call":"App\\Services\\MissingCostService@correct","args":[830,605.62]},
+    {"call":"App\\Services\\MissingCostService@correct","args":[1078,0]},
+    {"call":"App\\Services\\MissingCostService@correct","args":[17,"0.333333"]},
+    {"call":"App\\Services\\MissingCostService@correct","args":[326,"10.5"]},
+    {"call":"App\\Services\\MissingCostService@correct","args":[203,".5"]}
+  ]
+}

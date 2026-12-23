@@ -1,0 +1,39 @@
+{
+  "id": "W2/cost-breakdown/lines",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Inventory\\Grn::create","args":[{"grn_number":"PAR-GRN","branch_id":1,"supplier_id":1,"grn_status_id":2,"confirmed_at":"2026-06-01 09:30:00","free_goods_allocation":"item","discounts":[{"label":"Loyalty","amount":1},{"label":"Loyalty","amount":1},{"label":"No","eligible":false},{"label":""},{"eligible":true}],"expenses":[{"name":"Transport"},{"name":"Transport"},{},{"name":" "}]}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Costed","sku":"PAR-COSTED","base_unit_id":1,"is_active":true,"markup_percentage":10}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":100,"net_total":1000,"effective_unit_cost":100,"calculated_unit_cost":100}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":1210.5,"sale_price":150,"unit_cost":1234.5,"free_quantity":2,"discounts":[{"scope":"unit","type":"percentage","value":12.5,"basis":1234.5,"amount":100,"label":"Season"},{"scope":"line","type":"fixed","value":50,"amount":50},{"scope":"unit","type":"fixed","value":2.5,"amount":20,"label":" "},{"type":"percentage","value":"10","basis":"900","amount":"90","label":"VIP"},{}],"bill_discount_total":5.55,"expense_total":12.34,"net_total":9876.54,"effective_unit_cost":98.7654,"calculated_unit_cost":98.7654}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":100,"batch_cost":90,"net_total":900,"calculated_unit_cost":90,"cost_override":95.123456,"effective_unit_cost":95.123456}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":3,"sale_price":150,"cost_override":45.5,"effective_unit_cost":45.5}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":10,"sale_price":null}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":100,"discounts":[],"bill_discount_total":3}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":4,"sale_price":150,"unit_cost":100,"free_quantity":4,"net_total":0,"calculated_unit_cost":12.345678,"effective_unit_cost":12.345678}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":0,"sale_price":150,"unit_cost":100,"net_total":10}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":100,"net_total":333.33,"discounts":[{"scope":"unit","type":"percentage","value":12.5,"basis":1234.5,"amount":100,"label":"Season"}]}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":41,"unit_id":2,"quantity":10,"sale_price":130,"unit_cost":2400,"net_total":24000,"effective_unit_cost":2400,"calculated_unit_cost":2400,"markup_percentage":25}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":10,"sale_price":150,"unit_cost":100,"net_total":1000,"effective_unit_cost":100,"calculated_unit_cost":100,"markup_percentage":0,"min_sale_price":120.5,"min_sale_price_entered":true,"discount_limit_price":140}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":10,"sale_price":0,"unit_cost":100,"net_total":1000,"effective_unit_cost":100,"calculated_unit_cost":100,"min_sale_price":120.5,"min_sale_price_entered":false}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":null,"quantity":10,"sale_price":150,"unit_cost":200,"net_total":2000,"effective_unit_cost":200,"calculated_unit_cost":200}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.2.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.3.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.4.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.5.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.6.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.7.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.8.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.9.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.10.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.11.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.12.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.13.result.id"}}}]},
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.14.result.id"}}}]}
+  ]
+}

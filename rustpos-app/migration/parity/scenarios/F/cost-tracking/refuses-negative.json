@@ -1,0 +1,16 @@
+{
+    "id": "F/cost-tracking/refuses-negative",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CostTracking@validateReceipt",
+            "args": [
+                -0.01
+            ]
+        }
+    ]
+}

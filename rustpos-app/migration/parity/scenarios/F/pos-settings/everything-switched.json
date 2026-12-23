@@ -1,0 +1,126 @@
+{
+    "id": "F/pos-settings/everything-switched",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET pos_credit_sales_enabled = ?, pos_amend_window_minutes = ?, pos_allow_amend = ?, pos_loyalty_enabled = ?, pos_vouchers_enabled = ?, pos_unlisted_items_enabled = ?, pos_employee_commission_enabled = ?, pos_employee_commission_given = ?, pos_employee_commission_rate = ?, pos_show_discount_details = ?, pos_customer_display_enabled = ?, pos_customer_display_numpad_enabled = ?, pos_customer_display_media_url = ?, pos_free_lot_selection = ?, pos_default_layout = ?, pos_default_layout_set_at = ?, pos_checkout_keypad = ?, pos_require_cash_received_confirmation = ?, pos_approval_passwords_enabled = ?, pos_allow_negative_stock = ?, pos_line_amount_changes_quantity = ?, pos_show_extended_close_report = ?, pos_steady_cash_float = ?, pos_discount_limits_enabled = ?, pos_cashier_discount_share = ?, pos_default_product_attributes = ?, invoice_business_name = ?, branding_app_name = ? WHERE tenant_id = 1",
+                [
+                    1,
+                    90,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    "7.1235",
+                    1,
+                    1,
+                    1,
+                    "  https://cdn.test/idle.mp4 ",
+                    0,
+                    "keyboard",
+                    "2026-06-14 08:30:15",
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    0,
+                    "12.50",
+                    "[{\"key\":\"Colour\"},{\"key\":\"Size\"}]",
+                    "   ",
+                    " Shop App "
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PosSettings@forCurrentTenant"
+        },
+        {
+            "call": "App\\Services\\PosSettings@walkinOnly"
+        },
+        {
+            "call": "App\\Services\\PosSettings@hasCustomers"
+        },
+        {
+            "call": "App\\Services\\PosSettings@creditSalesEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@amendWindowMinutes"
+        },
+        {
+            "call": "App\\Services\\PosSettings@allowAmend"
+        },
+        {
+            "call": "App\\Services\\PosSettings@loyaltyEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@vouchersEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@employeeCommissionEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@employeeCommissionGiven"
+        },
+        {
+            "call": "App\\Services\\PosSettings@employeeCommissionRate"
+        },
+        {
+            "call": "App\\Services\\PosSettings@showDiscountDetails"
+        },
+        {
+            "call": "App\\Services\\PosSettings@unlistedItemsEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@customerDisplayEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@customerDisplayNumpadEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@customerDisplayMediaUrl"
+        },
+        {
+            "call": "App\\Services\\PosSettings@freeLotSelection"
+        },
+        {
+            "call": "App\\Services\\PosSettings@defaultLayout"
+        },
+        {
+            "call": "App\\Services\\PosSettings@defaultLayoutChangedAt"
+        },
+        {
+            "call": "App\\Services\\PosSettings@checkoutKeypad"
+        },
+        {
+            "call": "App\\Services\\PosSettings@requireCashReceivedConfirmation"
+        },
+        {
+            "call": "App\\Services\\PosSettings@approvalPasswordsEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@allowNegativeStock"
+        },
+        {
+            "call": "App\\Services\\PosSettings@lineAmountChangesQuantity"
+        },
+        {
+            "call": "App\\Services\\PosSettings@steadyCashFloat"
+        },
+        {
+            "call": "App\\Services\\PosSettings@businessName"
+        }
+    ]
+}

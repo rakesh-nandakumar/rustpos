@@ -1,0 +1,13 @@
+{
+  "id": "W2/missing-cost/invalid-negative",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET cogs_total = NULL WHERE id IN (17)"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\MissingCostService@correct","args":[17,-0.5]}
+  ]
+}

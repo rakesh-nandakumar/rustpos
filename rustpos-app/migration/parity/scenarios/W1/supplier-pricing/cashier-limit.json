@@ -1,0 +1,149 @@
+{
+    "id": "W1/supplier-pricing/cashier-limit",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                10
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                10,
+                "percentage"
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                "99.99",
+                "12.5",
+                "percentage"
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                0
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                150
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                -5
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                -5,
+                "percentage"
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                150,
+                "percentage"
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                null,
+                5
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                "abc",
+                5
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                ""
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                " 100 ",
+                "5"
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                33.335,
+                0.005
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                0,
+                0
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                10,
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                100,
+                10,
+                "other"
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                "1e2",
+                "1e1"
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing::cashierLimit",
+            "args": [
+                true,
+                5
+            ]
+        }
+    ]
+}

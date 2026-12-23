@@ -1,0 +1,88 @@
+{
+    "id": "W5/invoice-document/branch-three",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 3,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument::fromInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 7
+                    }
+                },
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {
+                        "name": "Vellix",
+                        "vatEnabled": true,
+                        "taxRegistrationNo": "V-1",
+                        "branches": [
+                            {
+                                "label": "colombo city store ",
+                                "address": "Listed",
+                                "phone": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument::fromInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 120
+                    }
+                },
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {
+                        "name": "Vellix",
+                        "vatEnabled": true,
+                        "taxRegistrationNo": "V-1",
+                        "branches": [
+                            {
+                                "label": "colombo city store ",
+                                "address": "Listed",
+                                "phone": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocument::fromInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 180
+                    }
+                },
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {
+                        "name": "Vellix",
+                        "vatEnabled": true,
+                        "taxRegistrationNo": "V-1",
+                        "branches": [
+                            {
+                                "label": "colombo city store ",
+                                "address": "Listed",
+                                "phone": null
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

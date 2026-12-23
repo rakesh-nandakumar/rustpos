@@ -1,0 +1,19 @@
+{
+  "id": "W2/damage/manual",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Damaged","sku":"PAR-DAMAGED","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":10,"available_quantity":10,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":7}]},
+    {"call":"App\\Models\\BranchStock::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"quantity":10}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":2,"product_id":{"$ref":"setup.0.result.id"},"stock_batch_id":{"$ref":"setup.1.result.id"}}]},
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":1.23456,"product_id":{"$ref":"setup.0.result.id"},"stock_batch_id":{"$ref":"setup.1.result.id"},"damage_reason_code":"DMG_EXPIRED","unit_cost":12.3456789,"note":"Broken"}]},
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":2,"product_id":{"$ref":"setup.0.result.id"},"stock_batch_id":{"$ref":"setup.1.result.id"},"damage_reason_code":"NOPE","unit_id":2,"unit_cost":0}]},
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":1,"product_id":41,"stock_batch_id":41,"unit_id":2}]},
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":1,"product_id":12,"stock_batch_id":12,"damage_reason_code":null}]}
+  ]
+}

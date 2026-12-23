@@ -1,0 +1,19 @@
+{
+  "id": "W4/credit-note/claim-in-parts",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE invoices SET customer_id = 61 WHERE id = 3",[]]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\CreditNoteService@claim","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},{"$model":"App\\Models\\Sales\\Invoice","where":{"id":3}},100.005]},
+    {"call":"Illuminate\\Container\\Container@call","args":[[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},"remainingAmount"]]},
+    {"call":"Illuminate\\Container\\Container@call","args":[[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},"pickerLabel"]]},
+    {"call":"App\\Services\\CreditNoteService@claim","now":"2026-12-24 08:30:00","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},{"$model":"App\\Models\\Sales\\Invoice","where":{"id":3}},17.87]},
+    {"call":"App\\Services\\CreditNoteService@claim","now":"2026-12-25 08:30:00","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},{"$model":"App\\Models\\Sales\\Invoice","where":{"id":3}}]},
+    {"call":"Illuminate\\Container\\Container@call","args":[[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},"isFullyApplied"]]},
+    {"call":"Illuminate\\Container\\Container@call","args":[[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},"pickerLabel"]]}
+  ]
+}

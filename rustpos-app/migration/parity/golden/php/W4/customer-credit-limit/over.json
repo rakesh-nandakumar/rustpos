@@ -1,0 +1,98 @@
+{
+    "id": "W4/customer-credit-limit/over",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "customers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 14
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "157514.14"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 15
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "1000.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 28
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "20000.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 36
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "-5.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 56
+                        },
+                        "changes": {
+                            "allow_credit": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "customers": 76
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CreditLimitExceededException",
+                "message": "Taryn Wiegand PhD would owe Rs. 15,594.28, over their credit limit of Rs. 1,000.00."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

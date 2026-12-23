@@ -1,0 +1,52 @@
+{
+    "id": "F/current-context/login-page-of-a-tenant",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "requested": " VELLIX "
+    },
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "request",
+                {
+                    "$new": "Illuminate\\Http\\Request",
+                    "args": [
+                        {
+                            "slug": " VELLIX "
+                        },
+                        [],
+                        [],
+                        [],
+                        [],
+                        []
+                    ]
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@forgetTenant"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@brandingTenant"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@currencyCode"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@currencySymbol"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@timezone"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@localeTag"
+        }
+    ]
+}

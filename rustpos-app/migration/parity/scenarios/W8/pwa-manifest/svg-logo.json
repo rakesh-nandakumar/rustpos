@@ -1,0 +1,41 @@
+{
+    "id": "W8/pwa-manifest/svg-logo",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET branding_logo_url = '/x.SVG?v=1', branding_app_name = '  ', invoice_business_name = 'A rather long name' WHERE tenant_id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Contracts\\Routing\\UrlGenerator@defaults",
+            "args": [
+                {
+                    "workspace": "vellix"
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest@manifest",
+            "args": []
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest@head",
+            "args": []
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest@tenantIconFile",
+            "args": [
+                "icon",
+                96
+            ]
+        }
+    ]
+}

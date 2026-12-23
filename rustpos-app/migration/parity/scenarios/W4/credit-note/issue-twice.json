@@ -1,0 +1,10 @@
+{
+  "id": "W4/credit-note/issue-twice",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\CreditNoteService@issue","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}}]}
+  ]
+}

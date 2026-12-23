@@ -1,0 +1,13 @@
+{
+  "id": "W4/credit-note/reclaim-from-an-empty-pool",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE customer_credit_balances SET balance = 0 WHERE customer_id = 61",[]]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\CreditNoteService@voidAndReclaim","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},"x"]}
+  ]
+}

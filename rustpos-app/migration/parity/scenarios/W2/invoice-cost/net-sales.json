@@ -1,0 +1,22 @@
+{
+  "id": "W2/invoice-cost/net-sales",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET line_total = 0 WHERE id = 113"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET line_total = -10.5 WHERE id = 115"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET line_total = 0 WHERE id = 118"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoices SET net_total = 14386.27, vat_total = 1234.56 WHERE id = 6"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoices SET net_total = 5, vat_total = 6 WHERE id = 566"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET line_total = 0 WHERE invoice_id = 103"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\InvoiceCostService@netSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":33}}]},
+    {"call":"App\\Services\\InvoiceCostService@netSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":6}}]},
+    {"call":"App\\Services\\InvoiceCostService@netSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":566}}]},
+    {"call":"App\\Services\\InvoiceCostService@netSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":103}}]},
+    {"call":"App\\Services\\InvoiceCostService@netSales","args":[{"$model":"App\\Models\\Sales\\Invoice","where":{"id":25}}]}
+  ]
+}

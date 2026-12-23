@@ -1,0 +1,66 @@
+{
+    "id": "F/tenant/quarantine-on",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "attributes": {
+                        "id": 1,
+                        "name": "Vellix Global",
+                        "slug": "vellix",
+                        "status": "active",
+                        "plan_id": null,
+                        "trial_ends_at": null,
+                        "storage_used_bytes": 0,
+                        "storage_files_count": 0,
+                        "storage_calculated_at": null,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00",
+                        "deleted_at": null,
+                        "is_ta_enabled": 0,
+                        "ta_percentage": null,
+                        "ta_daily_thresholds": null,
+                        "is_ta_quarantined": 0,
+                        "ta_quarantined_at": null
+                    }
+                }
+            }
+        ],
+        "db": [],
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "tenants": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "is_ta_quarantined": [
+                            0,
+                            1
+                        ],
+                        "ta_quarantined_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

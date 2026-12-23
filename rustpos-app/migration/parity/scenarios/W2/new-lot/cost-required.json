@@ -1,0 +1,14 @@
+{
+  "id": "W2/new-lot/cost-required",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE tenant_settings SET cost_tracking_mode = 'required' WHERE tenant_id = 1"]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots","sku":"PAR-LOTS","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\NewLotAdjustment@add","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.1.result.id"}}},1,{"quantity":5,"sale_price":100,"batch_cost":""}]}
+  ]
+}

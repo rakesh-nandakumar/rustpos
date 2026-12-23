@@ -1,0 +1,38 @@
+{
+    "id": "F/app-settings/number",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET sales_order_deadline_warning_days = ?, sales_order_auto_invoice = ?, sales_order_whatsapp_target = ? WHERE tenant_id = 1",
+                [
+                    10,
+                    0,
+                    "0771234567"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\AppSettings@all"
+        },
+        {
+            "call": "App\\Services\\AppSettings@salesOrderDeadlineWarningDays"
+        },
+        {
+            "call": "App\\Services\\AppSettings@salesOrderAutoInvoice"
+        },
+        {
+            "call": "App\\Services\\AppSettings@salesOrderWhatsappTarget"
+        },
+        {
+            "call": "App\\Services\\AppSettings@salesOrderWhatsappIsGroup"
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "W2/serial/one-change-each",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Serial phone","sku":"PAR-SERIAL-PHONE","base_unit_id":1,"is_active":true,"is_batch_tracked":true,"is_serial_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":14,"available_quantity":14,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Services\\SerialService@createFromGrn","args":[{"$ref":"setup.0.result.id"},{"$ref":"setup.1.result.id"},1,["ONE-0","ONE-1","ONE-2","ONE-3","ONE-4","ONE-5","ONE-6","ONE-7","ONE-8","ONE-9","ONE-10","ONE-11","ONE-12","ONE-13"]]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE product_serials SET status_id = 47, branch_id = NULL, current_customer_id = 4, notes = 'before', updated_by = 2 WHERE serial_number LIKE 'ONE-%' AND serial_number <> 'ONE-0'"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\SerialService@assignToInvoice","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.0.id"}}},5,3]},
+    {"call":"App\\Services\\SerialService@returnSerial","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.1.id"}}},1,2]},
+    {"call":"App\\Services\\SerialService@restoreToStock","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.2.id"}}},3]},
+    {"call":"App\\Services\\SerialService@receiveReturn","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.3.id"}}},2,1,false]},
+    {"call":"App\\Services\\SerialService@receiveReturn","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.4.id"}}},2,1,true]},
+    {"call":"App\\Services\\SerialService@reverseSale","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.5.id"}}},2]},
+    {"call":"App\\Services\\SerialService@returnToSupplier","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.6.id"}}},"PRN-7"]},
+    {"call":"App\\Services\\SerialService@reverseReturnToSupplier","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.7.id"}}},1,"PRN-7"]},
+    {"call":"App\\Services\\SerialService@markDamaged","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.8.id"}}},"Cracked"]},
+    {"call":"App\\Services\\SerialService@markLost","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.9.id"}}},"Gone"]},
+    {"call":"App\\Services\\SerialService@writeOff","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.10.id"}}},"Too old"]},
+    {"call":"App\\Services\\SerialService@transfer","args":[[{"$ref":"setup.2.result.11.id"},{"$ref":"setup.2.result.12.id"}],2]},
+    {"call":"App\\Services\\SerialService@beginRepair","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.13.id"}}},{"description":"Screen","started_at":"2026-06-10"}]}
+  ]
+}

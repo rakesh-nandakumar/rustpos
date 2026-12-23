@@ -1,0 +1,45 @@
+{
+    "id": "F/current-context/tills-of-a-user-limited-to-some",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "colombo.city.store.manager@vellix.lk",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "INSERT INTO user_till_access (user_id, till_id) VALUES (2, 2), (2, 3)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tills SET is_active = 0 WHERE id = 3"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@accessibleTillIds"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                2
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                99
+            ]
+        }
+    ]
+}

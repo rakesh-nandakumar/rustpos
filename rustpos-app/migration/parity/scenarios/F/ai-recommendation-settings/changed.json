@@ -1,0 +1,58 @@
+{
+    "id": "F/ai-recommendation-settings/changed",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET ai_recommendations_enabled = ?, ai_default_lead_time_days = ?, ai_safety_stock_days = ?, ai_order_cover_days = ?, ai_velocity_window_days = ?, ai_slow_moving_days = ? WHERE tenant_id = 1",
+                [
+                    0,
+                    21,
+                    0,
+                    45,
+                    90,
+                    120
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@forCurrentTenant"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@enabled"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@defaultLeadTimeDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@safetyStockDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@orderCoverDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@velocityWindowDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@slowMovingDays"
+        },
+        {
+            "call": "App\\Services\\Ai\\AiRecommendationSettings@forTenant",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        }
+    ]
+}

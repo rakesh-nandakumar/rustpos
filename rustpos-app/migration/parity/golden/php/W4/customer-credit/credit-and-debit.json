@@ -1,0 +1,372 @@
+{
+    "id": "W4/customer-credit/credit-and-debit",
+    "steps": [
+        {
+            "result": 942.13
+        },
+        {
+            "result": 601.39
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 1,
+                    "type": "credit_in",
+                    "amount": 100.1,
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 1,
+                    "balance_after": 1042.23,
+                    "note": "Goodwill",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 83
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 55,
+                    "type": "credit_in",
+                    "amount": 0.015,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": 601.405,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 84
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 55,
+                    "type": "credit_in",
+                    "amount": 0.1,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 1,
+                    "balance_after": 601.51,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 85
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 55,
+                    "type": "credit_in",
+                    "amount": 33.335,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": 634.845,
+                    "note": "Rounded by the column",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 86
+                }
+            }
+        },
+        {
+            "result": 634.85
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 55,
+                    "type": "credit_out",
+                    "amount": 0.2,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": 634.65,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 87
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 1,
+                    "type": "credit_out",
+                    "amount": 1042.23,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 3,
+                    "balance_after": 0.0,
+                    "note": "All of it",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 88
+                }
+            }
+        },
+        {
+            "result": 0.0
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 61,
+                    "type": "credit_out",
+                    "amount": 4419.341,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": -0.0010000000002037268,
+                    "note": "Within the tolerance",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 89
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 14,
+                    "type": "credit_out",
+                    "amount": 0.001,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": 3625.609,
+                    "note": "Nothing there, but within the tolerance",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 90
+                }
+            }
+        },
+        {
+            "result": 3625.61
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Customers\\CustomerCreditLedger",
+                "attributes": {
+                    "customer_id": 22,
+                    "type": "credit_in",
+                    "amount": 1234567.891,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": 1610636.061,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00",
+                    "tenant_id": 1,
+                    "id": 91
+                }
+            }
+        }
+    ],
+    "db": {
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "balance": [
+                            "4419.34",
+                            "0.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-23 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 8
+                    },
+                    "changes": {
+                        "balance": [
+                            "942.13",
+                            "0.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-23 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 12
+                    },
+                    "changes": {
+                        "balance": [
+                            "601.39",
+                            "634.65"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-23 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 30
+                    },
+                    "changes": {
+                        "balance": [
+                            "376068.17",
+                            "1610636.06"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-23 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 1,
+                    "type": "credit_in",
+                    "amount": "100.10",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 1,
+                    "balance_after": "1042.23",
+                    "note": "Goodwill",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                },
+                {
+                    "id": 84,
+                    "tenant_id": 1,
+                    "customer_id": 55,
+                    "type": "credit_in",
+                    "amount": "0.02",
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": "601.41",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                },
+                {
+                    "id": 85,
+                    "tenant_id": 1,
+                    "customer_id": 55,
+                    "type": "credit_in",
+                    "amount": "0.10",
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 1,
+                    "balance_after": "601.51",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                },
+                {
+                    "id": 86,
+                    "tenant_id": 1,
+                    "customer_id": 55,
+                    "type": "credit_in",
+                    "amount": "33.34",
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": "634.85",
+                    "note": "Rounded by the column",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                },
+                {
+                    "id": 87,
+                    "tenant_id": 1,
+                    "customer_id": 55,
+                    "type": "credit_out",
+                    "amount": "0.20",
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": "634.65",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                },
+                {
+                    "id": 88,
+                    "tenant_id": 1,
+                    "customer_id": 1,
+                    "type": "credit_out",
+                    "amount": "1042.23",
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 3,
+                    "balance_after": "0.00",
+                    "note": "All of it",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                },
+                {
+                    "id": 89,
+                    "tenant_id": 1,
+                    "customer_id": 61,
+                    "type": "credit_out",
+                    "amount": "4419.34",
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": "0.00",
+                    "note": "Within the tolerance",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                },
+                {
+                    "id": 90,
+                    "tenant_id": 1,
+                    "customer_id": 14,
+                    "type": "credit_out",
+                    "amount": "0.00",
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": "3625.61",
+                    "note": "Nothing there, but within the tolerance",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                },
+                {
+                    "id": 91,
+                    "tenant_id": 1,
+                    "customer_id": 22,
+                    "type": "credit_in",
+                    "amount": "1234567.89",
+                    "reference_type": null,
+                    "reference_id": null,
+                    "balance_after": "1610636.06",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

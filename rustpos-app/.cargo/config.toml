@@ -1,1 +1,5 @@
 include = [{ path = "config.local.toml", optional = true }]
+
+# Async code in debug builds needs more stack than the default 2 MB.
+[env]
+RUST_MIN_STACK = "33554432"

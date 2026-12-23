@@ -1,0 +1,36 @@
+{
+    "id": "F/current-context/branding-blank",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET locale_currency = ?, locale_currency_symbol = ?, locale_timezone = ?, locale_locale = ? WHERE tenant_id = 1",
+                [
+                    "  ",
+                    "",
+                    null,
+                    " "
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@currencyCode"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@currencySymbol"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@timezone"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@localeTag"
+        }
+    ]
+}

@@ -1,0 +1,90 @@
+{
+    "id": "F/tenant/settings-by-path",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Models\\Central\\Tenant",
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Models\\Central\\Tenant@setting",
+            "args": [
+                "branding.logo_url"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@setting",
+            "args": [
+                "branding.panel_color"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@setting",
+            "args": [
+                "pos"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@setting",
+            "args": [
+                "pos.walkin_only"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@setting",
+            "args": [
+                "invoice.branches.0.label"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@setting",
+            "args": [
+                "ai.nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@setting",
+            "args": [
+                "nowhere.x"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@setting",
+            "args": [
+                "locale"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@isActive"
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@isSuspended"
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant::entitlementCacheKey",
+            "args": [
+                7
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant::settingsCacheKey",
+            "args": [
+                7
+            ]
+        }
+    ]
+}

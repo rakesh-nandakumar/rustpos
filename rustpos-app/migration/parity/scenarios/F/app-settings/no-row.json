@@ -1,0 +1,44 @@
+{
+    "id": "F/app-settings/no-row",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::delete",
+            "args": [
+                "DELETE FROM tenant_settings WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\AppSettings@all"
+        },
+        {
+            "call": "App\\Services\\AppSettings@salesOrderDeadlineWarningDays"
+        },
+        {
+            "call": "App\\Services\\AppSettings@salesOrderAutoInvoice"
+        },
+        {
+            "call": "App\\Services\\AppSettings@salesOrderWhatsappTarget"
+        },
+        {
+            "call": "App\\Services\\AppSettings@salesOrderWhatsappIsGroup"
+        },
+        {
+            "call": "App\\Services\\AppSettings@forTenant",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        }
+    ]
+}

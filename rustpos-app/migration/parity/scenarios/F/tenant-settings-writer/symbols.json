@@ -1,0 +1,52 @@
+{
+    "id": "F/tenant-settings-writer/symbols",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\TenantSettingsWriter::currencySymbolFor",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\TenantSettingsWriter::currencySymbolFor",
+            "args": [
+                ""
+            ]
+        },
+        {
+            "call": "App\\Services\\TenantSettingsWriter::currencySymbolFor",
+            "args": [
+                " "
+            ]
+        },
+        {
+            "call": "App\\Services\\TenantSettingsWriter::currencySymbolFor",
+            "args": [
+                5
+            ]
+        },
+        {
+            "call": "App\\Services\\TenantSettingsWriter::currencySymbolFor",
+            "args": [
+                "LKR"
+            ]
+        },
+        {
+            "call": "App\\Services\\TenantSettingsWriter::currencySymbolFor",
+            "args": [
+                "lkr"
+            ]
+        },
+        {
+            "call": "App\\Services\\TenantSettingsWriter::currencySymbolFor",
+            "args": [
+                "XXQ"
+            ]
+        }
+    ]
+}

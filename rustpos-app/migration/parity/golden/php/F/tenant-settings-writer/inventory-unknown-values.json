@@ -1,0 +1,83 @@
+{
+    "id": "F/tenant-settings-writer/inventory-unknown-values",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_tracking_mode": [
+                                "flexible",
+                                "batch"
+                            ],
+                            "cost_tracking_mode": [
+                                "optional",
+                                "required"
+                            ],
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ],
+                            "inventory_free_goods_allocation": [
+                                "item",
+                                "bill"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "tenant_settings": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "inventory_tracking_mode": [
+                            "batch",
+                            "flexible"
+                        ],
+                        "cost_tracking_mode": [
+                            "required",
+                            "optional"
+                        ],
+                        "inventory_cost_price_mode": [
+                            "calculated",
+                            "entered"
+                        ],
+                        "inventory_free_goods_allocation": [
+                            "bill",
+                            "item"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

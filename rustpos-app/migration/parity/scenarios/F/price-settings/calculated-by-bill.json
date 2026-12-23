@@ -1,0 +1,38 @@
+{
+    "id": "F/price-settings/calculated-by-bill",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET inventory_cost_price_mode = ?, inventory_free_goods_allocation = ?, pos_cashier_discount_share = ? WHERE tenant_id = 1",
+                [
+                    "calculated",
+                    "bill",
+                    "0.00"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PriceSettings@costCalculated"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@freeGoodsAllocation"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@discountLimitsEnabled"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@lastPrices"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@cashierDiscountShare"
+        }
+    ]
+}

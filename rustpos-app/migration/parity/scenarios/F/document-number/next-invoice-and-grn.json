@@ -1,0 +1,13 @@
+{
+  "id": "F/document-number/next-invoice-and-grn",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "steps": [
+    { "call": "App\\Services\\DocumentNumberService@next", "args": ["invoice"] },
+    { "call": "App\\Services\\DocumentNumberService@next", "args": ["invoice"] },
+    { "call": "App\\Services\\DocumentNumberService@peek", "args": ["invoice"] },
+    { "call": "App\\Services\\DocumentNumberService@next", "args": ["grn_reference"] }
+  ]
+}

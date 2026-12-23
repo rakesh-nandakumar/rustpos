@@ -1,0 +1,20 @@
+{
+  "id": "W2/batch/locked-to-no-tracking",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE tenant_settings SET inventory_tracking_mode = 'none' WHERE tenant_id = 1"]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Own setting is on","sku":"PAR-OWN-SETTING-IS-ON","base_unit_id":1,"is_active":true,"is_batch_tracked":true,"is_expiry_tracked":true}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE products SET is_batch_tracked = 1, is_expiry_tracked = 1 WHERE sku LIKE \"PAR-%\""]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-01 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.1.result.id"},"internal_batch_number":"PAR-1","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":10,"expiry_date":"2026-09-01"}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-02 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.1.result.id"},"internal_batch_number":"PAR-2","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":20,"expiry_date":"2026-07-01"}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@productIsBatchTracked","args":[{"$ref":"setup.1.result.id"}]},
+    {"call":"App\\Services\\BatchService@allocate","args":[{"$ref":"setup.1.result.id"},1,6]},
+    {"call":"App\\Services\\BatchService@consume","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.3.result.id"}}},1]},
+    {"call":"App\\Services\\BatchService@setUnifiedSalePrice","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.1.result.id"}}},55]}
+  ]
+}

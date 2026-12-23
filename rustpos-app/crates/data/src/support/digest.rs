@@ -1,0 +1,46 @@
+//! The hashes that point-filament stores: SHA-256, HMAC under the `APP_KEY`, and bcrypt.
+
+use std::fmt::Write as _;
+
+use hmac::{Hmac, KeyInit, Mac};
+use sha2::{Digest, Sha256};
+
+use super::exceptions;
+
+/// `hash('sha256', $text)`.
+pub fn sha256(text: &str) -> String {
+    hex(&Sha256::digest(text))
+}
+
+/// `hash_hmac('sha256', $text, (string) config('app.key'))`. The key is the setting's own text,
+/// `base64:` and all, not the bytes it encodes.
+pub fn keyed(text: &str) -> String {
+    let config = laravel::config();
+    let key = config.app.key.as_deref().unwrap_or_default();
+    let mut mac = Hmac::<Sha256>::new_from_slice(key.as_bytes()).expect("HMAC accepts a key of any length");
+    mac.update(text.as_bytes());
+
+    hex(&mac.finalize().into_bytes())
+}
+
+/// `Hash::check($value, $hash)`, which takes as long as bcrypt does. PHP throws on a hash of
+/// another algorithm.
+pub async fn password_matches(value: &str, hash: Option<&str>) -> laravel::Result<bool> {
+    let Some(hash) = hash.filter(|hash| !hash.is_empty()) else {
+        return Ok(false);
+    };
+    if !(hash.starts_with("$2y$") && hash.len() == 60) {
+        return Err(exceptions::runtime("This password does not use the Bcrypt algorithm."));
+    }
+
+    Ok(laravel::hash::check(value, hash).await)
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes
+        .iter()
+        .fold(String::with_capacity(bytes.len() * 2), |mut text, byte| {
+            write!(text, "{byte:02x}").expect("writing to a string succeeds");
+            text
+        })
+}

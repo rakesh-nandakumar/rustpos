@@ -1,0 +1,56 @@
+{
+    "id": "F/tenant-setting/branches",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Models\\Central\\TenantSetting::normalizeBranches",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting::normalizeBranches",
+            "args": [
+                "x"
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting::normalizeBranches",
+            "args": [
+                []
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting::normalizeBranches",
+            "args": [
+                [
+                    {
+                        "label": " A ",
+                        "address": null,
+                        "phone": ""
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting::normalizeBranches",
+            "args": [
+                {
+                    "k9": {
+                        "label": "",
+                        "phone": " "
+                    },
+                    "k2": {
+                        "address": "Road 1",
+                        "extra": "x"
+                    },
+                    "k5": 7
+                }
+            ]
+        }
+    ]
+}

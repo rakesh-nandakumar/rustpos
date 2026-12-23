@@ -1,0 +1,25 @@
+{
+    "id": "F/price-settings/as-seeded",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PriceSettings@costCalculated"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@freeGoodsAllocation"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@discountLimitsEnabled"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@lastPrices"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@cashierDiscountShare"
+        }
+    ]
+}

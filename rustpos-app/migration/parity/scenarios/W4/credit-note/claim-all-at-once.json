@@ -1,0 +1,15 @@
+{
+  "id": "W4/credit-note/claim-all-at-once",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE invoices SET customer_id = 61 WHERE id = 3",[]]}
+  ],
+  "steps": [
+    {"call":"Illuminate\\Container\\Container@call","args":[[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},"pickerLabel"]]},
+    {"call":"App\\Services\\CreditNoteService@claim","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},{"$model":"App\\Models\\Sales\\Invoice","where":{"id":3}},217.871]},
+    {"call":"Illuminate\\Container\\Container@call","args":[[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},"remainingAmount"]]}
+  ]
+}

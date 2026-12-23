@@ -1,0 +1,465 @@
+{
+    "id": "W2/stock-movement/negative-allowed",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Oversold",
+                        "sku": "PAR-OVERSOLD",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "is_serial_tracked": false,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 155
+                    }
+                }
+            }
+        ],
+        "db": {
+            "products": {
+                "inserted": [
+                    {
+                        "id": 155,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Oversold",
+                        "description": null,
+                        "sku": "PAR-OVERSOLD",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": null,
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": null,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 0,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 156
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\StockMovement",
+                "attributes": {
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 14,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": 0.0,
+                    "quantity_change": -5.0,
+                    "quantity_after": -5.0,
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 2973
+                },
+                "relations": {
+                    "movementType": {
+                        "$model": "App\\Models\\Lookups\\MovementType",
+                        "attributes": {
+                            "id": 14,
+                            "tenant_id": 1,
+                            "code": "sale",
+                            "name": "Sale",
+                            "direction": "out",
+                            "sort_order": 20,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\StockMovement",
+                "attributes": {
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 14,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": -5.0,
+                    "quantity_change": -1.5,
+                    "quantity_after": -6.5,
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 2974
+                },
+                "relations": {
+                    "movementType": {
+                        "$model": "App\\Models\\Lookups\\MovementType",
+                        "attributes": {
+                            "id": 14,
+                            "tenant_id": 1,
+                            "code": "sale",
+                            "name": "Sale",
+                            "direction": "out",
+                            "sort_order": 20,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\StockMovement",
+                "attributes": {
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 13,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": -6.5,
+                    "quantity_change": 2.25,
+                    "quantity_after": -4.25,
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 2975
+                },
+                "relations": {
+                    "movementType": {
+                        "$model": "App\\Models\\Lookups\\MovementType",
+                        "attributes": {
+                            "id": 13,
+                            "tenant_id": 1,
+                            "code": "purchase",
+                            "name": "Purchase (GRN)",
+                            "direction": "in",
+                            "sort_order": 10,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\StockMovement",
+                "attributes": {
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 13,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": -4.25,
+                    "quantity_change": 10.0,
+                    "quantity_after": 5.75,
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 2976
+                },
+                "relations": {
+                    "movementType": {
+                        "$model": "App\\Models\\Lookups\\MovementType",
+                        "attributes": {
+                            "id": 13,
+                            "tenant_id": 1,
+                            "code": "purchase",
+                            "name": "Purchase (GRN)",
+                            "direction": "in",
+                            "sort_order": 10,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\StockMovement",
+                "attributes": {
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 14,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": 5.75,
+                    "quantity_change": -6.0,
+                    "quantity_after": -0.25,
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 2977
+                },
+                "relations": {
+                    "movementType": {
+                        "$model": "App\\Models\\Lookups\\MovementType",
+                        "attributes": {
+                            "id": 14,
+                            "tenant_id": 1,
+                            "code": "sale",
+                            "name": "Sale",
+                            "direction": "out",
+                            "sort_order": 20,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "exception": {
+                "class": "App\\Exceptions\\InsufficientStockException",
+                "message": "Insufficient stock for product #155 at branch #1 (available -0.25, requested 0.5)."
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#155\" at \"Branch#1\" via Sale: qty 0 → -5 (5 unit(s) out).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#155\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": -5, \"quantity_before\": 0, \"quantity_change\": -5, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#155\" at \"Branch#1\" via Sale: qty -5 → -6.5 (1.5 unit(s) out).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#155\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": -6.5, \"quantity_before\": -5, \"quantity_change\": -1.5, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#155\" at \"Branch#1\" via Purchase (GRN): qty -6.5 → -4.25 (2.25 unit(s) in).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#155\", \"movement_code\": \"purchase\", \"movement_type\": \"Purchase (GRN)\", \"quantity_after\": -4.25, \"quantity_before\": -6.5, \"quantity_change\": 2.25, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#155\" at \"Branch#1\" via Purchase (GRN): qty -4.25 → 5.75 (10 unit(s) in).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2976,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#155\", \"movement_code\": \"purchase\", \"movement_type\": \"Purchase (GRN)\", \"quantity_after\": 5.75, \"quantity_before\": -4.25, \"quantity_change\": 10, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#155\" at \"Branch#1\" via Sale: qty 5.75 → -0.25 (6 unit(s) out).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2977,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#155\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": -0.25, \"quantity_before\": 5.75, \"quantity_change\": -6, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "inserted": [
+                {
+                    "id": 463,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "quantity": "-0.2500",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 14,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": "0.0000",
+                    "quantity_change": "-5.0000",
+                    "quantity_after": "-5.0000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 14,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": "-5.0000",
+                    "quantity_change": "-1.5000",
+                    "quantity_after": "-6.5000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 13,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": "-6.5000",
+                    "quantity_change": "2.2500",
+                    "quantity_after": "-4.2500",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2976,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 13,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": "-4.2500",
+                    "quantity_change": "10.0000",
+                    "quantity_after": "5.7500",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2977,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "stock_batch_id": null,
+                    "movement_type_id": 14,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "reference_number": null,
+                    "quantity_before": "5.7500",
+                    "quantity_change": "-6.0000",
+                    "quantity_after": "-0.2500",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

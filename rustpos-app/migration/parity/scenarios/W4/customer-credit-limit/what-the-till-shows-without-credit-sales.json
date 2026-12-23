@@ -1,0 +1,23 @@
+{
+  "id": "W4/customer-credit-limit/what-the-till-shows-without-credit-sales",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE customers SET credit_limit = 157514.14 WHERE id = 14",[]]},
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE customers SET credit_limit = 20000 WHERE id = 28",[]]},
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE customers SET credit_limit = 1000 WHERE id = 15",[]]},
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE customers SET allow_credit = 0 WHERE id = 56",[]]},
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE customers SET credit_limit = -5 WHERE id = 36",[]]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\CustomerCreditLimitService@tillCreditFor","args":[null]},
+    {"call":"App\\Services\\CustomerCreditLimitService@tillCreditFor","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":55}}]},
+    {"call":"App\\Services\\CustomerCreditLimitService@tillCreditFor","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":56}}]},
+    {"call":"App\\Services\\CustomerCreditLimitService@tillCreditFor","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":28}}]},
+    {"call":"App\\Services\\CustomerCreditLimitService@tillCreditFor","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":15}}]},
+    {"call":"App\\Services\\CustomerCreditLimitService@tillCreditFor","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":14}}]},
+    {"call":"App\\Services\\CustomerCreditLimitService@tillCreditFor","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":36}}]}
+  ]
+}

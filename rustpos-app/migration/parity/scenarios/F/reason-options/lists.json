@@ -1,0 +1,43 @@
+{
+    "id": "F/reason-options/lists",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\ReasonOptions::tillVariance"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::cardMachineVariance"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::cardMachineAdjustment"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::creditNoteVoid"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::purchaseOrderCancel"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::salesOrderCancel"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::batchDeactivate"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::batchRecall"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::serialWriteOff"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::voucherVoid"
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::supplierReturn"
+        }
+    ]
+}

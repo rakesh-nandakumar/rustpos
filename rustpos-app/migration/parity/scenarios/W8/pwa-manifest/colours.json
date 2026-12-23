@@ -1,0 +1,80 @@
+{
+    "id": "W8/pwa-manifest/colours",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::enabled",
+            "args": []
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "#ABC"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                " #a1B2c3 "
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "#abcd"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "oklch(0.52 0.19 258)"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "OKLCH( 52% 0.19 258deg / 50% )"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "oklch(1 0 0)"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "oklch(0 0.4 30)"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "oklch(0.7 0.4 150 /0.5)"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "oklch(0.5 0.1 20 /)"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "rgb(1,2,3)"
+            ]
+        },
+        {
+            "call": "App\\Support\\Pwa\\PwaManifest::cssColorToHex",
+            "args": [
+                "oklch(0.5,0.1,20)"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,107 @@
+{
+    "id": "F/pos-settings/no-row",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::delete",
+            "args": [
+                "DELETE FROM tenant_settings WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PosSettings@forCurrentTenant"
+        },
+        {
+            "call": "App\\Services\\PosSettings@walkinOnly"
+        },
+        {
+            "call": "App\\Services\\PosSettings@hasCustomers"
+        },
+        {
+            "call": "App\\Services\\PosSettings@creditSalesEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@amendWindowMinutes"
+        },
+        {
+            "call": "App\\Services\\PosSettings@allowAmend"
+        },
+        {
+            "call": "App\\Services\\PosSettings@loyaltyEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@vouchersEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@employeeCommissionEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@employeeCommissionGiven"
+        },
+        {
+            "call": "App\\Services\\PosSettings@employeeCommissionRate"
+        },
+        {
+            "call": "App\\Services\\PosSettings@showDiscountDetails"
+        },
+        {
+            "call": "App\\Services\\PosSettings@unlistedItemsEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@customerDisplayEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@customerDisplayNumpadEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@customerDisplayMediaUrl"
+        },
+        {
+            "call": "App\\Services\\PosSettings@freeLotSelection"
+        },
+        {
+            "call": "App\\Services\\PosSettings@defaultLayout"
+        },
+        {
+            "call": "App\\Services\\PosSettings@defaultLayoutChangedAt"
+        },
+        {
+            "call": "App\\Services\\PosSettings@checkoutKeypad"
+        },
+        {
+            "call": "App\\Services\\PosSettings@requireCashReceivedConfirmation"
+        },
+        {
+            "call": "App\\Services\\PosSettings@approvalPasswordsEnabled"
+        },
+        {
+            "call": "App\\Services\\PosSettings@allowNegativeStock"
+        },
+        {
+            "call": "App\\Services\\PosSettings@lineAmountChangesQuantity"
+        },
+        {
+            "call": "App\\Services\\PosSettings@steadyCashFloat"
+        },
+        {
+            "call": "App\\Services\\PosSettings@businessName"
+        },
+        {
+            "call": "App\\Services\\PosSettings@forTenant",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        }
+    ]
+}

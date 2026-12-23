@@ -1,0 +1,390 @@
+{
+    "id": "W1/supplier-pricing/record-receipt-without-costs",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Parity PAR-A",
+                        "sku": "PAR-A",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "supplier_id": 1,
+                        "default_supplier_price": 60,
+                        "default_selling_price": 100,
+                        "max_discount": 7.5,
+                        "max_discount_type": "percentage",
+                        "barcode": null,
+                        "is_serial_tracked": false,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 155
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Parity PAR-B",
+                        "sku": "PAR-B",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "supplier_id": 1,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "is_serial_tracked": false,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 156
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Parity PAR-C",
+                        "sku": "PAR-C",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "is_serial_tracked": false,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000004",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 157
+                    }
+                }
+            },
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "product.supplier_prices_updated",
+                        "description": "Admin User updated the supplier prices of product \"Parity PAR-A\" (Stamm Distributors).",
+                        "subject_type": "App\\Models\\Catalog\\Product",
+                        "subject_id": 155,
+                        "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": 100, \"max_discount\": 7.5, \"supplier_price\": 60, \"max_discount_type\": \"percentage\"}, \"supplier\": \"Stamm Distributors\"}]}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "product_suppliers": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "product_id": 155,
+                        "supplier_id": 1,
+                        "supplier_price": "60.00",
+                        "sale_price": "100.00",
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "max_discount": "7.50",
+                        "max_discount_type": "percentage"
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "id": 155,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Parity PAR-A",
+                        "description": null,
+                        "sku": "PAR-A",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": "60.00",
+                        "default_selling_price": "100.00",
+                        "label_price": null,
+                        "max_discount": "7.50",
+                        "max_discount_type": "percentage",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": 1,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 0,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    },
+                    {
+                        "id": 156,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "name": "Parity PAR-B",
+                        "description": null,
+                        "sku": "PAR-B",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": null,
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": 1,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 0,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    },
+                    {
+                        "id": 157,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000004",
+                        "name": "Parity PAR-C",
+                        "description": null,
+                        "sku": "PAR-C",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": null,
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": null,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 0,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "cost_tracking_mode": [
+                                "optional",
+                                "disabled"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "product_suppliers": 2,
+            "products": 158,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.supplier_prices_updated",
+                    "description": "Admin User updated the supplier prices of product \"Parity PAR-A\" (Stamm Distributors).",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 155,
+                    "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": 140, \"max_discount\": 7.5, \"supplier_price\": 70, \"max_discount_type\": \"percentage\"}, \"supplier\": \"Stamm Distributors\"}]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.supplier_prices_updated",
+                    "description": "Admin User updated the supplier prices of product \"Parity PAR-A\" (Stamm Distributors).",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 155,
+                    "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": 140, \"max_discount\": 7.5, \"supplier_price\": 0, \"max_discount_type\": \"percentage\"}, \"supplier\": \"Stamm Distributors\"}]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.supplier_prices_updated",
+                    "description": "Admin User updated the supplier prices of product \"Parity PAR-A\" (Stamm Distributors).",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 155,
+                    "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": 141.12, \"max_discount\": 7.5, \"supplier_price\": 71.01, \"max_discount_type\": \"percentage\"}, \"supplier\": \"Stamm Distributors\"}]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "product_suppliers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "supplier_price": [
+                            "60.00",
+                            "71.01"
+                        ],
+                        "sale_price": [
+                            "100.00",
+                            "141.12"
+                        ]
+                    }
+                }
+            ]
+        },
+        "products": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 155
+                    },
+                    "changes": {
+                        "default_supplier_price": [
+                            "60.00",
+                            "71.01"
+                        ],
+                        "default_selling_price": [
+                            "100.00",
+                            "141.12"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 156
+                    },
+                    "changes": {
+                        "default_supplier_price": [
+                            null,
+                            "70.00"
+                        ],
+                        "default_selling_price": [
+                            null,
+                            "140.00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 157
+                    },
+                    "changes": {
+                        "default_supplier_price": [
+                            null,
+                            "70.00"
+                        ],
+                        "default_selling_price": [
+                            null,
+                            "140.00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,228 @@
+{
+    "id": "W2/batch/reverse-receipt-unknown-total",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Pool",
+                        "sku": "PAR-POOL",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "is_serial_tracked": false,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 155
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\StockBatch",
+                    "attributes": {
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "internal_batch_number": "PAR-1",
+                        "received_quantity": 10,
+                        "available_quantity": 10,
+                        "reserved_quantity": 0,
+                        "damaged_quantity": 0,
+                        "status_id": 40,
+                        "sale_price": 100,
+                        "batch_cost": 10,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "updated_at": "2026-06-01 08:00:00",
+                        "created_at": "2026-06-01 08:00:00",
+                        "id": 463
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\StockBatch",
+                    "attributes": {
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "internal_batch_number": "PAR-2",
+                        "received_quantity": 11,
+                        "available_quantity": 11,
+                        "reserved_quantity": 0,
+                        "damaged_quantity": 0,
+                        "status_id": 40,
+                        "sale_price": 100,
+                        "batch_cost": 20,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000004",
+                        "updated_at": "2026-06-02 08:00:00",
+                        "created_at": "2026-06-02 08:00:00",
+                        "id": 464
+                    }
+                }
+            }
+        ],
+        "db": {
+            "products": {
+                "inserted": [
+                    {
+                        "id": 155,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Pool",
+                        "description": null,
+                        "sku": "PAR-POOL",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": null,
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": null,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 0,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    }
+                ]
+            },
+            "stock_batches": {
+                "inserted": [
+                    {
+                        "id": 463,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "internal_batch_number": "PAR-1",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "10.0000",
+                        "available_quantity": "10.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "10.000000",
+                        "sale_price": "100.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 40,
+                        "notes": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-01 08:00:00",
+                        "updated_at": "2026-06-01 08:00:00",
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    },
+                    {
+                        "id": 464,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000004",
+                        "branch_id": 1,
+                        "product_id": 155,
+                        "internal_batch_number": "PAR-2",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "11.0000",
+                        "available_quantity": "11.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "20.000000",
+                        "sale_price": "100.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 40,
+                        "notes": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-02 08:00:00",
+                        "updated_at": "2026-06-02 08:00:00",
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 156,
+            "stock_batches": 465
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 463
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "10.0000",
+                            "5.0000"
+                        ],
+                        "batch_cost": [
+                            "10.000000",
+                            null
+                        ],
+                        "updated_at": [
+                            "2026-06-01 08:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 464
+                    },
+                    "changes": {
+                        "batch_cost": [
+                            "20.000000",
+                            null
+                        ],
+                        "updated_at": [
+                            "2026-06-02 08:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

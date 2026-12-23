@@ -1,0 +1,31 @@
+{
+    "id": "F/current-context/tills-of-an-admin",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@accessibleTillIds"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                2
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tillsForBranch",
+            "args": [
+                99
+            ]
+        }
+    ]
+}

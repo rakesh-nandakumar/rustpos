@@ -1,0 +1,25 @@
+{
+  "id": "W2/batch/transfer-tracked",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Tracked","sku":"PAR-TRACKED","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":10,"available_quantity":10,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"grn_item_id":1,"grn_id":1,"manufacture_date":"2026-01-01","expiry_date":"2026-12-01","discount_limit_price":95,"min_sale_price":70}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-2","received_quantity":1,"available_quantity":1,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":101,"batch_cost":60,"grn_item_id":1,"grn_id":1,"manufacture_date":"2026-01-01","expiry_date":"2026-12-01","discount_limit_price":95,"min_sale_price":70}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-3","received_quantity":1,"available_quantity":1,"reserved_quantity":0,"damaged_quantity":0,"status_id":1,"sale_price":100,"batch_cost":60,"grn_item_id":1,"grn_id":1,"manufacture_date":"2026-01-01","expiry_date":"2026-12-01","discount_limit_price":95,"min_sale_price":70}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-4","received_quantity":1,"available_quantity":1,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"grn_item_id":1,"grn_id":1,"manufacture_date":"2026-01-01","expiry_date":null,"discount_limit_price":95,"min_sale_price":70}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-5","received_quantity":1,"available_quantity":1,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"grn_item_id":null,"grn_id":1,"manufacture_date":"2026-01-01","expiry_date":"2026-12-01","discount_limit_price":95,"min_sale_price":70}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-6","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":null,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":3,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-7","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":null,"batch_cost":60}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@findCounterpart","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.1.result.id"}}},2]},
+    {"call":"App\\Services\\BatchService@transferPortion","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.1.result.id"}}},4,2]},
+    {"call":"App\\Services\\BatchService@findCounterpart","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.1.result.id"}}},2]},
+    {"call":"App\\Services\\BatchService@transferPortion","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.1.result.id"}}},6.00005,2]},
+    {"call":"App\\Services\\BatchService@findCounterpart","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.6.result.id"}}},3]},
+    {"call":"App\\Services\\BatchService@transferPortion","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.6.result.id"}}},1,3]}
+  ]
+}

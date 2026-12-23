@@ -1,0 +1,20 @@
+{
+  "id": "W2/serial/repairs",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Serial phone","sku":"PAR-SERIAL-PHONE","base_unit_id":1,"is_active":true,"is_batch_tracked":true,"is_serial_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":4,"available_quantity":4,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Services\\SerialService@createFromGrn","args":[{"$ref":"setup.0.result.id"},{"$ref":"setup.1.result.id"},1,["PAR-1","PAR-2","PAR-3","PAR-4"]]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\SerialService@beginRepair","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.0.id"}}},{"branch_id":1,"description":"Screen","started_at":"2026-06-10","repaired_by":"Nimal","notes":"Warranty"}]},
+    {"call":"App\\Services\\SerialService@beginRepair","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.1.id"}}},{"description":"Battery","started_at":"2026-06-11"}]},
+    {"call":"App\\Services\\SerialService@beginRepair","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.2.id"}}},{"description":"Board","started_at":"2026-06-12","branch_id":null}]},
+    {"call":"App\\Services\\SerialService@completeRepair","args":[{"$ref":"0.result"},"repaired","Like new",1]},
+    {"call":"App\\Services\\SerialService@completeRepair","args":[{"$ref":"1.result"},"unrepairable",null,2]},
+    {"call":"App\\Services\\SerialService@completeRepair","args":[{"$ref":"2.result"},"returned_to_customer","Sent back",1]}
+  ]
+}

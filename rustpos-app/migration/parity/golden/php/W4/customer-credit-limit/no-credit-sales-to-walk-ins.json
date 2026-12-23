@@ -1,0 +1,15 @@
+{
+    "id": "W4/customer-credit-limit/no-credit-sales-to-walk-ins",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CreditLimitExceededException",
+                "message": "Credit sales are not allowed at this point of sale — take the full amount (Rs. 0.01 is still owed)."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

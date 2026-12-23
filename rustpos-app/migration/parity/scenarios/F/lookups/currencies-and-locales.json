@@ -1,0 +1,28 @@
+{
+    "id": "F/lookups/currencies-and-locales",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Models\\Reference\\Currency::findByCode",
+            "args": [
+                "usd"
+            ]
+        },
+        {
+            "call": "App\\Models\\Reference\\Currency::findByCode",
+            "args": [
+                "XXQ"
+            ]
+        },
+        {
+            "call": "App\\Models\\Reference\\Currency::selectOptions"
+        },
+        {
+            "call": "App\\Models\\Reference\\Locale::selectOptions"
+        }
+    ]
+}

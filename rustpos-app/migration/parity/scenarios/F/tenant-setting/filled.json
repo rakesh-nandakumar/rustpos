@@ -1,0 +1,76 @@
+{
+    "id": "F/tenant-setting/filled",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET branding_panel_color = ?, branding_logo_backdrop = ?, theme_preset = ?, theme_font_body = ?, theme_font_heading = ?, theme_radius = ?, theme_scale = ?, invoice_vat_enabled = ?, invoice_note = ?, invoice_tin = ?, invoice_tax_registration_no = ?, invoice_business_website = ?, invoice_business_description = ?, invoice_branches = ?, inventory_tracking_mode = ?, inventory_allowed_modes = ?, inventory_cost_price_mode = ?, pos_default_product_attributes = ?, pos_show_discount_details = ?, pos_show_extended_close_report = ?, pos_default_layout = ?, pos_default_layout_set_at = ?, sales_order_whatsapp_target = ? WHERE tenant_id = 1",
+                [
+                    "#123456",
+                    "light",
+                    "mint-fresh",
+                    "lato",
+                    "lora",
+                    "none",
+                    "large",
+                    1,
+                    "Goods once sold\nare not returnable",
+                    "T-1",
+                    "TR-2",
+                    "vellix.test",
+                    "Wholesale",
+                    "{\"a1\":{\"label\":\" Main \",\"address\":\"\",\"phone\":null},\"b2\":{\"label\":\"\",\"address\":\" \",\"phone\":\"\"},\"c3\":\"text\",\"d4\":{\"phone\":\"011\"}}",
+                    "",
+                    "[]",
+                    "calculated",
+                    "[{\"key\":\"Colour\"},{\"key\":\"Size\"}]",
+                    1,
+                    1,
+                    "keyboard",
+                    "2026-06-01 00:00:00",
+                    " 077 "
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Models\\Central\\TenantSetting",
+                {
+                    "$model": "App\\Models\\Central\\TenantSetting",
+                    "where": {
+                        "tenant_id": 1
+                    }
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Models\\Central\\TenantSetting@toNestedArray"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@branchList"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@posSection"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@salesOrderSection"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@inventorySection"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@aiSection"
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting@customerDisplayMediaUrl"
+        }
+    ]
+}

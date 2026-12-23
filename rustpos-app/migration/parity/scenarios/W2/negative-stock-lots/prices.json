@@ -1,0 +1,31 @@
+{
+  "id": "W2/negative-stock-lots/prices",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Own price","sku":"PAR-OWN-PRICE","base_unit_id":1,"is_active":true,"default_selling_price":150.5,"max_discount":10.25,"max_discount_type":"fixed"}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Own price in percent","sku":"PAR-OWN-PRICE-IN-PERCENT","base_unit_id":1,"is_active":true,"default_selling_price":99.99,"max_discount":12.5,"max_discount_type":"percentage"}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"No price","sku":"PAR-NO-PRICE","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Zero price","sku":"PAR-ZERO-PRICE","base_unit_id":1,"is_active":true,"default_selling_price":0}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Two suppliers","sku":"PAR-TWO-SUPPLIERS","base_unit_id":1,"is_active":true,"default_selling_price":1}]},
+    {"call":"App\\Models\\Catalog\\ProductSupplier::create","now":"2026-06-03 08:00:00","args":[{"product_id":{"$ref":"setup.4.result.id"},"supplier_id":1,"sale_price":80,"max_discount":5}]},
+    {"call":"App\\Models\\Catalog\\ProductSupplier::create","now":"2026-06-01 08:00:00","args":[{"product_id":{"$ref":"setup.4.result.id"},"supplier_id":2,"sale_price":70}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Last one has none","sku":"PAR-LAST-ONE-HAS-NONE","base_unit_id":1,"is_active":true,"default_selling_price":5}]},
+    {"call":"App\\Models\\Catalog\\ProductSupplier::create","now":"2026-06-01 08:00:00","args":[{"product_id":{"$ref":"setup.7.result.id"},"supplier_id":1,"sale_price":60.45,"max_discount":33.333,"max_discount_type":"percentage"}]},
+    {"call":"App\\Models\\Catalog\\ProductSupplier::create","now":"2026-06-03 08:00:00","args":[{"product_id":{"$ref":"setup.7.result.id"},"supplier_id":2,"sale_price":null}]},
+    {"call":"App\\Models\\Catalog\\ProductSupplier::create","now":"2026-06-04 08:00:00","args":[{"product_id":{"$ref":"setup.7.result.id"},"supplier_id":3,"sale_price":0}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Same moment","sku":"PAR-SAME-MOMENT","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Catalog\\ProductSupplier::create","now":"2026-06-01 08:00:00","args":[{"product_id":{"$ref":"setup.11.result.id"},"supplier_id":1,"sale_price":20}]},
+    {"call":"App\\Models\\Catalog\\ProductSupplier::create","now":"2026-06-01 08:00:00","args":[{"product_id":{"$ref":"setup.11.result.id"},"supplier_id":2,"sale_price":30,"max_discount":500}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Deleted","sku":"PAR-DELETED","base_unit_id":1,"is_active":true,"default_selling_price":9}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE products SET deleted_at = NOW() WHERE sku = 'PAR-DELETED'"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\NegativeStockLots@prices","args":[[{"$ref":"setup.0.result.id"},{"$ref":"setup.1.result.id"},{"$ref":"setup.2.result.id"},{"$ref":"setup.3.result.id"},{"$ref":"setup.4.result.id"},{"$ref":"setup.7.result.id"},{"$ref":"setup.11.result.id"},{"$ref":"setup.14.result.id"}]]},
+    {"call":"App\\Services\\NegativeStockLots@prices","args":[[{"$ref":"setup.4.result.id"},{"$ref":"setup.4.result.id"},1,2]]},
+    {"call":"App\\Services\\NegativeStockLots@prices","args":[[]]},
+    {"call":"App\\Services\\NegativeStockLots@prices","args":[[999999]]}
+  ]
+}

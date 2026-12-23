@@ -1,0 +1,13 @@
+{
+  "id": "F/audit-log/backup-restored-and-unknown-actions",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {"call":"App\\Services\\AuditLog::record","args":["tenant.data_backup_downloaded",{"$model":"App\\Models\\Sales\\Till","where":{"id":3}},{"purge":14,"central_admin":"Ann","products":5,"customers":"6","invoices":7,"branches":1,"users":2,"total_rows":1234567,"seconds":1.25}]},
+    {"call":"App\\Services\\AuditLog::record","args":["customer.restored",{"$model":"App\\Models\\Sales\\Till","where":{"id":3}},{"name":"Ann Perera"}]},
+    {"call":"App\\Services\\AuditLog::record","args":["some_module.did_something",{"$model":"App\\Models\\Sales\\Till","where":{"id":3}},{"description":"A text from the context."}]},
+    {"call":"App\\Services\\AuditLog::record","args":["some_module.did_something",{"$model":"App\\Models\\Sales\\Till","where":{"id":3}},{"other":1}]},
+    {"call":"App\\Services\\AuditLog::record","args":["role.deleted",null,{"name":"Old","users_affected":3}]}
+  ]
+}

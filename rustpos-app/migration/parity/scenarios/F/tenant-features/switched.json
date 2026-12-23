@@ -1,0 +1,44 @@
+{
+    "id": "F/tenant-features/switched",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET pos_loyalty_enabled = ?, pos_vouchers_enabled = ?, pos_walkin_only = ?, pos_credit_sales_enabled = ?, pos_unlisted_items_enabled = ?, pos_allow_negative_stock = ?, pos_approval_passwords_enabled = ?, pos_show_extended_close_report = ?, pos_steady_cash_float = ?, ai_recommendations_enabled = ?, pos_employee_commission_enabled = ?, pos_customer_display_enabled = ?, pos_customer_display_numpad_enabled = ? WHERE tenant_id = 1",
+                [
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\TenantFeatures::valuesFor",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\TenantSetting",
+                    "where": {
+                        "tenant_id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

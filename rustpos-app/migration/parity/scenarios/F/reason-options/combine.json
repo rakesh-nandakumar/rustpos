@@ -1,0 +1,200 @@
+{
+    "id": "F/reason-options/combine",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\ReasonOptions::isOther",
+            "args": [
+                "other"
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::isOther",
+            "args": [
+                "Other"
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::isOther",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                null,
+                null,
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "",
+                " ",
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                null,
+                " note ",
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "expired",
+                null,
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "expired",
+                " two lots ",
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                " expired ",
+                "x",
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "other",
+                null,
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "other",
+                "  ",
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "other",
+                " lost ",
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "custom",
+                "x",
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "custom",
+                null,
+                {
+                    "supplier_alert": "Supplier Alert",
+                    "customer_complaint": "Customer Complaint",
+                    "quality_issue": "Quality Issue",
+                    "expired": "Expired Stock",
+                    "wrong_labelling": "Wrong Labelling / Packing",
+                    "other": "Other (specify)"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\ReasonOptions::combine",
+            "args": [
+                "expired",
+                "x"
+            ]
+        }
+    ]
+}

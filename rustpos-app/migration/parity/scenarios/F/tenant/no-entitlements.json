@@ -1,0 +1,42 @@
+{
+    "id": "F/tenant/no-entitlements",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::delete",
+            "args": [
+                "DELETE FROM tenant_permissions WHERE tenant_id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Models\\Central\\Tenant",
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@flushEntitlementCache"
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Models\\Central\\Tenant@entitledPermissionNames"
+        },
+        {
+            "call": "App\\Models\\Central\\Tenant@hasEntitlement",
+            "args": [
+                "nothing.like_it"
+            ]
+        }
+    ]
+}

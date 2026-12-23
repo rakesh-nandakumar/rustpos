@@ -1,0 +1,10 @@
+{
+  "id": "W2/serial/sold-serial-for-a-branch-user",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-06-15 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\SerialService@findSoldSerial","args":[1,{"$query":"SELECT serial_number FROM product_serials WHERE product_id = 1 AND status_id = 47 ORDER BY id LIMIT 1"}]}
+  ]
+}

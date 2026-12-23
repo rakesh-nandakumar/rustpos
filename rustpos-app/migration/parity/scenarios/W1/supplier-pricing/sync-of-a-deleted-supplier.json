@@ -1,0 +1,47 @@
+{
+    "id": "W1/supplier-pricing/sync-of-a-deleted-supplier",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-A",
+                    "sku": "PAR-A",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE suppliers SET deleted_at='2026-06-01 00:00:00' WHERE id=1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@sync",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                },
+                {
+                    "supplier_price": 60,
+                    "sale_price": 100,
+                    "max_discount": 10,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        }
+    ]
+}

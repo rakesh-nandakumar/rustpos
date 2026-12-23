@@ -1,0 +1,27 @@
+{
+  "id": "W2/serial-input/clean-up",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "steps": [
+    {"call":"App\\Support\\SerialInput::numbers","args":["SN-1, SN-2,"]},
+    {"call":"App\\Support\\SerialInput::numbers","args":[" SN-1;;SN-2\r\nSN-3\t SN 4 "]},
+    {"call":"App\\Support\\SerialInput::numbers","args":[null]},
+    {"call":"App\\Support\\SerialInput::numbers","args":[""]},
+    {"call":"App\\Support\\SerialInput::numbers","args":[" , ; "]},
+    {"call":"App\\Support\\SerialInput::numbers","args":[12345]},
+    {"call":"App\\Support\\SerialInput::numbers","args":[["A 1"," B,2 ","",null,7,"0"]]},
+    {"call":"App\\Support\\SerialInput::numbers","args":[[]]},
+    {"call":"App\\Support\\SerialInput::numbers","args":[{"a":"X","b":" "}]},
+    {"call":"App\\Support\\SerialInput::numbers","args":["SN-1,SN-1"]},
+    {"call":"App\\Support\\SerialInput::ids","args":["5, 7,5"]},
+    {"call":"App\\Support\\SerialInput::ids","args":["3abc x 4.9 -2 0"]},
+    {"call":"App\\Support\\SerialInput::ids","args":[null]},
+    {"call":"App\\Support\\SerialInput::ids","args":[""]},
+    {"call":"App\\Support\\SerialInput::ids","args":[8]},
+    {"call":"App\\Support\\SerialInput::ids","args":[[3,"3","4",null,0,-1,5.9,"abc","6 7",true]]},
+    {"call":"App\\Support\\SerialInput::ids","args":[[]]},
+    {"call":"App\\Support\\SerialInput::ids","args":[{"x":9}]}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+    "id": "W5/invoice-document-line/percentage",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$object": "App\\Support\\Invoice\\InvoiceDocumentLine",
+                    "props": {
+                        "name": "n",
+                        "sku": null,
+                        "quantity": 1.25,
+                        "unit": "KG",
+                        "unitPrice": 1.0,
+                        "grossTotal": 1.0,
+                        "discountType": "percentage",
+                        "discountValue": 12.5,
+                        "discountAmount": 5.0,
+                        "lineTotal": 1.0,
+                        "vatRate": 0.0,
+                        "vatAmount": 0.0,
+                        "serialNumber": "S1",
+                        "batchNumber": "B1",
+                        "batchExpiry": "01 Jan 2027",
+                        "bundleName": null,
+                        "bundleGroupKey": null,
+                        "dealDiscountAmount": 0.0
+                    }
+                }
+            }
+        ],
+        "db": [],
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "result": "12.5%"
+        },
+        {
+            "result": true
+        },
+        {
+            "result": "1.25 KG"
+        },
+        {
+            "result": [
+                "S/N S1",
+                "Batch B1 · exp 01 Jan 2027"
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

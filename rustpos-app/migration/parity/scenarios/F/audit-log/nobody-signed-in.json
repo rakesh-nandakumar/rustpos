@@ -1,0 +1,10 @@
+{
+  "id": "F/audit-log/nobody-signed-in",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "steps": [
+    {"call":"App\\Services\\AuditLog::record","args":["user.login_failed",null,{"email":"who@example.com","attempts":1,"max_attempts":5}]},
+    {"call":"App\\Services\\AuditLog::record","args":["user.logout",{"$model":"App\\Models\\User","where":{"email":"nimal.perera@vellix.lk"}},[]]},
+    {"call":"App\\Services\\AuditLog::record","args":["user.login",null,[],6]}
+  ]
+}

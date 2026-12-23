@@ -1,0 +1,30 @@
+{
+    "id": "F/current-context/branding-no-row",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::delete",
+            "args": [
+                "DELETE FROM tenant_settings WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@currencyCode"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@currencySymbol"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@timezone"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@localeTag"
+        }
+    ]
+}

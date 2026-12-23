@@ -1,0 +1,10 @@
+{
+  "id": "W2/damage/no-lot-of-an-unknown-product",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":2,"product_id":999999,"stock_batch_id":null}]}
+  ]
+}

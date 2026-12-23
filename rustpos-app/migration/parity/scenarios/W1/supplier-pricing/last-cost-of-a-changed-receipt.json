@@ -1,0 +1,133 @@
+{
+    "id": "W1/supplier-pricing/last-cost-of-a-changed-receipt",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE grn_items SET effective_unit_cost = 55.123456 WHERE id = 589"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE grn_items SET effective_unit_cost = NULL WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE grns SET grn_status_id = 1 WHERE id = (SELECT grn_id FROM grn_items WHERE id = 463)"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                null,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                0
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                4
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                12
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 121
+                    }
+                },
+                9
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 121
+                    }
+                },
+                7
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@lastCost",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "id": 3
+                    }
+                },
+                6
+            ]
+        }
+    ]
+}

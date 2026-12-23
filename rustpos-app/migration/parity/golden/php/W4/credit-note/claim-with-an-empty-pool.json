@@ -1,0 +1,61 @@
+{
+    "id": "W4/credit-note/claim-with-an-empty-pool",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "customer_credit_balances": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "balance": [
+                                "4419.34",
+                                "100.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "customer_id": [
+                                36,
+                                61
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "customer_credit_balances": 53,
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Insufficient credit (have 100, requested 217.87)."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

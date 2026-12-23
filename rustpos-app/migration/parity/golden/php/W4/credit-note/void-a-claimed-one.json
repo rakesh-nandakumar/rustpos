@@ -1,0 +1,174 @@
+{
+    "id": "W4/credit-note/void-a-claimed-one",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Returns\\CreditNote",
+                    "attributes": {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "cn_number": "CN-202600001",
+                        "customer_id": 61,
+                        "return_id": null,
+                        "claimed_invoice_id": 3,
+                        "status_id": 24,
+                        "amount": "217.87",
+                        "applied_amount": "217.87",
+                        "note": "Auto-generated from overpayment on transaction #182",
+                        "issued_at": "2026-12-23 09:00:00",
+                        "claimed_at": "2026-12-23 10:00:00",
+                        "voided_at": null,
+                        "void_reason": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "status": {
+                            "$model": "App\\Models\\Lookups\\Status",
+                            "attributes": {
+                                "id": 24,
+                                "tenant_id": 1,
+                                "context": "credit_note",
+                                "code": "claimed",
+                                "name": "Claimed",
+                                "color": "green",
+                                "sort_order": 30,
+                                "is_active": 1,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "credit_note.claimed",
+                        "description": "Admin User applied credit note CreditNote#1 to invoice #I2612000002.",
+                        "subject_type": "App\\Models\\Returns\\CreditNote",
+                        "subject_id": 1,
+                        "context": "{\"applied\": \"217.87\", \"invoice\": \"I2612000002\", \"remaining\": \"0.00\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-12-23 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "credit_notes": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "claimed_invoice_id": [
+                                null,
+                                3
+                            ],
+                            "status_id": [
+                                23,
+                                24
+                            ],
+                            "applied_amount": [
+                                null,
+                                "217.87"
+                            ],
+                            "claimed_at": [
+                                null,
+                                "2026-12-23 10:00:00"
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-12-23 10:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "customer_credit_balances": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "balance": [
+                                "4419.34",
+                                "4201.47"
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-12-23 10:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "customer_credit_ledger": {
+                "inserted": [
+                    {
+                        "id": 83,
+                        "tenant_id": 1,
+                        "customer_id": 61,
+                        "type": "credit_out",
+                        "amount": "217.87",
+                        "reference_type": "App\\Models\\Sales\\Invoice",
+                        "reference_id": 3,
+                        "balance_after": "4201.47",
+                        "note": "Credit note CN-202600001 applied to invoice I2612000002.",
+                        "created_by": 1,
+                        "created_at": "2026-12-23 10:00:00"
+                    }
+                ]
+            },
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "customer_id": [
+                                36,
+                                61
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "credit_notes": 87,
+            "customer_credit_balances": 53,
+            "customer_credit_ledger": 84,
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Cannot void a claimed credit note. Reverse the invoice first."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

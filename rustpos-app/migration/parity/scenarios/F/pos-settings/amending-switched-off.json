@@ -1,0 +1,29 @@
+{
+    "id": "F/pos-settings/amending-switched-off",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET pos_allow_amend = ? WHERE tenant_id = 1",
+                [
+                    0
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PosSettings@canAmendInvoice",
+            "args": [
+                {
+                    "$carbon": "2026-06-15 09:59:00"
+                }
+            ]
+        }
+    ]
+}

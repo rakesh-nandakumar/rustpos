@@ -1,0 +1,72 @@
+{
+    "id": "F/current-context/ta-quarantine",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": null
+            }
+        ],
+        "db": {
+            "tenants": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "is_ta_enabled": [
+                                0,
+                                1
+                            ],
+                            "ta_percentage": [
+                                null,
+                                "12.50"
+                            ],
+                            "is_ta_quarantined": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenants": 2
+        }
+    },
+    "steps": [
+        {
+            "result": true
+        },
+        {
+            "result": true
+        },
+        {
+            "result": true
+        },
+        {
+            "result": 12.5
+        },
+        {
+            "result": {
+                "enabled": true,
+                "is_ta_user": true,
+                "percentage": 12.5
+            }
+        },
+        {
+            "result": 25.0
+        },
+        {
+            "result": 12.49875
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

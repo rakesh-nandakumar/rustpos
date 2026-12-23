@@ -1,0 +1,28 @@
+{
+    "id": "F/tenant-settings-writer/inventory-locked",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\TenantSettingsWriter@write",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                },
+                "inventory",
+                {
+                    "tracking_mode": "batch",
+                    "cost_tracking_mode": "required",
+                    "cost_price_mode": "calculated",
+                    "free_goods_allocation": "bill"
+                }
+            ]
+        }
+    ]
+}

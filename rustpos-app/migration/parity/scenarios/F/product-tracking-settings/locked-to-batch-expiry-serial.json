@@ -1,0 +1,451 @@
+{
+    "id": "F/product-tracking-settings/locked-to-batch-expiry-serial",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET inventory_tracking_mode = ? WHERE tenant_id = 1",
+                [
+                    "batch_expiry_serial"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\ProductTrackingSettings@forCurrentTenant"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@mode"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@configuredProfiles"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@lockedProfile"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowedProfiles"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@isFlexible"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@isUnrestricted"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@forcedFlags"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@defaultProfile"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@description"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@forTenant",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allows",
+            "args": [
+                false,
+                false,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allows",
+            "args": [
+                false,
+                false,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allows",
+            "args": [
+                false,
+                true,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allows",
+            "args": [
+                false,
+                true,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allows",
+            "args": [
+                true,
+                false,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allows",
+            "args": [
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allows",
+            "args": [
+                true,
+                true,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allows",
+            "args": [
+                true,
+                true,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@nearestAllowed",
+            "args": [
+                false,
+                false,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@nearestAllowed",
+            "args": [
+                false,
+                false,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@nearestAllowed",
+            "args": [
+                false,
+                true,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@nearestAllowed",
+            "args": [
+                false,
+                true,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@nearestAllowed",
+            "args": [
+                true,
+                false,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@nearestAllowed",
+            "args": [
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@nearestAllowed",
+            "args": [
+                true,
+                true,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@nearestAllowed",
+            "args": [
+                true,
+                true,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@choices",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@choices",
+            "args": [
+                "none"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@choices",
+            "args": [
+                "batch_expiry_serial"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@choices",
+            "args": [
+                "unknown"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@sqlFlag",
+            "args": [
+                "p.is_batch_tracked",
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@sqlFlag",
+            "args": [
+                "p.is_serial_tracked",
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@sqlFlag",
+            "args": [
+                "p.is_expiry_tracked",
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                false,
+                false,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                false,
+                false,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                false,
+                false,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                false,
+                true,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                false,
+                true,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                false,
+                true,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                true,
+                false,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                true,
+                false,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                true,
+                false,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                true,
+                true,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                true,
+                true,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                false,
+                true,
+                true,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                false,
+                false,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                false,
+                false,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                false,
+                false,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                false,
+                true,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                false,
+                true,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                false,
+                true,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                true,
+                false,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                true,
+                false,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                true,
+                false,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                true,
+                true,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                true,
+                true,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowsToggling",
+            "args": [
+                true,
+                true,
+                true,
+                "is_expiry_tracked"
+            ]
+        }
+    ]
+}

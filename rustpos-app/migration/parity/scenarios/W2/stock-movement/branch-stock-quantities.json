@@ -1,0 +1,17 @@
+{
+  "id": "W2/stock-movement/branch-stock-quantities",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Unknown quantity","sku":"PAR-UNKNOWN-QUANTITY","base_unit_id":1,"is_active":true}]}
+  ],
+  "steps": [
+    {"call":"App\\Models\\BranchStock::quantityFor","args":[1,1]},
+    {"call":"App\\Models\\BranchStock::quantityFor","args":[2,49]},
+    {"call":"App\\Models\\BranchStock::quantityFor","args":[1,{"$ref":"setup.0.result.id"}]},
+    {"call":"App\\Models\\BranchStock::totalFor","args":[49]},
+    {"call":"App\\Models\\BranchStock::totalFor","args":[{"$ref":"setup.0.result.id"}]}
+  ]
+}

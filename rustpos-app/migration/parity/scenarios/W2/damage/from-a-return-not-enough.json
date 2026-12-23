@@ -1,0 +1,13 @@
+{
+  "id": "W2/damage/from-a-return-not-enough",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE branch_stock SET quantity = 0 WHERE branch_id = 3 AND product_id = 113"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\DamageService@recordFromReturn","args":[{"$model":"App\\Models\\Returns\\ReturnItem","where":{"id":2}},3]}
+  ]
+}

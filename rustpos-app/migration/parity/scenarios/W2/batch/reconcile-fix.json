@@ -1,0 +1,28 @@
+{
+  "id": "W2/batch/reconcile-fix",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots only","sku":"PAR-LOTS-ONLY","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Stock only","sku":"PAR-STOCK-ONLY","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Both differ","sku":"PAR-BOTH-DIFFER","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Parked","sku":"PAR-PARKED","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Below zero","sku":"PAR-BELOW-ZERO","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO branch_stock (tenant_id, branch_id, product_id, quantity, created_at, updated_at) SELECT 1, 2, id, 7.5, '2026-06-01 08:00:00', '2026-06-01 08:00:00' FROM products WHERE sku = 'PAR-STOCK-ONLY'"]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.2.result.id"},"internal_batch_number":"PAR-2","received_quantity":4,"available_quantity":4,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.2.result.id"},"internal_batch_number":"PAR-3","received_quantity":4,"available_quantity":4,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO branch_stock (tenant_id, branch_id, product_id, quantity, created_at, updated_at) SELECT 1, 1, id, 9, '2026-06-01 08:00:00', '2026-06-01 08:00:00' FROM products WHERE sku = 'PAR-BOTH-DIFFER'"]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.3.result.id"},"internal_batch_number":"PAR-4","received_quantity":4,"available_quantity":4,"reserved_quantity":0,"damaged_quantity":0,"status_id":1,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.3.result.id"},"internal_batch_number":"PAR-5","received_quantity":4,"available_quantity":4,"reserved_quantity":0,"damaged_quantity":0,"status_id":41,"sale_price":100,"batch_cost":60}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO branch_stock (tenant_id, branch_id, product_id, quantity, created_at, updated_at) SELECT 1, 1, id, 4.0004, '2026-06-01 08:00:00', '2026-06-01 08:00:00' FROM products WHERE sku = 'PAR-PARKED'"]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.4.result.id"},"internal_batch_number":"PAR-6","received_quantity":-2,"available_quantity":-2,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO branch_stock (tenant_id, branch_id, product_id, quantity, created_at, updated_at) SELECT 1, 1, id, -3, '2026-06-01 08:00:00', '2026-06-01 08:00:00' FROM products WHERE sku = 'PAR-BELOW-ZERO'"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@reconcileQuantities","args":[true]},
+    {"call":"App\\Services\\BatchService@reconcileQuantities","args":[true]}
+  ]
+}

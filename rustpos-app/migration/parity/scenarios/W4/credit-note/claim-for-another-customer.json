@@ -1,0 +1,10 @@
+{
+  "id": "W4/credit-note/claim-for-another-customer",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\CreditNoteService@claim","args":[{"$model":"App\\Models\\Returns\\CreditNote","where":{"id":1}},{"$model":"App\\Models\\Sales\\Invoice","where":{"id":3}}]}
+  ]
+}

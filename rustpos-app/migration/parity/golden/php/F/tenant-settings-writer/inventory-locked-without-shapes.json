@@ -1,0 +1,63 @@
+{
+    "id": "F/tenant-settings-writer/inventory-locked-without-shapes",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_allowed_modes": [
+                                null,
+                                "[\"batch\"]"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "tenant_settings": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "inventory_tracking_mode": [
+                            "flexible",
+                            "none"
+                        ],
+                        "inventory_allowed_modes": [
+                            "[\"batch\"]",
+                            "[\"none\", \"batch\", \"batch_expiry\", \"batch_serial\", \"batch_expiry_serial\"]"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

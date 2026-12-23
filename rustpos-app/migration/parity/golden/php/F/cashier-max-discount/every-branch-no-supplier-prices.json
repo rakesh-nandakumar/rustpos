@@ -1,0 +1,93 @@
+{
+    "id": "F/cashier-max-discount/every-branch-no-supplier-prices",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 2
+            },
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "12.50"
+                            ],
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "markup_percentage": [
+                                null,
+                                "10.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": []
+        },
+        {
+            "result": []
+        },
+        {
+            "result": []
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

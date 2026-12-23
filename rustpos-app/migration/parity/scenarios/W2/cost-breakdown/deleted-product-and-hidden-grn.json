@@ -1,0 +1,16 @@
+{
+  "id": "W2/cost-breakdown/deleted-product-and-hidden-grn",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Inventory\\Grn::create","args":[{"grn_number":"PAR-GRN","branch_id":1,"supplier_id":1,"grn_status_id":2,"confirmed_at":"2026-06-01 09:30:00","free_goods_allocation":"item","discounts":[{"label":"Loyalty","amount":1},{"label":"Loyalty","amount":1},{"label":"No","eligible":false},{"label":""},{"eligible":true}],"expenses":[{"name":"Transport"},{"name":"Transport"},{},{"name":" "}]}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Gone","sku":"PAR-GONE","base_unit_id":1,"is_active":true,"markup_percentage":10}]},
+    {"call":"App\\Models\\Inventory\\GrnItem::create","args":[{"grn_id":{"$ref":"setup.0.result.id"},"product_id":{"$ref":"setup.1.result.id"},"unit_id":1,"quantity":1210.5,"sale_price":150,"unit_cost":1234.5,"free_quantity":2,"discounts":[{"scope":"unit","type":"percentage","value":12.5,"basis":1234.5,"amount":100,"label":"Season"},{"scope":"line","type":"fixed","value":50,"amount":50},{"scope":"unit","type":"fixed","value":2.5,"amount":20,"label":" "},{"type":"percentage","value":"10","basis":"900","amount":"90","label":"VIP"},{}],"bill_discount_total":5.55,"expense_total":12.34,"net_total":9876.54,"effective_unit_cost":98.7654,"calculated_unit_cost":98.7654}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE products SET deleted_at = NOW() WHERE sku = 'PAR-GONE'"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\CostBreakdown@forItem","args":[{"$model":"App\\Models\\Inventory\\GrnItem","where":{"id":{"$ref":"setup.2.result.id"}}}]}
+  ]
+}

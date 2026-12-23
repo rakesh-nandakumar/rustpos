@@ -1,0 +1,347 @@
+{
+    "id": "W8/whats-app/links",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\WhatsApp::e164Digits",
+            "args": [
+                "077 123 4567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::link",
+            "args": [
+                "077 123 4567",
+                "Hi there & welcome! 100% ~ok_-. é\nline"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::e164Digits",
+            "args": [
+                "771234567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::link",
+            "args": [
+                "771234567",
+                "Hi there & welcome! 100% ~ok_-. é\nline"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::e164Digits",
+            "args": [
+                "+94 77 123 4567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::link",
+            "args": [
+                "+94 77 123 4567",
+                "Hi there & welcome! 100% ~ok_-. é\nline"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::e164Digits",
+            "args": [
+                "94771234567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::link",
+            "args": [
+                "94771234567",
+                "Hi there & welcome! 100% ~ok_-. é\nline"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::e164Digits",
+            "args": [
+                "44 20 7946 0958"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::link",
+            "args": [
+                "44 20 7946 0958",
+                "Hi there & welcome! 100% ~ok_-. é\nline"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::e164Digits",
+            "args": [
+                "12345"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::link",
+            "args": [
+                "12345",
+                "Hi there & welcome! 100% ~ok_-. é\nline"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::e164Digits",
+            "args": [
+                "abc"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::link",
+            "args": [
+                "abc",
+                "Hi there & welcome! 100% ~ok_-. é\nline"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::e164Digits",
+            "args": [
+                ""
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::link",
+            "args": [
+                "",
+                "Hi there & welcome! 100% ~ok_-. é\nline"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://chat.whatsapp.com/AbC123"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://chat.whatsapp.com/AbC123",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                " HTTP://CHAT.WHATSAPP.COM/x "
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                " HTTP://CHAT.WHATSAPP.COM/x ",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "chat.whatsapp.com/x"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "chat.whatsapp.com/x",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://wa.me/0771234567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://wa.me/0771234567",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://wa.me/94771234567/?text=old#frag"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://wa.me/94771234567/?text=old#frag",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://api.whatsapp.com/send?phone=077%20123%204567&text=x"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://api.whatsapp.com/send?phone=077%20123%204567&text=x",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://api.whatsapp.com/send/?phone="
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://api.whatsapp.com/send/?phone=",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://api.whatsapp.com/send"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://api.whatsapp.com/send",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://wa.me/"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://wa.me/",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://wa.me"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://wa.me",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "http://wa.me:80/771234567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "http://wa.me:80/771234567",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://wa.me:abc/771234567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://wa.me:abc/771234567",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "0771234567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "0771234567",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "1234567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "1234567",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "12345678"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "12345678",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "   "
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "   ",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "not a number"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "not a number",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::isGroupInvite",
+            "args": [
+                "https://example.com/94771234567"
+            ]
+        },
+        {
+            "call": "App\\Support\\WhatsApp::linkForTarget",
+            "args": [
+                "https://example.com/94771234567",
+                "Order ready: #12 (Rs. 1,000)"
+            ]
+        }
+    ]
+}

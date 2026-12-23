@@ -1,0 +1,48 @@
+{
+    "id": "F/tenant-features/all-and-sections",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\TenantFeatures::all"
+        },
+        {
+            "call": "App\\Support\\TenantFeatures::valuesFor",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Support\\TenantFeatures::valuesFor",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\TenantSetting",
+                    "where": {
+                        "tenant_id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\TenantFeatures::toSections",
+            "args": [
+                []
+            ]
+        },
+        {
+            "call": "App\\Support\\TenantFeatures::toSections",
+            "args": [
+                {
+                    "loyalty": true,
+                    "vouchers": "0",
+                    "ai_recommendations": 1,
+                    "unknown": true,
+                    "steady_cash_float": null
+                }
+            ]
+        }
+    ]
+}

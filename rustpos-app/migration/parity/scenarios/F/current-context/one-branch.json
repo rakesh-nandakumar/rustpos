@@ -1,0 +1,56 @@
+{
+    "id": "F/current-context/one-branch",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "colombo.city.store.manager@vellix.lk",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::delete",
+            "args": [
+                "DELETE FROM user_warehouse_access WHERE user_id = 2"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (2, 2)"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@accessibleBranchIds"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@branchId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@branches"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@hasMultipleBranches"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@soleBranchId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@soleBranchId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@hasUnrestrictedBranchAccess"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@canAccessBranch",
+            "args": [
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@canAccessBranch",
+            "args": [
+                2
+            ]
+        }
+    ]
+}

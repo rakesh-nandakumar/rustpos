@@ -1,0 +1,15 @@
+{
+  "id": "W2/new-lot/no-found-reason",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots","sku":"PAR-LOTS","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE adjustment_reasons SET code = 'GONE' WHERE code = 'FOUND'"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE adjustment_reasons SET sort_order = 5 WHERE code = 'THEFT'"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\NewLotAdjustment@add","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},1,{"quantity":5,"sale_price":100}]}
+  ]
+}

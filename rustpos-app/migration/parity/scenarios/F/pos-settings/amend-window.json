@@ -1,0 +1,49 @@
+{
+    "id": "F/pos-settings/amend-window",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PosSettings@canAmendInvoice",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\PosSettings@canAmendInvoice",
+            "args": [
+                {
+                    "$carbon": "2026-06-15 09:30:00"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\PosSettings@canAmendInvoice",
+            "args": [
+                {
+                    "$carbon": "2026-06-15 09:29:59"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\PosSettings@canAmendInvoice",
+            "args": [
+                {
+                    "$carbon": "2026-06-15 10:05:00"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\PosSettings@canAmendInvoice",
+            "args": [
+                {
+                    "$carbon": "2026-06-15 09:30:00"
+                }
+            ],
+            "now": "2026-06-15 10:00:01"
+        }
+    ]
+}

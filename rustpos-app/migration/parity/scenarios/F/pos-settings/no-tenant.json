@@ -1,0 +1,49 @@
+{
+    "id": "F/pos-settings/no-tenant",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@forgetTenant"
+        },
+        {
+            "call": "App\\Services\\PosSettings@forCurrentTenant"
+        },
+        {
+            "call": "App\\Services\\PosSettings@businessName"
+        },
+        {
+            "call": "App\\Services\\PosSettings@hasCustomers"
+        },
+        {
+            "call": "App\\Services\\AppSettings@all"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@costCalculated"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@freeGoodsAllocation"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@discountLimitsEnabled"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@lastPrices"
+        },
+        {
+            "call": "App\\Services\\PriceSettings@cashierDiscountShare"
+        },
+        {
+            "call": "App\\Services\\CostTracking@mode"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@forCurrentTenant"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings@allowedProfiles"
+        }
+    ]
+}

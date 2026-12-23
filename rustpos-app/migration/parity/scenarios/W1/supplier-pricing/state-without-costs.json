@@ -1,0 +1,189 @@
+{
+    "id": "W1/supplier-pricing/state-without-costs",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-A",
+                    "sku": "PAR-A",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1,
+                    "default_supplier_price": 60,
+                    "default_selling_price": 100,
+                    "max_discount": 7.5,
+                    "max_discount_type": "percentage"
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-B",
+                    "sku": "PAR-B",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "supplier_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Parity PAR-C",
+                    "sku": "PAR-C",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET cost_tracking_mode = ? WHERE tenant_id = 1",
+                [
+                    "disabled"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@formState",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@formState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@formState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-B"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@formState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-C"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsState",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-A"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-B"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsState",
+            "args": [
+                {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "where": {
+                        "sku": "PAR-C"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@listsFor",
+            "args": [
+                [
+                    {
+                        "$query": "select id from products where sku='PAR-A'"
+                    },
+                    {
+                        "$query": "select id from products where sku='PAR-B'"
+                    },
+                    1
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@listsFor",
+            "args": [
+                [
+                    {
+                        "$query": "select id from products where sku='PAR-A'"
+                    }
+                ],
+                2
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@listsFor",
+            "args": [
+                [],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@listsFor",
+            "args": [
+                [
+                    1
+                ],
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@listsFor",
+            "args": [
+                [
+                    1
+                ],
+                0
+            ]
+        }
+    ]
+}

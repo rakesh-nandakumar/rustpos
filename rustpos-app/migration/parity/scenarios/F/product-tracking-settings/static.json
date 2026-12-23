@@ -1,0 +1,293 @@
+{
+    "id": "F/product-tracking-settings/static",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileLabels"
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileOf",
+            "args": [
+                false,
+                false,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileOf",
+            "args": [
+                false,
+                false,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileOf",
+            "args": [
+                false,
+                true,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileOf",
+            "args": [
+                false,
+                true,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileOf",
+            "args": [
+                true,
+                false,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileOf",
+            "args": [
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileOf",
+            "args": [
+                true,
+                true,
+                false
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::profileOf",
+            "args": [
+                true,
+                true,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                false,
+                false,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                false,
+                false,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                false,
+                false,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                false,
+                true,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                false,
+                true,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                false,
+                true,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                true,
+                false,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                true,
+                false,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                true,
+                false,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                true,
+                true,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                true,
+                true,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                false,
+                true,
+                true,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                false,
+                false,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                false,
+                false,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                false,
+                false,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                false,
+                true,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                false,
+                true,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                false,
+                true,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                true,
+                false,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                true,
+                false,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                true,
+                false,
+                "is_expiry_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                true,
+                true,
+                "is_batch_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                true,
+                true,
+                "is_serial_tracked"
+            ]
+        },
+        {
+            "call": "App\\Services\\ProductTrackingSettings::afterToggle",
+            "args": [
+                true,
+                true,
+                true,
+                "is_expiry_tracked"
+            ]
+        }
+    ]
+}

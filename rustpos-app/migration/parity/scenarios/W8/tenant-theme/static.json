@@ -1,0 +1,21 @@
+{
+    "id": "W8/tenant-theme/static",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\Theme\\TenantTheme::previewColourVars",
+            "args": [
+                "amber-glow"
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme::previewColourVars",
+            "args": [
+                "nope"
+            ]
+        }
+    ]
+}

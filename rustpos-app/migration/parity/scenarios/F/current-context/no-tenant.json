@@ -1,0 +1,34 @@
+{
+    "id": "F/current-context/no-tenant",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@forgetTenant"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@tenantId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@hasTenant"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@brandingTenant"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@currencyCode"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@currencySymbol"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@timezone"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@localeTag"
+        }
+    ]
+}

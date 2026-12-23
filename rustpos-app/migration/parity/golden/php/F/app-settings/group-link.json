@@ -1,0 +1,63 @@
+{
+    "id": "F/app-settings/group-link",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "sales_order_deadline_warning_days": [
+                                null,
+                                0
+                            ],
+                            "sales_order_auto_invoice": [
+                                null,
+                                1
+                            ],
+                            "sales_order_whatsapp_target": [
+                                null,
+                                " HTTPS://chat.whatsapp.com/AbC "
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "deadline_warning_days": 0,
+                "auto_invoice": true,
+                "whatsapp_target": "HTTPS://chat.whatsapp.com/AbC"
+            }
+        },
+        {
+            "result": 0
+        },
+        {
+            "result": true
+        },
+        {
+            "result": "HTTPS://chat.whatsapp.com/AbC"
+        },
+        {
+            "result": true
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

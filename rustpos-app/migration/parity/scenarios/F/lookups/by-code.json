@@ -1,0 +1,202 @@
+{
+    "id": "F/lookups/by-code",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Models\\Lookups\\CashMovementReason::findByCode",
+            "args": [
+                "petty_cash"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\CashMovementReason::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\DamageReason::findByCode",
+            "args": [
+                "DMG_TRANSIT"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\DamageReason::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\InvoiceReversalReason::findByCode",
+            "args": [
+                "customer_request"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\InvoiceReversalReason::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\ReturnReason::findByCode",
+            "args": [
+                "WRONG_ITEM"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\ReturnReason::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\DiscountType::findByCode",
+            "args": [
+                "percentage"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\DiscountType::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\DiscountType::idOf",
+            "args": [
+                "percentage"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\DiscountType::idOf",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\LedgerEntryType::findByCode",
+            "args": [
+                "debit"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\LedgerEntryType::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\LedgerEntryType::idOf",
+            "args": [
+                "debit"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\LedgerEntryType::idOf",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\LoyaltyTransactionType::findByCode",
+            "args": [
+                "clawback"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\LoyaltyTransactionType::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\LoyaltyTransactionType::idOf",
+            "args": [
+                "clawback"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\LoyaltyTransactionType::idOf",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\MovementType::findByCode",
+            "args": [
+                "grn_reversal"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\MovementType::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\MovementType::idOf",
+            "args": [
+                "grn_reversal"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\MovementType::idOf",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\PaymentTerm::findByCode",
+            "args": [
+                "net7"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\PaymentTerm::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\PaymentTerm::idOf",
+            "args": [
+                "net7"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\PaymentTerm::idOf",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\SupplierAddressType::findByCode",
+            "args": [
+                "billing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\SupplierAddressType::findByCode",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\SupplierAddressType::idOf",
+            "args": [
+                "billing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\SupplierAddressType::idOf",
+            "args": [
+                "nothing"
+            ]
+        }
+    ]
+}

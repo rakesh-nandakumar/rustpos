@@ -1,0 +1,278 @@
+{
+    "id": "W2/batch/create-from-grn",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Catalog\\Product",
+                    "attributes": {
+                        "name": "Lots",
+                        "sku": "PAR-LOTS",
+                        "base_unit_id": 1,
+                        "is_active": true,
+                        "is_batch_tracked": true,
+                        "max_discount_type": "fixed",
+                        "barcode": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 155
+                    }
+                }
+            }
+        ],
+        "db": {
+            "products": {
+                "inserted": [
+                    {
+                        "id": 155,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "name": "Lots",
+                        "description": null,
+                        "sku": "PAR-LOTS",
+                        "barcode": null,
+                        "image_url": null,
+                        "vat_rate": "0.00",
+                        "markup_percentage": null,
+                        "default_supplier_price": null,
+                        "default_selling_price": null,
+                        "label_price": null,
+                        "max_discount": null,
+                        "max_discount_type": "fixed",
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "supplier_id": null,
+                        "base_unit_id": 1,
+                        "is_active": 1,
+                        "is_batch_tracked": 1,
+                        "is_serial_tracked": 0,
+                        "is_expiry_tracked": 0,
+                        "reorder_level": null,
+                        "reorder_quantity": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "department_id": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 156
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\StockBatch",
+                "attributes": {
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000463",
+                    "manufacture_date": "2026-05-01 00:00:00",
+                    "expiry_date": "2027-05-01 00:00:00",
+                    "received_quantity": 12.34567,
+                    "available_quantity": 12.34567,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "batch_cost": 45.1234567,
+                    "sale_price": 99.995,
+                    "discount_limit_price": 90.004,
+                    "min_sale_price": 80,
+                    "grn_item_id": 1,
+                    "grn_id": 1,
+                    "status_id": 40,
+                    "notes": "From GRN",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 463
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\StockBatch",
+                "attributes": {
+                    "branch_id": 2,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000464",
+                    "manufacture_date": null,
+                    "expiry_date": null,
+                    "received_quantity": 1,
+                    "available_quantity": 1,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "batch_cost": null,
+                    "sale_price": null,
+                    "discount_limit_price": null,
+                    "min_sale_price": null,
+                    "grn_item_id": null,
+                    "grn_id": null,
+                    "status_id": 40,
+                    "notes": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 464
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\StockBatch",
+                "attributes": {
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000465",
+                    "manufacture_date": "2026-05-01 00:00:00",
+                    "expiry_date": "2027-05-01 00:00:00",
+                    "received_quantity": 0,
+                    "available_quantity": 0,
+                    "reserved_quantity": 0,
+                    "damaged_quantity": 0,
+                    "batch_cost": 0,
+                    "sale_price": 0,
+                    "discount_limit_price": 90.004,
+                    "min_sale_price": 80,
+                    "grn_item_id": 1,
+                    "grn_id": 1,
+                    "status_id": 40,
+                    "notes": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000005",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 465
+                }
+            }
+        }
+    ],
+    "db": {
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 6
+                    },
+                    "changes": {
+                        "next_value": [
+                            463,
+                            466
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "inserted": [
+                {
+                    "id": 463,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000463",
+                    "manufacture_date": "2026-05-01",
+                    "expiry_date": "2027-05-01",
+                    "received_quantity": "12.3457",
+                    "available_quantity": "12.3457",
+                    "reserved_quantity": "0.0000",
+                    "damaged_quantity": "0.0000",
+                    "batch_cost": "45.123457",
+                    "sale_price": "100.00",
+                    "grn_item_id": 1,
+                    "grn_id": 1,
+                    "status_id": 40,
+                    "notes": "From GRN",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "discount_limit_price": "90.00",
+                    "min_sale_price": "80.00"
+                },
+                {
+                    "id": 464,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "branch_id": 2,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000464",
+                    "manufacture_date": null,
+                    "expiry_date": null,
+                    "received_quantity": "1.0000",
+                    "available_quantity": "1.0000",
+                    "reserved_quantity": "0.0000",
+                    "damaged_quantity": "0.0000",
+                    "batch_cost": null,
+                    "sale_price": null,
+                    "grn_item_id": null,
+                    "grn_id": null,
+                    "status_id": 40,
+                    "notes": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "discount_limit_price": null,
+                    "min_sale_price": null
+                },
+                {
+                    "id": 465,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000005",
+                    "branch_id": 1,
+                    "product_id": 155,
+                    "internal_batch_number": "BATCH-000465",
+                    "manufacture_date": "2026-05-01",
+                    "expiry_date": "2027-05-01",
+                    "received_quantity": "0.0000",
+                    "available_quantity": "0.0000",
+                    "reserved_quantity": "0.0000",
+                    "damaged_quantity": "0.0000",
+                    "batch_cost": "0.000000",
+                    "sale_price": "0.00",
+                    "grn_item_id": 1,
+                    "grn_id": 1,
+                    "status_id": 40,
+                    "notes": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "discount_limit_price": "90.00",
+                    "min_sale_price": "80.00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

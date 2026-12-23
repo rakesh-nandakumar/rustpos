@@ -1,0 +1,19 @@
+{
+  "id": "W2/batch/pool-cost-when-stock-leaves",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Pool","sku":"PAR-POOL","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-01 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":10,"available_quantity":10,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":10}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-02 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-2","received_quantity":11,"available_quantity":11,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":20.5}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-03 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-3","received_quantity":12,"available_quantity":12,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":33.333333}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-4","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":1}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-5","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":99}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@consume","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.1.result.id"}}},4]},
+    {"call":"App\\Services\\BatchService@markDamaged","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.2.result.id"}}},1]}
+  ]
+}

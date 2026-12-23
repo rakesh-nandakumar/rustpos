@@ -1,0 +1,13 @@
+{
+  "id": "W4/customer-credit-limit/walk-in-at-the-till",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::update","args":["UPDATE tenant_settings SET pos_credit_sales_enabled = 1 WHERE tenant_id = 1",[]]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\CustomerCreditLimitService@assertWithinLimit","args":[null,1250.5,true]}
+  ]
+}

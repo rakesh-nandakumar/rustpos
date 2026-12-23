@@ -1,0 +1,28 @@
+{
+  "id": "W2/serial/sale-and-return",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Serial phone","sku":"PAR-SERIAL-PHONE","base_unit_id":1,"is_active":true,"is_batch_tracked":true,"is_serial_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":4,"available_quantity":4,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Services\\SerialService@createFromGrn","args":[{"$ref":"setup.0.result.id"},{"$ref":"setup.1.result.id"},1,["PAR-1","PAR-2","PAR-3","PAR-4"]]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\SerialService@validateAvailable","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.0.id"}}}]},
+    {"call":"App\\Services\\SerialService@assignToInvoice","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.0.id"}}},5,3]},
+    {"call":"App\\Services\\SerialService@findSoldSerial","args":[{"$ref":"setup.0.result.id"},"PAR-1"]},
+    {"call":"App\\Services\\SerialService@findSoldSerial","args":[{"$ref":"setup.0.result.id"},"par-1"]},
+    {"call":"App\\Services\\SerialService@findSoldSerial","args":[{"$ref":"setup.0.result.id"},"PAR-2"]},
+    {"call":"App\\Services\\SerialService@returnSerial","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.0.id"}}},1,2]},
+    {"call":"App\\Services\\SerialService@restoreToStock","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.0.id"}}},1]},
+    {"call":"App\\Services\\SerialService@assignToInvoice","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.1.id"}}},6,4]},
+    {"call":"App\\Services\\SerialService@receiveReturn","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.1.id"}}},2,1,false]},
+    {"call":"App\\Services\\SerialService@assignToInvoice","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.2.id"}}},6,4]},
+    {"call":"App\\Services\\SerialService@receiveReturn","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.2.id"}}},2,1,true]},
+    {"call":"App\\Services\\SerialService@assignToInvoice","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.3.id"}}},7,4]},
+    {"call":"App\\Services\\SerialService@reverseSale","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.3.id"}}},1]},
+    {"call":"App\\Services\\SerialService@validateAvailable","args":[{"$model":"App\\Models\\Inventory\\ProductSerial","where":{"id":{"$ref":"setup.2.result.2.id"}}}]}
+  ]
+}

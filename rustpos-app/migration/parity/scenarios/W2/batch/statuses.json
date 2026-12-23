@@ -1,0 +1,32 @@
+{
+  "id": "W2/batch/statuses",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Tracked","sku":"PAR-TRACKED","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"notes":null,"updated_by":2}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-2","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"notes":"Old note","updated_by":2}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-3","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"notes":null,"updated_by":2}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-4","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"notes":"Old note","updated_by":2}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-5","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"notes":"Old note","updated_by":2}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-6","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"notes":"Old note","updated_by":2}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-7","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"notes":null,"updated_by":2}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-8","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":1,"sale_price":100,"batch_cost":60,"expiry_date":"2026-06-14"}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-9","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":1,"sale_price":100,"batch_cost":60,"expiry_date":"2026-06-15"}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-10","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":1,"sale_price":100,"batch_cost":60}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@markExpired","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.1.result.id"}}}]},
+    {"call":"App\\Services\\BatchService@recall","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.2.result.id"}}},"Bad seal"]},
+    {"call":"App\\Services\\BatchService@recall","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.3.result.id"}}},"Bad seal "]},
+    {"call":"App\\Services\\BatchService@deactivate","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.4.result.id"}}},"Hold"]},
+    {"call":"App\\Services\\BatchService@deactivate","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.5.result.id"}}}]},
+    {"call":"App\\Services\\BatchService@deactivate","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.6.result.id"}}},"0"]},
+    {"call":"App\\Services\\BatchService@deactivate","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.7.result.id"}}},""]},
+    {"call":"App\\Services\\BatchService@reactivate","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.8.result.id"}}}]},
+    {"call":"App\\Services\\BatchService@reactivate","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.9.result.id"}}}]},
+    {"call":"App\\Services\\BatchService@reactivate","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.10.result.id"}}}]}
+  ]
+}

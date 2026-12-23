@@ -1,0 +1,23 @@
+{
+  "id": "W2/negative-stock-lots/lot-on-file",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Has lots","sku":"PAR-HAS-LOTS","base_unit_id":1,"is_active":true,"default_selling_price":9}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-01 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-02 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-2","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-04 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-3","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":1,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-01 08:00:00","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-4","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":1,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-02 08:00:00","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-5","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":41,"sale_price":100,"batch_cost":60}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},1,true]},
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},1,false]},
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},2,true]},
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},2,false]},
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},3,false,5]},
+    {"call":"App\\Services\\NegativeStockLots@lotFor","args":[{"$ref":"setup.0.result.id"},3,true,5]}
+  ]
+}

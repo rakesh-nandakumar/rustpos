@@ -1,0 +1,110 @@
+{
+    "id": "F/cashier-max-discount/every-branch-unlimited-without-cost",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_suppliers": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "product_id": 1,
+                        "supplier_id": 4,
+                        "supplier_price": null,
+                        "sale_price": "1000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 00:00:00",
+                        "updated_at": "2026-06-01 00:00:00",
+                        "max_discount": "5.00",
+                        "max_discount_type": "percentage"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "product_id": 2,
+                        "supplier_id": 12,
+                        "supplier_price": null,
+                        "sale_price": "1000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 00:00:00",
+                        "updated_at": "2026-06-01 00:00:00",
+                        "max_discount": "2.50",
+                        "max_discount_type": "percentage"
+                    },
+                    {
+                        "id": 3,
+                        "tenant_id": 1,
+                        "product_id": 3,
+                        "supplier_id": 4,
+                        "supplier_price": null,
+                        "sale_price": "1000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 00:00:00",
+                        "updated_at": "2026-06-01 00:00:00",
+                        "max_discount": "99999999.00",
+                        "max_discount_type": "fixed"
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "cost_tracking_mode": [
+                                "optional",
+                                "disabled"
+                            ],
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_suppliers": 4,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "1": 7821.78,
+                "3": 92825.78
+            }
+        },
+        {
+            "result": {
+                "1": 7821.78
+            }
+        },
+        {
+            "result": []
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

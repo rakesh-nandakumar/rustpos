@@ -1,0 +1,13 @@
+{
+  "id": "W2/new-lot/invalid-negative",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots","sku":"PAR-LOTS","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\NewLotAdjustment@add","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},1,{"quantity":-1,"sale_price":"-5"}]}
+  ]
+}

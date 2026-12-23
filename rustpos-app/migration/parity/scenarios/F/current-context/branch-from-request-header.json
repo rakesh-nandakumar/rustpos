@@ -1,0 +1,33 @@
+{
+    "id": "F/current-context/branch-from-request-header",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@resolveFromRequest",
+            "args": [
+                {
+                    "$new": "Illuminate\\Http\\Request",
+                    "args": [
+                        [],
+                        [],
+                        [],
+                        [],
+                        [],
+                        {
+                            "HTTP_X_BRANCH_ID": "2"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@branchId"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@hasExplicitBranch"
+        }
+    ]
+}

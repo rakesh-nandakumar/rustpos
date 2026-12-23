@@ -1,0 +1,10 @@
+{
+  "id": "W4/customer-credit/debit-a-third",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-23 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\CustomerCreditService@debit","args":[{"$model":"App\\Models\\Customers\\Customer","where":{"id":22}},433333.3333333333]}
+  ]
+}

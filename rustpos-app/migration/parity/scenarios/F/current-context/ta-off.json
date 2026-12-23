@@ -1,0 +1,37 @@
+{
+    "id": "F/current-context/ta-off",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CurrentContext@isTaEnabled"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@isTaQuarantined"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@isTaUser"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@taPercentage"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@taSettings"
+        },
+        {
+            "call": "App\\Services\\CurrentContext@applyTa",
+            "args": [
+                200
+            ]
+        },
+        {
+            "call": "App\\Services\\CurrentContext@applyTa",
+            "args": [
+                "99.99"
+            ]
+        }
+    ]
+}

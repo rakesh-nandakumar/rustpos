@@ -1,0 +1,33 @@
+{
+    "id": "F/tenant-settings-writer/pos-switches",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\TenantSettingsWriter@write",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "slug": "vellix"
+                    }
+                },
+                "pos",
+                {
+                    "walkin_only": true,
+                    "credit_sales_enabled": 1,
+                    "amend_window_minutes": "45",
+                    "allow_amend": false,
+                    "loyalty_enabled": "0",
+                    "customer_display_media_url": "https://cdn.test/a.mp4",
+                    "show_discount_details": true,
+                    "employee_commission_rate": "2.34567",
+                    "cashier_discount_share": "120"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "W2/batch/price-and-cost-ranges",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Ranges","sku":"PAR-RANGES","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":90.5,"batch_cost":40.123456}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-2","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":110,"batch_cost":41}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-3","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":null,"batch_cost":1}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-4","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":5,"batch_cost":1}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-5","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":200,"batch_cost":null}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-6","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":42,"sale_price":1,"batch_cost":1}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@priceRangesFor","args":[[{"$ref":"setup.0.result.id"},1,2,45],1]},
+    {"call":"App\\Services\\BatchService@priceRangesFor","args":[[{"$ref":"setup.0.result.id"},1],null]},
+    {"call":"App\\Services\\BatchService@priceRangesFor","args":[[{"$ref":"setup.0.result.id"}],2]},
+    {"call":"App\\Services\\BatchService@priceRangesFor","args":[[{"$ref":"setup.0.result.id"}],3]},
+    {"call":"App\\Services\\BatchService@priceRangesFor","args":[[],1]},
+    {"call":"App\\Services\\BatchService@costRangesFor","args":[[{"$ref":"setup.0.result.id"},1,2,45],1]},
+    {"call":"App\\Services\\BatchService@costRangesFor","args":[[{"$ref":"setup.0.result.id"},1],null]},
+    {"call":"App\\Services\\BatchService@costRangesFor","args":[[{"$ref":"setup.0.result.id"}],2]},
+    {"call":"App\\Services\\BatchService@costRangesFor","args":[[{"$ref":"setup.0.result.id"}],3]},
+    {"call":"App\\Services\\BatchService@costRangesFor","args":[[],1]}
+  ]
+}

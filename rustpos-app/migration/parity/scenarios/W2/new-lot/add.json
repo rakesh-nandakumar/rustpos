@@ -1,0 +1,20 @@
+{
+  "id": "W2/new-lot/add",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots","sku":"PAR-LOTS","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":3,"available_quantity":3,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":50,"discount_limit_price":90,"min_sale_price":85}]},
+    {"call":"App\\Models\\BranchStock::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"quantity":3}]},
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Expires","sku":"PAR-EXPIRES","base_unit_id":1,"is_active":true,"is_batch_tracked":true,"is_expiry_tracked":true}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\NewLotAdjustment@add","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},1,{"quantity":5,"sale_price":100}]},
+    {"call":"App\\Services\\NewLotAdjustment@add","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},1,{"quantity":"7.123456","sale_price":"99.995","batch_cost":"45.1234567","expiry_date":"2027-05-01","manufacture_date":"2026-05-01 10:00:00","adjustment_reason_id":"2","note":" Shelf count "}]},
+    {"call":"App\\Services\\NewLotAdjustment@add","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},1,{"quantity":"2","sale_price":"80.5","batch_cost":"","expiry_date":"","manufacture_date":"","adjustment_reason_id":"","note":""}]},
+    {"call":"App\\Services\\NewLotAdjustment@add","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.3.result.id"}}},1,{"quantity":1,"sale_price":5,"batch_cost":0,"expiry_date":"2027-01-31","note":"   "}]},
+    {"call":"App\\Services\\NewLotAdjustment@add","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},2,{"quantity":0.00001,"sale_price":0.01}]}
+  ]
+}

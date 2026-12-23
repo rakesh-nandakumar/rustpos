@@ -1,0 +1,17 @@
+{
+  "id": "W2/serial/repair-of-a-deleted-serial",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Serial phone","sku":"PAR-SERIAL-PHONE","base_unit_id":1,"is_active":true,"is_batch_tracked":true,"is_serial_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":4,"available_quantity":4,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Services\\SerialService@createFromGrn","args":[{"$ref":"setup.0.result.id"},{"$ref":"setup.1.result.id"},1,["PAR-1","PAR-2","PAR-3","PAR-4"]]},
+    {"call":"App\\Services\\SerialService@beginRepair","args":[{"$ref":"setup.2.result.0"},{"branch_id":1,"description":"Screen","started_at":"2026-06-10"}]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE product_serials SET deleted_at = '2026-06-14 08:00:00' WHERE serial_number = 'PAR-1'"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\SerialService@completeRepair","args":[{"$model":"App\\Models\\Inventory\\SerialRepairHistory","where":{"id":{"$ref":"setup.3.result.id"}}},"repaired",null,1]}
+  ]
+}

@@ -1,0 +1,557 @@
+{
+    "id": "W4/credit-note/void",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Returns\\CreditNote",
+                    "attributes": {
+                        "cn_number": "CN-202600087",
+                        "customer_id": 8,
+                        "status_id": 22,
+                        "amount": 10.0,
+                        "note": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-23 10:00:00",
+                        "created_at": "2026-12-23 10:00:00",
+                        "id": 87
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Returns\\CreditNote",
+                    "attributes": {
+                        "cn_number": "CN-202600088",
+                        "customer_id": 8,
+                        "status_id": 22,
+                        "amount": 0.0,
+                        "note": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-23 10:00:00",
+                        "created_at": "2026-12-23 10:00:00",
+                        "id": 88
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "credit_note.draft_created",
+                        "description": "Admin User created a draft credit note of 10.",
+                        "subject_type": "App\\Models\\Returns\\CreditNote",
+                        "subject_id": 87,
+                        "context": "{\"amount\": \"10\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-12-23 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 4034,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "credit_note.draft_created",
+                        "description": "Admin User created a draft credit note of 0.",
+                        "subject_type": "App\\Models\\Returns\\CreditNote",
+                        "subject_id": 88,
+                        "context": "{\"amount\": \"0\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-12-23 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "credit_notes": {
+                "inserted": [
+                    {
+                        "id": 87,
+                        "tenant_id": 1,
+                        "cn_number": "CN-202600087",
+                        "customer_id": 8,
+                        "return_id": null,
+                        "claimed_invoice_id": null,
+                        "status_id": 22,
+                        "amount": "10.00",
+                        "applied_amount": null,
+                        "note": null,
+                        "issued_at": null,
+                        "claimed_at": null,
+                        "voided_at": null,
+                        "void_reason": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-12-23 10:00:00",
+                        "updated_at": "2026-12-23 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 88,
+                        "tenant_id": 1,
+                        "cn_number": "CN-202600088",
+                        "customer_id": 8,
+                        "return_id": null,
+                        "claimed_invoice_id": null,
+                        "status_id": 22,
+                        "amount": "0.00",
+                        "applied_amount": null,
+                        "note": null,
+                        "issued_at": null,
+                        "claimed_at": null,
+                        "voided_at": null,
+                        "void_reason": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-12-23 10:00:00",
+                        "updated_at": "2026-12-23 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 9
+                        },
+                        "changes": {
+                            "next_value": [
+                                87,
+                                89
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-12-23 10:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4035,
+            "credit_notes": 89,
+            "document_sequences": 12
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Returns\\CreditNote",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600001",
+                    "customer_id": 61,
+                    "return_id": null,
+                    "claimed_invoice_id": null,
+                    "status_id": 25,
+                    "amount": "217.87",
+                    "applied_amount": null,
+                    "note": "Auto-generated from overpayment on transaction #182",
+                    "issued_at": "2026-12-23 09:00:00",
+                    "claimed_at": null,
+                    "voided_at": "2026-12-23 10:00:00",
+                    "void_reason": "Entered twice",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "status": {
+                        "$model": "App\\Models\\Lookups\\Status",
+                        "attributes": {
+                            "id": 23,
+                            "tenant_id": 1,
+                            "context": "credit_note",
+                            "code": "issued",
+                            "name": "Issued",
+                            "color": "blue",
+                            "sort_order": 20,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Returns\\CreditNote",
+                "attributes": {
+                    "cn_number": "CN-202600087",
+                    "customer_id": 8,
+                    "status_id": 25,
+                    "amount": 10.0,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-23 10:00:00",
+                    "created_at": "2026-12-23 10:00:00",
+                    "id": 87,
+                    "voided_at": "2026-12-23 10:00:00",
+                    "void_reason": ""
+                },
+                "relations": {
+                    "status": {
+                        "$model": "App\\Models\\Lookups\\Status",
+                        "attributes": {
+                            "id": 22,
+                            "tenant_id": 1,
+                            "context": "credit_note",
+                            "code": "draft",
+                            "name": "Draft",
+                            "color": "gray",
+                            "sort_order": 10,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Returns\\CreditNote",
+                "attributes": {
+                    "id": 4,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600004",
+                    "customer_id": 8,
+                    "return_id": null,
+                    "claimed_invoice_id": null,
+                    "status_id": 25,
+                    "amount": "1197.28",
+                    "applied_amount": null,
+                    "note": "Auto-generated from overpayment on transaction #187",
+                    "issued_at": "2026-12-23 09:00:00",
+                    "claimed_at": null,
+                    "voided_at": "2026-12-23 10:00:00",
+                    "void_reason": "Customer changed their mind",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "status": {
+                        "$model": "App\\Models\\Lookups\\Status",
+                        "attributes": {
+                            "id": 23,
+                            "tenant_id": 1,
+                            "context": "credit_note",
+                            "code": "issued",
+                            "name": "Issued",
+                            "color": "blue",
+                            "sort_order": 20,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    },
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 8,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000277",
+                            "business_name": "Ms. Alena Gorczany",
+                            "phone": "0784287920",
+                            "nic": "963440945686",
+                            "email": "ms..alena.gorczany5@gmail.com",
+                            "street_line1": "No. 65, Mante Inlet",
+                            "street_line2": null,
+                            "city_id": 66,
+                            "legacy_city": null,
+                            "assigned_rep_id": 5,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Returns\\CreditNote",
+                "attributes": {
+                    "id": 88,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600088",
+                    "customer_id": 8,
+                    "return_id": null,
+                    "claimed_invoice_id": null,
+                    "status_id": 25,
+                    "amount": "0.00",
+                    "applied_amount": null,
+                    "note": null,
+                    "issued_at": null,
+                    "claimed_at": null,
+                    "voided_at": "2026-12-23 10:00:00",
+                    "void_reason": "Never had a value",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-23 10:00:00",
+                    "updated_at": "2026-12-23 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "status": {
+                        "$model": "App\\Models\\Lookups\\Status",
+                        "attributes": {
+                            "id": 22,
+                            "tenant_id": 1,
+                            "context": "credit_note",
+                            "code": "draft",
+                            "name": "Draft",
+                            "color": "gray",
+                            "sort_order": 10,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    },
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 8,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000277",
+                            "business_name": "Ms. Alena Gorczany",
+                            "phone": "0784287920",
+                            "nic": "963440945686",
+                            "email": "ms..alena.gorczany5@gmail.com",
+                            "street_line1": "No. 65, Mante Inlet",
+                            "street_line2": null,
+                            "city_id": 66,
+                            "legacy_city": null,
+                            "assigned_rep_id": 5,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided",
+                    "description": "Admin User voided credit note CreditNote#1 — reason: Entered twice.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 1,
+                    "context": "{\"reason\": \"Entered twice\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-23 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided",
+                    "description": "Admin User voided credit note CreditNote#87.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 87,
+                    "context": "{\"reason\": \"\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-23 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided_reclaimed",
+                    "description": "Credit Note - Voided Reclaimed on CreditNote#4.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 4,
+                    "context": "{\"reason\": \"Customer changed their mind\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-23 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided_reclaimed",
+                    "description": "Credit Note - Voided Reclaimed on CreditNote#88.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 88,
+                    "context": "{\"reason\": \"Never had a value\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-23 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "credit_notes": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "status_id": [
+                            23,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-12-23 10:00:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            "Entered twice"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-23 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 4
+                    },
+                    "changes": {
+                        "status_id": [
+                            23,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-12-23 10:00:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            "Customer changed their mind"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-23 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 87
+                    },
+                    "changes": {
+                        "status_id": [
+                            22,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-12-23 10:00:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            ""
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 88
+                    },
+                    "changes": {
+                        "status_id": [
+                            22,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-12-23 10:00:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            "Never had a value"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 4
+                    },
+                    "changes": {
+                        "balance": [
+                            "1197.28",
+                            "0.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-23 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 8,
+                    "type": "credit_out",
+                    "amount": "1197.28",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 4,
+                    "balance_after": "0.00",
+                    "note": "Credit note CN-202600004 voided and reclaimed.",
+                    "created_by": 1,
+                    "created_at": "2026-12-23 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

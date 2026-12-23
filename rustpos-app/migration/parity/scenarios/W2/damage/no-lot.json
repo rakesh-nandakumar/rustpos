@@ -1,0 +1,13 @@
+{
+  "id": "W2/damage/no-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Damaged","sku":"PAR-DAMAGED","base_unit_id":1,"is_active":true}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\DamageService@recordManual","args":[{"branch_id":1,"quantity":2,"product_id":{"$ref":"setup.0.result.id"}}]}
+  ]
+}

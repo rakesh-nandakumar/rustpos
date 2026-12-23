@@ -1,0 +1,21 @@
+{
+  "id": "W2/damage/from-returns",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET cogs_total = NULL WHERE id = 1394"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE return_items SET unit_id = 2, product_id = 41, stock_batch_id = 41, return_reason_id = 3 WHERE id = 1"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE return_items SET stock_batch_id = NULL, return_reason_id = NULL, unit_id = NULL, invoice_item_id = NULL WHERE id = 6"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\DamageService@recordFromReturn","args":[{"$model":"App\\Models\\Returns\\ReturnItem","where":{"id":2}},3]},
+    {"call":"App\\Services\\DamageService@recordFromReturn","args":[{"$model":"App\\Models\\Returns\\ReturnItem","where":{"id":4}},3]},
+    {"call":"App\\Services\\DamageService@recordFromReturn","args":[{"$model":"App\\Models\\Returns\\ReturnItem","where":{"id":7}},2]},
+    {"call":"App\\Services\\DamageService@recordFromReturn","args":[{"$model":"App\\Models\\Returns\\ReturnItem","where":{"id":19}},3]},
+    {"call":"App\\Services\\DamageService@recordFromReturn","args":[{"$model":"App\\Models\\Returns\\ReturnItem","where":{"id":1}},1]},
+    {"call":"App\\Services\\DamageService@recordFromReturn","args":[{"$model":"App\\Models\\Returns\\ReturnItem","where":{"id":6}},2]},
+    {"call":"App\\Services\\DamageService@recordFromReturn","args":[{"$model":"App\\Models\\Returns\\ReturnItem","where":{"id":12}},0]}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+    "id": "F/lookups/status",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Models\\Lookups\\Status::find",
+            "args": [
+                "stock_batch",
+                "active"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\Status::find",
+            "args": [
+                "stock_batch",
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\Status::find",
+            "args": [
+                "nothing",
+                "active"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\Status::idOf",
+            "args": [
+                "stock_batch",
+                "expired"
+            ]
+        },
+        {
+            "call": "App\\Models\\Lookups\\Status::idOf",
+            "args": [
+                "stock_batch",
+                "nothing"
+            ]
+        }
+    ]
+}

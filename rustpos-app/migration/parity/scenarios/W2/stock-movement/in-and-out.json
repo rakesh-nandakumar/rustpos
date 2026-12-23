@@ -1,0 +1,20 @@
+{
+  "id": "W2/stock-movement/in-and-out",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Never stocked","sku":"PAR-NEVER-STOCKED","base_unit_id":1,"is_active":true}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":1,"movementTypeCode":"sale","quantityChange":-2,"unitCost":98554.38,"referenceType":"App\\Models\\Sales\\Invoice","referenceId":12,"referenceNumber":"I2606000001","note":"Two sold","productName":"Novaris X1 Smartphone","branchName":"Main","stockBatchId":1}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":1,"movementTypeCode":"purchase","quantityChange":0.1,"unitCost":10.1234567,"referenceType":{"$query":"SELECT NULL"},"note":""}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":1,"movementTypeCode":"return_in","quantityChange":0.2}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":2,"productId":44,"movementTypeCode":"transfer_in","quantityChange":3.33335,"referenceType":{"$model":"App\\Models\\Inventory\\StockTransfer","where":{"id":1}}}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":1,"movementTypeCode":"adjustment","quantityChange":0}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":3,"productId":{"$ref":"setup.0.result.id"},"movementTypeCode":"purchase","quantityChange":12.5,"unitCost":0}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":3,"productId":{"$ref":"setup.0.result.id"},"movementTypeCode":"sale","quantityChange":-12.5}},
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":1,"movementTypeCode":"damage","quantityChange":-1,"referenceType":{"$model":"App\\Models\\Inventory\\Damage","where":{"id":1}},"referenceId":99,"referenceNumber":"DMG-1"}}
+  ]
+}

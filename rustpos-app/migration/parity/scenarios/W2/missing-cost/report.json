@@ -1,0 +1,22 @@
+{
+  "id": "W2/missing-cost/report",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET cogs_total = NULL WHERE id IN (1748, 1749, 113, 114, 17, 82, 1023)"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoice_items SET original_net_sales = NULL WHERE id = 1749"]},
+    {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["UPDATE invoices SET order_status_id = 14 WHERE id = 25"]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\MissingCostService@canCorrect","args":[]},
+    {"call":"App\\Services\\MissingCostService@query","args":[]},
+    {"call":"App\\Services\\CurrentContext@runForTenant","args":[{"$model":"App\\Models\\Central\\Tenant","where":{"slug":"vellix"}},[{"$ref":"1.result"},"get"]]},
+    {"call":"App\\Services\\MissingCostService@query","args":[2]},
+    {"call":"App\\Services\\CurrentContext@runForTenant","args":[{"$model":"App\\Models\\Central\\Tenant","where":{"slug":"vellix"}},[{"$ref":"3.result"},"get"],2]},
+    {"call":"App\\Services\\MissingCostService@amounts","args":[{"$model":"App\\Models\\Sales\\InvoiceItem","where":{"id":1748}}]},
+    {"call":"App\\Services\\MissingCostService@amounts","args":[{"$model":"App\\Models\\Sales\\InvoiceItem","where":{"id":1749}}]},
+    {"call":"App\\Services\\MissingCostService@amounts","args":[{"$model":"App\\Models\\Sales\\InvoiceItem","where":{"id":113}}]}
+  ]
+}

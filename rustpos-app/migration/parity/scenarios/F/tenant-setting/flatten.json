@@ -1,0 +1,58 @@
+{
+    "id": "F/tenant-setting/flatten",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Models\\Central\\TenantSetting::flatten",
+            "args": [
+                []
+            ]
+        },
+        {
+            "call": "App\\Models\\Central\\TenantSetting::flatten",
+            "args": [
+                {
+                    "pos": {
+                        "walkin_only": true,
+                        "default_layout": null
+                    },
+                    "inventory": {
+                        "cost_tracking_mode": "required",
+                        "tracking_mode": "batch"
+                    },
+                    "invoice": {
+                        "invoice_note": "Hi",
+                        "business_name": "X",
+                        "branches": {
+                            "r1": {
+                                "label": " Main "
+                            }
+                        }
+                    },
+                    "ai": {
+                        "slow_moving_days": 5
+                    },
+                    "sales_order": {
+                        "auto_invoice": true
+                    },
+                    "branding": {
+                        "app_name": "Y"
+                    },
+                    "locale": {
+                        "currency": "USD"
+                    },
+                    "theme": {
+                        "scale": "large"
+                    },
+                    "other": {
+                        "x": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

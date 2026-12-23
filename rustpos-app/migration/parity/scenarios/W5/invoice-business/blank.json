@@ -1,0 +1,90 @@
+{
+    "id": "W5/invoice-business/blank",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Support\\Invoice\\InvoiceBusiness",
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {}
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness@displayName",
+            "args": [
+                null,
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {}
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness@displayName",
+            "args": [
+                "  Fallback ",
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {}
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness@displayName",
+            "args": [
+                "  ",
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {}
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness@monogram",
+            "args": [
+                null,
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {}
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness@monogram",
+            "args": [
+                "ñu",
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {}
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness@registrationLines",
+            "args": [
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {}
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceBusiness@contactLines",
+            "args": [
+                {
+                    "$new": "App\\Support\\Invoice\\InvoiceBusiness",
+                    "args": {}
+                }
+            ]
+        }
+    ]
+}

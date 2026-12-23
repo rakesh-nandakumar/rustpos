@@ -1,0 +1,10 @@
+{
+  "id": "W2/stock-movement/not-enough",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\StockMovementService@record","args":{"branchId":1,"productId":45,"movementTypeCode":"sale","quantityChange":-999.123456}}
+  ]
+}

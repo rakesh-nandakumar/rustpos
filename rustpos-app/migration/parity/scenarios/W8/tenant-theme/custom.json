@@ -1,0 +1,152 @@
+{
+    "id": "W8/tenant-theme/custom",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Support\\Theme\\TenantTheme",
+                {
+                    "$new": "App\\Support\\Theme\\TenantTheme",
+                    "args": [
+                        {
+                            "preset": "mint-fresh",
+                            "font_body": "lato",
+                            "font_heading": "lora",
+                            "radius": "none",
+                            "scale": "large"
+                        },
+                        {
+                            "panel_color": "  #fafad2 "
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@presetKey",
+            "args": [
+                {
+                    "preset": "mint-fresh",
+                    "font_body": "lato",
+                    "font_heading": "lora",
+                    "radius": "none",
+                    "scale": "large"
+                },
+                {
+                    "panel_color": "  #fafad2 "
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@tokens",
+            "args": [
+                {
+                    "preset": "mint-fresh",
+                    "font_body": "lato",
+                    "font_heading": "lora",
+                    "radius": "none",
+                    "scale": "large"
+                },
+                {
+                    "panel_color": "  #fafad2 "
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@typography",
+            "args": [
+                {
+                    "preset": "mint-fresh",
+                    "font_body": "lato",
+                    "font_heading": "lora",
+                    "radius": "none",
+                    "scale": "large"
+                },
+                {
+                    "panel_color": "  #fafad2 "
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@fontUrl",
+            "args": [
+                {
+                    "preset": "mint-fresh",
+                    "font_body": "lato",
+                    "font_heading": "lora",
+                    "radius": "none",
+                    "scale": "large"
+                },
+                {
+                    "panel_color": "  #fafad2 "
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@filamentColors",
+            "args": [
+                {
+                    "preset": "mint-fresh",
+                    "font_body": "lato",
+                    "font_heading": "lora",
+                    "radius": "none",
+                    "scale": "large"
+                },
+                {
+                    "panel_color": "  #fafad2 "
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@previewVariables",
+            "args": [
+                {
+                    "preset": "mint-fresh",
+                    "font_body": "lato",
+                    "font_heading": "lora",
+                    "radius": "none",
+                    "scale": "large"
+                },
+                {
+                    "panel_color": "  #fafad2 "
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@css",
+            "args": [
+                {
+                    "preset": "mint-fresh",
+                    "font_body": "lato",
+                    "font_heading": "lora",
+                    "radius": "none",
+                    "scale": "large"
+                },
+                {
+                    "panel_color": "  #fafad2 "
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@toArray",
+            "args": [
+                {
+                    "preset": "mint-fresh",
+                    "font_body": "lato",
+                    "font_heading": "lora",
+                    "radius": "none",
+                    "scale": "large"
+                },
+                {
+                    "panel_color": "  #fafad2 "
+                }
+            ]
+        }
+    ]
+}

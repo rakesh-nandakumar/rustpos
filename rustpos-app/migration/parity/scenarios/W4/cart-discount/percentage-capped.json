@@ -1,0 +1,18 @@
+{
+  "id": "W4/cart-discount/percentage-capped",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    { "call": "App\\Models\\Promotions\\CartDiscount::create", "args": [{
+        "name": "10% off, capped at 750", "is_active": true, "min_cart_value": 1000,
+        "discount_type_id": 1, "discount_value": 10, "max_discount_amount": 750 }] }
+  ],
+  "steps": [
+    { "call": "App\\Services\\CartDiscountService@computeDiscount", "args": [{ "$ref": "setup.0.result" }, 5000] },
+    { "call": "App\\Services\\CartDiscountService@computeDiscount", "args": [{ "$ref": "setup.0.result" }, 12345.67] },
+    { "call": "App\\Services\\CartDiscountService@computeDiscount", "args": [{ "$ref": "setup.0.result" }, 0] },
+    { "call": "App\\Services\\CartDiscountService@bestRule", "args": [8000] }
+  ]
+}

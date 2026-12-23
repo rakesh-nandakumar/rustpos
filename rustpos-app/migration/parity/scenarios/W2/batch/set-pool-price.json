@@ -1,0 +1,20 @@
+{
+  "id": "W2/batch/set-pool-price",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Pool","sku":"PAR-POOL","base_unit_id":1,"is_active":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-01 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":10,"available_quantity":10,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","now":"2026-06-02 08:00:00","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-2","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":55.5,"batch_cost":60,"updated_by":2}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-3","received_quantity":10,"available_quantity":10,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":null,"batch_cost":60}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":2,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-4","received_quantity":10,"available_quantity":10,"reserved_quantity":0,"damaged_quantity":0,"status_id":1,"sale_price":100,"batch_cost":60}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@setUnifiedSalePrice","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},55.5]},
+    {"call":"App\\Services\\BatchService@setUnifiedSalePriceForBranch","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},1,55.504]},
+    {"call":"App\\Services\\BatchService@setUnifiedSalePriceForBranch","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},1,55.51]},
+    {"call":"App\\Services\\BatchService@setUnifiedSalePriceForBranch","args":[{"$model":"App\\Models\\Catalog\\Product","where":{"id":{"$ref":"setup.0.result.id"}}},3,60]}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+    "id": "W5/invoice-document-line/from-item",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocumentLine::fromItem",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\InvoiceDocumentLine::fromItem",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\InvoiceItem",
+                    "where": {
+                        "id": 2
+                    }
+                }
+            ]
+        }
+    ]
+}

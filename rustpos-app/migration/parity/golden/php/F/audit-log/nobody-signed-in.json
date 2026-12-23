@@ -1,0 +1,104 @@
+{
+    "id": "F/audit-log/nobody-signed-in",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\AuditLog",
+                "attributes": {
+                    "actor_id": null,
+                    "action": "user.login_failed",
+                    "description": "Failed login attempt for email \"who@example.com\". Attempt 1 of 5.",
+                    "subject_type": null,
+                    "subject_id": null,
+                    "context": "{\"email\":\"who@example.com\",\"attempts\":1,\"max_attempts\":5}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 4033
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\AuditLog",
+                "attributes": {
+                    "actor_id": null,
+                    "action": "user.logout",
+                    "description": "System signed out.",
+                    "subject_type": "App\\Models\\User",
+                    "subject_id": 6,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 4034
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\AuditLog",
+                "attributes": {
+                    "actor_id": 6,
+                    "action": "user.login",
+                    "description": "Nimal Perera signed in successfully.",
+                    "subject_type": null,
+                    "subject_id": null,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 4035
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": null,
+                    "action": "user.login_failed",
+                    "description": "Failed login attempt for email \"who@example.com\". Attempt 1 of 5.",
+                    "subject_type": null,
+                    "subject_id": null,
+                    "context": "{\"email\": \"who@example.com\", \"attempts\": 1, \"max_attempts\": 5}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": null,
+                    "action": "user.logout",
+                    "description": "System signed out.",
+                    "subject_type": "App\\Models\\User",
+                    "subject_id": 6,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 6,
+                    "action": "user.login",
+                    "description": "Nimal Perera signed in successfully.",
+                    "subject_type": null,
+                    "subject_id": null,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

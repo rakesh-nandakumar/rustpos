@@ -1,0 +1,143 @@
+{
+    "id": "W8/tenant-theme/heading-only",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Contracts\\Container\\Container@instance",
+            "args": [
+                "App\\Support\\Theme\\TenantTheme",
+                {
+                    "$new": "App\\Support\\Theme\\TenantTheme",
+                    "args": [
+                        {
+                            "preset": "sky-breeze",
+                            "font_body": "system",
+                            "font_heading": "inter",
+                            "radius": null
+                        },
+                        {
+                            "panel_color": "#111"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@presetKey",
+            "args": [
+                {
+                    "preset": "sky-breeze",
+                    "font_body": "system",
+                    "font_heading": "inter",
+                    "radius": null
+                },
+                {
+                    "panel_color": "#111"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@tokens",
+            "args": [
+                {
+                    "preset": "sky-breeze",
+                    "font_body": "system",
+                    "font_heading": "inter",
+                    "radius": null
+                },
+                {
+                    "panel_color": "#111"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@typography",
+            "args": [
+                {
+                    "preset": "sky-breeze",
+                    "font_body": "system",
+                    "font_heading": "inter",
+                    "radius": null
+                },
+                {
+                    "panel_color": "#111"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@fontUrl",
+            "args": [
+                {
+                    "preset": "sky-breeze",
+                    "font_body": "system",
+                    "font_heading": "inter",
+                    "radius": null
+                },
+                {
+                    "panel_color": "#111"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@filamentColors",
+            "args": [
+                {
+                    "preset": "sky-breeze",
+                    "font_body": "system",
+                    "font_heading": "inter",
+                    "radius": null
+                },
+                {
+                    "panel_color": "#111"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@previewVariables",
+            "args": [
+                {
+                    "preset": "sky-breeze",
+                    "font_body": "system",
+                    "font_heading": "inter",
+                    "radius": null
+                },
+                {
+                    "panel_color": "#111"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@css",
+            "args": [
+                {
+                    "preset": "sky-breeze",
+                    "font_body": "system",
+                    "font_heading": "inter",
+                    "radius": null
+                },
+                {
+                    "panel_color": "#111"
+                }
+            ]
+        },
+        {
+            "call": "App\\Support\\Theme\\TenantTheme@toArray",
+            "args": [
+                {
+                    "preset": "sky-breeze",
+                    "font_body": "system",
+                    "font_heading": "inter",
+                    "radius": null
+                },
+                {
+                    "panel_color": "#111"
+                }
+            ]
+        }
+    ]
+}

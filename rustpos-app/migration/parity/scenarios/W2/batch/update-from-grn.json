@@ -1,0 +1,18 @@
+{
+  "id": "W2/batch/update-from-grn",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 10:00:00",
+  "setup": [
+    {"call":"App\\Models\\Catalog\\Product::create","args":[{"name":"Lots","sku":"PAR-LOTS","base_unit_id":1,"is_active":true,"is_batch_tracked":true}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-1","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"manufacture_date":"2026-01-01","expiry_date":"2026-12-01","discount_limit_price":95,"min_sale_price":70,"notes":"Draft"}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-2","received_quantity":0,"available_quantity":0,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60,"discount_limit_price":95,"min_sale_price":70,"notes":"Draft"}]},
+    {"call":"App\\Models\\Inventory\\StockBatch::create","args":[{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"internal_batch_number":"PAR-3","received_quantity":5,"available_quantity":5,"reserved_quantity":0,"damaged_quantity":0,"status_id":40,"sale_price":100,"batch_cost":60}]}
+  ],
+  "steps": [
+    {"call":"App\\Services\\BatchService@updateFromGrn","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.1.result.id"}}},{"branch_id":1,"product_id":{"$ref":"setup.0.result.id"},"manufacture_date":"2026-05-01","expiry_date":"2027-05-01","received_quantity":12.34567,"batch_cost":45.1234567,"sale_price":99.995,"discount_limit_price":90.004,"min_sale_price":80,"grn_item_id":1,"grn_id":1,"notes":"From GRN"}]},
+    {"call":"App\\Services\\BatchService@updateFromGrn","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.2.result.id"}}},{"received_quantity":3}]},
+    {"call":"App\\Services\\BatchService@updateFromGrn","args":[{"$model":"App\\Models\\Inventory\\StockBatch","where":{"id":{"$ref":"setup.3.result.id"}}},{"received_quantity":5}]}
+  ]
+}

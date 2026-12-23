@@ -1,0 +1,227 @@
+{
+    "id": "F/lookups/by-code",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\CashMovementReason",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "petty_cash",
+                    "name": "Petty Cash",
+                    "requires_note": 0,
+                    "sort_order": 10,
+                    "is_active": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\DamageReason",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "DMG_TRANSIT",
+                    "name": "Damaged in Transit",
+                    "sort_order": 10,
+                    "is_active": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\InvoiceReversalReason",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "customer_request",
+                    "name": "Customer Request",
+                    "requires_note": 1,
+                    "sort_order": 1,
+                    "is_active": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\ReturnReason",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "WRONG_ITEM",
+                    "name": "Wrong Item Delivered",
+                    "triggers_damage": 0,
+                    "requires_note": 0,
+                    "sort_order": 10,
+                    "is_active": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\DiscountType",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "percentage",
+                    "name": "Percentage",
+                    "sort_order": 10,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": 1
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\LedgerEntryType",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "debit",
+                    "name": "Debit",
+                    "sort_order": 10,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": 1
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\LoyaltyTransactionType",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "clawback",
+                    "name": "Clawback (return)",
+                    "sort_order": 45,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": 1
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\MovementType",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "grn_reversal",
+                    "name": "GRN Reversal (Admin Delete)",
+                    "direction": "out",
+                    "sort_order": 99,
+                    "is_active": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": 1
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\PaymentTerm",
+                "attributes": {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "code": "net7",
+                    "name": "Net 7 Days",
+                    "net_days": 7,
+                    "sort_order": 20,
+                    "is_active": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": 2
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Lookups\\SupplierAddressType",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "code": "billing",
+                    "name": "Billing",
+                    "sort_order": 10,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": 1
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

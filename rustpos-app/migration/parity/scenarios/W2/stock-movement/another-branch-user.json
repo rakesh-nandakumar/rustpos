@@ -1,0 +1,11 @@
+{
+  "id": "W2/stock-movement/another-branch-user",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-06-15 10:00:00",
+  "steps": [
+    {"call":"App\\Services\\StockMovementService@record","args":[1,2,"transfer_in",4,null,null,null,"TRF-1","To a branch the user is not in"]},
+    {"call":"App\\Services\\StockMovementService@record","args":[2,2,"transfer_out",-4,null,null,null,"TRF-1"]}
+  ]
+}

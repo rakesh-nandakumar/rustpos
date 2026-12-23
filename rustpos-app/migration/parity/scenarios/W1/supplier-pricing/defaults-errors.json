@@ -1,0 +1,198 @@
+{
+    "id": "W1/supplier-pricing/defaults-errors",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": 60,
+                    "default_selling_price": 100,
+                    "max_discount": 10,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": 100,
+                    "max_discount": null,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": 100,
+                    "max_discount": "",
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": "",
+                    "max_discount": "",
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": null,
+                    "max_discount": null,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": null,
+                    "max_discount": 5,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": " ",
+                    "max_discount": null,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": " ",
+                    "max_discount": 5,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": 100,
+                    "max_discount": " ",
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": 100,
+                    "max_discount": 101,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": 100,
+                    "max_discount": 101,
+                    "max_discount_type": "percentage"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": 100,
+                    "max_discount": 5,
+                    "max_discount_type": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": 100,
+                    "max_discount": 5,
+                    "max_discount_type": "x"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": -1,
+                    "default_selling_price": 100,
+                    "max_discount": 5,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": 0,
+                    "max_discount": null,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPricing@defaultsErrors",
+            "args": [
+                {
+                    "default_supplier_price": null,
+                    "default_selling_price": "0",
+                    "max_discount": 5,
+                    "max_discount_type": "fixed"
+                }
+            ]
+        }
+    ]
+}
