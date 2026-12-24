@@ -1,12 +1,14 @@
 /** Filament's theme, the panel's colours, and what Livewire would have injected. */
 import { useEffect } from 'react';
 
-const SHEETS = ['/admin/theme.css', '/fonts/filament/filament/inter/index.css'];
+const SHEETS = ['/vendor/admin/theme.css', '/fonts/filament/filament/inter/index.css'];
 
 /** Livewire's and Alpine's own rules, plus `data-hidden` for what's drawn but not shown. */
 export const BASE_CSS = `
 [x-cloak], [data-hidden] { display: none !important; }
 [wire\\:loading], [wire\\:loading\\.delay] { display: none; }
+/* The theme hides a notification until Filament's script reveals it. */
+.fi-no-notification { visibility: visible; }
 `;
 
 /** Puts elements in `<head>` once, and takes them out with the panel. */

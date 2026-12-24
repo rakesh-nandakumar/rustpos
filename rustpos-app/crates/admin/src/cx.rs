@@ -1,7 +1,7 @@
 //! What a closure of a screen can see and do: Filament's `$get`, `$set`, `$record`, `$state`,
 //! `$livewire`, `$operation`, `$arguments` and `$data`, in one handle.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use laravel::validation::InvalidInput;
@@ -11,6 +11,8 @@ use serde_json::{Value, json};
 use crate::notification::Notification;
 use crate::record::{Record, Related};
 use crate::runtime::Host;
+use crate::schema::casts::Casts;
+use crate::schema::relations::Rows;
 use crate::value::{self, State};
 
 /// Stops an action or a save without an error message: Filament's `Halt` and `$action->halt()`.
@@ -58,6 +60,14 @@ pub struct Shared {
     operation: &'static str,
     /// What the screen remembers until the request ends: its PHP class's protected properties.
     kept: Mutex<BTreeMap<&'static str, Value>>,
+    /// How the fields that this request came across keep their state.
+    casts: Mutex<Casts>,
+    /// The rows that repeaters got as their defaults, by state path.
+    default_rows: Mutex<BTreeMap<String, Value>>,
+    /// The `after_state_updated` calls that ran: each runs once per value.
+    ran: Mutex<HashSet<String>>,
+    /// The rows that repeaters with a relationship found, by state path and owner.
+    rows: Mutex<BTreeMap<String, Arc<Rows>>>,
     status: Mutex<Option<Status>>,
 }
 
@@ -105,6 +115,10 @@ impl Cx {
                 params,
                 operation,
                 kept: Mutex::default(),
+                casts: Mutex::default(),
+                default_rows: Mutex::default(),
+                ran: Mutex::default(),
+                rows: Mutex::default(),
                 status: Mutex::default(),
             }),
             container: "".into(),
@@ -122,17 +136,25 @@ impl Cx {
     // State.
 
     /// `$get('type')`, relative to the component's schema. `../` goes up one level, a leading `/`
-    /// starts from the screen's own properties.
+    /// starts from the screen's own properties. A field's value reads as the field casts it: a
+    /// numeric input's is a number, a select's key is an integer when it looks like one.
     pub fn get(&self, path: &str) -> Value {
-        self.property(&self.absolute(path))
+        self.cast_property(&self.absolute(path))
     }
 
     /// `$set('type', $value)`.
     pub fn set(&self, path: &str, value: impl Into<Value>) {
-        self.set_property(&self.absolute(path), value.into());
+        let path = self.absolute(path);
+        let value = lock(&self.shared.casts).set(&path, value.into());
+        self.set_property(&path, value);
     }
 
-    /// `$livewire->$name`, or a path inside it.
+    /// A field's state as its closures see it: `$component->getState()`.
+    pub(crate) fn cast_property(&self, path: &str) -> Value {
+        lock(&self.shared.casts).get(path, self.property(path))
+    }
+
+    /// `$livewire->$name`, or a path inside it, as the browser sent it.
     pub fn property(&self, path: &str) -> Value {
         lock(&self.shared.state).at(path).clone()
     }
@@ -151,14 +173,17 @@ impl Cx {
 
     /// The value before this request's changes: `$old`.
     pub fn old(&self) -> Value {
-        self.shared.old.at(&self.path).clone()
+        match self.shared.old.at(&self.path) {
+            old if old.blank() => Value::Null,
+            old => lock(&self.shared.casts).get(&self.path, old.clone()),
+        }
     }
 
     /// `$state`: the component's or column's own value.
     pub fn state(&self) -> Value {
         match &self.state {
             Some(state) => state.clone(),
-            None => self.property(&self.path),
+            None => self.cast_property(&self.path),
         }
     }
 
@@ -303,7 +328,9 @@ impl Cx {
 
     /// `$this->dispatch($event, ..$params)`.
     pub fn dispatch(&self, event: &str, params: Value) {
-        self.effects().dispatches.push(json!({ "name": event, "params": params }));
+        self.effects()
+            .dispatches
+            .push(json!({ "name": event, "params": params }));
     }
 
     /// `$this->js($script)`.
@@ -335,7 +362,10 @@ impl Cx {
 
     /// `$this->addError($path, $message)`.
     pub fn add_error(&self, path: impl Into<String>, message: impl Into<String>) {
-        lock(&self.shared.errors).entry(path.into()).or_default().push(message.into());
+        lock(&self.shared.errors)
+            .entry(path.into())
+            .or_default()
+            .push(message.into());
     }
 
     /// Keeps the messages of an exception that a service threw.
@@ -445,5 +475,24 @@ impl Cx {
 
     pub(crate) fn snapshot(&self) -> Value {
         lock(&self.shared.state).clone()
+    }
+
+    // What the forms remember during a request.
+
+    pub(crate) fn casts(&self) -> MutexGuard<'_, Casts> {
+        lock(&self.shared.casts)
+    }
+
+    pub(crate) fn default_rows(&self) -> MutexGuard<'_, BTreeMap<String, Value>> {
+        lock(&self.shared.default_rows)
+    }
+
+    pub(crate) fn rows(&self) -> MutexGuard<'_, BTreeMap<String, Arc<Rows>>> {
+        lock(&self.shared.rows)
+    }
+
+    /// Whether `call` is new in this request, which it isn't the next time.
+    pub(crate) fn runs_first(&self, call: String) -> bool {
+        lock(&self.shared.ran).insert(call)
     }
 }

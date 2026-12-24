@@ -137,7 +137,10 @@ impl Record {
             Some(Related::Many(records)) if rest.is_empty() => records.iter().map(Self::attributes).collect(),
             Some(Related::Many(records)) => records.iter().map(|record| record.get(rest)).collect(),
             // Past the column's name, the path reads inside a JSON column.
-            None => self.model.attribute(name).map_or(Value::Null, |value| value.at(rest).clone()),
+            None => self
+                .model
+                .attribute(name)
+                .map_or(Value::Null, |value| value.at(rest).clone()),
         }
     }
 

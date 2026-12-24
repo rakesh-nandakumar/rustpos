@@ -52,7 +52,10 @@ pub fn css() -> String {
 /// The branch line under the shop address: the landlord's row for the branch, else its record.
 fn branch_address(business: &InvoiceBusiness, branch: Option<&Branch>) -> Option<String> {
     let branch = branch.filter(|branch| php::filled(Some(&branch.name)))?;
-    let needle = |text: &str| text.trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}']).to_ascii_lowercase();
+    let needle = |text: &str| {
+        text.trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}'])
+            .to_ascii_lowercase()
+    };
     let filled = |text: Option<&str>| text.filter(|text| php::filled(Some(text))).map(str::to_owned);
 
     let row = business

@@ -1,0 +1,45 @@
+{% filter ltrim %}
+{# The exchange section of an invoice paid partly with goods returned at the
+    till (InvoiceDocument::$exchange, App\Services\Returns\PosExchange).
+
+    Compact on purpose: it prints on 80 mm thermal paper under the totals, so
+    one line per fact and per item, small type, no boxes. Inline styles only,
+    so every layout (default, template 2 and 3, custom, A4) can include it
+    without carrying its CSS.
+
+    Pass `doc` (an InvoiceDocument); renders nothing unless it is an exchange.
+    `wide` (A4) only caps the width so it reads as a block beside the totals. +#}
+{% set exchange = doc.exchange|coalesce(none) %}
+{%- set wide = wide|coalesce(false) %}
+{%- set show_replacement_items = show_replacement_items|coalesce(true) %}
+{%- set deduction_first = deduction_first|coalesce(false) %}
+{%- if exchange is truthy %}
+    {% set row = "display:flex;justify-content:space-between;gap:2mm;" %}
+    <div data-inv-exchange style="margin:1.5mm 0;padding-top:1mm;border-top:1px dashed #555;font-size:10px;line-height:1.3;{{ "max-width:95mm;margin-left:auto;" if wide is truthy else "" }}">
+        <div style="font-weight:700;letter-spacing:0.5px;">EXCHANGE</div>
+        {% if exchange.originalInvoice is truthy %}
+            <div style="{{ row }}"><span>Original invoice</span><span>{{ exchange.originalInvoice }}</span></div>
+        {% endif %}
+        <div style="margin-top:0.5mm;">Returned ({{ exchange.returnNumber }}):</div>
+        {% for item in exchange.returned|values %}
+            <div style="padding-left:2mm;">{{ item.invoice_document_quantity_text }} × {{ item.name }}</div>
+        {% endfor %}
+        {% if show_replacement_items is truthy %}
+            <div style="margin-top:0.5mm;">Replacement:</div>
+            {% for item in exchange.replacement|values %}
+                <div style="padding-left:2mm;">{{ item.invoice_document_quantity_text }} × {{ item.name }}</div>
+            {% endfor %}
+        {% endif %}
+        {% if deduction_first is truthy %}
+            <div style="{{ row }}margin-top:0.5mm;"><span>Return amount deducted</span><span>-{{ exchange.amount|number_format(2) }}</span></div>
+            <div style="{{ row }}"><span>Replacement total</span><span>{{ exchange.replacementTotal|number_format(2) }}</span></div>
+        {% else %}
+            <div style="{{ row }}margin-top:0.5mm;"><span>Replacement total</span><span>{{ exchange.replacementTotal|number_format(2) }}</span></div>
+            <div style="{{ row }}"><span>Return amount deducted</span><span>-{{ exchange.amount|number_format(2) }}</span></div>
+        {% endif %}
+        <div style="{{ row }}font-weight:700;"><span>PAYABLE</span><span>{{ doc.currencySymbol }} {{ exchange.payable|number_format(2) }}</span></div>
+        {% if exchange.cashBack|coalesce(0) is gt(0) %}
+            <div style="{{ row }}font-weight:700;"><span>CASH GIVEN BACK</span><span>{{ doc.currencySymbol }} {{ exchange.cashBack|number_format(2) }}</span></div>
+        {% endif %}
+    </div>
+{% endif %}{% endfilter %}

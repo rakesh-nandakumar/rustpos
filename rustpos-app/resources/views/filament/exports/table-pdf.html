@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: 'Helvetica', 'Arial', sans-serif; font-size: 11px; color: #111827; }
+        h1 { font-size: 16px; margin: 0 0 4px; }
+        .meta { color: #6b7280; margin: 0 0 16px; font-size: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #e5e7eb; padding: 6px 8px; text-align: left; vertical-align: top; }
+        th { background: #f9fafb; font-weight: bold; }
+        tr:nth-child(even) td { background: #fafafa; }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <p class="meta">Exported {{ now()|date_format("d M Y, H:i") }} — {{ rows|count }} {{ str_row.plural }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                {% for heading in headings|values %}
+                    <th>{{ heading }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows|values %}
+                <tr>
+                    {% for cell in row|values %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="{{ headings|count }}">No records.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

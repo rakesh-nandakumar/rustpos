@@ -1,0 +1,160 @@
+{# The products a deal covers, on the deal form. Data and actions:
+    App\Filament\Resources\DealResource\Concerns\ChoosesDealProducts. #}
+{%- set show = deal_list %}
+{%- set searching = deal_search|trim != "" %}
+<div class="space-y-4">
+    {% if list.chosen is not truthy %}
+        <p class="rounded-lg border border-dashed border-gray-300 p-4 text-sm text-gray-500 dark:border-white/10 dark:text-gray-400">
+            Nothing chosen yet, so this deal applies to no products. Choose a supplier, a category, a product, or all products, and they are listed here.
+        </p>
+    {% else %}
+        {% set counts = list.counts %}
+
+        {% if counts.below is gt(0) %}
+            {{ filament.callout({
+                "color": "danger",
+                "icon": "heroicon-o-exclamation-triangle",
+                "heading": (counts.below|number_format ~ " " ~ ("product sells" if counts.below == 1 else "products sell") ~ " below cost with this discount")|e,
+                "description": "You can still save the deal. Choose “Below cost” to see them, and leave out the ones you do not want to sell at a loss."
+            }) }}{##}
+        {% endif %}
+
+        {% for overlap in list.overlaps|values %}
+            {{ filament.callout({
+                "color": "warning",
+                "icon": "heroicon-o-information-circle",
+                "heading": (overlap.count|number_format ~ " " ~ ("product is" if overlap.count == 1 else "products are") ~ " also in the deal “" ~ overlap.name|string ~ "”")|e,
+                "description": ("A product gets one deal at a time, and the one created first applies: “" ~ overlap.name|string ~ "” is used for them, not this deal." if overlap.wins is truthy else "A product gets one deal at a time, and the one created first applies: this deal is used for them.")|e
+            }) }}{##}
+        {% endfor %}
+
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap gap-1" role="group" aria-label="Products to show">
+                {% for key, row in {"all": ["All", counts.matched], "below": ["Below cost", counts.below], "exempt": ["Left out", counts.exempt]}|pairs %}
+                    {%- set label = row[0] %}
+                    {%- set count = row[1] %}
+                    {% if key == "below" and list.costs is not truthy %}{% continue %}
+                    {%- endif %}
+                    <button type="button" wire:click="$set('dealList', '{{ key }}')" aria-pressed="{{ "true" if show == key else "false" }}"
+                        class="{{ css_classes(
+                            "rounded-lg px-3 py-1.5 text-sm font-medium",
+                            {"bg-primary-600 text-white": show == key},
+                            {"text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/5": show != key}
+                        ) }}">
+                        {{ label }} ({{ count|number_format }})
+                    </button>
+                {% endfor %}
+            </div>
+
+            {% call filament.input_wrapper({"class": "min-w-56 flex-1", "prefix-icon": "heroicon-m-magnifying-glass"}) %}
+                {# Enter would save the deal: this box is inside its form. +#}
+                {{ filament.input({
+                    "type": "search",
+                    "wire:model.live.debounce.500ms": "dealSearch",
+                    "x-on:keydown.enter.prevent": "true",
+                    "placeholder": "Search these products by name, SKU or barcode",
+                    "aria-label": "Search these products"
+                }) }}{##}
+             {% endcall %}
+
+            {% if list.total is gt(0) %}
+                {% if show == "exempt" %}
+                    {% call filament.button({"size": "sm", "color": "gray", "wire:click": "includeDealList"}) %}Put back all {{ list.total|number_format }} {% endcall %}
+                {% elif show == "below" or searching %}
+                    {% call filament.button({"size": "sm", "color": "gray", "wire:click": "exemptDealList"}) %}Leave out all {{ list.total|number_format }} {% endcall %}
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+            {{ counts.covered|number_format }} {{ "product gets" if counts.covered == 1 else "products get" }} this deal. Untick a product to leave it out.
+            {% if list.priced is not truthy %}
+                Enter the discount above to see the prices after it.
+            {% endif %}
+            {% if counts.unknown is gt(0) %}
+                {{ counts.unknown|number_format }} {{ "has" if counts.unknown == 1 else "have" }} no cost on file, so {{ "it" if counts.unknown == 1 else "they" }} cannot be checked against cost.
+            {% endif %}
+        </p>
+
+        <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-white/10" wire:loading.class="opacity-60" wire:target="dealList, dealSearch, dealPage, toggleDealProduct, exemptDealList, includeDealList">
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-left text-xs text-gray-500 dark:bg-white/5 dark:text-gray-400">
+                    <tr>
+                        <th class="w-10 px-3 py-2"><span class="sr-only">In the deal</span></th>
+                        <th class="px-3 py-2 font-medium">Product</th>
+                        <th class="px-3 py-2 text-right font-medium">Selling price</th>
+                        <th class="px-3 py-2 text-right font-medium">Deal price</th>
+                        {% if list.costs is truthy %}
+                            <th class="px-3 py-2 text-right font-medium">Cost</th>
+                            <th class="px-3 py-2 text-right font-medium">Profit</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-white/10">
+                    {% for row in list.rows|values %}
+                        {% set below = row.is_below is truthy and row.is_exempt is not truthy %}
+                        <tr wire:key="deal-product-{{ row.id }}" class="{{ css_classes({"bg-danger-50 dark:bg-danger-500/10": below}, {"text-gray-400 dark:text-gray-500": row.is_exempt}) }}">
+                            <td class="px-3 py-2">
+                                {{ filament.input_checkbox({
+                                    "checked": row.is_exempt is not truthy,
+                                    "wire:key": "deal-tick-" ~ row.id|e ~ "-" ~ (0 if row.is_exempt is truthy else 1)|e ~ "",
+                                    "wire:click": "toggleDealProduct(" ~ row.id|int|e ~ ")",
+                                    "aria-label": "" ~ row.name|e ~ " is in the deal"
+                                }) }}{##}
+                            </td>
+                            <td class="px-3 py-2">
+                                <div class="font-medium">{{ row.name }}</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">
+                                    {{ row.sku }}
+                                    {% if below %}
+                                        <span class="font-semibold text-danger-600 dark:text-danger-400">· {{ "Sold for nothing" if row.deal_price|float <= 0 else "Below cost" }}</span>
+                                    {% endif %}
+                                    {% set other = list.elsewhere|opt|at(row.id|int)|coalesce(none) %}{% if other is truthy %}
+                                        <span class="text-warning-600 dark:text-warning-400">· {{ "Gets “" ~ other.name|string ~ "” instead" if other.wins is truthy else "Also in “" ~ other.name|string ~ "”" }}</span>
+                                    {% endif %}
+                                    {% if row.in_stock is not truthy %}
+                                        · Not in stock
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td class="px-3 py-2 text-right tabular-nums">{{ "—" if row.price is null else row.price|float|number_format(2) ~ " – " ~ row.price_max|float|number_format(2) if row.price_max|float - row.price|float > 0.004 else row.price|float|number_format(2) }}</td>
+                            <td class="px-3 py-2 text-right font-medium tabular-nums">{{ ("—" if row.deal_price is null else row.deal_price|float|number_format(2) ~ " – " ~ row.deal_price_max|float|number_format(2) if row.deal_price_max|float - row.deal_price|float > 0.004 else row.deal_price|float|number_format(2)) if list.priced is truthy and row.is_exempt is not truthy else "—" }}</td>
+                            {% if list.costs is truthy %}
+                                <td class="px-3 py-2 text-right tabular-nums">{{ "—" if row.cost is null else row.cost|float|number_format(2) }}</td>
+                                <td class="{{ css_classes("px-3 py-2 text-right tabular-nums", {"font-semibold text-danger-600 dark:text-danger-400": below}) }}">
+                                    {{ row.margin|float|number_format(2) if list.priced is truthy and row.is_exempt is not truthy and row.margin is not null else "—" }}
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="px-3 py-6 text-center text-gray-500 dark:text-gray-400">
+                                {{ "No product here matches that search." if searching else "No product sells below cost with this discount." if show == "below" else "No product is left out." if show == "exempt" else "There are no products in what you chose." }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if list.pages is gt(1) %}
+            <div class="flex items-center justify-between gap-3 text-sm text-gray-500 dark:text-gray-400">
+                <span>{{ ((deal_page|num - 1) * list.perPage|num + 1)|number_format }}–{{ min(list.total, deal_page|num * list.perPage|num)|number_format }} of {{ list.total|number_format }}</span>
+                <div class="flex gap-2">
+                    {% call filament.button({
+                        "size": "sm",
+                        "color": "gray",
+                        "disabled": deal_page is le(1),
+                        "wire:click": "$set('dealPage', " ~ (deal_page|num - 1)|e ~ ")"
+                    }) %}Previous {% endcall %}
+                    {% call filament.button({
+                        "size": "sm",
+                        "color": "gray",
+                        "disabled": deal_page is ge(list.pages),
+                        "wire:click": "$set('dealPage', " ~ (deal_page|num + 1)|e ~ ")"
+                    }) %}Next {% endcall %}
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>

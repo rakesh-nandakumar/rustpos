@@ -1,0 +1,13 @@
+{% call filament.panel_page() %}
+    <form wire:submit="save" class="space-y-6">
+        {{ form }}
+
+        {% if site_settings_can_edit_any_section is truthy %}
+            <div class="flex justify-end">
+                {% call filament.button({"type": "submit", "icon": "heroicon-o-check"}) %}
+                    Save business settings
+                 {% endcall %}
+            </div>
+        {% endif %}
+    </form>
+ {% endcall %}

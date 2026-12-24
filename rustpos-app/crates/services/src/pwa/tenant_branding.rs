@@ -7,8 +7,8 @@
 use serde_json::{Value, json};
 
 use crate::models::central::TenantSetting;
-use crate::tenancy::Scoped;
 use crate::support::json::get;
+use crate::tenancy::Scoped;
 use crate::tenancy::context;
 use crate::theme::tenant_theme::{self, TenantTheme};
 
@@ -16,7 +16,11 @@ async fn current_tenant_settings() -> laravel::Result<Value> {
     let Some(tenant) = context::current().branding_tenant().await? else {
         return Ok(json!([]));
     };
-    let row = TenantSetting::scoped().await?.filter(TenantSetting::tenant_id.eq(tenant.id)).first().await?;
+    let row = TenantSetting::scoped()
+        .await?
+        .filter(TenantSetting::tenant_id.eq(tenant.id))
+        .first()
+        .await?;
 
     Ok(row.map_or_else(|| json!([]), |row| json!(row.to_nested())))
 }
@@ -40,8 +44,11 @@ fn setting(settings: &Value, path: &str) -> Option<String> {
 pub async fn brand_name() -> laravel::Result<String> {
     let settings = current_tenant_settings().await?;
 
-    Ok(first_filled(setting(&settings, "branding.app_name"), setting(&settings, "invoice.business_name"))
-        .unwrap_or_else(|| laravel::config().app.name.clone()))
+    Ok(first_filled(
+        setting(&settings, "branding.app_name"),
+        setting(&settings, "invoice.business_name"),
+    )
+    .unwrap_or_else(|| laravel::config().app.name.clone()))
 }
 
 /// The logo's URL, or `None` for the text fallback.

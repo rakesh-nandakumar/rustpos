@@ -141,11 +141,7 @@ impl Filter {
 
     #[must_use]
     pub fn relationship(mut self, name: impl Into<String>, title: impl Into<String>) -> Self {
-        self.relationship = Some(Relationship {
-            name: name.into(),
-            title: Some(title.into()),
-            query: None,
-        });
+        self.relationship = Some(Relationship::new(name, Some(title.into())));
         self
     }
 

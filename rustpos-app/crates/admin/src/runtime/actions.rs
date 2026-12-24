@@ -57,12 +57,7 @@ impl Action {
         self.draw(cx, context, look).await
     }
 
-    fn draw<'a>(
-        &'a self,
-        cx: &'a Cx,
-        context: &'a Value,
-        look: Look,
-    ) -> BoxFuture<'a, laravel::Result<Option<Value>>> {
+    fn draw<'a>(&'a self, cx: &'a Cx, context: &'a Value, look: Look) -> BoxFuture<'a, laravel::Result<Option<Value>>> {
         Box::pin(async move {
             if self.is_hidden(cx).await? {
                 return Ok(None);
@@ -105,7 +100,11 @@ impl Action {
             (None, ActionKind::BulkGroup) => "button".to_owned(),
             (None, _) => look.view.to_owned(),
         };
-        let size = self.props.text("size", cx).await?.unwrap_or_else(|| look.size.to_owned());
+        let size = self
+            .props
+            .text("size", cx)
+            .await?
+            .unwrap_or_else(|| look.size.to_owned());
         let attributes = self.props.get("extraAttributes", cx).await?;
         let key_bindings = match self.props.get("keyBindings", cx).await? {
             Value::Null => json!(self.kind.defaults().key_bindings),
@@ -144,7 +143,13 @@ impl Action {
             node.insert("submit".to_owned(), form.into());
         } else if let Some(url) = self.address(cx).await? {
             node.insert("url".to_owned(), url.into());
-            node.insert("newTab".to_owned(), self.props.flag("openUrlInNewTab", cx).await?.into());
+            node.insert(
+                "newTab".to_owned(),
+                self.props.flag("openUrlInNewTab", cx).await?.into(),
+            );
+            if self.props.flag("postToUrl", cx).await? {
+                node.insert("post".to_owned(), true.into());
+            }
         } else if let Some(method) = self.props.text("call", cx).await? {
             node.insert("call".to_owned(), json!({ "method": method, "arguments": [] }));
         } else {
@@ -155,11 +160,19 @@ impl Action {
     }
 
     fn mounts(&self, cx: &Cx, context: &Value) -> Value {
-        let mut context = if context.is_object() { context.clone() } else { json!({}) };
+        let mut context = if context.is_object() {
+            context.clone()
+        } else {
+            json!({})
+        };
         if self.kind.is_bulk() {
             context["bulk"] = true.into();
         }
-        let arguments = if cx.arguments().is_object() { cx.arguments().clone() } else { json!({}) };
+        let arguments = if cx.arguments().is_object() {
+            cx.arguments().clone()
+        } else {
+            json!({})
+        };
 
         json!({ "name": self.name, "arguments": arguments, "context": context })
     }

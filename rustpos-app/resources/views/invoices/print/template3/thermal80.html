@@ -1,0 +1,169 @@
+{# ── Settings ────────────────────────────────────────────── #}
+{%- set software_credit = "Software by Vellix Global | +94 77 320 8478" %}
+{%- set b = doc.business %}
+{%- set date = doc.issuedAt %}
+{%- set sold = (doc.meta|opt).offlineSoldAt|coalesce(none) %}
+{#- Check if this is Visvams tenant #}
+{%- set is_visvams = b.name|coalesce("")|strtolower is containing("visvams") %}
+{%- set logo_style = "max-width:30mm;max-height:24mm;margin:0 auto;display:block;" if is_visvams else "max-width:42mm;max-height:34mm;margin:0 auto;display:block;" %}
+{#- The invoice number's barcode, sized for a scanner (InvoiceBarcode). #}
+{%- set solid = "border-top:1px solid #000;" %}
+{%- set dashed = "border-top:1px dashed #000;" %}
+{%- set row = "display:flex;justify-content:space-between;align-items:baseline;" %}
+{%- set has_discount_box = show_discount_details|coalesce(false) is truthy and (doc.lineDiscountTotal is gt(0) or doc.invoiceDiscountTotal is gt(0)) %}
+{%- set voucher_discount_total = voucher_discounts|sum("amount")|float|round(2) %}
+{%- set other_invoice_discount = max(0, (doc.invoiceDiscountTotal|num - voucher_discount_total)|round(2)) %}
+<div style="width:72mm;margin:0 auto;background:#fff;color:#000;font-family:'DejaVu Sans Mono','Noto Sans Mono',Consolas,'Courier New',monospace;font-size:11px;line-height:1.45;box-sizing:border-box;padding:3mm 1mm;">
+
+    {# Header +#}
+    <div style="text-align:center;">
+        {# Shop logo (kalash + VT) comes from the logo field +#}
+        {% if b.logo is truthy %}
+            <img src="{{ b.logo }}" alt="logo" style="{{ logo_style }}">
+        {% endif %}
+        <div style="font-family:'Open Sans','Segoe UI',Arial,sans-serif;font-size:21px;font-weight:800;line-height:1.15;text-transform:uppercase;margin-top:1mm;">{{ b.name }}</div>
+        <div style="margin-top:1mm;font-size:12px;">{{ b.address }}</div>
+        <div style="font-size:12px;">Tel: {{ b.phone }}</div>
+        {% if b.email is truthy %}<div>{{ b.email }}</div>{% endif %}
+        {% if b.website is truthy %}<div>{{ b.website }}</div>{% endif %}
+        {% for br in b.branches|coalesce([])|values %}
+            <div style="font-size:10px;">{{ br.label|coalesce("") }}: {{ br.address|coalesce("") }}{{ " / " ~ br.phone|string if br.phone is not empty else "" }}</div>
+        {% endfor %}
+        <div style="font-size:9px;">
+            {% if b.registrationNo is truthy %}Reg: {{ b.registrationNo }} {% endif %}
+            {% if b.tin is truthy %}TIN: {{ b.tin }} {% endif %}
+            {% if b.vatEnabled is truthy and b.taxRegistrationNo is truthy %}VAT: {{ b.taxRegistrationNo }}{% endif %}
+        </div>
+    </div>
+
+    <div style="{{ solid }}margin-top:2mm;"></div>
+
+    {# Meta +#}
+    <style>
+        .template3-meta > div > :last-child { font-weight:600; }
+    </style>
+    <div class="template3-meta" style="font-size:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3mm;row-gap:0.5mm;position:relative;">
+        <span aria-hidden="true" style="position:absolute;top:0;bottom:0;left:50%;border-left:0.3mm solid #000;pointer-events:none;"></span>
+        <div style="{{ row }}"><span>No</span><strong>{{ doc.number }}</strong></div>
+        {% if (doc.meta|opt).till is not empty %}<div style="{{ row }}"><span>Till</span><span>{{ doc.meta.till }}</span></div>{% endif %}
+        {% if (doc.meta|opt).branch is not empty %}<div style="{{ row }}"><span>Branch</span><span>{{ doc.meta.branch }}</span></div>{% endif %}
+        {% if (doc.meta|opt).rep is not empty %}<div style="{{ row }}"><span>Employee(s)</span><span>{{ doc.meta.rep }}</span></div>{% endif %}
+        <div style="{{ row }}"><span>Date</span><span>{{ date }}</span></div>
+        {% if doc.physicalReference is truthy %}<div style="{{ row }}"><span>Receipt No</span><span>{{ doc.physicalReference }}</span></div>{% endif %}
+        {% if sold is truthy %}<div style="{{ row }}"><span>Sold</span><span>{{ sold }}</span></div>{% endif %}
+        {% if (doc.meta|opt).offlineReference is not empty %}<div style="{{ row }}"><span>Offline Ref</span><span>{{ doc.meta.offlineReference }}</span></div>{% endif %}
+        {% if doc.amendedFrom is truthy %}<div style="{{ row }}"><span>Amended From</span><span>{{ doc.amendedFrom }}</span></div>{% endif %}
+        {% if doc.orderStatus is truthy %}<div style="{{ row }}"><span>Order</span><span>{{ doc.orderStatus }}</span></div>{% endif %}
+        <div style="{{ row }}"><span>Status</span><span>{{ doc.paymentStatus }}</span></div>
+        {% if (doc.customer|opt).isRegistered is not empty %}
+            <div style="grid-column:1 / -1;display:flex;justify-content:space-between;gap:2mm;font-size:9px;">
+                <strong>{{ doc.customer.name }}</strong>
+                {% if (doc.customer|opt).phone is not empty %}<span>Tel: {{ doc.customer.phone }}</span>{% endif %}
+            </div>
+            {% if (doc.customer|opt).address is not empty %}<div style="grid-column:1 / -1;">{{ doc.customer.address }}</div>{% endif %}
+            {% if (doc.customer|opt).email is not empty %}<div style="grid-column:1 / -1;">{{ doc.customer.email }}</div>{% endif %}
+            {% if (doc.customer|opt).nic is not empty %}<div style="grid-column:1 / -1;">NIC: {{ doc.customer.nic }}</div>{% endif %}
+            {% if (doc.customer|opt).deliveryAddress is not empty %}<div style="grid-column:1 / -1;">Deliver to: {{ doc.customer.deliveryAddress }}</div>{% endif %}
+        {% endif %}
+    </div>
+
+    {% with show_replacement_items = false, deduction_first = true %}{% include "invoices.print.partials.exchange" %}{% endwith %}
+
+    {# Items +#}
+    <div style="{{ solid }}margin-top:1.5mm;"></div>
+    {% for line in doc.lines|values %}
+        {% set number_width = (loop.index|string|strlen + 1) * 1.8 %}
+        {%- set product_indent = number_width + 0.8 %}
+        {%- set disc_label = "Discount Less" %}
+        <div style="padding:0.8mm 0;{{ "border-bottom:1px dashed #000;" if not loop.last else "" }}">
+            <div style="{{ row }}font-size:11px;line-height:1.2;gap:2mm;">
+                <div style="display:flex;flex:1;min-width:0;align-items:baseline;gap:0.8mm;">
+                    <span style="flex:none;width:{{ number_width }}mm;">{{ loop.index }})</span>
+                    <span style="flex:1;min-width:0;overflow-wrap:anywhere;">{{ line.name }}</span>
+                </div>
+                {% if line.batchExpiry is truthy %}<span style="flex:none;font-size:9px;white-space:nowrap;">{{ line.batchExpiry }}</span>{% endif %}
+            </div>
+            <div style="{{ row }}font-size:11px;line-height:1.2;padding-left:{{ product_indent }}mm;">
+                <span>{{ line.quantity|num + 0 }} {{ line.unit|or_else("EACH") }} × {{ line.unitPrice|float|number_format(2) }}</span>
+                <span>{{ line.grossTotal|float|number_format(2) }}</span>
+            </div>
+            {% if line.discountAmount is gt(0) %}
+            <div style="{{ row }}font-size:9px;line-height:1.15;padding-left:2mm;">
+                <span>{{ disc_label }}</span>
+                <span>-{{ line.discountAmount|float|number_format(2) }}</span>
+            </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    {# Discount Details Section +#}
+    {% if has_discount_box %}
+        <div style="background:#fff;border:2px solid #000;padding:2mm;width:80%;box-sizing:border-box;margin:2mm auto;">
+            <div style="text-align:center;font-weight:700;font-size:9px;">YOUR TOTAL DISCOUNT FOR THE BILL IS</div>
+            <div style="text-align:center;font-weight:700;font-size:13px;">-{{ (doc.lineDiscountTotal|num + doc.invoiceDiscountTotal|num)|float|number_format(2) }}</div>
+        </div>
+    {% endif %}
+
+    {# Totals +#}
+    <div style="{{ "" if has_discount_box else dashed }}padding-top:1.5mm;font-size:12px;">
+        <div style="{{ row }}"><span>Subtotal</span><span>{{ doc.grossSubtotal|float|number_format(2) }}</span></div>
+        {% if doc.lineDiscountTotal is gt(0) and show_discount_details|coalesce(false) is not truthy %}<div style="{{ row }}"><span>Line discounts</span><span>-{{ doc.lineDiscountTotal|float|number_format(2) }}</span></div>{% endif %}
+        {% if doc.invoiceDiscountTotal is gt(0) %}
+            {% for voucher_discount in voucher_discounts|values %}
+                {% set voucher_code = voucher_discount.label|substr("Voucher "|strlen)|trim %}
+                <div style="{{ row }}"><span>Voucher discount{{ " (" ~ voucher_code ~ ")" if voucher_code != "" else "" }}</span><span>-{{ voucher_discount.amount|float|number_format(2) }}</span></div>
+            {% endfor %}
+            {% if other_invoice_discount > 0 %}
+                <div style="{{ row }}"><span>{{ "Other invoice discount" if voucher_discounts|count > 0 else "Invoice discount" }}</span><span>-{{ other_invoice_discount|float|number_format(2) }}</span></div>
+            {% endif %}
+        {% endif %}
+        {% if b.vatEnabled is truthy or doc.vatTotal is gt(0) %}<div style="{{ row }}"><span>VAT</span><span>{{ doc.vatTotal|float|number_format(2) }}</span></div>{% endif %}
+    </div>
+    <div style="{{ solid }}margin-top:1.5mm;"></div>
+    <div style="{{ row }}font-size:18px;font-weight:bold;padding:1.5mm 0;">
+        <span>TOTAL</span><span>{{ doc.currencySymbol }} {{ doc.netTotal|float|number_format(2) }}</span>
+    </div>
+    <div style="{{ dashed }}"></div>
+
+    {# Payments +#}
+    <div style="padding:1.5mm 0;font-size:12px;">
+        {% for p in doc.payments|coalesce([])|values %}
+            <div style="{{ row }}"><span>{{ p|dig("method")|coalesce(p|dig("name")|coalesce("Payment")) }}</span><span>{{ p|dig("amount")|coalesce(0)|float|number_format(2) }}</span></div>
+            {% if p|dig("reference")|coalesce(none) is truthy %}<div style="font-size:10px;padding-left:2mm;">{{ p|dig("reference")|coalesce(none) }}</div>{% endif %}
+        {% endfor %}
+        <div style="{{ row }}font-weight:bold;font-size:13px;"><span>Paid</span><span>{{ doc.paidAmount|float|number_format(2) }}</span></div>
+        {% if doc.tenderedAmount is gt(0) and doc.changeAmount is gt(0) %}
+            <div style="{{ row }}"><span>Tendered</span><span>{{ doc.tenderedAmount|float|number_format(2) }}</span></div>
+            <div style="{{ row }}"><span>Change</span><span>{{ doc.changeAmount|float|number_format(2) }}</span></div>
+        {% endif %}
+        {% if doc.balance is gt(0) %}<div style="{{ row }}font-weight:bold;"><span>Balance</span><span>{{ doc.balance|float|number_format(2) }}</span></div>{% endif %}
+    </div>
+    <div style="{{ dashed }}"></div>
+
+    {% if doc.note is truthy %}
+        <div style="padding:1.5mm 0;font-size:10px;">Note: {{ doc.note }}</div>
+        <div style="{{ dashed }}"></div>
+    {% endif %}
+
+    {% if doc.loyalty is truthy %}
+        <div style="padding:1.5mm 0;font-size:10px;">Loyalty: {{ doc.loyalty|json_encode if doc.loyalty is array else doc.loyalty }}</div>
+        <div style="{{ dashed }}"></div>
+    {% endif %}
+
+    {# Barcode +#}
+    {% if barcode != "" %}
+        <div style="text-align:center;margin:1.5mm 0;line-height:0;">{{ barcode|safe }}</div>
+    {% endif %}
+
+    {# Footer note (returns policy etc.) +#}
+    {% if b.footerNote is truthy %}
+        <div style="text-align:center;font-size:11px;padding-bottom:1.5mm;">{{ b.footerNote }}</div>
+        <div style="{{ dashed }}"></div>
+    {% endif %}
+
+    <div style="text-align:center;font-size:12px;padding:2mm 0 1mm;">
+        <div>Thank you for your business</div>
+        <div>Come again!</div>
+    </div>
+    <div style="text-align:center;font-size:11px;font-weight:bold;">{{ software_credit }}</div>
+</div>

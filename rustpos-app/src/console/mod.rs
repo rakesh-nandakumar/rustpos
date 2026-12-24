@@ -1,4 +1,5 @@
 mod inspire;
+mod make_central_admin;
 
 use laravel::schedule::{self, Schedule};
 

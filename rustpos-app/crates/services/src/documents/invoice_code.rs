@@ -35,7 +35,11 @@ pub fn candidates(code: Option<&str>) -> Vec<(String, String)> {
     if digits(code) {
         let invoice = (INVOICE_NUMBER, format!("I{code}"));
         let bill = (OFFLINE_REFERENCE, format!("T{code}"));
-        tries.extend(if code.len() <= 10 { [invoice, bill] } else { [bill, invoice] });
+        tries.extend(if code.len() <= 10 {
+            [invoice, bill]
+        } else {
+            [bill, invoice]
+        });
     } else if let Some(number) = lettered(code) {
         tries.push((INVOICE_NUMBER, format!("I{number}")));
         tries.push((OFFLINE_REFERENCE, format!("T{number}")));
@@ -43,7 +47,10 @@ pub fn candidates(code: Option<&str>) -> Vec<(String, String)> {
 
     let mut unique: Vec<(String, String)> = Vec::new();
     for (column, value) in tries {
-        if !unique.iter().any(|(known, known_value)| known == column && *known_value == value) {
+        if !unique
+            .iter()
+            .any(|(known, known_value)| known == column && *known_value == value)
+        {
             unique.push((column.to_owned(), value));
         }
     }

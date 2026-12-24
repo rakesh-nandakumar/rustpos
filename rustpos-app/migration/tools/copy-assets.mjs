@@ -34,13 +34,13 @@ function* files(folder, extension) {
 
 // The compiled theme, by its name in Vite's manifest.
 const manifest = JSON.parse(readFileSync(join(php, 'public/build/manifest.json'), 'utf8'));
-copy(join(php, 'public/build', manifest['resources/css/filament/app/theme.css'].file), join(app, 'public/admin/theme.css'));
+copy(join(php, 'public/build', manifest['resources/css/filament/app/theme.css'].file), join(app, 'public/vendor/admin/theme.css'));
 copy(join(php, 'public/css/filament'), join(app, 'public/css/filament'));
 copy(join(php, 'public/js/filament'), join(app, 'public/js/filament'));
 copy(join(php, 'public/fonts/filament'), join(app, 'public/fonts/filament'));
 copy(join(php, 'public/images'), join(app, 'public/images'));
 // Alpine as the PHP app runs it: the copy inside Livewire, with the same plugins. Livewire is never started.
-copy(join(php, 'vendor/livewire/livewire/dist/livewire.esm.js'), join(app, 'public/admin/alpine.js'));
+copy(join(php, 'vendor/livewire/livewire/dist/livewire.esm.js'), join(app, 'public/vendor/admin/alpine.js'));
 
 // The heroicons that the PHP app and Filament name.
 const vendor = join(php, 'vendor/filament');
@@ -82,6 +82,8 @@ write(
     `// Written by migration/tools/copy-assets.mjs.\nexport const icons: Record<string, [Record<string, string>, string]> = ${JSON.stringify(icons)};\n`,
     `vendor/blade-ui-kit/blade-heroicons/resources/svg (${Object.keys(icons).length} icons)`,
 );
+// The views on the server draw the same icons.
+write(join(app, 'crates/views/src/icons.json'), `${JSON.stringify(icons)}\n`, 'the same icons');
 
 // Filament's own palettes, used when the panel's CSS doesn't give one.
 const color = readFileSync(join(vendor, 'support/src/Colors/Color.php'), 'utf8');

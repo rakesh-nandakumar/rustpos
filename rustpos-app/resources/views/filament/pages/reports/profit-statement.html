@@ -1,0 +1,19 @@
+<table class="profit-statement" aria-label="{{ profit.title }} calculation statement">
+    <thead><tr><th scope="col">Income &amp; deductions</th><th scope="col">Amount · {{ current_context_currency_code }}</th></tr></thead>
+    <tbody>
+        {% for row in profit.statement|values %}
+            <tr class="profit-{{ row.kind }}">
+                <td>
+                    <span>{{ row.label }}</span>
+                    <small>{{ row.formula }}</small>
+                    {% if row.components != [] %}
+                        <small class="profit-equation">{% for component in row.components|values %}{% if not loop.first %} + {% endif %}<span class="{{ css_classes({"profit-negative": component is lt(0)}) }}">{{ component|profit_amount }}</span>{% endfor %} = <span class="{{ css_classes({"profit-negative": row.amount is lt(0)}) }}">{{ row.amount|profit_amount }}</span></small>
+                    {% endif %}
+                </td>
+                <td class="{{ css_classes({"profit-negative": row.amount is lt(0) or row.deduction is truthy and row.amount is eq(0)}) }}">
+                    {{ row.amount|profit_amount(row.deduction) }}
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

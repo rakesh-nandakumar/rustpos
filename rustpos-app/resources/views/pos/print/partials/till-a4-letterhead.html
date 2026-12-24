@@ -1,0 +1,27 @@
+{# Letterhead for the A4 till reports: business on the left, report title on
+    the right. The logo is skipped in the PDF ($forPdf) — DomPDF runs with
+    remote fetching off, and the logo is a URL. #}
+{%- set contacts = array_map %}
+<table class="letterhead">
+    <tr>
+        <td>
+            {% if for_pdf|coalesce(false) is not truthy and business.logo is not null %}
+                <img class="logo" src="{{ business.logo }}" alt="" /><br />
+            {% endif %}
+            <p class="brand-name">{{ business.display_name }}</p>
+            {% if business.address is not null %}
+                <p class="brand-sub">{{ business.address }}</p>
+            {% endif %}
+            {% if contacts != [] %}
+                <p class="brand-sub">{{ contacts|implode(" · ") }}</p>
+            {% endif %}
+        </td>
+        <td class="r">
+            <p class="doc-title">{{ title }}</p>
+            {% for line in subtitle|coalesce([])|array_filter|values %}
+                <p class="doc-sub">{{ line }}</p>
+            {% endfor %}
+        </td>
+    </tr>
+</table>
+<div class="rule"></div>

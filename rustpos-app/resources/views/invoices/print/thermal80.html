@@ -1,0 +1,220 @@
+{# 80mm thermal receipt — the same InvoiceDocument the A4 layout renders, laid
+    out for a 72mm printable width. Monochrome and monospace by design: thermal
+    heads print no colour and receipt fonts are fixed-pitch, so alignment has to
+    come from character cells rather than from table widths.
+
+    Like A4: `preview => true` renders the letterhead fields unconditionally
+    behind data-* markers so the Master Control bridge can repaint them as the
+    landlord types; the print keeps its server-side @if guards, and amounts are
+    wrapped in data-inv-amount spans in both modes. Only the TOTAL carries the
+    currency symbol — the column is too narrow to repeat it per row. #}
+{%- set is_preview = preview|coalesce(false) %}
+{%- set show_balance = doc.netTotal|num - doc.paidAmount|num > 0.005 %}
+{%- set branch_address = (doc.printed_branches[0]|opt).address|coalesce(none) %}
+{% include "invoices.print.partials.thermal80-style" %}
+
+<div class="inv-80">
+    {% if doc.business.logo is not null %}
+        <img class="logo" src="{{ doc.business.logo }}" alt="" />
+    {% endif %}
+
+    <p class="c shop" data-inv-bind="business_name">{{ doc.business.display_name }}</p>
+
+    {% if is_preview is truthy or doc.business.description is not null %}
+        <p class="c tagline" data-inv-bind="business_description">{{ doc.business.description }}</p>
+    {% endif %}
+
+    {% if is_preview is truthy or doc.business.address is not null %}
+        <p class="c small" data-inv-bind="business_address">{{ doc.business.address }}</p>
+    {% endif %}
+
+    {% if branch_address is not empty %}
+        <p class="c small">{{ branch_address }}</p>
+    {% endif %}
+
+    {% if is_preview is truthy %}
+        <p class="c small" data-inv-bind="business_phone" data-inv-prefix="Tel: ">Tel: {{ doc.business.phone }}</p>
+        <p class="c small" data-inv-bind="business_email" data-inv-prefix="Email: ">Email: {{ doc.business.email }}</p>
+        <p class="c small" data-inv-bind="business_website" data-inv-prefix="Web: ">Web: {{ doc.business.website }}</p>
+    {% else %}
+        {% for contact in contacts|values %}
+            <p class="c small">{{ contact.label }}: {{ contact.value }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if is_preview is truthy %}
+        <p class="c small" data-inv-bind="business_registration_no" data-inv-prefix="Reg. No: ">Reg. No: {{ doc.business.registrationNo }}</p>
+        <p class="c small" data-inv-bind="tin" data-inv-prefix="TIN: ">TIN: {{ doc.business.tin }}</p>
+        <p class="c small" data-inv-bind="tax_registration_no" data-inv-prefix="VAT No: ">VAT No: {{ doc.business.taxRegistrationNo }}</p>
+    {% else %}
+        {% for line in reg|values %}
+            <p class="c small">{{ line.label }}: {{ line.value }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div class="rule-solid"></div>
+
+    <p class="c b" data-inv-title="upper">{{ doc.title|strtoupper }}</p>
+
+    <div class="rule"></div>
+
+    <div class="kv small"><span>No</span><span class="b">{{ doc.number }}</span></div>
+    {% if (doc.meta|opt).till is not empty %}
+        <div class="kv small"><span>Till</span><span>{{ doc.meta.till }}</span></div>
+    {% endif %}
+    {% if doc.employees is not null and doc.employees|count > 0 %}
+        <div class="kv small"><span>Employee(s)</span><span>{{ doc.employees|pluck("name")|implode(", ") }}</span></div>
+    {% endif %}
+    <div class="kv small"><span>Date</span><span>{{ doc.issuedAt }}</span></div>
+    {% if (doc.meta|opt).offlineReference is not empty %}
+        <div class="kv small"><span>Receipt No</span><span>{{ doc.meta.offlineReference }}</span></div>
+        {% if (doc.meta|opt).offlineSoldAt is not empty %}
+            <div class="kv small"><span>Sold</span><span>{{ doc.meta.offlineSoldAt }}</span></div>
+        {% endif %}
+    {% endif %}
+    {% if doc.physicalReference is not null %}
+        <div class="kv small"><span>Book ref</span><span>{{ doc.physicalReference }}</span></div>
+    {% endif %}
+    {% if (doc.meta|opt).rep is not empty %}
+        <div class="kv small"><span>Served by</span><span>{{ doc.meta.rep }}</span></div>
+    {% endif %}
+    {% if (doc.customer|opt).isRegistered is not empty %}
+        <div class="kv small"><span>Customer</span><span>{{ doc.customer.name }}</span></div>
+        {% if (doc.customer|opt).phone is not empty %}
+            <div class="kv small"><span>{{ doc.customer.phone }}</span></div>
+        {% endif %}
+    {% endif %}
+
+    <div class="rule-solid"></div>
+
+    {% for line in doc.lines|values %}
+        <div class="item">
+            <p class="item-name">{{ line.name }}</p>
+
+            <div class="kv">
+                <span>{{ line.quantity_label }} × <span data-inv-amount="{{ line.unitPrice }}">{{ line.unitPrice|number_format(2) }}</span></span>
+                <span data-inv-amount="{{ line.grossTotal }}">{{ line.grossTotal|number_format(2) }}</span>
+            </div>
+
+            {% if line.has_discount is truthy %}
+                <div class="kv item-sub">
+                    <span>Discount {{ line.discount_label }}</span>
+                    <span data-inv-amount="-{{ line.discountAmount }}">-{{ line.discountAmount|number_format(2) }}</span>
+                </div>
+                <div class="kv">
+                    <span></span>
+                    <span class="b" data-inv-amount="{{ line.lineTotal }}">{{ line.lineTotal|number_format(2) }}</span>
+                </div>
+            {% endif %}
+
+            {% for trace in line.trace_lines|values %}
+                <p class="item-sub">{{ trace }}</p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    {% if show_discount_details|coalesce(false and (doc.lineDiscountTotal is gt(0) or doc.discountBreakdown|count > 0)) is truthy %}
+        <div class="rule-solid"></div>
+        <div style="background:#fff;border:2px solid #000;padding:2mm;margin:2mm 0;">
+            <p class="c b" style="font-size:8px;">YOUR TOTAL DISCOUNT FOR THE BILL IS</p>
+            <div class="c b" style="font-size:11px;"><span data-inv-amount="-{{ doc.lineDiscountTotal|num + doc.discountBreakdown|sum("amount") }}">-{{ (doc.lineDiscountTotal|num + doc.discountBreakdown|sum("amount"))|number_format(2) }}</span></div>
+        </div>
+    {% endif %}
+
+    <div class="rule-solid"></div>
+
+    <div class="kv"><span>Subtotal</span><span data-inv-amount="{{ doc.grossSubtotal }}">{{ doc.grossSubtotal|number_format(2) }}</span></div>
+
+    {% if doc.lineDiscountTotal is gt(0) and show_discount_details|coalesce(false) is not truthy %}
+        <div class="kv"><span>Line discounts</span><span data-inv-amount="-{{ doc.lineDiscountTotal }}">-{{ doc.lineDiscountTotal|number_format(2) }}</span></div>
+    {% endif %}
+
+    {% for discount in doc.discountBreakdown|values %}
+        <div class="kv small"><span>{{ discount.label }}</span><span data-inv-amount="-{{ discount.amount }}">-{{ discount.amount|number_format(2) }}</span></div>
+    {% endfor %}
+
+    {% if doc.has_vat_breakdown is truthy %}
+        {% for vat in doc.vatBreakdown|values %}
+            <div class="kv small">
+                <span>VAT {{ vat.rate|number_format(2, ".", "")|rtrim("0")|rtrim(".") }}% on {{ vat.base|number_format(2) }}</span>
+                <span data-inv-amount="{{ vat.vat }}">{{ vat.vat|number_format(2) }}</span>
+            </div>
+        {% endfor %}
+    {% elif doc.business.vatEnabled is truthy and doc.vatTotal is gt(0) %}
+        <div class="kv"><span>VAT</span><span data-inv-amount="{{ doc.vatTotal }}">{{ doc.vatTotal|number_format(2) }}</span></div>
+    {% endif %}
+
+    <div class="rule-solid"></div>
+
+    <div class="kv grand">
+        <span>TOTAL</span>
+        <span data-inv-amount="{{ doc.netTotal }}" data-inv-symbol="1">{{ doc.currencySymbol }} {{ doc.netTotal|number_format(2) }}</span>
+    </div>
+
+    {% with %}{% include "invoices.print.partials.exchange" %}{% endwith %}
+
+    <div class="rule"></div>
+
+    {% for payment in doc.payments|values %}
+        <div class="kv">
+            <span>{{ payment.method }}{{ " (pending)" if payment.pending is truthy else "" }}</span>
+            <span data-inv-amount="{{ payment.amount }}">{{ payment.amount|number_format(2) }}</span>
+        </div>
+        {% if payment.reference is not null %}
+            <p class="item-sub">{{ payment.reference }}</p>
+        {% endif %}
+    {% endfor %}
+
+    {% if doc.has_change_returned is truthy %}
+        <div class="kv b"><span>Tendered</span><span data-inv-amount="{{ doc.tenderedAmount }}">{{ doc.tenderedAmount|number_format(2) }}</span></div>
+        <div class="kv b"><span>Change given</span><span data-inv-amount="{{ doc.changeAmount }}">{{ doc.changeAmount|number_format(2) }}</span></div>
+    {% endif %}
+
+    <div class="kv b"><span>Paid</span><span data-inv-amount="{{ doc.paidAmount }}">{{ doc.paidAmount|number_format(2) }}</span></div>
+
+    {% if show_balance %}
+        <div class="kv b"><span>BALANCE DUE</span><span data-inv-amount="{{ doc.balance }}">{{ doc.balance|number_format(2) }}</span></div>
+    {% endif %}
+
+    {% if doc.has_pending_tender is truthy %}
+        <p class="note">* Pending tenders are not settled until cleared.</p>
+    {% endif %}
+
+    {# Loyalty information for members +#}
+    {% if doc.loyalty is not null %}
+        <div class="rule"></div>
+        <div class="kv b"><span>Points earned</span><span>{{ doc.loyalty.earned|number_format(2) }}</span></div>
+        {% if doc.loyalty.balance is not null %}
+            <div class="kv b"><span>Points balance</span><span>{{ doc.loyalty.balance|number_format(2) }}</span></div>
+        {% endif %}
+        {% if doc.loyalty.tier is not null %}
+            <div class="kv b"><span>Member tier</span><span>{{ doc.loyalty.tier }}</span></div>
+        {% endif %}
+        {% if doc.loyalty.expires_at is not null %}
+            <div class="kv b"><span>Points expire</span><span>{{ doc.loyalty.expires_at }}</span></div>
+        {% endif %}
+    {% endif %}
+
+    <div class="rule"></div>
+
+    {% if barcode != "" %}
+        <div class="barcode" style="margin: 1.5mm 0; padding: 0;">{{ barcode|safe }}</div>
+    {% endif %}
+
+    {# Invoice footer +#}
+    {% if doc.business.footerNote is not null %}
+        <div style="margin-top: 0;">
+            <p class="note c" style="font-weight: 600;">{{ doc.business.footerNote }}</p>
+        </div>
+    {% endif %}
+
+    <div class="rule" style="margin-top: 0;"></div>
+
+    <p class="c small" style="margin-top:2mm">Thank you for your business</p>
+    <p class="c small" style="margin-top:1mm">Come again!</p>
+    <p class="c small b" style="margin-top:1mm">Software by Vellix Global | +94 77 320 8478</p>
+
+    {% if doc.isSample is truthy %}
+        <div class="sample">SAMPLE PREVIEW — nothing was sold</div>
+    {% endif %}
+</div>

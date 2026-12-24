@@ -1,9 +1,15 @@
 //! Forms and infolists: `Filament\Schemas`, `Filament\Forms` and `Filament\Infolists`.
 
+pub(crate) mod casts;
 mod component;
-mod relations;
+mod dates;
+mod item_actions;
+mod options;
+pub(crate) mod relations;
 mod render;
+mod rules;
 mod state;
+pub(crate) mod tree;
 mod validation;
 
 pub use component::*;
@@ -46,7 +52,8 @@ impl Schema {
     /// The number of columns, or `{"default": 1, "md": 2}`. A page's form has two.
     #[must_use]
     pub fn columns(mut self, columns: impl Into<Value>) -> Self {
-        self.props.set("columns", crate::dynamic::Dynamic::Fixed(columns.into()));
+        self.props
+            .set("columns", crate::dynamic::Dynamic::Fixed(columns.into()));
         self
     }
 
@@ -59,13 +66,19 @@ impl Schema {
     /// Whether the property at `path` is in its state.
     pub(crate) fn holds(&self, path: &str) -> bool {
         self.state_path.is_empty()
-            || path.strip_prefix(&self.state_path).is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
+            || path
+                .strip_prefix(&self.state_path)
+                .is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
     }
 
     /// Two columns, unless it says otherwise: a page's form, and the resource's form in a modal.
     #[must_use]
     pub(crate) fn with_two_columns(self) -> Self {
-        if self.props.has("columns") { self } else { self.columns(2) }
+        if self.props.has("columns") {
+            self
+        } else {
+            self.columns(2)
+        }
     }
 
     #[must_use]

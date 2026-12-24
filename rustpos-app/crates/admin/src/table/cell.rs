@@ -45,7 +45,11 @@ async fn shown_state(props: &Props, cx: &Cx) -> laravel::Result<Value> {
     let mut state = cx.state();
     if let (Value::String(text), Some(separator)) = (&state, props.text("separator", cx).await?) {
         let parts: Vec<Value> = text.split(&separator).map(Value::from).collect();
-        state = if parts.len() == 1 && parts[0].blank() { Value::Null } else { parts.into() };
+        state = if parts.len() == 1 && parts[0].blank() {
+            Value::Null
+        } else {
+            parts.into()
+        };
     }
     if state.blank() {
         state = props.get("default", cx).await?;
@@ -57,7 +61,11 @@ async fn shown_state(props: &Props, cx: &Cx) -> laravel::Result<Value> {
 /// Sets a property that has a value. HTML goes under the name with `Html`.
 pub(crate) fn put(node: &mut Map<String, Value>, name: &str, value: Value) {
     if let Some(html) = html_text(&value) {
-        let name = if name == "text" { "html".to_owned() } else { format!("{name}Html") };
+        let name = if name == "text" {
+            "html".to_owned()
+        } else {
+            format!("{name}Html")
+        };
         node.insert(name, html.into());
     } else if value.filled() && value != false {
         node.insert(name.to_owned(), value);
@@ -115,7 +123,14 @@ impl Cell<'_> {
         self.copy_flags(node, &[("wrap", "wrap")]).await?;
         self.copy_props(
             node,
-            &["size", "weight", "lineClamp", "description", "descriptionAbove", "iconPosition"],
+            &[
+                "size",
+                "weight",
+                "lineClamp",
+                "description",
+                "descriptionAbove",
+                "iconPosition",
+            ],
         )
         .await?;
         put(node, "font", self.props.get("fontFamily", &self.cx).await?);
@@ -140,7 +155,11 @@ impl Cell<'_> {
             .collect::<Vec<_>>()
             .join(", ");
         let state = Value::from(text.clone());
-        let text = if has_html { crate::value::html(text) } else { state.clone() };
+        let text = if has_html {
+            crate::value::html(text)
+        } else {
+            state.clone()
+        };
 
         self.item(&state, text, false).await
     }
@@ -159,7 +178,11 @@ impl Cell<'_> {
                 Value::Null => html_text(&text).map_or_else(|| text.text(), str::to_owned),
                 state => state.text(),
             };
-            let message = self.props.text("copyMessage", &cx).await?.unwrap_or_else(|| "Copied".to_owned());
+            let message = self
+                .props
+                .text("copyMessage", &cx)
+                .await?
+                .unwrap_or_else(|| "Copied".to_owned());
             item.insert("copy".to_owned(), json!({ "text": copied, "message": message }));
         }
         // A closure may format a value to nothing, which still shows its icon or badge.
@@ -203,7 +226,9 @@ impl Cell<'_> {
     }
 
     async fn count(&self, name: &str, cx: &Cx) -> laravel::Result<Option<usize>> {
-        Ok(usize::try_from(self.props.get(name, cx).await?.int()).ok().filter(|count| *count > 0))
+        Ok(usize::try_from(self.props.get(name, cx).await?.int())
+            .ok()
+            .filter(|count| *count > 0))
     }
 
     /// `formatStateUsing(..)`, or what `money()`, `date()`, `since()` and `numeric()` set in its place.
@@ -226,7 +251,9 @@ impl Cell<'_> {
         }
         if self.props.flag("numeric", cx).await? && texts::is_numeric(state) {
             let places = self.props.get("decimalPlaces", cx).await?;
-            let places = places.filled().then(|| usize::try_from(places.int()).unwrap_or_default());
+            let places = places
+                .filled()
+                .then(|| usize::try_from(places.int()).unwrap_or_default());
             return Ok(texts::number(state, places).into());
         }
 
@@ -259,7 +286,8 @@ impl Cell<'_> {
             items.extend(self.icon(state, is_boolean).await?);
         }
         put(node, "items", items.into());
-        self.copy_flags(node, &[("listWithLineBreaks", "listWithLineBreaks"), ("wrap", "wrap")]).await?;
+        self.copy_flags(node, &[("listWithLineBreaks", "listWithLineBreaks"), ("wrap", "wrap")])
+            .await?;
 
         self.copy_props(node, &["size"]).await
     }
@@ -300,7 +328,11 @@ impl Cell<'_> {
             let selectable = self.props.flag_or("selectablePlaceholder", true, &self.cx).await?;
             let placeholder = self.props.text("placeholder", &self.cx).await?;
             node.insert("selectablePlaceholder".to_owned(), selectable.into());
-            put(node, "placeholder", placeholder.unwrap_or_else(|| "Select an option".to_owned()).into());
+            put(
+                node,
+                "placeholder",
+                placeholder.unwrap_or_else(|| "Select an option".to_owned()).into(),
+            );
         }
 
         Ok(())

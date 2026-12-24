@@ -1,0 +1,8 @@
+{# The ink PAID seal inside the Filament invoice view. Renders the exact same
+    shared partial the A4 and 80mm print layouts use, so what the cashier sees
+    on screen is what comes out of the printer. #}
+<div style="display: flex; justify-content: center; padding: 1rem 0 .25rem;">
+    <div style="width: 240px; max-width: 100%;">
+        {% with seal_date = "" if record.created_at is null else record.created_at|date_format("d M Y") if record.is_legacy is truthy and record.created_at|date_format("H:i:s") == "00:00:00" else record.created_at|date_format("d M Y, H:i") %}{% include "invoices.print.partials.paid-seal" %}{% endwith %}
+    </div>
+</div>

@@ -1,0 +1,42 @@
+{# Return line items for the report view modal. Expects: $items (ReturnItem[],
+     with product, reason and unit eager loaded). #}<div class="overflow-x-auto">
+    <table class="w-full text-sm">
+        <thead>
+            <tr class="border-b text-left text-xs text-gray-500 dark:text-gray-400">
+                <th class="px-2 py-1.5">Item</th>
+                <th class="px-2 py-1.5">Reason</th>
+                <th class="px-2 py-1.5 text-right">Qty</th>
+                <th class="px-2 py-1.5 text-right">Price</th>
+                <th class="px-2 py-1.5 text-right">Total</th>
+                <th class="px-2 py-1.5 text-center">Restock</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items|values %}
+                <tr class="border-b last:border-0">
+                    <td class="px-2 py-1.5">
+                        <div class="font-medium">{{ (item.product|opt).name|coalesce("—") }}</div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400">{{ (item.product|opt).sku|opt }}</div>
+                    </td>
+                    <td class="px-2 py-1.5 text-xs">{{ (item.reason|opt).name|coalesce("—") }}</td>
+                    <td class="px-2 py-1.5 text-right tabular-nums">
+                        {{ item.quantity|float|number_format(4)|rtrim("0")|rtrim(".") }} {{ (item.unit|opt).code|coalesce("") }}
+                    </td>
+                    <td class="px-2 py-1.5 text-right tabular-nums">{{ item.unit_price|float|number_format(2) }}</td>
+                    <td class="px-2 py-1.5 text-right tabular-nums">{{ item.line_total|float|number_format(2) }}</td>
+                    <td class="px-2 py-1.5 text-center">
+                        {% if item.is_add_back_to_stock is truthy %}
+                            {% call filament.badge({"color": "success"}) %}Yes {% endcall %}
+                        {% else %}
+                            {% call filament.badge({"color": "gray"}) %}No {% endcall %}
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="px-2 py-4 text-center text-xs text-gray-500 dark:text-gray-400">No items.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

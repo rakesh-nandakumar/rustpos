@@ -21,11 +21,19 @@ use transliterate::transliterate;
 pub const DUMMY_HASH: &str = "$2y$12$R3wmC/5gROdBN0xdpYKmGuWDGCRAwOJaBqmf5MF/1sgUl7bebAu1O";
 
 pub fn burst_key(email: &str, ip: &str) -> String {
-    format!("login:burst:{}{}|{ip}", tenant_segment(), transliterate(&email.to_lowercase()))
+    format!(
+        "login:burst:{}{}|{ip}",
+        tenant_segment(),
+        transliterate(&email.to_lowercase())
+    )
 }
 
 pub fn lockout_key(email: &str) -> String {
-    format!("login:lockout:{}{}", tenant_segment(), transliterate(&email.to_lowercase()))
+    format!(
+        "login:lockout:{}{}",
+        tenant_segment(),
+        transliterate(&email.to_lowercase())
+    )
 }
 
 pub async fn too_many_attempts(burst_key: &str) -> laravel::Result<bool> {
@@ -49,13 +57,18 @@ pub async fn record_failure(burst_key: &str, lockout_key: &str, user: Option<&mu
         // `$user->increment()`: the database counts, so no attempt at the same moment is lost.
         shared::table("users")
             .filter(col("id").eq(user.id))
-            .update(stamps::touch(values! { failed_login_count: col("failed_login_count") + 1 }))
+            .update(stamps::touch(
+                values! { failed_login_count: col("failed_login_count") + 1 },
+            ))
             .await?;
         user.failed_login_count += 1;
 
         if i64::from(user.failed_login_count) >= User::LOCKOUT_THRESHOLD {
             let until = clock::now().saturating_add(User::LOCKOUT_DURATION_HOURS.hours());
-            update!(user { locked_until: Some(until) }).await?;
+            update!(user {
+                locked_until: Some(until)
+            })
+            .await?;
 
             let details = json!({ "reason": "failed_login_threshold" });
             audit_log::record("user.locked", &*user, details).await?;
@@ -69,7 +82,11 @@ pub async fn record_failure(burst_key: &str, lockout_key: &str, user: Option<&mu
 }
 
 pub async fn clear(burst_key: &str, lockout_key: &str, user: &mut User) -> laravel::Result<()> {
-    update!(user { failed_login_count: 0u32, locked_until: None }).await?;
+    update!(user {
+        failed_login_count: 0u32,
+        locked_until: None
+    })
+    .await?;
 
     rate_limiter::clear(burst_key).await?;
     rate_limiter::clear(lockout_key).await

@@ -64,7 +64,10 @@ fn shared_models_are_only_queried_through_their_scopes() {
     assert!(models.len() > 100, "found only {} models", models.len());
 
     let mut found = Vec::new();
-    for file in ["src", "crates/services/src", "crates/data/src"].into_iter().flat_map(rust_files) {
+    for file in ["src", "crates/services/src", "crates/data/src"]
+        .into_iter()
+        .flat_map(rust_files)
+    {
         // The scoped layer itself starts from the bare query.
         if file.to_string_lossy().replace('\\', "/").contains("/data/src/tenancy/") {
             continue;
@@ -75,10 +78,19 @@ fn shared_models_are_only_queried_through_their_scopes() {
         for (number, line) in source.lines().enumerate().skip(generated.unwrap_or(0)) {
             let code = line.split("//").next().unwrap_or_default();
             for (at, _) in code.match_indices("::") {
-                let model = code[..at].rsplit(|character| !is_name(character)).next().unwrap_or_default();
-                let method: String = code[at + 2..].chars().take_while(|character| is_name(*character)).collect();
+                let model = code[..at]
+                    .rsplit(|character| !is_name(character))
+                    .next()
+                    .unwrap_or_default();
+                let method: String = code[at + 2..]
+                    .chars()
+                    .take_while(|character| is_name(*character))
+                    .collect();
                 let called = code[at + 2 + method.len()..].starts_with(['(', ':']);
-                if called && UNSCOPED.contains(&method.as_str()) && (model == "Self" || models.iter().any(|name| name == model)) {
+                if called
+                    && UNSCOPED.contains(&method.as_str())
+                    && (model == "Self" || models.iter().any(|name| name == model))
+                {
                     found.push(format!("{}:{}: {}", file.display(), number + 1, line.trim()));
                 }
             }

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: 'Helvetica', 'Arial', sans-serif; font-size: 10px; color: #111827; }
+        h1 { font-size: 15px; margin: 0 0 2px; }
+        .meta { color: #6b7280; margin: 0 0 12px; font-size: 9px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #e5e7eb; padding: 4px 6px; text-align: left; vertical-align: top; }
+        th { background: #f9fafb; font-weight: bold; }
+        tr:nth-child(even) td { background: #fafafa; }
+        .summary { margin: 0 0 12px; padding: 8px 10px; border: 1px solid #e5e7eb; background: #f9fafb; }
+        .summary strong { display: inline-block; margin-right: 18px; font-size: 10px; }
+        .export-section { margin-top: 18px; }
+        .export-section h2 { font-size: 13px; margin: 0 0 6px; }
+        .profit-negative { color: #b91c1c; }
+        .profit-statement { margin-bottom: 18px; }
+        .profit-statement td:last-child { text-align: right; width: 25%; }
+        .profit-statement small { display: block; color: #64748b; font-size: 8px; margin-top: 3px; }
+        .profit-statement .profit-detail td { padding-left: 20px; font-size: 9px; }
+        .profit-statement .profit-subtotal td { font-weight: bold; border-top: 2px solid #94a3b8; }
+        .profit-statement .profit-result td { font-weight: bold; border-bottom: 3px double #0f172a; background: #eff6ff; }
+        .profit-statement tr { page-break-inside: avoid; }
+        {% if profit is not empty %} body { font-family: 'DejaVu Sans', sans-serif; } {% endif %}
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <p class="meta">Generated {{ generated_at }} · Period: {{ period }} · {{ rows|count }} {{ str_row.plural }}</p>
+
+    {% if profit is not empty %}
+        <h2>{{ profit.title }} Statement · {{ "Estimated / Provisional" if profit.estimated is truthy else "Recorded costs verified" }}</h2>
+        {% with %}{% include "filament.pages.reports.profit-statement" %}{% endwith %}
+        <p>Amounts exclude VAT. Parentheses indicate deductions or losses. COGS detail lines are included in the COGS total and are not additional deductions. N/A indicates no meaningful positive base; cost shares also require non-negative components.</p>
+        <table style="margin-bottom: 18px;">
+            <thead><tr><th>Financial measure</th><th>Result</th><th>Calculation</th></tr></thead>
+            <tbody>{% for metric in profit.metrics|values %}
+                <tr><td>{{ metric.label }}</td><td class="{{ css_classes({"profit-negative": metric.value is not null and metric.value is lt(0)}) }}">{{ metric.value|profit_measure(metric.unit) }}</td><td>{{ metric.formula }}</td></tr>
+            {% endfor %}</tbody>
+        </table>
+        {% for warning in profit.warnings|values %}<p>{{ warning }}</p>{% endfor %}
+        <h2>Report detail</h2>
+    {% elif summary|count is truthy %}
+        <div class="summary">
+            {% for label, value in summary|pairs %}
+                <strong>{{ label }}: {{ value }}</strong>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <table>
+        <thead>
+            <tr>
+                {% for heading in headings|values %}
+                    <th>{{ heading }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows|values %}
+                <tr>
+                    {% for cell_key, cell in row|pairs %}
+                        {% set is_profit_number = profit is not empty and cell_key is in(["net_sales", "cogs", "verified_cogs", "assumed_cogs", "gross_profit", "gross_margin", "amount"]) and cell is numeric %}
+                        {%- set display_value = -cell|float if is_profit_number and cell_key is in(["cogs", "verified_cogs", "assumed_cogs"]) else cell %}
+                        <td class="{{ css_classes({"profit-negative": is_profit_number and display_value is lt(0)}) }}">{{ display_value|float|profit_amount if is_profit_number else cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="{{ headings|count }}">No records.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% for section in sections|values %}
+        <div class="export-section">
+            <h2>{{ section.title }}</h2>
+            {% if section.description is not empty %}
+                <p>{{ section.description }}</p>
+            {% endif %}
+            <table>
+                <thead>
+                    <tr>
+                        {% for heading in section.columns|values %}
+                            <th>{{ heading }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for section_row in section.rows|values %}
+                        <tr>
+                            {% for column, heading in section.columns|pairs %}
+                                <td>{{ section_row|at(column)|coalesce("") }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="{{ section.columns|count }}">No records.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endfor %}
+</body>
+</html>

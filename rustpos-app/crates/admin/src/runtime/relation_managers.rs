@@ -55,7 +55,9 @@ impl Screen for RelationScreen {
     }
 
     async fn call(&self, _cx: &Cx, method: &str, _arguments: &[Value]) -> laravel::Result<()> {
-        Err(data::support::exceptions::runtime(format!("Public method [{method}] not found on component")))
+        Err(data::support::exceptions::runtime(format!(
+            "Public method [{method}] not found on component"
+        )))
     }
 
     async fn render(&self, cx: &Cx) -> laravel::Result<Value> {
@@ -85,7 +87,9 @@ impl PageScreen {
                 managers.push((index.to_string(), relation));
             }
         }
-        let Some((first, _)) = managers.first() else { return Ok(Value::Null) };
+        let Some((first, _)) = managers.first() else {
+            return Ok(Value::Null);
+        };
         let mut active = cx.property("activeRelationManager").text();
         if !managers.iter().any(|(key, _)| *key == active) {
             active = first.clone();

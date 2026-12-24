@@ -99,7 +99,9 @@ pub trait Widget: Send + Sync + 'static {
     }
 
     async fn call(&self, cx: &Cx, method: &str, arguments: &[Value]) -> laravel::Result<()> {
-        Err(data::support::exceptions::runtime(format!("Public method [{method}] not found on component")))
+        Err(data::support::exceptions::runtime(format!(
+            "Public method [{method}] not found on component"
+        )))
     }
 
     /// `getStats()`.

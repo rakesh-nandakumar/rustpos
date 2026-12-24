@@ -12,7 +12,10 @@ pub fn differences(golden: &Value, record: &Value) -> Vec<String> {
     compare(&golden["db"], &record["db"], "db", &mut found);
     for part in ["mail", "jobs", "files"] {
         if golden[part].as_array().is_none_or(|items| !items.is_empty()) && golden[part] != Value::Object(Map::new()) {
-            found.push(format!("{part}: PHP recorded {}, which this runner doesn't check yet", golden[part]));
+            found.push(format!(
+                "{part}: PHP recorded {}, which this runner doesn't check yet",
+                golden[part]
+            ));
         }
     }
     found
@@ -78,5 +81,7 @@ fn same(php: &Value, rust: &Value) -> bool {
 fn generated(text: &str) -> bool {
     text.starts_with("00000000-0000-4000-8000-")
         || text.starts_with("01J00000000")
-        || (text.len() >= 16 && text.starts_with("0000") && text.as_bytes().chunks(8).all(|part| text.as_bytes().starts_with(part)))
+        || (text.len() >= 16
+            && text.starts_with("0000")
+            && text.as_bytes().chunks(8).all(|part| text.as_bytes().starts_with(part)))
 }

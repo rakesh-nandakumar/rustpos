@@ -1,6 +1,6 @@
 /** The topbar's user menu, with the theme switcher. */
 import { useState } from 'react';
-import { ActionView } from '../actions';
+import { DropdownItem } from '../actions';
 import { csrfToken } from '../host';
 import { applyTheme, currentTheme, type Theme } from '../runtime/sidebar';
 import type { Action, Shell } from '../types';
@@ -82,8 +82,16 @@ export function UserMenu({ user }: { user: NonNullable<Shell['user']> }) {
         >
             {links.length > 0 && (
                 <div className="fi-dropdown-list">
+                    {/* The menu is outside any screen: its items are links, not actions of one. */}
                     {links.map((action, index) => (
-                        <ActionView key={`${action.name}:${index}`} action={action} />
+                        <DropdownItem
+                            key={`${action.name}:${index}`}
+                            className="fi-ac-grouped-action"
+                            label={action.label}
+                            icon={action.icon}
+                            url={action.url}
+                            newTab={action.newTab}
+                        />
                     ))}
                 </div>
             )}

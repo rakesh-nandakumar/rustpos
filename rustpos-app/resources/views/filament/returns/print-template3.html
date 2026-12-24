@@ -1,0 +1,114 @@
+{% set row = "display:flex;justify-content:space-between;align-items:baseline;gap:2mm;" %}
+{%- set unpaid = max(0, (return.total|float - return.refund_amount|float)|round(2)) %}
+{%- set invoice_numbers = return.items|pluck("invoice.invoice_number")|array_filter|unique|implode(", ") %}
+{%- set is_visvams = business_name|strtolower is containing("visvams") %}
+{%- set logo_style = "max-width:30mm;max-height:24mm;margin:0 auto;display:block;" if is_visvams else "max-width:42mm;max-height:34mm;margin:0 auto;display:block;" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cash return {{ return.return_number }}</title>
+    <style>
+        /* Match the exchange invoice's continuous 80 mm roll: let the page
+           grow to the receipt instead of leaving the rest of an A4-length
+           sheet blank after a short cash return. */
+        @page { size: 80mm auto; margin: 0; }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+        body { font-family: 'DejaVu Sans Mono', 'Noto Sans Mono', Consolas, 'Courier New', monospace; }
+        .document { width: 72mm; margin: 0 auto; padding: 3mm 1mm; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+        .business { text-align: center; font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
+        .business-name { margin-top: 1mm; font-size: 21px; font-weight: 800; line-height: 1.15; text-transform: uppercase; }
+        .business-detail { margin-top: 1mm; font-family: 'DejaVu Sans Mono', 'Noto Sans Mono', Consolas, 'Courier New', monospace; font-size: 10px; }
+        .solid { border-top: 1px solid #000; }
+        .dashed { border-top: 1px dashed #000; }
+        .meta { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3mm; row-gap: .5mm; font-size: 8px; }
+        .meta > div > :last-child { font-weight: 600; }
+        .items-title { margin-top: 1.5mm; padding: 1mm 0; border-top: 1px solid #000; border-bottom: 1px dashed #000; font-weight: 700; letter-spacing: .4px; }
+        .item { padding: .8mm 0; border-bottom: 1px dashed #000; break-inside: avoid; }
+        .item-name { font-size: 11px; line-height: 1.2; font-weight: 600; }
+        .item-sub { font-size: 9px; line-height: 1.2; }
+        .totals { padding-top: 1.5mm; font-size: 12px; }
+        .grand { margin-top: 1.5mm; padding: 1.5mm 0; border-top: 1px solid #000; border-bottom: 1px dashed #000; font-size: 17px; font-weight: 700; }
+        .note { margin-top: 2mm; padding: 1.5mm; border: 1px dashed #000; }
+        .footer { margin-top: 3mm; padding-top: 2mm; border-top: 1px dashed #000; text-align: center; font-size: 9px; }
+    </style>
+</head>
+<body>
+<main class="document">
+    <header class="business">
+        {% if business.logo is truthy %}
+            <img src="{{ business.logo }}" alt="logo" style="{{ logo_style }}">
+        {% endif %}
+        <div class="business-name">{{ business_name }}</div>
+        {% if business.address is truthy %}<div class="business-detail">{{ business.address }}</div>{% endif %}
+        {% if business.phone is truthy %}<div class="business-detail">Tel: {{ business.phone }}</div>{% endif %}
+        {% if business.email is truthy %}<div class="business-detail">{{ business.email }}</div>{% endif %}
+        {% if business.website is truthy %}<div class="business-detail">{{ business.website }}</div>{% endif %}
+        {% for branch in business.branches|values %}
+            <div class="business-detail">{{ branch.label|coalesce("") }}: {{ branch.address|coalesce("") }}{{ " / " ~ branch.phone|string if branch.phone is not empty else "" }}</div>
+        {% endfor %}
+        <div class="business-detail">
+            {% if business.registrationNo is truthy %}Reg: {{ business.registrationNo }} {% endif %}
+            {% if business.tin is truthy %}TIN: {{ business.tin }} {% endif %}
+            {% if business.vatEnabled is truthy and business.taxRegistrationNo is truthy %}VAT: {{ business.taxRegistrationNo }}{% endif %}
+        </div>
+    </header>
+
+    <div class="solid" style="margin-top:2mm"></div>
+    <div class="meta" style="margin-top:1mm">
+        <div style="{{ row }}"><span>Return No</span><strong>{{ return.return_number }}</strong></div>
+        <div style="{{ row }}"><span>Date</span><span>{{ return.created_at|opt|date_format("d/m/Y H:i") }}</span></div>
+        <div style="{{ row }}"><span>Branch</span><span>{{ (return.branch|opt).name|coalesce("—") }}</span></div>
+        <div style="{{ row }}"><span>Customer</span><span>{{ (return.customer|opt).business_name|coalesce("Walk-in") }}</span></div>
+        {% if invoice_numbers != "" %}
+            <div style="{{ row }}grid-column:1 / -1"><span>Original invoice</span><span>{{ invoice_numbers }}</span></div>
+        {% endif %}
+    </div>
+
+    <div class="items-title">CASH REFUND — RETURNED ITEMS</div>
+    {% for item in return.items|values %}
+        {% set number_width = (loop.index|string|strlen + 1) * 1.8 %}
+        {%- set indent = number_width + 0.8 %}
+        <div class="item">
+            <div style="{{ row }}">
+                <div style="display:flex;flex:1;min-width:0;align-items:baseline;gap:.8mm">
+                    <span style="flex:none;width:{{ number_width }}mm">{{ loop.index }})</span>
+                    <span style="flex:1;min-width:0">{{ (item.invoiceItem|opt).product_name|coalesce((item.product|opt).name|coalesce("Unlisted item")) }}</span>
+                </div>
+                <span>{{ item.grand_total|float|number_format(2) }}</span>
+            </div>
+            <div class="item-sub" style="padding-left:{{ indent }}mm">{{ item.quantity|quantity(item.unit) }} × {{ item.unit_price|float|number_format(2) }}</div>
+            {% if item.discount_amount is gt(0) %}
+                <div class="item-sub" style="{{ row }}padding-left:2mm"><span>Discount Less</span><span>-{{ item.discount_amount|float|number_format(2) }}</span></div>
+            {% endif %}
+            {% if item.reason is truthy %}
+                <div class="item-sub" style="padding-left:2mm">Reason: {{ item.reason.name }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <section class="totals">
+        <div style="{{ row }}"><span>Value of returned goods</span><span>{{ return.total|float|number_format(2) }}</span></div>
+        {% if unpaid > 0.004 %}
+            <div style="{{ row }}"><span>Not paid for on the sale</span><span>-{{ unpaid|float|number_format(2) }}</span></div>
+        {% endif %}
+    </section>
+    <div class="grand" style="{{ row }}">
+        <span>CASH REFUND</span><span>{{ currency }} {{ return.refund_amount|float|number_format(2) }}</span>
+    </div>
+    <div style="{{ row }}font-size:10px;padding-top:1mm"><span>Paid back by</span><span>Cash</span></div>
+
+    {% if return.note is filled %}
+        <div class="note">Note: {{ return.note }}</div>
+    {% endif %}
+    <footer class="footer">{{ business.footerNote|coalesce("Thank you for your business.") }}</footer>
+</main>
+<script>
+    window.addEventListener('load', () => {
+        setTimeout(() => window.print(), 250);
+    });
+</script>
+</body>
+</html>

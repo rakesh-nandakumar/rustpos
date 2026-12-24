@@ -48,9 +48,18 @@ pub fn preview_colour_vars(preset_key: &str) -> TokenSets {
 
 /// Build from a nested settings array.
 pub fn from_settings(settings: &Value) -> TenantTheme {
-    let section = |key| settings.get(key).filter(|value| !value.is_null()).cloned().unwrap_or_else(|| json!([]));
+    let section = |key| {
+        settings
+            .get(key)
+            .filter(|value| !value.is_null())
+            .cloned()
+            .unwrap_or_else(|| json!([]))
+    };
 
-    TenantTheme { theme: section("theme"), branding: section("branding") }
+    TenantTheme {
+        theme: section("theme"),
+        branding: section("branding"),
+    }
 }
 
 impl TenantTheme {
@@ -164,7 +173,11 @@ impl TenantTheme {
     pub fn to_array(&self) -> Value {
         let preset = self.preset_key();
         let raw = |key, default: &str| {
-            self.theme.get(key).filter(|value| !value.is_null()).cloned().unwrap_or_else(|| json!(default))
+            self.theme
+                .get(key)
+                .filter(|value| !value.is_null())
+                .cloned()
+                .unwrap_or_else(|| json!(default))
         };
 
         json!({
@@ -220,7 +233,10 @@ const SIDEBAR_RULES: [(&str, &str); 9] = [
         "background-color:var(--sidebar);--tw-ring-color:var(--sidebar-border);",
     ),
     (".fi-body .fi-sidebar .fi-logo", "color:var(--sidebar-foreground);"),
-    (".fi-body .fi-sidebar-item-btn > .fi-sidebar-item-label", "color:var(--sidebar-foreground);"),
+    (
+        ".fi-body .fi-sidebar-item-btn > .fi-sidebar-item-label",
+        "color:var(--sidebar-foreground);",
+    ),
     (
         ".fi-body .fi-sidebar-item-btn > .fi-icon",
         "color:color-mix(in oklab, var(--sidebar-foreground) 70%, transparent);",
@@ -229,7 +245,10 @@ const SIDEBAR_RULES: [(&str, &str); 9] = [
         ".fi-body .fi-sidebar .fi-sidebar-group-label",
         "color:color-mix(in oklab, var(--sidebar-foreground) 65%, transparent);",
     ),
-    (".fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-btn", "background-color:var(--sidebar-accent);"),
+    (
+        ".fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-btn",
+        "background-color:var(--sidebar-accent);",
+    ),
     (
         ".fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label, .fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon",
         "color:var(--sidebar-accent-foreground);",
@@ -238,11 +257,17 @@ const SIDEBAR_RULES: [(&str, &str); 9] = [
         ".fi-body .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover, .fi-body .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible",
         "background-color:color-mix(in oklab, var(--sidebar-accent) 60%, transparent);",
     ),
-    ("@media(min-width:64rem)", ".fi-body .fi-sidebar{background-color:var(--sidebar);}"),
+    (
+        "@media(min-width:64rem)",
+        ".fi-body .fi-sidebar{background-color:var(--sidebar);}",
+    ),
 ];
 
 fn sidebar_css() -> String {
-    SIDEBAR_RULES.iter().map(|(selector, body)| format!("{selector}{{{body}}}")).collect()
+    SIDEBAR_RULES
+        .iter()
+        .map(|(selector, body)| format!("{selector}{{{body}}}"))
+        .collect()
 }
 
 fn declarations(declarations: &Tokens) -> String {

@@ -1,7 +1,7 @@
 //! Requests: opening a screen, `POST _screen`, snapshots, actions, pages and the shell.
 
 mod actions;
-mod embed;
+pub(crate) mod embed;
 mod host;
 mod kinds;
 mod live;
@@ -11,13 +11,15 @@ mod mounted;
 mod pages;
 mod relation_managers;
 mod request;
+mod shell;
 mod snapshot;
 mod tables;
 mod url;
-mod views;
+pub(crate) mod views;
 mod widgets;
 
 pub(crate) use host::Host;
 pub(crate) use locate::page_name;
-pub use request::{Call, Message, answer, open};
+pub use request::{Call, Message, answer, open, screen_at};
+pub use shell::{Account, Brand, Look, shell};
 pub use widgets::page_table_query;

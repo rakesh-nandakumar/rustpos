@@ -344,5 +344,9 @@ impl Column {
 
 /// The direction that a `sortable_using(..)` closure gets.
 pub fn direction(cx: &Cx) -> Direction {
-    if cx.state() == "desc" { Direction::Desc } else { Direction::Asc }
+    if cx.state() == "desc" {
+        Direction::Desc
+    } else {
+        Direction::Asc
+    }
 }

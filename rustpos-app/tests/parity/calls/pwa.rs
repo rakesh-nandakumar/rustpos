@@ -11,10 +11,19 @@ pub async fn icons(method: &str, args: &Args) -> Option<laravel::Result<Value>> 
     match method {
         "canRender" => json(Ok(pwa_icons::can_render())),
         "isValid" => json(Ok(pwa_icons::is_valid(&args.text(0, "variant"), args.to(1, "size")))),
-        "platformPath" => json(Ok(pwa_icons::platform_path(&args.text(0, "variant"), args.to(1, "size")))),
+        "platformPath" => json(Ok(pwa_icons::platform_path(
+            &args.text(0, "variant"),
+            args.to(1, "size"),
+        ))),
         "render" => json(
-            pwa_icons::render(args.text(0, "source").as_bytes(), args.to(1, "size"), &args.text(2, "variant"), "#ffffff", None)
-                .map(text),
+            pwa_icons::render(
+                args.text(0, "source").as_bytes(),
+                args.to(1, "size"),
+                &args.text(2, "variant"),
+                "#ffffff",
+                None,
+            )
+            .map(text),
         ),
         "fetch" => json(pwa_icons::fetch(&args.text(0, "url")).await.map(text)),
         "rgb" => json(Ok(pwa_icons::rgb(&args.text(0, "hex")))),

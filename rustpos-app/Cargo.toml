@@ -6,10 +6,12 @@ edition = "2024"
 rust-version = "1.99"
 
 [workspace.dependencies]
-laravel-rust = { version = "0.4", features = ["database-mysql", "database-postgres", "database-sqlite", "redis", "sqs"] }
+laravel-rust = { version = "0.4", features = ["database-mysql", "database-postgres", "database-sqlite", "redis", "sqs", "s3"] }
 rustpos-admin = { path = "crates/admin" }
 rustpos-data = { path = "crates/data" }
+rustpos-registry = { path = "crates/registry" }
 rustpos-services = { path = "crates/services" }
+rustpos-views = { path = "crates/views" }
 serde = { version = "1", features = ["derive"] }
 # PHP reads and writes floats exactly; without `float_roundtrip` serde_json can miss the last digit.
 serde_json = { version = "1", features = ["float_roundtrip"] }
@@ -30,9 +32,14 @@ name = "app"
 
 [dependencies]
 laravel-rust.workspace = true
+async-trait = "0.1"
+form_urlencoded = "1"
 mimalloc = "0.1"
+rustpos-admin.workspace = true
 rustpos-data.workspace = true
+rustpos-registry.workspace = true
 rustpos-services.workspace = true
+rustpos-views.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

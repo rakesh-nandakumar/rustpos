@@ -344,7 +344,7 @@ export function TableView({ table }: { table: TableNode }) {
     const selected = strings(useValue('selectedTableRecords'));
     const grouping = str(useValue('tableGrouping'));
     const filters = table.filters;
-    const [filtersOpen, setFiltersOpen] = useState(false);
+    const [filtersOpen, setFiltersOpen] = useState(Boolean(filters?.open));
     const selecting = useLoading('getAllSelectableTableRecordKeys');
     const removing = useLoading('removeTableFilters');
     const above = filters?.layout?.startsWith('aboveContent');

@@ -75,6 +75,8 @@ struct State {
     console: bool,
     /// `Request::ip()`.
     ip: Option<String>,
+    /// `session()->getId()` of a web request.
+    session_id: Option<String>,
     /// The workspace that the request's `slug` or `tenant` query parameter names.
     requested_tenant: Option<String>,
 }
@@ -137,6 +139,7 @@ impl CurrentContext {
                 console,
                 // Symfony's request outside a web request.
                 ip: Some("127.0.0.1".to_owned()),
+                session_id: None,
                 requested_tenant: None,
             }),
             memo: Arc::default(),
@@ -339,7 +342,9 @@ impl CurrentContext {
 
     /// The symbol of the tenant's currency, or `Rs.`.
     pub async fn currency_symbol(&self) -> laravel::Result<String> {
-        let symbol = self.branding_text(|settings| settings.locale_currency_symbol.as_ref()).await?;
+        let symbol = self
+            .branding_text(|settings| settings.locale_currency_symbol.as_ref())
+            .await?;
 
         Ok(symbol.unwrap_or_else(|| "Rs.".to_owned()))
     }
@@ -380,6 +385,15 @@ impl CurrentContext {
 
     pub fn set_ip(&self, ip: Option<String>) {
         self.state().ip = ip;
+    }
+
+    /// `session()->getId()`: the browser's own session, among the ones that a list shows.
+    pub fn session_id(&self) -> Option<String> {
+        self.state().session_id.clone()
+    }
+
+    pub fn set_session_id(&self, id: String) {
+        self.state().session_id = Some(id);
     }
 
     /// PHP's default timezone, which `now()` and every stored time use.

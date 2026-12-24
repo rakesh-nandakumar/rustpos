@@ -1,0 +1,84 @@
+{# Till History detail page: every voucher used on the shift
+    (PosSessionService::voucherSummary()) — the codes applied to its sales,
+    and the vouchers cashed out from its drawer with the commission kept. #}
+{%- set state = get_state|coalesce([]) %}
+{%- set applied = state.vouchers_applied|coalesce([]) %}
+{%- set encashed = state.voucher_encashments|coalesce([]) %}
+{%- set th = "whitespace-nowrap px-3 py-2 font-medium" %}
+<div class="space-y-6">
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500 dark:border-white/10 dark:text-gray-400">
+                    <th class="{{ th }}">Time</th>
+                    <th class="{{ th }}">Code</th>
+                    <th class="{{ th }}">Type</th>
+                    <th class="{{ th }}">Invoice</th>
+                    <th class="{{ th }} text-right">Amount</th>
+                    <th class="{{ th }} text-right">Balance left</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for voucher in applied|values %}
+                    <tr class="border-b border-gray-100 dark:border-white/5">
+                        <td class="whitespace-nowrap px-3 py-2 text-gray-600 dark:text-gray-300">{{ voucher.time|coalesce("—") }}</td>
+                        <td class="whitespace-nowrap px-3 py-2 font-mono font-semibold">{{ voucher.code }}</td>
+                        <td class="px-3 py-2 text-gray-600 dark:text-gray-300">{{ voucher.type|coalesce("—") }}</td>
+                        <td class="whitespace-nowrap px-3 py-2">{{ voucher.invoice }}</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ voucher.amount|float|number_format(2) }}</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums text-gray-500">{{ voucher.balance_after|float|number_format(2) if voucher.balance_after is not null else "—" }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="px-3 py-4 text-center text-gray-500">No vouchers were applied on this shift.</td></tr>
+                {% endfor %}
+            </tbody>
+            {% if applied != [] %}
+                <tfoot>
+                    <tr class="font-semibold">
+                        <td colspan="4" class="px-3 py-2">{{ applied|count }} voucher{{ "" if applied|count == 1 else "s" }} applied</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ state.vouchers_applied_total|coalesce(0)|float|number_format(2) }}</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            {% endif %}
+        </table>
+    </div>
+
+    {% if encashed != [] %}
+        <div class="overflow-x-auto">
+            <p class="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-200">Vouchers cashed out</p>
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500 dark:border-white/10 dark:text-gray-400">
+                        <th class="{{ th }}">Time</th>
+                        <th class="{{ th }}">Code</th>
+                        <th class="{{ th }}">Type / holder</th>
+                        <th class="{{ th }} text-right">Value</th>
+                        <th class="{{ th }} text-right">Commission</th>
+                        <th class="{{ th }} text-right">Cash paid</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for voucher in encashed|values %}
+                        <tr class="border-b border-gray-100 dark:border-white/5">
+                            <td class="whitespace-nowrap px-3 py-2 text-gray-600 dark:text-gray-300">{{ voucher.time|coalesce("—") }}</td>
+                            <td class="whitespace-nowrap px-3 py-2 font-mono font-semibold">{{ voucher.code }}</td>
+                            <td class="px-3 py-2 text-gray-600 dark:text-gray-300">{{ voucher.type|coalesce("—") }}{% if voucher.holder is not empty %} · {{ voucher.holder }}{% endif %}</td>
+                            <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ voucher.face_value|float|number_format(2) }}</td>
+                            <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums text-success-600 dark:text-success-400">{{ voucher.commission|float|number_format(2) }}</td>
+                            <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums text-danger-600 dark:text-danger-400">{{ "-" ~ voucher.payout|float|number_format(2) if voucher.payout is not null else "—" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="font-semibold">
+                        <td colspan="3" class="px-3 py-2">Value to claim from the issuer</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ state.voucher_encashed_value|coalesce(0)|float|number_format(2) }}</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ state.voucher_commission|coalesce(0)|float|number_format(2) }}</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ "-" ~ state.voucher_payouts|float|number_format(2) if state.voucher_payouts is set else "—" }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    {% endif %}
+</div>

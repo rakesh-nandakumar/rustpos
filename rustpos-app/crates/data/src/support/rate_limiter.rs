@@ -5,8 +5,8 @@
 
 use laravel::db::{col, values};
 
-use super::{php_cache, shared};
-use crate::config::PhpApp;
+use super::php_cache::{self, now, prefixed, serialize, unserialize};
+use super::shared;
 
 /// `RateLimiter::tooManyAttempts($key, $maxAttempts)`.
 pub async fn too_many_attempts(key: &str, max_attempts: i64) -> laravel::Result<bool> {
@@ -14,7 +14,7 @@ pub async fn too_many_attempts(key: &str, max_attempts: i64) -> laravel::Result<
         return Ok(false);
     }
     let key = clean(key);
-    if read(&timer(&key)).await?.is_some() {
+    if php_cache::integer(&timer(&key)).await?.is_some() {
         return Ok(true);
     }
     php_cache::forget(&key).await?;
@@ -29,7 +29,7 @@ pub async fn hit(key: &str, decay_seconds: i64) -> laravel::Result<i64> {
     let added = add(&key, 0, decay_seconds).await?;
     let hits = increment(&key).await?;
     if !added && hits == 1 {
-        put(&key, 1, decay_seconds).await?;
+        php_cache::put_integer(&key, 1, decay_seconds).await?;
     }
 
     Ok(hits)
@@ -37,12 +37,12 @@ pub async fn hit(key: &str, decay_seconds: i64) -> laravel::Result<i64> {
 
 /// `RateLimiter::attempts($key)`.
 pub async fn attempts(key: &str) -> laravel::Result<i64> {
-    Ok(read(&clean(key)).await?.unwrap_or(0))
+    Ok(php_cache::integer(&clean(key)).await?.unwrap_or(0))
 }
 
 /// `RateLimiter::availableIn($key)`: the seconds until the window ends.
 pub async fn available_in(key: &str) -> laravel::Result<i64> {
-    let ends = read(&timer(&clean(key))).await?.unwrap_or(0);
+    let ends = php_cache::integer(&timer(&clean(key))).await?.unwrap_or(0);
 
     Ok((ends - now()).max(0))
 }
@@ -69,37 +69,9 @@ fn clean(key: &str) -> String {
         .replace('\'', "&#039;")
 }
 
-fn now() -> i64 {
-    laravel::now().timestamp().as_second()
-}
-
-fn prefixed(key: &str) -> String {
-    format!("{}{key}", laravel::config().section::<PhpApp>().cache_prefix)
-}
-
-/// `Cache::get($key)`, which deletes a value that has expired.
-async fn read(key: &str) -> laravel::Result<Option<i64>> {
-    let entry = shared::table("cache").filter(col("key").eq(prefixed(key)));
-    let Some((value, expiration)) = entry
-        .clone()
-        .select(["value", "expiration"])
-        .first::<(String, i64)>()
-        .await?
-    else {
-        return Ok(None);
-    };
-    if expiration <= now() {
-        entry.filter(col("expiration").le(now())).delete().await?;
-
-        return Ok(None);
-    }
-
-    Ok(unserialize(&value))
-}
-
 /// `Cache::add($key, $value, $seconds)`.
 async fn add(key: &str, value: i64, seconds: i64) -> laravel::Result<bool> {
-    if read(key).await?.is_some() {
+    if php_cache::integer(key).await?.is_some() {
         return Ok(false);
     }
     let added = shared::table("cache")
@@ -111,23 +83,6 @@ async fn add(key: &str, value: i64, seconds: i64) -> laravel::Result<bool> {
         .await?;
 
     Ok(added > 0)
-}
-
-/// `Cache::put($key, $value, $seconds)`.
-async fn put(key: &str, value: i64, seconds: i64) -> laravel::Result<()> {
-    shared::table("cache")
-        .upsert(
-            values! {
-                key: prefixed(key),
-                value: serialize(value),
-                expiration: now() + seconds,
-            },
-            ["key"],
-            ["value", "expiration"],
-        )
-        .await?;
-
-    Ok(())
 }
 
 /// `(int) Cache::increment($key)`, which locks the entry, so no attempt of the other app is lost.
@@ -145,14 +100,4 @@ async fn increment(key: &str) -> laravel::Result<i64> {
         Ok(count + 1)
     })
     .await
-}
-
-/// PHP's `serialize($value)` of an integer.
-fn serialize(value: i64) -> String {
-    format!("i:{value};")
-}
-
-/// PHP's `unserialize($text)`, for an integer.
-fn unserialize(text: &str) -> Option<i64> {
-    text.strip_prefix("i:")?.strip_suffix(';')?.parse().ok()
 }

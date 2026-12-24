@@ -10,6 +10,7 @@ use serde_json::{Value, json};
 use super::invoice_barcode;
 use super::invoice_business::{BranchRow, InvoiceBusiness};
 use super::invoice_document_line::{self as document_line, InvoiceDocumentLine, trimmed_number};
+use crate::models::Branch;
 use crate::models::catalog::Product;
 use crate::models::customers::{Customer, DeliveryAddress};
 use crate::models::geo::City;
@@ -19,7 +20,6 @@ use crate::models::people::Employee;
 use crate::models::returns::{ReturnDoc, ReturnItem};
 use crate::models::sales::{Invoice, InvoiceItem, Till, Transaction, TransactionClaim};
 use crate::models::vouchers::{Voucher, VoucherRedemption};
-use crate::models::Branch;
 use crate::support::{php, shared};
 use crate::tenancy::Scoped;
 use crate::tenancy::scope::Without;
@@ -171,7 +171,12 @@ pub async fn from_invoice(
     currency_symbol: &str,
 ) -> laravel::Result<InvoiceDocument> {
     let mut lines = Vec::new();
-    for item in InvoiceItem::scoped().await?.filter(InvoiceItem::invoice_id.eq(invoice.id)).get().await? {
+    for item in InvoiceItem::scoped()
+        .await?
+        .filter(InvoiceItem::invoice_id.eq(invoice.id))
+        .get()
+        .await?
+    {
         lines.push(document_line::from_item(&item).await?);
     }
 
@@ -214,7 +219,10 @@ pub async fn from_invoice(
         net_total: php::float(invoice.net_total.clone()),
         paid_amount: php::float(invoice.paid_amount.clone()),
         balance: php::float(invoice.balance.clone()),
-        tendered_amount: invoice.tendered_amount.as_ref().map(|amount| php::float(amount.clone())),
+        tendered_amount: invoice
+            .tendered_amount
+            .as_ref()
+            .map(|amount| php::float(amount.clone())),
         change_amount: invoice.change_amount.as_ref().map(|amount| php::float(amount.clone())),
         currency_symbol: currency_symbol.to_owned(),
         note: invoice.note.clone(),
@@ -240,19 +248,30 @@ async fn exchange_block(invoice: &Invoice, lines: &[InvoiceDocumentLine]) -> Opt
 }
 
 async fn read_exchange(invoice: &Invoice, lines: &[InvoiceDocumentLine]) -> laravel::Result<Option<ExchangeBlock>> {
-    let found = ReturnDoc::scoped_without(Without { branch: true, ..Without::default() })
-        .await?
-        .filter(ReturnDoc::exchange_invoice_id.eq(invoice.id))
-        .first()
-        .await?;
+    let found = ReturnDoc::scoped_without(Without {
+        branch: true,
+        ..Without::default()
+    })
+    .await?
+    .filter(ReturnDoc::exchange_invoice_id.eq(invoice.id))
+    .first()
+    .await?;
     let Some(found) = found else {
         return Ok(None);
     };
 
-    let items = ReturnItem::scoped().await?.filter(ReturnItem::return_id.eq(found.id)).get().await?;
+    let items = ReturnItem::scoped()
+        .await?
+        .filter(ReturnItem::return_id.eq(found.id))
+        .get()
+        .await?;
     let mut original_invoice = None;
     if let Some(id) = items.first().and_then(|item| item.invoice_id) {
-        original_invoice = Invoice::scoped().await?.find(id).await?.map(|invoice| invoice.invoice_number);
+        original_invoice = Invoice::scoped()
+            .await?
+            .find(id)
+            .await?
+            .map(|invoice| invoice.invoice_number);
     }
 
     let mut returned = Vec::new();
@@ -261,7 +280,10 @@ async fn read_exchange(invoice: &Invoice, lines: &[InvoiceDocumentLine]) -> lara
             Some(id) => InvoiceItem::scoped().await?.find(id).await?,
             None => None,
         };
-        let name = match sold.map(|sold| sold.product_name).filter(|name| !php::empty(Some(name))) {
+        let name = match sold
+            .map(|sold| sold.product_name)
+            .filter(|name| !php::empty(Some(name)))
+        {
             Some(name) => name,
             None => {
                 let product = match item.product_id {
@@ -271,7 +293,10 @@ async fn read_exchange(invoice: &Invoice, lines: &[InvoiceDocumentLine]) -> lara
                 product.map_or_else(|| "Item".into(), |product| product.name)
             }
         };
-        returned.push(ExchangeItem { name, quantity: php::float(item.quantity.clone()) });
+        returned.push(ExchangeItem {
+            name,
+            quantity: php::float(item.quantity.clone()),
+        });
     }
 
     let amount = php::round(php::float(found.refund_amount.clone()), 2);
@@ -283,13 +308,22 @@ async fn read_exchange(invoice: &Invoice, lines: &[InvoiceDocumentLine]) -> lara
         returned,
         replacement: lines
             .iter()
-            .map(|line| ExchangeItem { name: line.name.clone(), quantity: line.quantity })
+            .map(|line| ExchangeItem {
+                name: line.name.clone(),
+                quantity: line.quantity,
+            })
             .collect(),
         amount,
         replacement_total,
         payable: php::round((replacement_total - amount).max(0.0), 2),
         // What the replacement did not cover, given back in cash.
-        cash_back: php::round(found.exchange_cash_back.as_ref().map_or(0.0, |cash| php::float(cash.clone())), 2),
+        cash_back: php::round(
+            found
+                .exchange_cash_back
+                .as_ref()
+                .map_or(0.0, |cash| php::float(cash.clone())),
+            2,
+        ),
     }))
 }
 
@@ -312,7 +346,10 @@ pub fn issued_at(invoice: &Invoice) -> String {
 
 async fn customer_block(invoice: &Invoice, customer: Option<&Customer>) -> laravel::Result<CustomerBlock> {
     let Some(customer) = customer else {
-        return Ok(CustomerBlock { name: Some("Walk-in customer".into()), ..CustomerBlock::default() });
+        return Ok(CustomerBlock {
+            name: Some("Walk-in customer".into()),
+            ..CustomerBlock::default()
+        });
     };
 
     let city = match customer.city_id {
@@ -340,7 +377,9 @@ async fn customer_block(invoice: &Invoice, customer: Option<&Customer>) -> larav
         email: customer.email.clone(),
         nic: customer.nic.clone(),
         address: (!address.is_empty()).then_some(address),
-        delivery_address: delivery.map(|delivery| delivery.street_line1.clone()).and_then(Into::into),
+        delivery_address: delivery
+            .map(|delivery| delivery.street_line1.clone())
+            .and_then(Into::into),
         is_registered: true,
     })
 }
@@ -365,7 +404,9 @@ async fn meta_block(invoice: &Invoice) -> laravel::Result<MetaBlock> {
         rep: None,
         // Only a sale that reached the server late carries these.
         offline_reference: invoice.offline_reference.clone(),
-        offline_sold_at: invoice.offline_sold_at.map(|at| at.strftime("%d/%m/%Y %H:%M").to_string()),
+        offline_sold_at: invoice
+            .offline_sold_at
+            .map(|at| at.strftime("%d/%m/%Y %H:%M").to_string()),
     })
 }
 
@@ -375,7 +416,14 @@ pub(super) fn vat_breakdown(lines: &[InvoiceDocumentLine]) -> Vec<VatGroup> {
     for line in lines {
         let key = php::number_format_with(line.vat_rate, 2, ".", "");
         let index = groups.iter().position(|(known, _)| *known == key).unwrap_or_else(|| {
-            groups.push((key, VatGroup { rate: line.vat_rate, base: 0.0, vat: 0.0 }));
+            groups.push((
+                key,
+                VatGroup {
+                    rate: line.vat_rate,
+                    base: 0.0,
+                    vat: 0.0,
+                },
+            ));
             groups.len() - 1
         });
         groups[index].1.base += line.line_total;
@@ -455,30 +503,46 @@ async fn discount_breakdown(
     let cart_discount = php::float(invoice.cart_discount_amount.clone());
     if cart_discount > 0.0 {
         accounted += cart_discount;
-        let name = invoice.cart_discount_name.as_deref().filter(|name| !php::empty(Some(name)));
+        let name = invoice
+            .cart_discount_name
+            .as_deref()
+            .filter(|name| !php::empty(Some(name)));
         rows.push(DiscountRow {
-            label: format!("Cart discount{}", name.map(|name| format!(" ({name})")).unwrap_or_default()),
+            label: format!(
+                "Cart discount{}",
+                name.map(|name| format!(" ({name})")).unwrap_or_default()
+            ),
             amount: cart_discount,
         });
     }
 
     let remainder = php::round(invoice_discount_total - accounted, 2);
     if remainder > 0.0 {
-        rows.push(DiscountRow { label: "Invoice discount".into(), amount: remainder });
+        rows.push(DiscountRow {
+            label: "Invoice discount".into(),
+            amount: remainder,
+        });
     }
 
     Ok(rows)
 }
 
 async fn type_code(transaction: &LoyaltyPointTransaction) -> laravel::Result<Option<String>> {
-    let kind = LoyaltyTransactionType::scoped().await?.find(transaction.loyalty_transaction_type_id).await?;
+    let kind = LoyaltyTransactionType::scoped()
+        .await?
+        .find(transaction.loyalty_transaction_type_id)
+        .await?;
 
     Ok(kind.map(|kind| kind.code))
 }
 
 async fn payments(invoice: &Invoice) -> laravel::Result<Vec<PaymentRow>> {
     let mut rows = Vec::new();
-    let claims = TransactionClaim::scoped().await?.filter(TransactionClaim::invoice_id.eq(invoice.id)).get().await?;
+    let claims = TransactionClaim::scoped()
+        .await?
+        .filter(TransactionClaim::invoice_id.eq(invoice.id))
+        .get()
+        .await?;
 
     for claim in claims {
         // A transaction of another branch reads as none.
@@ -487,23 +551,33 @@ async fn payments(invoice: &Invoice) -> laravel::Result<Vec<PaymentRow>> {
         };
 
         let status = status_name(transaction.status_id).await?;
-        let card = transaction.custom_fields.as_ref().and_then(|fields| match fields.get("card_number")? {
-            Value::String(text) => Some(text.clone()),
-            Value::Number(number) => Some(number.to_string()),
-            _ => None,
-        });
+        let card = transaction
+            .custom_fields
+            .as_ref()
+            .and_then(|fields| match fields.get("card_number")? {
+                Value::String(text) => Some(text.clone()),
+                Value::Number(number) => Some(number.to_string()),
+                _ => None,
+            });
         let reference = [
             transaction.reference.clone(),
-            transaction.cheque_number.as_ref().map(|number| format!("Cheque {number}")),
+            transaction
+                .cheque_number
+                .as_ref()
+                .map(|number| format!("Cheque {number}")),
             transaction.cheque_bank.clone(),
-            card.filter(|card| php::filled(Some(card))).map(|card| format!("Card ****{card}")),
+            card.filter(|card| php::filled(Some(card)))
+                .map(|card| format!("Card ****{card}")),
         ]
         .into_iter()
         .flatten()
         .filter(|part| php::filled(Some(part)))
         .collect::<Vec<_>>()
         .join(" · ");
-        let method = PaymentMethod::scoped().await?.find(transaction.payment_method_id).await?;
+        let method = PaymentMethod::scoped()
+            .await?
+            .find(transaction.payment_method_id)
+            .await?;
 
         rows.push(PaymentRow {
             method: method.map_or_else(|| "Payment".into(), |method| method.name),
@@ -573,45 +647,87 @@ async fn employee_block(invoice: &Invoice) -> laravel::Result<Option<Vec<Employe
         .filter(laravel::db::col("invoice_id").eq(invoice.id))
         .pluck("employee_id")
         .await?;
-    let found = Employee::scoped().await?.filter(Employee::id.is_in(ids.clone())).get().await?;
-    let employees: Vec<&Employee> =
-        ids.iter().filter_map(|id| found.iter().find(|employee| employee.id == *id)).collect();
+    let found = Employee::scoped()
+        .await?
+        .filter(Employee::id.is_in(ids.clone()))
+        .get()
+        .await?;
+    let employees: Vec<&Employee> = ids
+        .iter()
+        .filter_map(|id| found.iter().find(|employee| employee.id == *id))
+        .collect();
     let commission_enabled = crate::pos_settings::employee_commission_enabled().await?;
 
     if employees.is_empty() {
-        return Ok(commission_enabled.then(|| vec![EmployeeRow { name: "General".into(), id: json!(0) }]));
+        return Ok(commission_enabled.then(|| {
+            vec![EmployeeRow {
+                name: "General".into(),
+                id: json!(0),
+            }]
+        }));
     }
 
     Ok(Some(
         employees
             .into_iter()
-            .map(|employee| EmployeeRow { name: full_name(employee), id: json!(employee.employee_id) })
+            .map(|employee| EmployeeRow {
+                name: full_name(employee),
+                id: json!(employee.employee_id),
+            })
             .collect(),
     ))
 }
 
 /// `Employee::getFullNameAttribute()`.
 fn full_name(employee: &Employee) -> String {
-    [Some(&employee.first_name), employee.middle_name.as_ref(), employee.last_name.as_ref()]
-        .into_iter()
-        .flatten()
-        .filter(|part| !php::empty(Some(part)))
-        .map(String::as_str)
-        .collect::<Vec<_>>()
-        .join(" ")
-        .trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}'])
-        .to_owned()
+    [
+        Some(&employee.first_name),
+        employee.middle_name.as_ref(),
+        employee.last_name.as_ref(),
+    ]
+    .into_iter()
+    .flatten()
+    .filter(|part| !php::empty(Some(part)))
+    .map(String::as_str)
+    .collect::<Vec<_>>()
+    .join(" ")
+    .trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}'])
+    .to_owned()
 }
 
 fn spell(number: i64) -> String {
     const UNITS: [&str; 20] = [
-        "", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
-        "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+        "",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen",
+        "fourteen",
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen",
     ];
-    const TENS: [&str; 10] =
-        ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+    const TENS: [&str; 10] = [
+        "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
+    ];
     // Indian numbering: amounts in Sri Lanka are read in lakhs and crores.
-    const SCALES: [(i64, &str); 4] = [(10_000_000, "crore"), (100_000, "lakh"), (1000, "thousand"), (100, "hundred")];
+    const SCALES: [(i64, &str); 4] = [
+        (10_000_000, "crore"),
+        (100_000, "lakh"),
+        (1000, "thousand"),
+        (100, "hundred"),
+    ];
 
     if number == 0 {
         return "zero".into();
@@ -619,7 +735,11 @@ fn spell(number: i64) -> String {
     for (value, name) in SCALES {
         if number >= value {
             let remainder = number % value;
-            let rest = if remainder > 0 { format!(" {}", spell(remainder)) } else { String::new() };
+            let rest = if remainder > 0 {
+                format!(" {}", spell(remainder))
+            } else {
+                String::new()
+            };
 
             return format!("{} {name}{rest}", spell(number / value));
         }
@@ -632,7 +752,11 @@ fn spell(number: i64) -> String {
         return UNITS[number].into();
     }
     let remainder = number % 10;
-    let rest = if remainder > 0 { format!("-{}", UNITS[remainder]) } else { String::new() };
+    let rest = if remainder > 0 {
+        format!("-{}", UNITS[remainder])
+    } else {
+        String::new()
+    };
 
     format!("{}{rest}", TENS.get(number / 10).copied().unwrap_or_default())
 }
@@ -662,10 +786,19 @@ impl InvoiceDocument {
     pub fn grouped_lines(&self) -> Vec<LineGroup> {
         let mut groups: Vec<(String, LineGroup)> = Vec::new();
         for line in &self.lines {
-            let key = line.bundle_group_key.clone().unwrap_or_else(|| format!("line-{}", groups.len()));
+            let key = line
+                .bundle_group_key
+                .clone()
+                .unwrap_or_else(|| format!("line-{}", groups.len()));
             let index = groups.iter().position(|(known, _)| *known == key).unwrap_or_else(|| {
                 let bundle = line.bundle_group_key.as_ref().and(line.bundle_name.clone());
-                groups.push((key, LineGroup { bundle, lines: Vec::new() }));
+                groups.push((
+                    key,
+                    LineGroup {
+                        bundle,
+                        lines: Vec::new(),
+                    },
+                ));
                 groups.len() - 1
             });
             groups[index].1.lines.push(line.clone());
@@ -718,7 +851,10 @@ impl InvoiceDocument {
         let Some(name) = self.meta.branch.as_ref().filter(|name| !name.is_empty()) else {
             return Vec::new();
         };
-        let needle = |text: &str| text.trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}']).to_ascii_lowercase();
+        let needle = |text: &str| {
+            text.trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}'])
+                .to_ascii_lowercase()
+        };
         let matches: Vec<BranchRow> = self
             .business
             .branches

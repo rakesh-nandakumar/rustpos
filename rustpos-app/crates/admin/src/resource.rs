@@ -31,7 +31,7 @@ pub struct Config {
 }
 
 /// An item of the panel's menu.
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug)]
 pub struct Navigation {
     pub label: &'static str,
     /// `heroicon-o-building-office-2`.
@@ -39,6 +39,19 @@ pub struct Navigation {
     pub group: Option<&'static str>,
     pub sort: i32,
     pub parent: Option<&'static str>,
+}
+
+impl Default for Navigation {
+    fn default() -> Self {
+        Self {
+            label: "",
+            icon: "",
+            group: None,
+            // `getSort()` of an item without one.
+            sort: -1,
+            parent: None,
+        }
+    }
 }
 
 /// A page of a resource: `ListDepartments::route('/')`.
@@ -108,7 +121,10 @@ pub trait Resource: Send + Sync + 'static {
     async fn record_title(&self, record: &Record) -> laravel::Result<Option<String>> {
         use crate::value::State;
 
-        Ok(self.config().record_title.and_then(|column| record.get(column).filled_text()))
+        Ok(self
+            .config()
+            .record_title
+            .and_then(|column| record.get(column).filled_text()))
     }
 
     // Permissions: `HasModulePermissions`.

@@ -50,12 +50,19 @@ impl PageScreen {
     /// `resolveRecord($key)`: a row outside the resource's query is a 404.
     async fn load_record(&self, cx: &Cx) -> laravel::Result<()> {
         let known = cx.property("record");
-        let key = if known.filled() { known } else { cx.param("record").clone() };
+        let key = if known.filled() {
+            known
+        } else {
+            cx.param("record").clone()
+        };
         let missing = || laravel::abort(404);
         let id = key.text().parse::<i64>().map_err(|_| missing())?;
         let resource = self.own_resource()?;
         let model = resource.model()?;
-        let query = resource.query().await?.filter(col(format!("{}.{}", model.table, model.key)).eq(id));
+        let query = resource
+            .query()
+            .await?
+            .filter(col(format!("{}.{}", model.table, model.key)).eq(id));
         let record = query.rows(0, Some(1)).await?.pop().ok_or_else(missing)?;
         cx.set_property("record", record.key());
         cx.set_record(record);
@@ -107,7 +114,9 @@ impl PageScreen {
     async fn required_form(&self, cx: &Cx) -> laravel::Result<Schema> {
         let form = self.form(cx).await?;
 
-        Ok(form.unwrap_or_else(|| Schema::components([]).state_path("data")).named("form"))
+        Ok(form
+            .unwrap_or_else(|| Schema::components([]).state_path("data"))
+            .named("form"))
     }
 
     /// `fillForm()`, with its hooks.
@@ -245,8 +254,8 @@ impl PageScreen {
     /// `getFormActions()`.
     async fn form_actions(&self, cx: &Cx) -> laravel::Result<Vec<Action>> {
         let mut actions = match self.kind() {
-            PageKind::CreateRecord => vec![Action::make("create").label("Create").submit("create")],
-            PageKind::EditRecord => vec![Action::make("save").label("Save changes").submit("save")],
+            PageKind::CreateRecord => vec![Action::make("create").label("Create").submit("form")],
+            PageKind::EditRecord => vec![Action::make("save").label("Save changes").submit("form")],
             _ => return self.page.form_actions(cx, Vec::new()).await,
         };
         actions[0] = actions[0].clone().key_bindings(json!(["mod+s"]));
@@ -263,8 +272,13 @@ impl PageScreen {
             Some(url) => url,
             None => self.own_resource()?.url("index", None).await?,
         };
-        let back = format!("document.referrer ? window.history.back() : (window.location.href = {})", json!(previous));
-        actions.push(Action::make("cancel").label("Cancel").alpine_click_handler(back).color("gray"));
+        let back = format!("document.referrer ? window.history.back() : {}", url::opens(&previous));
+        actions.push(
+            Action::make("cancel")
+                .label("Cancel")
+                .alpine_click_handler(back)
+                .color("gray"),
+        );
 
         self.page.form_actions(cx, actions).await
     }
@@ -295,7 +309,9 @@ impl PageScreen {
 
     async fn breadcrumbs(&self, cx: &Cx, title: &str) -> laravel::Result<Vec<Value>> {
         let crumb = |label: &str, url: Option<String>| json!({ "label": label, "url": url });
-        let Some(resource) = self.resource() else { return Ok(Vec::new()) };
+        let Some(resource) = self.resource() else {
+            return Ok(Vec::new());
+        };
         // `ManageRecords` has only its own crumb, which is empty.
         if self.kind() == PageKind::ManageRecords {
             return Ok(vec![crumb("", None)]);
@@ -403,7 +419,11 @@ impl Screen for PageScreen {
     }
 
     async fn boot(&self, cx: &Cx) -> laravel::Result<()> {
-        if self.has_record() { self.load_record(cx).await } else { Ok(()) }
+        if self.has_record() {
+            self.load_record(cx).await
+        } else {
+            Ok(())
+        }
     }
 
     async fn authorize(&self, cx: &Cx) -> laravel::Result<()> {
@@ -454,7 +474,10 @@ impl Screen for PageScreen {
             ("form", self.form(cx).await?),
         ];
 
-        Ok(schemas.into_iter().filter_map(|(name, schema)| Some((name, schema?))).collect())
+        Ok(schemas
+            .into_iter()
+            .filter_map(|(name, schema)| Some((name, schema?)))
+            .collect())
     }
 
     async fn table(&self, cx: &Cx) -> laravel::Result<Option<Table>> {

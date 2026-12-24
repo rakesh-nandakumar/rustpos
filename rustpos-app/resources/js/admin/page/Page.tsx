@@ -163,7 +163,7 @@ export function Page({ view, unsavedAlerts }: { view: PageView; unsavedAlerts?: 
     return (
         <div className={cn('fi-page', `fi-resource-${view.kind}`)} aria-busy={busy || undefined}>
             <div className="fi-page-header-main-ctn">
-                {(view.heading || view.breadcrumbs?.length || view.headerActions?.length) && (
+                {Boolean(view.heading || view.breadcrumbs?.length || view.headerActions?.length) && (
                     <PageHeader
                         heading={view.heading}
                         subheading={view.subheading}

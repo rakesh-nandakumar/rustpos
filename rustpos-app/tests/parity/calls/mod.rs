@@ -1,27 +1,40 @@
 //! Connects a scenario's PHP call to the Rust function that replaces it. A ported service adds a
 //! module here and a line below.
 
+mod approvals;
 mod audit_log;
+mod barcodes;
 mod batch_service;
 mod branch_stock;
 mod cart_discount_service;
+mod catalogue;
+mod catalogue_models;
 mod costs;
+mod customer_credit;
+mod customer_models;
+mod deals;
 mod document_number_service;
 mod documents;
+mod logins;
 mod lookups;
+mod loyalty_service;
+mod menu;
 mod model_methods;
 mod negative_stock_lots;
 mod permission_catalog;
 mod pwa;
 mod serial_service;
-mod stock_changes;
 mod settings;
+mod stock_changes;
 mod stock_exceptions;
 mod stock_movement_service;
+mod supplier_pricing;
 mod support_helpers;
 mod support_options;
 mod tenancy;
+mod tenant_setup;
 mod theme;
+mod voucher_service;
 
 use serde::Serialize;
 use serde_json::Value;
@@ -31,28 +44,55 @@ use crate::args::Args;
 /// Runs a call such as `App\Services\DocumentNumberService@next`, or `None` when it isn't ported.
 pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
     if call == "Illuminate\\Container\\Container@call" {
+        if let Some(result) = catalogue_models::call_method(args).await {
+            return Some(result);
+        }
         return model_methods::call(args).await;
     }
     let (class, method) = call.split_once('@').or_else(|| call.split_once("::"))?;
+    if class == "Illuminate\\Support\\Facades\\RateLimiter" {
+        return logins::rate_limiter(method, args).await;
+    }
+    if class == "Database\\Seeders\\PermissionsAndRolesSeeder" {
+        return tenant_setup::roles(method).await;
+    }
     let class = class.strip_prefix("App\\")?;
 
     match class {
         "Models\\BranchStock" => branch_stock::call(method, args).await,
+        "Services\\ApprovalPasswords" => approvals::passwords(method, args).await,
         "Services\\AuditLog" => audit_log::call(method, args).await,
         "Services\\BatchService" => batch_service::call(method, args).await,
         "Services\\CartDiscountService" => cart_discount_service::call(method, args).await,
         "Services\\CostBreakdown" => costs::breakdown(method, args).await,
         "Services\\CurrentContext" if method == "runForTenant" => costs::rows(args).await,
         "Services\\DamageService" => stock_changes::damage(method, args).await,
+        "Services\\DeviceSessions" => logins::sessions(method, args).await,
+        "Services\\DeviceTokenService" => logins::device_tokens(method, args).await,
+        "Services\\DiscountAuthorizationService" => approvals::discount_codes(method, args).await,
         "Services\\DocumentNumberService" => document_number_service::call(method, args).await,
         "Services\\InvoiceCostService" => costs::invoice(method, args).await,
+        "Services\\LoginOtpService" => logins::one_time_codes(method, args).await,
+        "Services\\LoginThrottle" => logins::throttle(method, args).await,
+        "Services\\MenuRenderer" => menu::render(method, args).await,
+        "Services\\MenuSync" => menu::sync(method).await,
         "Services\\MissingCostService" => costs::missing(method, args).await,
         "Services\\NegativeStockLots" => negative_stock_lots::call(method, args).await,
         "Services\\NewLotAdjustment" => stock_changes::new_lot(method, args).await,
         "Services\\PermissionCatalog" => permission_catalog::call(method, args).await,
         "Services\\SerialService" => serial_service::call(method, args).await,
+        "Services\\StockSeederService" => tenant_setup::stock(method, args).await,
+        "Services\\Tenancy\\TenantProvisioner" => tenant_setup::provisioner(method, args).await,
         "Services\\StockMovementService" => stock_movement_service::call(method, args).await,
         "Services\\StockWithdrawalService" => stock_changes::withdrawal(method, args).await,
+        "Services\\UserLanding" => logins::landing(method, args).await,
+        "Models\\Promotions\\Deal" => deals::statics(method, args).await,
+        "Services\\CreditNoteService" => customer_credit::credit_note(method, args).await,
+        "Services\\CustomerCreditLimitService" => customer_credit::limit(method, args).await,
+        "Services\\CustomerCreditService" => customer_credit::credit(method, args).await,
+        "Services\\DealService" => deals::call(method, args).await,
+        "Services\\LoyaltyService" => loyalty_service::call(method, args).await,
+        "Services\\VoucherService" => voucher_service::call(method, args).await,
         "Support\\ColumnWidth" => support_helpers::column_width(method, args).await,
         "Support\\SerialInput" => stock_changes::serials(method, args).await,
         "Support\\Theme\\TenantTheme" => theme::tenant(method, args).await,
@@ -69,7 +109,9 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         "Support\\Invoice\\ProvisionalReceipt" => documents::receipt(method, args).await,
         "Support\\Pwa\\PwaIcons" => pwa::icons(method, args).await,
         "Support\\Pwa\\PwaManifest" => pwa::manifest(method, args).await,
-        "Models\\Catalog\\Product" if method == "resolveStoredImage" => support_options::stored_image(args.get(0, "value")).await,
+        "Models\\Catalog\\Product" if method == "resolveStoredImage" => {
+            support_options::stored_image(args.get(0, "value")).await
+        }
         "Models\\Central\\Tenant" => tenancy::tenant(method, args).await,
         "Models\\Central\\TenantSetting" => settings::tenant_setting(method, args).await,
         "Services\\Ai\\AiRecommendationSettings" => settings::ai_recommendations(method, args).await,
@@ -87,11 +129,37 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         "Support\\Quantity" => support_options::quantity(method, args).await,
         "Support\\ReasonOptions" => support_options::reason_options(method, args).await,
         "Support\\TenantFeatures" => settings::features(method, args).await,
-        _ if class.starts_with("Models\\Lookups\\") => lookups::call(&class["Models\\Lookups\\".len()..], method, args).await,
+        _ if class.starts_with("Models\\Lookups\\") => {
+            lookups::call(&class["Models\\Lookups\\".len()..], method, args).await
+        }
         _ if class.starts_with("Models\\Reference\\") => {
             lookups::reference(&class["Models\\Reference\\".len()..], method, args).await
         }
-        _ => None,
+        class if class.starts_with("Models\\Catalog\\") => {
+            catalogue_models::call(&class["Models\\Catalog\\".len()..], method, args).await
+        }
+        "Models\\Lookups\\UnitOfMeasure" => catalogue_models::call("UnitOfMeasure", method, args).await,
+        "Services\\BarcodeLabelService" => barcodes::labels(method, args).await,
+        "Services\\BarcodeSlots" => barcodes::slots(method, args).await,
+        "Services\\BundleService" => catalogue::bundle_service(method, args).await,
+        "Services\\CategorySkuService" => catalogue::category_sku_service(method, args).await,
+        "Services\\InHouseBarcodes" => barcodes::in_house(method, args).await,
+        "Services\\LotPricingService" => catalogue::lot_pricing_service(method, args).await,
+        "Services\\OpeningStockService" => barcodes::opening_stock(method, args).await,
+        "Services\\ProductBarcodes" => supplier_pricing::product_barcodes(method, args).await,
+        "Services\\SupplierPricing" => supplier_pricing::call(method, args).await,
+        "Services\\SupplierProducts" => catalogue::supplier_products(method, args).await,
+        "Services\\SupplierService" => catalogue::supplier_service(method, args).await,
+        "Services\\UnitConversionService" => catalogue::unit_conversion(method, args).await,
+        "Support\\BarcodeGenerator" => barcodes::generator(method, args).await,
+        "Support\\BulkProductBarcodePrint" => barcodes::bulk_print(method, args).await,
+        "Support\\LineCategory" => catalogue::line_category(method, args).await,
+        "Support\\LotPricing" => catalogue::lot_pricing(method, args).await,
+        "Support\\Pricing\\PriceLevels" => catalogue::price_levels(method, args).await,
+        "Support\\ProductAttributeSync" => catalogue::product_attribute_sync(method, args).await,
+        "Support\\ProductSearch" => catalogue::product_search(method, args).await,
+        "Support\\SortCodeGenerator" => catalogue::sort_code_generator(method, args).await,
+        class => customer_models::statics(class, method, args).await,
     }
 }
 

@@ -29,7 +29,12 @@ fn every_currency_matches_intl() {
 fn money_rounds_as_intl_does() {
     for case in cases("money") {
         for (code, expected) in ["USD", "LKR", "JPY", "KWD"].into_iter().zip(&case[1..]) {
-            assert_eq!(format::money(case[0].float(), code), text(expected), "{code} {}", case[0]);
+            assert_eq!(
+                format::money(case[0].float(), code),
+                text(expected),
+                "{code} {}",
+                case[0]
+            );
         }
     }
 }
@@ -38,7 +43,12 @@ fn money_rounds_as_intl_does() {
 fn numbers_match_intl() {
     for case in cases("numeric") {
         for (places, expected) in [None, Some(0), Some(2), Some(4), Some(6)].into_iter().zip(&case[1..]) {
-            assert_eq!(format::number(&case[0], places), text(expected), "{places:?} {}", case[0]);
+            assert_eq!(
+                format::number(&case[0], places),
+                text(expected),
+                "{places:?} {}",
+                case[0]
+            );
         }
     }
 }
@@ -61,10 +71,18 @@ async fn dates_match_carbon() {
 #[test]
 fn texts_are_cut_as_laravel_does() {
     for case in cases("limits") {
-        assert_eq!(format::limit(text(&case[0]), case[1].int() as usize), text(&case[2]), "{case:?}");
+        assert_eq!(
+            format::limit(text(&case[0]), case[1].int() as usize),
+            text(&case[2]),
+            "{case:?}"
+        );
     }
     for case in cases("words") {
-        assert_eq!(format::words(text(&case[0]), case[1].int() as usize), text(&case[2]), "{case:?}");
+        assert_eq!(
+            format::words(text(&case[0]), case[1].int() as usize),
+            text(&case[2]),
+            "{case:?}"
+        );
     }
 }
 

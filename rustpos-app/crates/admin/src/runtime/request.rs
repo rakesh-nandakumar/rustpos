@@ -46,6 +46,13 @@ pub async fn open(path: &str, query: Value, previous: Option<&str>) -> laravel::
     mount(&name, params).await
 }
 
+/// The name of the screen at `path`: `departments.edit`.
+pub fn screen_at(path: &str) -> laravel::Result<String> {
+    let found = panel::current()?.find(path);
+
+    found.map(|(name, _)| name).ok_or_else(|| laravel::abort(404))
+}
+
 /// Mounts a screen: a page, or one inside another.
 pub(crate) fn mount(name: &str, params: Value) -> BoxFuture<'static, laravel::Result<Value>> {
     let name = name.to_owned();
@@ -83,7 +90,11 @@ pub async fn answer(message: Message) -> laravel::Result<Value> {
 async fn run(snapshot: Snapshot, updates: Map<String, Value>, calls: Vec<Call>) -> laravel::Result<Value> {
     let Located { screen, host } = locate::screen(&snapshot.screen, &snapshot.params).await?;
     let is_new = snapshot.state.is_null();
-    let state = if is_new { json!({ "mountedActions": [] }) } else { snapshot.state };
+    let state = if is_new {
+        json!({ "mountedActions": [] })
+    } else {
+        snapshot.state
+    };
     let cx = Cx::new(state, snapshot.params, screen.operation()).hosted(host);
     cx.keep("children", snapshot.children);
     for (path, messages) in &snapshot.errors {
@@ -153,7 +164,9 @@ impl Live<'_> {
             _ => false,
         };
         if is_locked {
-            return Err(exceptions::runtime(format!("Cannot update locked property: [{property}]")));
+            return Err(exceptions::runtime(format!(
+                "Cannot update locked property: [{property}]"
+            )));
         }
         if !self.cx.has_property(property) {
             return Err(exceptions::runtime(format!(
@@ -185,7 +198,8 @@ impl Live<'_> {
         match method {
             "$refresh" => {}
             "mountAction" => {
-                self.mount_action(&argument(0).text(), &argument(1), &argument(2)).await?;
+                self.mount_action(&argument(0).text(), &argument(1), &argument(2))
+                    .await?;
             }
             "callMountedAction" => self.call_mounted_action(&argument(0)).await?,
             "unmountAction" => self.unmount_action(argument(0).as_bool()),

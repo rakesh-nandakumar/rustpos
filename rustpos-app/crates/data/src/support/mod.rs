@@ -1,6 +1,7 @@
 //! PHP behaviour that ported code relies on, and access to the shared database.
 
 pub mod ascii;
+pub mod cache_lock;
 pub mod clock;
 pub mod deals;
 pub mod digest;

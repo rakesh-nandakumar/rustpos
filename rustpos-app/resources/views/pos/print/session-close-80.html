@@ -1,0 +1,244 @@
+{% set till = session.till %}
+{%- set branch = till.branch|opt %}
+{%- set variance = reconciliation.variance|coalesce(none) %}
+{%- set has_variance = variance is not null and variance|float|abs > 0.001 %}
+{%- set cashier_close = cashier_close|coalesce(false) %}
+{%- set is_open = cashier_close is not truthy and session.closed_at is null %}
+{%- set vouchers_applied = reconciliation.vouchers_applied|coalesce([]) %}
+{%- set voucher_encashments = reconciliation.voucher_encashments|coalesce([]) %}
+{#- Printed whenever the business uses vouchers, "none" included, so a
+missing list is never mistaken for a till that took no vouchers. #}
+{#- Extended close report flag is passed from the controller #}
+{%- set show_extended_close_report = show_extended_close_report|coalesce(false) %}
+{#- Report date for daily reports #}
+{%- set report_date = report_date|coalesce(session.opened_at|opt|date_format("d M Y")|coalesce(now()|date_format("d M Y"))) %}
+<style>
+    .till-80 { width: 72mm; margin: 0 auto; background: #fff; color: #000;
+        font-family: "Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace;
+        font-size: 8.5pt; line-height: 1.35; padding: 3mm 2mm 6mm; }
+    .till-80 * { box-sizing: border-box; }
+    .till-80 p { margin: 0; }
+    .till-80 .c { text-align: center; }
+    .till-80 .b { font-weight: 700; }
+    .till-80 .shop { font-size: 11pt; font-weight: 700; line-height: 1.2; }
+    .till-80 .small { font-size: 7.5pt; }
+    .till-80 .rule { border-top: 1px dashed #000; margin: 2mm 0; }
+    .till-80 .rule-solid { border-top: 1px solid #000; margin: 2mm 0; }
+    .till-80 .kv { display: flex; justify-content: space-between; gap: 4mm; }
+    .till-80 .kv span:last-child { text-align: right; white-space: nowrap; }
+    .till-80 .grand { font-size: 10.5pt; font-weight: 700; }
+    .till-80 .variance-box { margin-top: 2mm; padding: 1.5mm; border: 1px solid #000; }
+    .till-80 .note { font-size: 7.5pt; margin-top: 1.5mm; word-break: break-word; }
+    .till-80 .lines { margin: 1mm 0 1mm 2mm; font-size: 7pt; line-height: 1.3; }
+    .till-80 .lines .ln { display: flex; justify-content: space-between; gap: 2mm; }
+    .till-80 .lines .ln span:last-child { text-align: right; white-space: nowrap; }
+    .till-80 .lines .sub { color: #000; word-break: break-word; }
+</style>
+
+<div class="till-80">
+    {% if business.logo is not null %}
+        <img src="{{ business.logo }}" alt="" style="display:block;margin:0 auto 2mm;max-width:34mm;max-height:16mm;object-fit:contain;filter:grayscale(1) contrast(1.4);" />
+    {% endif %}
+
+    <p class="c shop">{{ business.display_name }}</p>
+
+    {% if branch.address|opt is truthy %}
+        <p class="c small">{{ branch.address }}</p>
+    {% elif business.address is not null %}
+        <p class="c small">{{ business.address }}</p>
+    {% endif %}
+
+    <div class="rule-solid"></div>
+
+    <p class="c b">{{ report_title|coalesce("CASHIER CLOSING REPORT" if cashier_close is truthy else "TILL STATUS REPORT" if is_open else "TILL CLOSING REPORT") }}</p>
+    <p class="c small">Report Date: {{ report_date }}</p>
+    {% if is_open %}
+        <p class="c small">Shift still open — not yet counted</p>
+    {% endif %}
+
+    {% if show_till_info|coalesce(true) is truthy %}
+    <div class="kv small"><span>Till</span><span class="b">{{ till.name|coalesce("—") }}</span></div>
+    <div class="kv small"><span>Branch</span><span>{{ branch.name|coalesce("—") }}</span></div>
+    <div class="kv small"><span>Opened by</span><span>{{ (session.openedBy|opt).name|coalesce("—") }}</span></div>
+    <div class="kv small"><span>Opened at</span><span>{{ session.opened_at|opt|date_format("d/m/y H:i") }}</span></div>
+    {% if not is_open %}
+        <div class="kv small"><span>Closed by</span><span>{{ (session.cashierClosedBy if cashier_close is truthy else session.closedBy).name|coalesce("—") }}</span></div>
+        <div class="kv small"><span>Closed at</span><span>{{ (session.cashier_closed_at if cashier_close is truthy else session.closed_at)|opt|date_format("d/m/y H:i") }}</span></div>
+    {% endif %}
+
+    {% if session.opening_note is truthy %}
+        <p class="note">Opening note: {{ session.opening_note }}</p>
+    {% endif %}
+    {% endif %}
+
+    {% if show_extended_close_report is not truthy %}
+        <div class="rule-solid"></div>
+
+        {# Standard cash movement section - only shown when extended report is disabled +#}
+        <div class="kv"><span>Opening Float</span><span>{{ currency_symbol }} {{ reconciliation.opening_balance|float|number_format(2) }}</span></div>
+        {# Printed at a till by someone without pos.view_till_cash (TillCash):
+             the drawer figures are left off — the count was blind. +#}
+        {% if reconciliation.cash_hidden is not empty %}
+            {% if not is_open %}
+                <div class="kv grand"><span>{{ "Cashier count" if cashier_close is truthy else "Counted (Actual)" }}</span><span>{{ currency_symbol }} {{ (session.cashier_counted_balance if cashier_close is truthy else session.closing_balance)|coalesce(0)|float|number_format(2) }}</span></div>
+                {% if (session.cashier_close_note if cashier_close is truthy else session.close_note) is truthy %}
+                    <p class="note">Reason: {{ session.cashier_close_note if cashier_close is truthy else session.close_note }}</p>
+                {% endif %}
+            {% endif %}
+            <p class="small">Drawer figures are kept for the manager.</p>
+        {% else %}
+        <div class="kv"><span>Cash Sales</span><span>+{{ currency_symbol }} {{ reconciliation.sales_cash|float|number_format(2) }}</span></div>
+        <div class="kv"><span>Cash Refunds</span><span>-{{ currency_symbol }} {{ reconciliation.refunds|float|abs|number_format(2) }}</span></div>
+        <div class="kv"><span>Manual Cash In</span><span>+{{ currency_symbol }} {{ reconciliation.cash_in|float|number_format(2) }}</span></div>
+        {% if reconciliation.cash_in_lines is not empty %}
+            <div class="lines">
+                {% for line in reconciliation.cash_in_lines|values %}
+                    <div class="ln"><span>{{ line.time|coalesce("") }} {{ line.reason|coalesce("Cash In") }}</span><span>+{{ currency_symbol }} {{ line.amount|float|number_format(2) }}</span></div>
+                    {% if line.note is not empty %}
+                        <div class="sub">{{ line.note }}</div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="kv"><span>Manual Cash Out</span><span>-{{ currency_symbol }} {{ reconciliation.cash_out|float|abs|number_format(2) }}</span></div>
+        {% if reconciliation.cash_out_lines is not empty %}
+            <div class="lines">
+                {% for line in reconciliation.cash_out_lines|values %}
+                    <div class="ln"><span>{{ line.time|coalesce("") }} {{ line.reason|coalesce("Cash Out") }}</span><span>-{{ currency_symbol }} {{ line.amount|float|number_format(2) }}</span></div>
+                    {% if line.note is not empty %}
+                        <div class="sub">{{ line.note }}</div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% if reconciliation.voucher_payouts|coalesce(0)|float > 0 %}
+            <div class="kv"><span>Voucher Cash-outs</span><span>-{{ currency_symbol }} {{ reconciliation.voucher_payouts|float|number_format(2) }}</span></div>
+        {% endif %}
+
+        <div class="rule"></div>
+
+        <div class="kv grand"><span>Expected Balance</span><span>{{ currency_symbol }} {{ reconciliation.expected_balance|float|number_format(2) }}</span></div>
+
+        {% if not is_open %}
+        {% if reconciliation.counted_balance is not null %}
+        <div class="kv grand"><span>{{ "Cashier count" if cashier_close is truthy else "Counted (Actual)" }}</span><span>{{ currency_symbol }} {{ reconciliation.counted_balance|float|number_format(2) }}</span></div>
+        {% endif %}
+
+        {% if variance is not null %}
+        <div class="variance-box">
+            <div class="kv b"><span>Variance</span><span>{{ "+" if variance is gt(0) else "" }}{{ currency_symbol }} {{ variance|float|number_format(2) }}</span></div>
+            <p class="small">{{ ("Overage — more cash than expected" if variance is gt(0) else "Shortage — less cash than expected") if has_variance else "No variance — cashier count balanced" if cashier_close is truthy else "No variance — drawer balanced" }}</p>
+            {% if (session.cashier_close_note if cashier_close is truthy else session.close_note) is truthy %}
+                <p class="note">Reason: {{ session.cashier_close_note if cashier_close is truthy else session.close_note }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+        {% endif %}
+        {% endif %}
+    {% endif %}
+
+    {% if show_extended_close_report is not truthy %}
+        <div class="rule-solid"></div>
+    {% endif %}
+
+    {% if show_extended_close_report is truthy %}
+        {# Extended format - replaces the standard Total Sales section +#}
+        <div class="rule-solid"></div>
+        <div class="kv"><span>Opening Balance</span><span>{{ currency_symbol }} {{ reconciliation.opening_balance|float|number_format(2) }}</span></div>
+        <div class="kv"><span>Cash Received</span><span>{{ currency_symbol }} {{ reconciliation.sales_cash|float|number_format(2) }}</span></div>
+        <div class="rule"></div>
+        <div class="kv"><span>Gross Sales Amount</span><span>{{ currency_symbol }} {{ reconciliation.gross_sales|coalesce(0)|number_format(2) }}</span></div>
+        <div class="kv"><span>Item Discount</span><span>-{{ currency_symbol }} {{ reconciliation.item_discount|coalesce(0)|number_format(2) }}</span></div>
+        <div class="kv"><span>Overall Discount</span><span>-{{ currency_symbol }} {{ reconciliation.overall_discount|coalesce(0)|number_format(2) }}</span></div>
+        <div class="kv"><span>Customer Points</span><span>{{ reconciliation.loyalty_points|coalesce(0) }}</span></div>
+        <div class="rule"></div>
+        <div class="kv"><span>Cash Sale Amount</span><span>{{ currency_symbol }} {{ reconciliation.sales_cash|coalesce(0)|number_format(2) }}</span></div>
+        {# Card Sale Amount - use sales_card if available, otherwise calculate from payment methods +#}
+        {% set card_amount = reconciliation.sales_card|coalesce(none) %}
+        {%- if card_amount is null %}
+            {%- set card_amount = (reconciliation.payment_methods|coalesce([])).filter_sum_amount %}
+        {%- endif %}
+        <div class="kv"><span>Card Sale Amount</span><span>{{ currency_symbol }} {{ card_amount|number_format(2) }}</span></div>
+        <div class="kv"><span>Advance Sale Amount</span><span>{{ currency_symbol }} {{ reconciliation.advance_sales|coalesce(0)|number_format(2) }}</span></div>
+        <div class="kv"><span>Net Amount</span><span>{{ currency_symbol }} {{ reconciliation.total_sales|coalesce(0)|number_format(2) }}</span></div>
+        <div class="rule"></div>
+        {# Card Collection by card machine +#}
+        {% if reconciliation.card_machines is not empty %}
+            {% for machine in reconciliation.card_machines|values %}
+                <div class="kv"><span>{{ machine.name }}</span><span>{{ currency_symbol }} {{ machine.net|number_format(2) }}</span></div>
+            {% endfor %}
+        {% endif %}
+        <div class="rule"></div>
+        <div class="kv"><span>Cash Out</span><span>-{{ currency_symbol }} {{ reconciliation.cash_out|coalesce(0)|float|abs|number_format(2) }}</span></div>
+        <div class="kv"><span>Cash In</span><span>+{{ currency_symbol }} {{ reconciliation.cash_in|coalesce(0)|number_format(2) }}</span></div>
+        <div class="rule"></div>
+        <div class="kv"><span>Number of Sale Returned</span><span>{{ reconciliation.returned_bills_count|coalesce(0) }}</span></div>
+        <div class="kv"><span>Sales Return Amount</span><span>{{ currency_symbol }} {{ reconciliation.returned_bills_amount|coalesce(0)|number_format(2) }}</span></div>
+        <div class="kv"><span>Sale Refunds Amount</span><span>-{{ currency_symbol }} {{ reconciliation.refunds|coalesce(0)|float|abs|number_format(2) }}</span></div>
+        <div class="rule"></div>
+        <div class="kv"><span>Cancel Bill Count</span><span>{{ reconciliation.cancelled_bills_count|coalesce(0) }}</span></div>
+        <div class="kv"><span>Cancel Bill Amount</span><span>{{ currency_symbol }} {{ reconciliation.cancelled_bills_amount|coalesce(0)|number_format(2) }}</span></div>
+        <div class="rule"></div>
+        <div class="kv"><span>Onhold Bill Count</span><span>{{ reconciliation.onhold_bills_count|coalesce(0) }}</span></div>
+        <div class="kv"><span>Onhold Bill Amount</span><span>{{ currency_symbol }} {{ reconciliation.onhold_bills_amount|coalesce(0)|number_format(2) }}</span></div>
+        <div class="rule"></div>
+        <div class="kv"><span>Cash Balance</span><span>{{ currency_symbol }} {{ reconciliation.expected_balance|coalesce(0)|number_format(2) }}</span></div>
+        <div class="kv"><span>Cash Bill Count</span><span>{{ reconciliation.cash_bill_count|coalesce(0) }}</span></div>
+    {% else %}
+        {# Standard format +#}
+        {% if reconciliation.total_sales is set %}
+            <div class="kv"><span>Total Sales</span><span>{{ currency_symbol }} {{ reconciliation.total_sales|number_format(2) }}</span></div>
+            {% if reconciliation.sales_cash is not null %}
+                <div class="kv"><span>Cash Sales</span><span>{{ currency_symbol }} {{ reconciliation.sales_cash|number_format(2) }}</span></div>
+            {% endif %}
+            {% if reconciliation.payment_methods is not empty %}
+                {% for method in reconciliation.payment_methods|values %}
+                    <div class="kv"><span>{{ method.name }}</span><span>{{ currency_symbol }} {{ method.amount|number_format(2) }}</span></div>
+                {% endfor %}
+            {% endif %}
+            {# The shift's card takings by card machine — what each machine's
+                 settlement slip should show (CardMachineService::sessionBreakdown). +#}
+            {% if reconciliation.card_machines is not empty %}
+                {% for machine in reconciliation.card_machines|values %}
+                    <div class="kv small"><span>&nbsp;&nbsp;{{ machine.name }} ({{ machine.count }})</span><span>{{ currency_symbol }} {{ machine.net|number_format(2) }}</span></div>
+                {% endfor %}
+            {% endif %}
+            <div class="kv"><span>Total Paid</span><span>{{ currency_symbol }} {{ reconciliation.total_paid|number_format(2) }}</span></div>
+            <div class="kv"><span>Total Balance</span><span>{{ currency_symbol }} {{ reconciliation.total_balance|number_format(2) }}</span></div>
+            <div class="rule"></div>
+        {% endif %}
+    {% endif %}
+
+    {% if vouchers_applied != [] or voucher_encashments != [] %}
+        <p class="c b small">VOUCHERS APPLIED</p>
+        {% for voucher in vouchers_applied|values %}
+            <div class="kv small"><span>{{ voucher.time|coalesce("") }} {{ voucher.code }}</span><span>-{{ currency_symbol }} {{ voucher.amount|float|number_format(2) }}</span></div>
+            <div class="lines" style="margin-top:0"><div class="sub">{{ voucher.type|coalesce("Voucher") }} · {{ voucher.invoice }}</div></div>
+        {% else %}
+            <p class="small">None</p>
+        {% endfor %}
+        {% if vouchers_applied != [] %}
+            <div class="kv b"><span>{{ vouchers_applied|count }} voucher{{ "" if vouchers_applied|count == 1 else "s" }}</span><span>{{ currency_symbol }} {{ reconciliation.vouchers_applied_total|float|number_format(2) }}</span></div>
+        {% endif %}
+
+        {% if voucher_encashments != [] %}
+            <div class="rule"></div>
+            <p class="c b small">VOUCHERS CASHED OUT</p>
+            {% for voucher in voucher_encashments|values %}
+                <div class="kv small"><span>{{ voucher.time|coalesce("") }} {{ voucher.code }}</span><span>{{ currency_symbol }} {{ voucher.face_value|float|number_format(2) }}</span></div>
+                <div class="lines" style="margin-top:0">
+                    <div class="ln"><span>{{ voucher.type|coalesce("Voucher") }}{% if voucher.holder is not empty %} · {{ voucher.holder }}{% endif %}</span><span></span></div>
+                    <div class="ln"><span>Commission</span><span>{{ currency_symbol }} {{ voucher.commission|float|number_format(2) }}</span></div>
+                    {% if voucher.payout is not null %}
+                        <div class="ln"><span>Cash paid</span><span>-{{ currency_symbol }} {{ voucher.payout|float|number_format(2) }}</span></div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="kv b"><span>Value to claim</span><span>{{ currency_symbol }} {{ reconciliation.voucher_encashed_value|float|number_format(2) }}</span></div>
+            <div class="kv"><span>Commission kept</span><span>{{ currency_symbol }} {{ reconciliation.voucher_commission|float|number_format(2) }}</span></div>
+        {% endif %}
+        <div class="rule"></div>
+    {% endif %}
+
+    <p class="c small" style="margin-top:2mm">Printed {{ now()|date_format("d M Y, H:i") }}</p>
+</div>

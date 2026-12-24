@@ -12,7 +12,13 @@ use crate::args::Args;
 pub async fn reason_options(method: &str, args: &Args) -> Option<laravel::Result<Value>> {
     let text = |index, name| args.get(index, name).as_str();
     // The scenarios use the reasons of a recall, or none at all.
-    let options = |index| if args.get(index, "options").is_null() { &[] } else { reasons::batch_recall() };
+    let options = |index| {
+        if args.get(index, "options").is_null() {
+            &[]
+        } else {
+            reasons::batch_recall()
+        }
+    };
 
     let list = match method {
         "isOther" => return json(Ok(reasons::is_other(text(0, "reason")))),

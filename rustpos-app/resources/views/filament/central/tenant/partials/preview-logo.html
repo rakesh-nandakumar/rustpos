@@ -1,0 +1,21 @@
+{# The brand mark exactly as Filament resolves it (see the
+    resources/views/vendor/filament-panels/components/logo.blade.php
+    override): the uploaded logo AND the brand name together when there is a
+    logo, otherwise the name alone. Shared by the topbar and the sign-in card
+    so both agree.
+
+    $size — 'topbar' (1.75rem, matching brandLogoHeight) or 'auth' (larger, and
+    centred above the heading). #}
+{%- set is_auth = size|coalesce("topbar") == "auth" %}
+{% if logo_url|coalesce(none) is filled %}
+<span class="fi-tp-logo-with-name {{ "fi-tp-logo-with-name--auth" if is_auth else "" }}">
+        <img
+            src="{{ logo_url }}"
+            alt="{{ brand }}"
+            class="fi-tp-logo {{ "fi-tp-logo--auth" if is_auth else "" }}"
+        />
+        <span class="fi-tp-brand {{ "fi-tp-brand--auth" if is_auth else "" }}" data-tp-brand>{{ brand }}</span>
+    </span>
+{% else %}
+<p class="fi-tp-brand {{ "fi-tp-brand--auth" if is_auth else "" }}" data-tp-brand>{{ brand }}</p>
+{% endif %}

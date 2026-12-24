@@ -9,22 +9,29 @@ use laravel::model::Model;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json as value};
 
-use super::json;
+use super::{approvals, json};
 use crate::args::Args;
 use app::models::User;
 use app::tenancy::Scoped;
 
 pub async fn call(args: &Args) -> Option<laravel::Result<Value>> {
     let target = args.get(0, "callback");
+    if target == "rescue" {
+        return approvals::rescue(args.get(1, "parameters")).await;
+    }
     let method = target[1].as_str()?;
     let parameters = Parameters(args.get(1, "parameters"));
+
+    if let Some(class) = target[0]["$new"].as_str() {
+        return super::deals::built(class, &target[0]["args"], method, args.get(1, "parameters")).await;
+    }
 
     match target[0]["$model"].as_str()? {
         User::PHP_CLASS => match find(&target[0]).await {
             Ok(user) => call_user(user, method, parameters).await,
             Err(error) => Some(Err(error)),
         },
-        _ => None,
+        _ => super::customer_models::call(&target[0], method, args.get(1, "parameters")).await,
     }
 }
 

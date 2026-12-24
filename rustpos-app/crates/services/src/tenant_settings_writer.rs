@@ -104,7 +104,11 @@ pub fn clean_inventory(data: &Map<String, Value>) -> laravel::Result<Map<String,
         ));
     }
 
-    let allowed = if allowed.is_empty() { defaults.allowed_modes } else { &allowed };
+    let allowed = if allowed.is_empty() {
+        defaults.allowed_modes
+    } else {
+        &allowed
+    };
     let cost_tracking = get("cost_tracking_mode").as_str().unwrap_or_default();
     let cost_tracking = ["disabled", "optional", "required"]
         .into_iter()
@@ -146,7 +150,11 @@ pub fn clean_pos(mut data: Map<String, Value>) -> laravel::Result<Map<String, Va
 fn clean_attributes(attributes: &Value) -> laravel::Result<Value> {
     let rows: Vec<(String, &Value)> = match attributes {
         Value::Null => Vec::new(),
-        Value::Array(rows) => rows.iter().enumerate().map(|(index, row)| (index.to_string(), row)).collect(),
+        Value::Array(rows) => rows
+            .iter()
+            .enumerate()
+            .map(|(index, row)| (index.to_string(), row))
+            .collect(),
         Value::Object(rows) => rows.iter().map(|(key, row)| (key.clone(), row)).collect(),
         _ => {
             return Err(exceptions::invalid(
@@ -177,7 +185,11 @@ fn clean_attributes(attributes: &Value) -> laravel::Result<Value> {
         }
     }
 
-    if errors.is_empty() { Ok(Value::Array(cleaned)) } else { Err(errors.into()) }
+    if errors.is_empty() {
+        Ok(Value::Array(cleaned))
+    } else {
+        Err(errors.into())
+    }
 }
 
 /// The symbol comes from the picked currency and is never typed, so what the prints show can't

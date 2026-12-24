@@ -1,0 +1,175 @@
+{% set ns = namespace() %}
+{%- set t = profit.totals %}
+<div class="profit-dashboard" data-profit-report="{{ profit.kind }}">
+    <header class="profit-hero">
+        <div>
+            <p class="profit-eyebrow">BUSINESS PERFORMANCE / {{ period }}</p>
+            <h2>{{ profit.title }} <span>at a glance</span></h2>
+            <p>Follow the money from sales to {{ "the final result" if profit.kind == "net" else "gross profit" }}. Every deduction, subtotal and ratio is explained below.</p>
+        </div>
+        <div class="profit-hero-status">
+            <span class="profit-badge {{ "profit-badge-warning" if profit.estimated is truthy else "profit-badge-success" }}">{{ "Estimated / Provisional" if profit.estimated is truthy else "Recorded costs verified" }}</span>
+            <span>{{ currency }} · VAT excluded</span>
+            <span>Saved data · refreshes every 30 seconds</span>
+        </div>
+    </header>
+
+    {% if profit.estimated is truthy or profit.warnings != [] %}
+        <div class="profit-notice" role="status">
+            <strong>{{ "Profit and ratios are provisional." if profit.estimated is truthy else "Recorded data notice" }}</strong>
+            {% if profit.missing_costs is truthy %}<p>Assumed COGS is based on original net selling amounts when purchase costs are missing.</p>{% endif %}
+            {% for warning in profit.warnings|values %}
+                {% if warning is not starting_with("Estimated / Provisional.") %}<p>{{ warning }}</p>{% endif %}
+            {% endfor %}
+            {% if profit.missing_costs is truthy and missing_cost_report_can_access is truthy %}
+                <a href="{{ missing_cost_report_get_url }}">Review missing costs →</a>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <div class="profit-kpis">
+        {% for card in [
+            {"label": "NET SALES", "value": t.net_sales, "note": "After discounts & returns"},
+            {"label": "COST OF GOODS SOLD", "value": -t.cogs|num, "note": "Original costs, net of reversals"},
+            {
+                "label": ("ESTIMATED " if profit.estimated is truthy else "") ~ profit.title|strtoupper,
+                "value": profit.profit,
+                "note": "After all recorded costs" if profit.kind == "net" else "Sales less goods sold"
+            }
+        ] %}
+            <section class="profit-kpi">
+                <p>{{ card.label }}</p>
+                <strong class="{{ css_classes({"profit-negative": card.value is lt(0)}) }}">{{ card.value|float|profit_amount(false) }}</strong>
+                <span>{{ card.note }}</span>
+            </section>
+        {% endfor %}
+        <section class="profit-kpi profit-kpi-accent">
+            <p>{{ "NET PROFIT MARGIN" if profit.kind == "net" else "GROSS MARGIN" }}</p>
+            <strong class="{{ css_classes({"profit-negative": profit.margin is not null and profit.margin is lt(0)}) }}">{{ profit.margin|profit_measure }}</strong>
+            <span>Profit retained per 100 of net sales</span>
+        </section>
+    </div>
+
+    <section class="profit-card" aria-labelledby="net-sales-breakdown">
+        <div class="profit-card-heading"><div><p class="profit-eyebrow">SALES CALCULATION</p><h3 id="net-sales-breakdown">How net sales is calculated</h3></div><span>{{ currency }} · VAT excluded</span></div>
+        <table class="profit-statement">
+            <thead><tr><th scope="col">Component</th><th scope="col">Amount</th></tr></thead>
+            <tbody>
+                {% for row in profit.statement|array_slice(0, 4)|values %}
+                    <tr class="{{ css_classes({"profit-subtotal": row.kind == "subtotal"}) }}">
+                        <td>{{ row.label }}<small>{{ row.formula }}</small></td>
+                        <td class="{{ css_classes({"profit-negative": row.amount is lt(0)}) }}">{{ row.amount|float|profit_amount(row.deduction) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p class="profit-footnote">Includes saved unpaid and part-paid sales. Discounts include line, deal and allocated invoice discounts, counted once. Returns are included on their return date. Historical sales without item details use their recorded net amount.</p>
+    </section>
+
+    <div class="profit-primary-grid">
+        <section class="profit-card profit-sheet">
+            <div class="profit-card-heading"><div><p class="profit-eyebrow">THE CALCULATION</p><h3>{{ profit.title }} Statement</h3></div><span>{{ currency }}</span></div>
+            {% with %}{% include "filament.pages.reports.profit-statement" %}{% endwith %}
+            <p class="profit-footnote">Red parentheses mean a deduction or loss. Indented COGS details are already included in the COGS total. Amounts display to two decimals; cost calculations retain their saved precision.</p>
+        </section>
+        <aside class="profit-card profit-assessments">
+            <div class="profit-card-heading"><div><p class="profit-eyebrow">WHAT THE NUMBERS SAY</p><h3>Business assessment</h3></div></div>
+            {% for assessment in profit.assessments|values %}
+                <article class="profit-assessment profit-assessment-{{ assessment.tone }}">
+                    <span class="profit-assessment-dot" aria-hidden="true"></span>
+                    <div><h4>{{ assessment.label }}</h4><p>{{ assessment.text }}</p></div>
+                </article>
+            {% endfor %}
+            <div class="profit-definition"><strong>Margin ≠ markup</strong><p>Margin compares profit with selling revenue. Markup compares the same profit with purchase cost. A 20% margin is a 25% markup.</p></div>
+            <p class="profit-footnote">{{ "Based on saved sales, other income and recorded expenses, including unpaid entries." if profit.kind == "net" else "Includes saved unpaid sales and related goods costs. Operating expenses are not deducted from Gross Profit." }} Profit is not cash in the till. Unrecorded business expenses are excluded.</p>
+        </aside>
+    </div>
+
+    <section class="profit-ratios" aria-label="Financial ratios and calculations">
+        <div class="profit-section-title"><div><p class="profit-eyebrow">MEASURE &amp; UNDERSTAND</p><h3>Financial ratios</h3></div><span>{{ "All measures are Estimated" if profit.estimated is truthy else "For the selected scope" }}</span></div>
+        <div class="profit-ratio-grid">
+            {% for metric in profit.metrics|values %}
+                <article class="profit-card profit-ratio">
+                    <h4>{{ metric.label }}</h4>
+                    <strong class="{{ css_classes({"profit-negative": metric.value is not null and metric.value is lt(0)}) }}">{{ metric.value|profit_measure(metric.unit) }}</strong>
+                    <p>{{ metric.formula }}</p>
+                    <details><summary>Show calculation</summary>
+                        <p>{{ metric.numerator|float|profit_amount(false) }} ÷ {{ metric.denominator|float|profit_amount(false) }}{{ " × 100" if metric.unit == "%" else "" }}
+                            = {{ "N/A — no meaningful positive base or cost composition." if metric.value is null else metric.value|profit_measure(metric.unit) }}</p>
+                    </details>
+                </article>
+            {% endfor %}
+        </div>
+        <p class="profit-footnote">N/A means a ratio has no meaningful positive base, including zero-cost markup and zero or negative net sales. Cost shares also require non-negative cost components. Returns follow their return date, so this period may reverse sales from an earlier period.</p>
+    </section>
+
+    <div class="profit-chart-grid">
+        {% with %}{% include "filament.pages.reports.profit-trend" %}{% endwith %}
+        <section class="profit-card">
+            <div class="profit-card-heading"><div><p class="profit-eyebrow">FROM REVENUE TO RESULT</p><h3>Profit bridge</h3></div></div>
+            {% set ns.bridge_values = [0] %}
+            {%- for step in profit.bridge|values %}{% set ns.bridge_values = ns.bridge_values|push(step.start) %}{% set ns.bridge_values = ns.bridge_values|push(step.end) %}
+            {%- endfor %}
+            {%- set bridge_min = min(ns.bridge_values) %}{% set bridge_range = max(1, max(ns.bridge_values)|num - bridge_min|num) %}
+            <div class="profit-bridge" aria-label="Running profit calculation">
+                {% for step in profit.bridge|values %}
+                    <div class="profit-bridge-row" title="{{ step.label }}: {{ step.amount|float|profit_amount(step.deduction) }}; running result {{ step.end|float|profit_amount(false) }}">
+                        <span>{{ step.label|str_replace(["Less: ", "Add: "], "") }}</span>
+                        <div class="profit-bridge-track"><i style="left: {{ (0 - bridge_min|num) / bridge_range * 100 }}%" class="profit-bridge-zero"></i><b class="{{ css_classes(
+                            {"profit-bridge-total": step.kind is loosely_in(["subtotal", "result"])},
+                            {"profit-bridge-loss": step.amount is lt(0)}
+                        ) }}" style="left: {{ (min(step.start, step.end)|num - bridge_min|num) / bridge_range * 100 }}%; width: {{ (step.end|num - step.start|num)|abs / bridge_range * 100 }}%"></b></div>
+                        <strong class="{{ css_classes({"profit-negative": step.end is lt(0)}) }}">{{ step.end|float|profit_amount(false) }}</strong>
+                    </div>
+                {% endfor %}
+            </div>
+            <p class="profit-footnote">Each value is the running result. Blue bars are totals, teal bars add income, and red bars deduct costs. Hover a row for its adjustment.</p>
+        </section>
+
+        <section class="profit-card">
+            <div class="profit-card-heading"><div><p class="profit-eyebrow">PURCHASE COST TRACEABILITY</p><h3>Verified vs Assumed COGS</h3></div></div>
+            {% if profit.composition != [] %}
+                {% set cost_total = profit.composition|sum %}{% set verified_share = profit.composition["Verified COGS"]|num / cost_total %}
+                <div class="profit-cost-mix">
+                    <svg viewBox="0 0 180 180" role="img" aria-label="Verified COGS {{ (verified_share * 100)|number_format(2) }} percent of positive net COGS">
+                        <circle cx="90" cy="90" r="68" fill="none" stroke="#f59e0b" stroke-width="19" />
+                        <circle cx="90" cy="90" r="68" fill="none" stroke="#0d9488" stroke-width="19" stroke-dasharray="{{ verified_share * 427.26 }} 427.26" transform="rotate(-90 90 90)" />
+                        <text x="90" y="87" text-anchor="middle" class="profit-donut-number">{{ (verified_share * 100)|number_format(1) }}%</text><text x="90" y="109" text-anchor="middle" class="profit-axis-text">verified cost</text>
+                    </svg>
+                    <dl><div><dt><i style="background:#0d9488"></i>Verified COGS</dt><dd>{{ t.verified_cogs|float|profit_amount(false) }}</dd></div><div><dt><i style="background:#f59e0b"></i>Assumed COGS</dt><dd>{{ t.assumed_cogs|float|profit_amount(false) }}</dd></div></dl>
+                </div>
+            {% else %}
+                <p class="profit-empty">No positive cost composition to display. Net return credits and zero costs are shown in the statement instead.</p>
+            {% endif %}
+            <p class="profit-footnote">This chart describes the composition of recorded COGS, not a guarantee that every business cost has been entered.</p>
+        </section>
+
+        {% if profit.kind == "net" %}
+            {% with chart_title = "Income vs Expenses",
+                chart_note = "All recorded income compared with all costs, including COGS.",
+                chart_values = {"Total income": t.total_income, "Total costs incl. COGS": -t.total_expenses|num, "Net Profit": t.net_profit} %}{% include "filament.pages.reports.profit-bars" %}{% endwith %}
+            {% with chart_title = "Recorded Expense Distribution",
+                chart_note = "Expense categories, excluding COGS. Largest categories first.",
+                chart_values = profit.categories.map_with_keys_all %}{% include "filament.pages.reports.profit-bars" %}{% endwith %}
+        {% endif %}
+        {% with chart_title = "Product Profit Contribution",
+            chart_note = "The six largest product-name contributions by absolute value, including losses. Matching product names are combined.",
+            chart_values = profit.contributions %}{% include "filament.pages.reports.profit-bars" %}{% endwith %}
+    </div>
+
+    <section class="profit-card">
+        <div class="profit-card-heading"><div><p class="profit-eyebrow">THE DRIVERS BEHIND YOUR RESULT</p><h3>Product-wise gross profit</h3></div><span>{{ profit.products|count }} product groups</span></div>
+        <div class="profit-table-scroll"><table class="profit-products">
+            <thead><tr><th>Product</th><th>Net Sales</th><th>COGS</th><th>Gross Profit</th><th>Margin</th><th>Cost status</th></tr></thead>
+            <tbody>{% for product in profit.products|values %}
+                {% set product_margin = product.gross_profit|profit_ratio(product.net_sales) %}
+                <tr><th scope="row">{{ product.product }}</th><td>{{ product.net_sales|float|profit_amount(false) }}</td><td class="{{ css_classes({"profit-negative": product.cogs is gt(0)}) }}">{{ (-product.cogs|num)|float|profit_amount(false) }}</td><td class="{{ css_classes({"profit-negative": product.gross_profit is lt(0)}) }}"><strong>{{ product.gross_profit|float|profit_amount(false) }}</strong></td><td>{{ "N/A" if product_margin is null else product_margin|number_format(2) ~ "%" }}</td><td><span class="profit-badge {{ "profit-badge-warning" if product.missing_cost is truthy else "profit-badge-success" }}">{{ "Estimated" if product.missing_cost is truthy else "Verified" }}</span></td></tr>
+            {% else %}<tr><td colspan="6" class="profit-empty">No sales or returns in this period.</td></tr>{% endfor %}</tbody>
+        </table></div>
+    </section>
+    <details class="profit-card profit-method"><summary>How this report is calculated</summary>
+        <p>Net Sales includes saved unpaid and part-paid invoices, after all line, deal and invoice-level discounts and excluding VAT. Invoice-level discounts are allocated once. Saleable returns reverse original sales and COGS; damaged, refund-only and Return Box items reverse sales while retaining COGS. Free goods still contribute COGS.</p>
+        <p>COGS uses original invoice cost snapshots. Missing purchase costs use the original net selling amount as report-only assumed COGS. This never updates inventory purchase costs. Sales use invoice creation dates; returns use return dates. Income and expenses use their earned or incurred dates.</p>
+        <p>Changing a report filter, reloading, or the 30-second refresh uses the latest saved records. Ratios describe this selected period and scope; they do not use industry targets, inventory valuations, debt balances or cash-flow assumptions.</p>
+    </details>
+</div>

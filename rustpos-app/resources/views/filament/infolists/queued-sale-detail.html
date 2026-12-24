@@ -1,0 +1,88 @@
+{# Sale Sync Issues detail: the till sale exactly as the terminal recorded it
+    (lines, payments), with what is wrong with each line today beside it. Built
+    by ViewQueuedSale::detail() from the stored payload and, for a sale still
+    waiting, QueuedSaleDiagnoser. #}
+{%- set detail = get_state|coalesce([]) %}
+{%- set lines = detail.lines|coalesce([]) %}
+{%- set payments = detail.payments|coalesce([]) %}
+{%- set sale_issues = detail.sale_issues|coalesce([]) %}
+<div class="space-y-4">
+    {% if sale_issues != [] %}
+        <ul class="space-y-1 rounded-lg border border-danger-300 bg-danger-50 p-3 text-sm text-danger-700 dark:border-danger-500/30 dark:bg-danger-500/10 dark:text-danger-300">
+            {% for issue in sale_issues|values %}
+                <li>• {{ issue.message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="border-b border-gray-200 text-left text-xs uppercase tracking-wide text-gray-500 dark:border-white/10 dark:text-gray-400">
+                    <th class="px-3 py-2 font-medium">Item</th>
+                    <th class="whitespace-nowrap px-3 py-2 text-right font-medium">Qty</th>
+                    <th class="whitespace-nowrap px-3 py-2 text-right font-medium">Price quoted</th>
+                    <th class="whitespace-nowrap px-3 py-2 text-right font-medium">Line total</th>
+                    <th class="px-3 py-2 font-medium">Problem now</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for line in lines|values %}
+                    <tr class="border-b border-gray-100 align-top dark:border-white/5">
+                        <td class="px-3 py-2">
+                            {{ line.name }}
+                            {% if line.discount is truthy %}
+                                <span class="ml-1 text-xs text-gray-500 dark:text-gray-400">(discount {{ line.discount }})</span>
+                            {% endif %}
+                        </td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ line.quantity|float|number_format(3, ".", "")|rtrim("0")|rtrim(".") }}</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ line.price|float|number_format(2) }}</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">{{ (line.quantity|num * line.price|num)|float|number_format(2) }}</td>
+                        <td class="px-3 py-2">
+                            {% for issue in line.issues|values %}
+                                <p class="text-danger-600 dark:text-danger-400">{{ issue.message }}</p>
+                            {% else %}
+                                <span class="text-gray-400">—</span>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="px-3 py-4 text-center text-gray-500">No lines recorded.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            {% if detail.total is not null %}
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="px-3 py-2 text-right font-semibold">Total the customer paid</td>
+                        <td class="whitespace-nowrap px-3 py-2 text-right font-semibold tabular-nums">{{ detail.total|float|number_format(2) }}</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            {% endif %}
+        </table>
+    </div>
+
+    {% if detail.discount|coalesce(0) is gt(0) %}
+        <p class="text-sm text-gray-600 dark:text-gray-300">Whole-sale discount given: <strong>{{ detail.discount|float|number_format(2) }}</strong></p>
+    {% endif %}
+
+    <div>
+        <h4 class="mb-1 text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Paid with</h4>
+        <ul class="text-sm">
+            {% for payment in payments|values %}
+                <li class="flex justify-between gap-4 border-b border-gray-100 py-1 dark:border-white/5">
+                    <span class="capitalize">{{ payment.method }}{% if payment.reference is truthy %} <span class="text-gray-500">— {{ payment.reference }}</span>{% endif %}</span>
+                    <span class="tabular-nums">{{ payment.amount|float|number_format(2) }}</span>
+                </li>
+            {% else %}
+                <li class="text-gray-500">No payments recorded.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    {% if detail.note is not empty %}
+        <p class="text-sm text-gray-600 dark:text-gray-300">Note on the sale: {{ detail.note }}</p>
+    {% endif %}
+</div>

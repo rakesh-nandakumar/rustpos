@@ -1,0 +1,28 @@
+{
+    "id": "W9/stock-seeder/without-user",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_batches SET sale_price = NULL WHERE product_id > 3"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_batches SET created_at = '2026-06-01 00:00:00' WHERE product_id = 1 AND branch_id = 2"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\StockSeederService@seedPricedBatches",
+            "args": [
+                5
+            ]
+        }
+    ]
+}

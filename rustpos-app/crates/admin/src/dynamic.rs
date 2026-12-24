@@ -8,6 +8,7 @@ use futures_util::future::BoxFuture;
 use serde_json::Value;
 
 use crate::cx::Cx;
+use crate::value::State;
 
 pub(crate) type Boxed<T> = BoxFuture<'static, laravel::Result<T>>;
 pub(crate) type Hook<T> = Arc<dyn Fn(Cx) -> Boxed<T> + Send + Sync>;
@@ -26,6 +27,18 @@ impl Dynamic {
             Self::Closure(closure) => closure(cx.clone()).await,
         }
     }
+
+    /// The opposite condition.
+    #[must_use]
+    pub(crate) fn negated(self) -> Self {
+        match self {
+            Self::Fixed(value) => Self::Fixed((!value.truthy()).into()),
+            Self::Closure(closure) => Self::Closure(hook(move |cx| {
+                let value = closure(cx);
+                async move { Ok(Value::Bool(!value.await?.truthy())) }
+            })),
+        }
+    }
 }
 
 impl fmt::Debug for Dynamic {
@@ -41,6 +54,13 @@ impl fmt::Debug for Dynamic {
 /// `|cx: Cx| async move { Ok(value) }`. The marker only tells the three apart.
 pub trait IntoDynamic<Marker> {
     fn into_dynamic(self) -> Dynamic;
+}
+
+/// A property that another one repeats.
+impl IntoDynamic<Dynamic> for Dynamic {
+    fn into_dynamic(self) -> Dynamic {
+        self
+    }
 }
 
 pub struct FixedValue;

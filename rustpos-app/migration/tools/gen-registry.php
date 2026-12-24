@@ -226,13 +226,26 @@ function relation_methods(string $class): array
     return array_values(array_filter(
         (new ReflectionClass($class))->getMethods(ReflectionMethod::IS_PUBLIC),
         function (ReflectionMethod $method): bool {
+            if ($method->getNumberOfRequiredParameters() !== 0 || $method->isStatic()
+                || ! str_starts_with($method->getDeclaringClass()->getName(), 'App\\')) {
+                return false;
+            }
             $type = $method->getReturnType();
 
-            return $type instanceof ReflectionNamedType && is_a($type->getName(), Relations\Relation::class, true)
-                && $method->getNumberOfRequiredParameters() === 0 && ! $method->isStatic()
-                && str_starts_with($method->getDeclaringClass()->getName(), 'App\\');
+            return $type === null
+                ? returns_a_relation($method)
+                : $type instanceof ReflectionNamedType && is_a($type->getName(), Relations\Relation::class, true);
         },
     ));
+}
+
+/** A relation that PHP declares without a return type, such as `MainCategory::department()`. */
+function returns_a_relation(ReflectionMethod $method): bool
+{
+    $first = $method->getStartLine() - 1;
+    $lines = array_slice(file($method->getFileName()), $first, $method->getEndLine() - $first);
+
+    return preg_match('/return \$this->(belongsTo|belongsToMany|hasOne|hasMany)\(/', implode('', $lines)) === 1;
 }
 
 function relation(ReflectionMethod $method, string $class, array $cols): string

@@ -76,7 +76,9 @@ fn currency_places(code: &str) -> usize {
 pub fn number(value: &Value, places: Option<usize>) -> String {
     let (least, most) = places.map_or((0, 3), |places| (places, places));
     let text = decimal_text(value);
-    let (sign, digits) = text.strip_prefix('-').map_or(("", text.as_str()), |digits| ("-", digits));
+    let (sign, digits) = text
+        .strip_prefix('-')
+        .map_or(("", text.as_str()), |digits| ("-", digits));
 
     format!("{sign}{}", grouped(digits, least, most))
 }
@@ -154,7 +156,11 @@ pub fn since(value: &str) -> laravel::Result<String> {
 fn since_time(at: &ZonedDateTime, now: &ZonedDateTime) -> laravel::Result<String> {
     // Carbon counts whole seconds, from the earlier time to the later.
     let (at, now) = (at.round(Unit::Second)?, now.round(Unit::Second)?);
-    let (from, to, ending) = if at > now { (&now, &at, "from now") } else { (&at, &now, "ago") };
+    let (from, to, ending) = if at > now {
+        (&now, &at, "from now")
+    } else {
+        (&at, &now, "ago")
+    };
     let (from, to) = (from.datetime(), to.datetime());
     let mut months = i64::from(to.year() - from.year()) * 12 + i64::from(to.month() - from.month());
     while months > 0 && add_months(from, months)? > to {
@@ -193,7 +199,11 @@ pub(crate) fn parse_date(value: &str) -> laravel::Result<ZonedDateTime> {
     let wall_clock = value
         .parse::<DateTime>()
         .or_else(|_| value.parse::<Date>().map(|date| date.at(0, 0, 0, 0)))
-        .or_else(|_| value.parse().map(|time| laravel::now().with_time_zone(timezone.clone()).date().to_datetime(time)))
+        .or_else(|_| {
+            value
+                .parse()
+                .map(|time| laravel::now().with_time_zone(timezone.clone()).date().to_datetime(time))
+        })
         .map_err(|_| exceptions::invalid_argument(format!("Could not parse '{value}'")))?;
 
     Ok(timezone.to_ambiguous_zoned_datetime(wall_clock).compatible()?)
@@ -219,7 +229,11 @@ fn php_date(format: &str, at: &ZonedDateTime) -> String {
             'B' => text.push_str(&format!("{:03}", swatch_beat(at))),
             'u' => text.push_str(&format!("{:06}", at.subsec_nanosecond() / 1000)),
             'v' => text.push_str(&format!("{:03}", at.subsec_nanosecond() / 1_000_000)),
-            'I' => text.push(if at.time_zone().to_offset_info(at.timestamp()).dst().is_dst() { '1' } else { '0' }),
+            'I' => text.push(if at.time_zone().to_offset_info(at.timestamp()).dst().is_dst() {
+                '1'
+            } else {
+                '0'
+            }),
             'Z' => text.push_str(&at.offset().seconds().to_string()),
             'P' => text.push_str(&offset(at.offset(), ":")),
             'O' => text.push_str(&offset(at.offset(), "")),
@@ -326,7 +340,11 @@ fn headline(name: &str) -> String {
             starts_word = true;
             continue;
         }
-        let letter = if starts_word { letter.to_ascii_uppercase() } else { letter };
+        let letter = if starts_word {
+            letter.to_ascii_uppercase()
+        } else {
+            letter
+        };
         starts_word = false;
         if letter.is_ascii_uppercase() && !text.is_empty() {
             text.push(' ');
@@ -336,7 +354,9 @@ fn headline(name: &str) -> String {
     let text = text.replace(['-', '_'], " ");
     let mut letters = text.chars();
 
-    letters.next().map_or_else(String::new, |first| first.to_uppercase().chain(letters).collect())
+    letters
+        .next()
+        .map_or_else(String::new, |first| first.to_uppercase().chain(letters).collect())
 }
 
 /// `is_numeric($state)`.

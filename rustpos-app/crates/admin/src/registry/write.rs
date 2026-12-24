@@ -77,7 +77,11 @@ where
 
 impl<T: FromJson> FromJson for Option<T> {
     fn from_json(value: &Value) -> Result<Self, String> {
-        if value.is_null() { Ok(None) } else { T::from_json(value).map(Some) }
+        if value.is_null() {
+            Ok(None)
+        } else {
+            T::from_json(value).map(Some)
+        }
     }
 }
 
@@ -114,7 +118,9 @@ impl FromJson for bool {
     fn from_json(value: &Value) -> Result<Self, String> {
         match value {
             Value::Bool(value) => Ok(*value),
-            value => whole(value).map(|whole| whole != 0).ok_or_else(|| refused("integer", value)),
+            value => whole(value)
+                .map(|whole| whole != 0)
+                .ok_or_else(|| refused("integer", value)),
         }
     }
 }
@@ -131,7 +137,9 @@ impl FromJson for f64 {
 
 impl FromJson for Decimal {
     fn from_json(value: &Value) -> Result<Self, String> {
-        let text = f64::from_json(value).map(|_| value.text()).map_err(|_| refused("decimal", value))?;
+        let text = f64::from_json(value)
+            .map(|_| value.text())
+            .map_err(|_| refused("decimal", value))?;
 
         text.trim()
             .parse()
@@ -301,7 +309,11 @@ pub fn restore<F: Fields<Model: SoftDeletes>>(record: Record) -> Boxed<()> {
 /// Restoring a model whose rows can't be trashed.
 pub fn no_restore(record: Record) -> Boxed<()> {
     let class = record.class();
-    Box::pin(async move { Err(exceptions::logic(format!("Call to undefined method {class}::restore()"))) })
+    Box::pin(async move {
+        Err(exceptions::logic(format!(
+            "Call to undefined method {class}::restore()"
+        )))
+    })
 }
 
 /// Removes the row: `$record->forceDelete()`.
@@ -311,14 +323,20 @@ pub fn remove<F: Fields>(record: Record) -> Boxed<()> {
 
 fn own<F: Fields>(record: &Record) -> laravel::Result<F::Model> {
     let model = record.model::<F::Model>().ok_or_else(|| {
-        exceptions::logic(format!("a [{}] record isn't a [{}]", record.class(), F::Model::PHP_CLASS))
+        exceptions::logic(format!(
+            "a [{}] record isn't a [{}]",
+            record.class(),
+            F::Model::PHP_CLASS
+        ))
     })?;
 
     Ok(F::Model::clone(&model))
 }
 
-
 /// The error for a name that isn't a column, which MySQL would refuse.
 pub fn unknown_column<F: Fields>(name: &str) -> laravel::Error {
-    exceptions::runtime(format!("Column not found: Unknown column '{name}' in '{}'", F::Model::META.table))
+    exceptions::runtime(format!(
+        "Column not found: Unknown column '{name}' in '{}'",
+        F::Model::META.table
+    ))
 }

@@ -29,6 +29,8 @@ pub struct Panel {
     pub screens: Vec<&'static dyn Screen>,
     /// `->navigationGroups([..])`, in their order.
     pub navigation_groups: Vec<&'static str>,
+    /// `->spa()`: links and redirects stay in the page.
+    pub spa: bool,
 }
 
 static PANELS: OnceLock<Vec<Panel>> = OnceLock::new();
@@ -72,7 +74,10 @@ impl Panel {
     /// fixed path goes before one with a parameter.
     pub(crate) fn find(&self, path: &str) -> Option<(String, Vec<(String, String)>)> {
         let path = path.trim_matches('/');
-        let matches = self.routes().into_iter().filter_map(|(pattern, name)| Some((name, parameters(&pattern, path)?)));
+        let matches = self
+            .routes()
+            .into_iter()
+            .filter_map(|(pattern, name)| Some((name, parameters(&pattern, path)?)));
 
         matches.min_by_key(|(_, parameters)| parameters.len())
     }
@@ -121,10 +126,16 @@ pub(crate) async fn resource_url(
     let key = record.map(|record| record.key().text()).unwrap_or_default();
     let path = route.path.replace("{record}", &key);
 
-    Ok(format!("{}/{slug}{}", current()?.url().await?, path.trim_end_matches('/')))
+    Ok(format!(
+        "{}/{slug}{}",
+        current()?.url().await?,
+        path.trim_end_matches('/')
+    ))
 }
 
 /// A page's address, by its slug: `Pos::getUrl()`.
 pub async fn page_url(slug: &str) -> laravel::Result<String> {
-    Ok(format!("{}/{slug}", current()?.url().await?).trim_end_matches('/').to_owned())
+    Ok(format!("{}/{slug}", current()?.url().await?)
+        .trim_end_matches('/')
+        .to_owned())
 }

@@ -133,7 +133,12 @@ pub async fn product_tracking(method: &str, args: &Args) -> Option<laravel::Resu
         "afterToggle" => {
             let (batch, serial, expiry) = flags();
 
-            json(Ok(tracking::after_toggle(batch, serial, expiry, &args.text(3, "field"))))
+            json(Ok(tracking::after_toggle(
+                batch,
+                serial,
+                expiry,
+                &args.text(3, "field"),
+            )))
         }
         _ => None,
     }
@@ -163,7 +168,9 @@ pub async fn ai_recommendations(method: &str, args: &Args) -> Option<laravel::Re
 
 pub async fn features(method: &str, args: &Args) -> Option<laravel::Result<Value>> {
     match method {
-        "all" => json(Ok(object(tenant_features::ALL.iter().map(|feature| (feature.key, feature))))),
+        "all" => json(Ok(object(
+            tenant_features::ALL.iter().map(|feature| (feature.key, feature)),
+        ))),
         "valuesFor" => json(
             args.optional_model::<TenantSetting>(0, "settings")
                 .await

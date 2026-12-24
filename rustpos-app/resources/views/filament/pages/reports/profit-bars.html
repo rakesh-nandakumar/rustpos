@@ -1,0 +1,10 @@
+{% set bar_max = max([1] + array_map_abs) %}
+<section class="profit-card">
+    <div class="profit-card-heading"><div><p class="profit-eyebrow">PERFORMANCE DRIVERS</p><h3>{{ chart_title }}</h3></div></div>
+    <div class="profit-bars" role="img" aria-label="{{ chart_title }}. Deductions and losses are shown in red parentheses.">
+        {% for label, value in chart_values|pairs %}
+            <div class="profit-bar-row"><div><span>{{ label }}</span><strong class="{{ css_classes({"profit-negative": value is lt(0)}) }}">{{ value|float|profit_amount(false) }}</strong></div><div class="profit-bar-track"><i class="{{ "profit-bar-negative" if value is lt(0) else "profit-bar-positive" }}" style="width: {{ value|abs / bar_max|num * 100 }}%"></i></div></div>
+        {% else %}<p class="profit-empty">No recorded entries in this period.</p>{% endfor %}
+    </div>
+    <p class="profit-footnote">{{ chart_note }}</p>
+</section>

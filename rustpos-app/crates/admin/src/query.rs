@@ -24,6 +24,8 @@ pub trait AnyQuery: Send + Sync {
     fn filter(self: Box<Self>, condition: Condition) -> Box<dyn AnyQuery>;
     fn order_by(self: Box<Self>, order: Order) -> Box<dyn AnyQuery>;
     fn unordered(self: Box<Self>) -> Box<dyn AnyQuery>;
+    /// Whether the query finds a row, as a condition of another query.
+    fn exists(self: Box<Self>) -> Condition;
     /// The rows from `offset`, at most `limit`.
     fn rows(&self, offset: u64, limit: Option<u64>) -> Boxed<Vec<Record>>;
     fn count(&self) -> Boxed<u64>;
@@ -78,6 +80,12 @@ impl Query {
     #[must_use]
     pub fn unordered(self) -> Self {
         Self(self.0.unordered())
+    }
+
+    /// `whereExists(..)`, when the query's own conditions join it to the outer one.
+    #[must_use]
+    pub fn exists(self) -> Condition {
+        self.0.exists()
     }
 
     pub async fn rows(&self, offset: u64, limit: Option<u64>) -> laravel::Result<Vec<Record>> {
@@ -148,6 +156,10 @@ impl<M: Scoped + Clone + Sync> AnyQuery for Typed<M> {
 
     fn unordered(self: Box<Self>) -> Box<dyn AnyQuery> {
         Box::new(Self(self.0.unordered()))
+    }
+
+    fn exists(self: Box<Self>) -> Condition {
+        laravel::db::exists(self.0)
     }
 
     fn rows(&self, offset: u64, limit: Option<u64>) -> Boxed<Vec<Record>> {

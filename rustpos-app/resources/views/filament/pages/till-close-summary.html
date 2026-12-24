@@ -1,0 +1,17 @@
+{% filter ltrim %}
+{% if reconciliation is truthy %}
+    <div class="rounded-lg border border-gray-200 bg-gray-50 dark:border-white/10 dark:bg-white/5">
+        <div class="border-b border-gray-200 px-4 py-3 text-sm font-medium dark:border-white/10">Cash Reconciliation</div>
+        <div class="space-y-2 px-4 py-3 text-sm">
+            <div class="flex justify-between text-gray-500 dark:text-gray-400"><span>Opening Float</span><span class="tabular-nums">{{ currency_symbol }} {{ reconciliation.opening_balance|float|number_format(2) }}</span></div>
+            <div class="flex justify-between text-gray-500 dark:text-gray-400"><span>Cash Sales</span><span class="tabular-nums">+{{ currency_symbol }} {{ reconciliation.sales_cash|float|number_format(2) }}</span></div>
+            <div class="flex justify-between text-gray-500 dark:text-gray-400"><span>Cash Refunds</span><span class="tabular-nums">-{{ currency_symbol }} {{ reconciliation.refunds|abs|float|number_format(2) }}</span></div>
+            <div class="flex justify-between text-gray-500 dark:text-gray-400"><span>Manual Cash In</span><span class="tabular-nums">+{{ currency_symbol }} {{ reconciliation.cash_in|float|number_format(2) }}</span></div>
+            <div class="flex justify-between text-gray-500 dark:text-gray-400"><span>Manual Cash Out</span><span class="tabular-nums">-{{ currency_symbol }} {{ reconciliation.cash_out|abs|float|number_format(2) }}</span></div>
+            {% if reconciliation.voucher_payouts|coalesce(0)|float > 0 %}
+                <div class="flex justify-between text-gray-500 dark:text-gray-400"><span>Voucher Cash-outs</span><span class="tabular-nums">-{{ currency_symbol }} {{ reconciliation.voucher_payouts|abs|float|number_format(2) }}</span></div>
+            {% endif %}
+            <div class="mt-2 flex justify-between border-t border-gray-200 pt-2 font-semibold dark:border-white/10"><span>Expected Balance</span><span class="tabular-nums">{{ currency_symbol }} {{ reconciliation.expected_balance|float|number_format(2) }}</span></div>
+        </div>
+    </div>
+{% endif %}{% endfilter %}

@@ -1,0 +1,490 @@
+{% set ns = namespace() %}
+{# A4 tax invoice — used identically by the Master Control live preview and
+    the real tenant-side print. One blade, both call sites, so the preview is
+    what prints. Widths and type sizes are tuned for 210×297mm.
+
+    The live preview passes `preview => true`: the letterhead fields then
+    render unconditionally behind data-* markers so the preview bridge can
+    repaint them client-side as the landlord types (the print keeps its
+    server-side @if guards so an empty field prints nothing, not a blank
+    line). Amounts are wrapped in data-inv-amount spans in BOTH modes — the
+    markup is shared, so what the bridge reformats is what prints. #}
+{%- set is_preview = preview|coalesce(false) %}
+{#- Keep bundle headings with their component rows and split the invoice
+into predictable print pages. The last page reserves room for the full
+invoice totals and payment block. #}
+{%- set ns.page_groups = [] %}
+{%- set ns.current_page = [] %}
+{%- set ns.current_rows = 0 %}
+{%- set page_row_limit = 8 %}
+{%- for group in groups|values %}
+    {%- set group_rows = group.lines|count %}
+    {%- if ns.current_page != [] and ns.current_rows + group_rows > page_row_limit %}
+        {%- set ns.page_groups = ns.page_groups|push(ns.current_page) %}
+        {%- set ns.current_page = [] %}
+        {%- set ns.current_rows = 0 %}
+    {%- endif %}
+    {%- set ns.current_page = ns.current_page|push(group) %}
+    {%- set ns.current_rows = ns.current_rows + group_rows %}
+{%- endfor %}
+{%- if ns.current_page != [] or ns.page_groups == [] %}
+    {%- set ns.page_groups = ns.page_groups|push(ns.current_page) %}
+{%- endif %}
+{%- set ns.page_summaries = [] %}
+{%- set ns.running_gross = 0.0 %}
+{%- set ns.running_discount = 0.0 %}
+{%- set ns.running_invoice_discount = 0.0 %}
+{%- for page_index, page_group in ns.page_groups|pairs %}
+    {%- set ns.page_gross = 0.0 %}
+    {%- set ns.page_discount = 0.0 %}
+    {%- for page_group_item in page_group|values %}
+        {%- for page_line in page_group_item.lines|values %}
+            {%- set ns.page_gross = ns.page_gross + page_line.grossTotal|num %}
+            {%- set ns.page_discount = ns.page_discount + page_line.discountAmount|num %}
+        {%- endfor %}
+    {%- endfor %}
+    {%- set page_net_before_invoice_discount = ns.page_gross - ns.page_discount %}
+    {%- set page_invoice_discount = (doc.invoiceDiscountTotal|num - ns.running_invoice_discount)|round(2) if page_index == ns.page_groups|array_key_last else (doc.invoiceDiscountTotal|num * page_net_before_invoice_discount / doc.net_subtotal|num)|round(2) if doc.net_subtotal is gt(0) else 0.0 %}
+    {%- set ns.running_gross = ns.running_gross + ns.page_gross %}
+    {%- set ns.running_invoice_discount = ns.running_invoice_discount + page_invoice_discount %}
+    {%- set ns.running_discount = ns.running_discount + (ns.page_discount + page_invoice_discount) %}
+    {%- set ns.page_summaries = ns.page_summaries|put(page_index, {
+        "gross": ns.page_gross,
+        "item_discount": ns.page_discount,
+        "invoice_discount": page_invoice_discount,
+        "running_net": ns.running_gross - ns.running_discount
+    }) %}
+{%- endfor %}
+{%- set paid_label = "Paid" if doc.is_fully_paid is truthy else "Paid to date" %}
+{%- set show_balance = doc.netTotal|num - doc.paidAmount|num > 0.005 %}
+{%- set branch_address = (doc.printed_branches[0]|opt).address|coalesce(none) %}
+{%- set ns.sn = 0 %}
+{#- running serial number across all pages #}
+<style>
+    .inv-a4 { --ink: #111827; --muted: #4b5563; --line: #d1d5db; --grid: #9ca3af; --strong-line: #111827;
+        --head-bg: #1f2937; --head-ink: #ffffff; --zebra: #f9fafb; --bundle-bg: #e5e7eb;
+        width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+        font-size: 10pt; line-height: 1.45; }
+    .inv-a4 * { box-sizing: border-box; }
+    .inv-a4 p { margin: 0; }
+
+    /* Letterhead */
+    .inv-a4 .header { display: flex; justify-content: space-between; align-items: flex-start;
+        gap: 16px; margin: 0 16mm; padding: 12mm 0 5mm; border-bottom: 2px solid var(--strong-line); }
+    .inv-a4 .brand { display: flex; gap: 12px; align-items: flex-start; }
+    .inv-a4 .logo { width: 22mm; height: 22mm; object-fit: contain; }
+    .inv-a4 .monogram { width: 22mm; height: 22mm; display: flex; align-items: center; justify-content: center;
+        font-size: 16pt; font-weight: 700; color: #fff; }
+    .inv-a4 .brand-name { font-size: 15pt; font-weight: 700; line-height: 1.2; }
+    .inv-a4 .tagline { margin-top: 1px; color: var(--muted); font-size: 8.5pt; font-style: italic; }
+    .inv-a4 .address { margin-top: 2px; color: var(--muted); font-size: 9pt; }
+    .inv-a4 .contact { margin-top: 1px; color: var(--muted); font-size: 8.5pt; }
+    .inv-a4 .title-col { text-align: right; }
+    .inv-a4 .title { font-size: 17pt; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .inv-a4 .id-box { margin-top: 6px; margin-left: auto; border-collapse: collapse; text-align: left; font-size: 9pt;
+        border: 1px solid var(--grid); }
+    .inv-a4 .id-box td { padding: 1mm 3mm; vertical-align: top; border-bottom: 1px solid var(--line); }
+    .inv-a4 .id-box tr:last-child td { border-bottom: 0; }
+    .inv-a4 .id-box td.k { color: var(--muted); background: var(--zebra); border-right: 1px solid var(--line); }
+    .inv-a4 .barcode { margin-top: 3mm; text-align: right; }
+
+    /* Customer / details boxes */
+    .inv-a4 .meta { display: flex; gap: 5mm; justify-content: space-between; margin: 5mm 16mm 0; }
+    .inv-a4 .meta-box { flex: 1; border: 1px solid var(--grid); font-size: 8.5pt; }
+    .inv-a4 .meta-box h3 { margin: 0; padding: 1.2mm 3.5mm; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em;
+        background: var(--bundle-bg); color: var(--ink); font-weight: 700; border-bottom: 1px solid var(--grid); }
+    .inv-a4 .meta-box .body { padding: 2.5mm 3.5mm; min-height: 14mm; }
+    .inv-a4 .meta-box .lbl { color: var(--muted); }
+
+    /* Product table — full grid */
+    .inv-a4 .table-wrap { margin: 5mm 16mm 0; }
+    .inv-a4 table.items { width: 100%; border-collapse: collapse; font-size: 8.5pt;
+        border: 1.5px solid var(--strong-line); table-layout: fixed; }
+    .inv-a4 table.items thead th { background: var(--head-bg); color: var(--head-ink);
+        border: 1px solid var(--head-bg); border-right-color: #4b5563;
+        padding: 2mm 2mm; text-align: left; font-size: 8pt; font-weight: 600;
+        text-transform: uppercase; letter-spacing: 0.04em; }
+    .inv-a4 table.items thead th:last-child { border-right-color: var(--head-bg); }
+    .inv-a4 table.items thead th.r, .inv-a4 table.items tbody td.r { text-align: right; }
+    .inv-a4 table.items thead th.c, .inv-a4 table.items tbody td.c { text-align: center; }
+    .inv-a4 table.items tbody td { padding: 1.8mm 2mm; border: 1px solid var(--grid); vertical-align: top; }
+    .inv-a4 table.items tbody tr:nth-child(even) td { background: var(--zebra); }
+    .inv-a4 table.items tbody td.sn { color: var(--muted); text-align: center; }
+    .inv-a4 table.items tbody td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .inv-a4 table.items tr.bundle-row td { background: var(--bundle-bg); font-weight: 700; font-size: 8.5pt;
+        border-top: 1.5px solid var(--strong-line); }
+    .inv-a4 .line-name { font-weight: 600; overflow-wrap: anywhere; }
+    .inv-a4 .line-sub { color: var(--muted); font-size: 7.5pt; }
+
+    /* Per-page product summary */
+    .inv-a4 .page-summary { margin: 3mm 16mm 5mm; padding: 2mm 3mm; border: 1px solid var(--grid); background: var(--zebra);
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1mm 4mm; font-size: 8.5pt; }
+    .inv-a4 .page-summary strong { white-space: nowrap; }
+
+    /* Totals */
+    .inv-a4 .bottom { margin: 0 16mm; }
+    .inv-a4 .totals { margin-top: 2mm; display: flex; gap: 10mm; justify-content: flex-end; align-items: flex-start; }
+    .inv-a4 .totals table { border-collapse: collapse; font-size: 9pt; min-width: 80mm; border: 1px solid var(--grid); }
+    .inv-a4 .totals td { padding: 1.3mm 3mm; border-bottom: 1px solid var(--line); }
+    .inv-a4 .totals td.k { color: var(--muted); text-align: left; background: var(--zebra); }
+    .inv-a4 .totals td.v { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .inv-a4 .totals tr.disc td.v { color: #b91c1c; }
+    .inv-a4 .totals .grand td { border-top: 2px solid var(--strong-line); border-bottom: 0; background: var(--head-bg);
+        color: #fff; font-size: 11.5pt; font-weight: 700; }
+    .inv-a4 .totals .grand td.k { color: #fff; background: var(--head-bg); }
+    .inv-a4 .amount-words { margin-top: 4mm; padding: 2mm 3mm; border: 1px solid var(--grid); font-size: 8.5pt; color: var(--muted); }
+    .inv-a4 .amount-words b { color: var(--ink); }
+
+    /* Payments */
+    .inv-a4 .pay { margin-top: 5mm; border: 1px solid var(--grid); }
+    .inv-a4 .pay h3 { margin: 0; padding: 1.5mm 4mm; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--ink); background: var(--bundle-bg); font-weight: 700; border-bottom: 1px solid var(--grid); }
+    .inv-a4 .pay table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+    .inv-a4 .pay td { padding: 1.8mm 4mm; border-bottom: 1px solid var(--line); }
+    .inv-a4 .pay td.amt { text-align: right; white-space: nowrap; }
+    .inv-a4 .pay .pending { color: #b45309; }
+    .inv-a4 .balance-box { display: flex; justify-content: space-between; align-items: center; padding: 2.2mm 4mm;
+        background: #f8fafc; font-size: 10pt; font-weight: 700; border-top: 1px solid var(--line); }
+
+    /* Notes, sample strip, footer */
+    .inv-a4 .note { margin: 5mm 16mm 0; border-top: 1px solid var(--line); padding-top: 3mm; font-size: 8pt; color: var(--muted); }
+    .inv-a4 .note b { color: var(--ink); }
+    .inv-a4 .sign-row { display: flex; justify-content: space-between; gap: 20mm; margin: 14mm 16mm 0; font-size: 8pt; color: var(--muted); }
+    .inv-a4 .sign-row div { flex: 1; border-top: 1px solid var(--ink); padding-top: 1.5mm; text-align: center; }
+    .inv-a4 .sample-strip { background: #fff7ed; border-top: 2px solid #fb923c; padding: 2.5mm 16mm; font-size: 8pt; margin-top: 5mm; }
+    .inv-a4 .sample-strip p { margin: 0; color: #9a3412; }
+    .inv-a4 .footer { margin: 5mm 16mm 0; border-top: 1px solid var(--line); padding-top: 2.5mm;
+        text-align: center; font-size: 7.5pt; color: var(--muted); page-break-inside: avoid; }
+    .inv-a4 .footer p { margin: 0; }
+
+    .inv-a4 .page { page-break-after: always; break-after: page; }
+    .inv-a4 .page.last { page-break-after: auto; break-after: auto; }
+    @media print {
+        @page { size: A4; margin: 0; }
+        .inv-a4 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .inv-a4 .page { position: relative; }
+        .inv-a4 table.items thead { display: table-header-group; }
+        .inv-a4 table.items tr { break-inside: avoid; page-break-inside: avoid; }
+        .inv-a4 .header, .inv-a4 .footer { break-inside: avoid; page-break-inside: avoid; }
+        .inv-a4 .footer { position: fixed; left: 16mm; right: 16mm; bottom: 5mm; margin: 0;
+            background: #fff; }
+        .inv-a4 .business-footer-note { display: none !important; }
+    }
+    /* The barcode sizes itself (InvoiceBarcode). */
+</style>
+
+<div class="inv-a4">
+    {% for page_index, page_group in ns.page_groups|pairs %}
+    <section class="page {{ "last" if page_index == ns.page_groups|array_key_last else "" }}">
+    <div class="header">
+        <div class="brand">
+            {% if doc.business.logo is not null %}
+                <img class="logo" src="{{ doc.business.logo }}" alt="" />
+            {% else %}
+                <div class="monogram" style="background: #2563eb">{{ doc.business.monogram }}</div>
+            {% endif %}
+
+            <div>
+                <p class="brand-name" data-inv-bind="business_name">{{ doc.business.display_name }}</p>
+                {% if is_preview is truthy or doc.business.description is not null %}
+                    <p class="tagline" data-inv-bind="business_description">{{ doc.business.description }}</p>
+                {% endif %}
+                {% if is_preview is truthy or doc.business.address is not null %}
+                    <p class="address" data-inv-bind="business_address">{{ doc.business.address }}</p>
+                {% endif %}
+                {% if branch_address is not empty %}
+                    <p class="address">{{ branch_address }}</p>
+                {% endif %}
+                {% if is_preview is truthy %}
+                    <p class="contact" data-inv-bind="business_phone" data-inv-prefix="Tel: ">Tel: {{ doc.business.phone }}</p>
+                    <p class="contact" data-inv-bind="business_email" data-inv-prefix="Email: ">Email: {{ doc.business.email }}</p>
+                    <p class="contact" data-inv-bind="business_website" data-inv-prefix="Web: ">Web: {{ doc.business.website }}</p>
+                {% else %}
+                    {% for contact in contacts|values %}
+                        <p class="contact">{{ contact.label }}: {{ contact.value }}</p>
+                    {% endfor %}
+                {% endif %}
+                {% if is_preview is truthy %}
+                    {# One line in the print, rebuilt whole by the bridge so
+                         the " · " separator only shows when both sides exist. +#}
+                    <p class="contact" data-inv-reg="1">
+                        Reg. No: {{ doc.business.registrationNo }} · TIN: {{ doc.business.tin }} · VAT No: {{ doc.business.taxRegistrationNo }}
+                    </p>
+                {% elif reg != [] %}
+                    <p class="contact">
+                        {% for line in reg|values %}
+                            {{ line.label }}: {{ line.value }}{% if not loop.last %} &nbsp;·&nbsp; {% endif %}
+                        {% endfor %}
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="title-col">
+            <p class="title" data-inv-title="1">{{ doc.title }}</p>
+            <table class="id-box">
+                {% if doc.physicalReference is not null %}
+                    <tr><td class="k">Book ref</td><td>{{ doc.physicalReference }}</td></tr>
+                {% endif %}
+                <tr><td class="k">Date</td><td>{{ doc.issuedAt }}</td></tr>
+                {% if (doc.meta|opt).offlineReference is not empty %}
+                    <tr><td class="k">Receipt No</td><td>{{ doc.meta.offlineReference }}</td></tr>
+                    {% if (doc.meta|opt).offlineSoldAt is not empty %}
+                        <tr><td class="k">Sold</td><td>{{ doc.meta.offlineSoldAt }}</td></tr>
+                    {% endif %}
+                {% endif %}
+                <tr><td class="k">Invoice No.</td><td><b>{{ doc.number }}</b></td></tr>
+            </table>
+            {% if barcode != "" %}
+                <div class="barcode">{{ barcode|safe }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="meta">
+        {% if (doc.customer|opt).isRegistered is not empty %}
+            <div class="meta-box">
+                <h3>Sold To</h3>
+                <div class="body">
+                    <p><b>{{ doc.customer.name }}</b></p>
+                    {% if (doc.customer|opt).address is not empty %}
+                        <p>{{ doc.customer.address }}</p>
+                    {% endif %}
+                    {% for key, label in {"phone": "Tel", "email": "Email", "nic": "NIC"}|pairs %}
+                        {% if doc.customer|opt|at(key) is not empty %}
+                            <p><span class="lbl">{{ label }}:</span> {{ doc.customer|at(key) }}</p>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if (doc.customer|opt).deliveryAddress is not empty %}
+                <div class="meta-box">
+                    <h3>Deliver To</h3>
+                    <div class="body">
+                        <p><b>{{ doc.customer.name }}</b></p>
+                        <p>{{ doc.customer.deliveryAddress }}</p>
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <div class="meta-box">
+            <h3>Details</h3>
+            <div class="body">
+                {% if (doc.meta|opt).branch is not empty %}
+                    <p><span class="lbl">Branch:</span> {{ doc.meta.branch }}</p>
+                {% endif %}
+                {% if (doc.meta|opt).rep is not empty %}
+                    <p><span class="lbl">Sales rep:</span> {{ doc.meta.rep }}</p>
+                {% endif %}
+                {% if doc.paymentStatus is not null %}
+                    <p><span class="lbl">Payment:</span> {{ doc.paymentStatus }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="items">
+            <thead>
+                <tr>
+                    <th class="c" style="width:7%">#</th>
+                    <th style="width:42%">Description</th>
+                    <th class="c" style="width:9%">Qty</th>
+                    <th class="r" style="width:14%">Unit Price</th>
+                    <th class="r" style="width:13%">Discount</th>
+                    <th class="r" style="width:15%">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for group in page_group|values %}
+                    {% if group.bundle is not null %}
+                        <tr class="bundle-row">
+                            <td colspan="6">{{ group.bundle }}</td>
+                        </tr>
+                    {% endif %}
+
+                    {% for line in group.lines|values %}
+                        {% set ns.sn = ns.sn + 1 %}
+                        <tr>
+                            <td class="sn">{{ ns.sn }}</td>
+                            <td>
+                                <p class="line-name">{{ line.name }}</p>
+                                {% if line.sku is not null %}
+                                    <p class="line-sub">SKU {{ line.sku }}</p>
+                                {% endif %}
+                                {% for trace in line.trace_lines|values %}
+                                    <p class="line-sub">{{ trace }}</p>
+                                {% endfor %}
+                            </td>
+                            <td class="c">{{ line.quantity_label }}</td>
+                            <td class="r num"><span data-inv-amount="{{ line.unitPrice }}" data-inv-symbol="1">{{ line.unitPrice|money(doc.currencySymbol) }}</span></td>
+                            <td class="r num">
+                                {% if line.has_discount is truthy %}
+                                    {{ line.discount_label }}
+                                    <span class="line-sub" data-inv-amount="{{ line.discountAmount }}" data-inv-symbol="1">{{ line.discountAmount|money(doc.currencySymbol) }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="r num"><b><span data-inv-amount="{{ line.lineTotal }}" data-inv-symbol="1">{{ line.lineTotal|money(doc.currencySymbol) }}</span></b></td>
+                        </tr>
+                    {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="page-summary">
+        <span>Page {{ page_index|num + 1 }} of {{ ns.page_groups|count }} product summary</span>
+        <span>Products before discounts: <strong>{{ (ns.page_summaries|at(page_index)).gross|money(doc.currencySymbol) }}</strong></span>
+        <span>Item discounts: <strong>− {{ (ns.page_summaries|at(page_index)).item_discount|money(doc.currencySymbol) }}</strong></span>
+        {% if (ns.page_summaries|at(page_index)).invoice_discount is gt(0) %}
+            <span>Allocated invoice discounts: <strong>− {{ (ns.page_summaries|at(page_index)).invoice_discount|money(doc.currencySymbol) }}</strong></span>
+        {% endif %}
+        <span>Products after discounts: <strong>{{ ((ns.page_summaries|at(page_index)).gross|num - (ns.page_summaries|at(page_index)).item_discount|num - (ns.page_summaries|at(page_index)).invoice_discount|num)|money(doc.currencySymbol) }}</strong></span>
+        <span>Accumulated after discounts: <strong>{{ (ns.page_summaries|at(page_index)).running_net|money(doc.currencySymbol) }}</strong></span>
+    </div>
+    </section>
+    {% endfor %}
+
+    <div class="bottom">
+        <div class="totals">
+            <table>
+                <tr>
+                    <td class="k">Subtotal (gross)</td>
+                    <td class="v"><span data-inv-amount="{{ doc.grossSubtotal }}" data-inv-symbol="1">{{ doc.grossSubtotal|money(doc.currencySymbol) }}</span></td>
+                </tr>
+                {% if doc.lineDiscountTotal is gt(0) %}
+                    <tr class="disc">
+                        <td class="k">Line discounts</td>
+                        <td class="v">− <span data-inv-amount="{{ doc.lineDiscountTotal }}" data-inv-symbol="1">{{ doc.lineDiscountTotal|money(doc.currencySymbol) }}</span></td>
+                    </tr>
+                {% endif %}
+                {% if doc.invoiceDiscountTotal is gt(0) %}
+                    {% for discount in doc.discountBreakdown|values %}
+                        <tr class="disc">
+                            <td class="k">{{ discount.label }}</td>
+                            <td class="v">− <span data-inv-amount="{{ discount.amount }}" data-inv-symbol="1">{{ discount.amount|money(doc.currencySymbol) }}</span></td>
+                        </tr>
+                    {% else %}
+                        <tr class="disc">
+                            <td class="k">Invoice discount</td>
+                            <td class="v">− <span data-inv-amount="{{ doc.invoiceDiscountTotal }}" data-inv-symbol="1">{{ doc.invoiceDiscountTotal|money(doc.currencySymbol) }}</span></td>
+                        </tr>
+                    {% endfor %}
+                {% endif %}
+                {% if doc.has_vat_breakdown is truthy %}
+                    {% for vat in doc.vatBreakdown|values %}
+                        <tr>
+                            <td class="k">VAT @ {{ vat.rate|number_format(2, ".", "")|rtrim("0")|rtrim(".") }}%</td>
+                            <td class="v"><span data-inv-amount="{{ vat.vat }}" data-inv-symbol="1">{{ vat.vat|money(doc.currencySymbol) }}</span></td>
+                        </tr>
+                    {% endfor %}
+                {% elif doc.business.vatEnabled is truthy and doc.vatTotal is gt(0) %}
+                    <tr>
+                        <td class="k">VAT</td>
+                        <td class="v"><span data-inv-amount="{{ doc.vatTotal }}" data-inv-symbol="1">{{ doc.vatTotal|money(doc.currencySymbol) }}</span></td>
+                    </tr>
+                {% endif %}
+                <tr class="grand">
+                    <td class="k">Total Payable</td>
+                    <td class="v"><span data-inv-amount="{{ doc.netTotal }}" data-inv-symbol="1">{{ doc.netTotal|money(doc.currencySymbol) }}</span></td>
+                </tr>
+            </table>
+            {% with wide = true %}{% include "invoices.print.partials.exchange" %}{% endwith %}
+        </div>
+
+        <div class="amount-words">
+            Amount in words: <b>{{ doc.amount_in_words }}</b>
+        </div>
+
+        {% if doc.payments != [] %}
+            <div class="pay">
+                <h3>Payments</h3>
+                <table>
+                    {% for payment in doc.payments|values %}
+                        <tr>
+                            <td>
+                                {{ payment.method }}
+                                {% if payment.reference is not null %}
+                                    <span style="color:var(--muted)"> — {{ payment.reference }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="amt">
+                                <span data-inv-amount="{{ payment.amount }}" data-inv-symbol="1">{{ payment.amount|money(doc.currencySymbol) }}</span>
+                                {% if payment.pending is truthy %}
+                                    <span class="pending">(pending)</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </table>
+                <div class="balance-box">
+                    <span>{{ paid_label }}</span>
+                    <span><span data-inv-amount="{{ doc.paidAmount }}" data-inv-symbol="1">{{ doc.paidAmount|money(doc.currencySymbol) }}</span></span>
+                </div>
+                {% if doc.has_change_returned is truthy %}
+                    <div class="balance-box">
+                        <span>Tendered</span>
+                        <span><span data-inv-amount="{{ doc.tenderedAmount }}" data-inv-symbol="1">{{ doc.tenderedAmount|float|money(doc.currencySymbol) }}</span></span>
+                    </div>
+                    <div class="balance-box">
+                        <span>Change given</span>
+                        <span><span data-inv-amount="{{ doc.changeAmount }}" data-inv-symbol="1">{{ doc.changeAmount|float|money(doc.currencySymbol) }}</span></span>
+                    </div>
+                {% endif %}
+                {% if show_balance %}
+                    <div class="balance-box">
+                        <span>Balance due</span>
+                        <span><span data-inv-amount="{{ doc.balance }}" data-inv-symbol="1">{{ doc.balance|money(doc.currencySymbol) }}</span></span>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    {# Invoice footer +#}
+    {% if doc.business.footerNote is not null %}
+        <div class="note business-footer-note" style="text-align: center; border-top: 1px solid var(--line); padding-top: 3mm; margin-top: 5mm;">
+            <div style="font-weight: 600;">{{ doc.business.footerNote }}</div>
+        </div>
+    {% endif %}
+
+    {# Loyalty information for members +#}
+    {% if doc.loyalty is not null %}
+        <div class="note" style="margin-top: 4mm;">
+            <b>Loyalty Points:</b>
+            <ul style="margin: 2mm 0; padding-left: 4mm;">
+                <li>Points earned: {{ doc.loyalty.earned|number_format(2) }}</li>
+                {% if doc.loyalty.balance is not null %}
+                    <li>Points balance: {{ doc.loyalty.balance|number_format(2) }}</li>
+                {% endif %}
+                {% if doc.loyalty.tier is not null %}
+                    <li>Member tier: {{ doc.loyalty.tier }}</li>
+                {% endif %}
+                {% if doc.loyalty.expires_at is not null %}
+                    <li>Points expire: {{ doc.loyalty.expires_at }}</li>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="sign-row">
+        <div>Customer signature</div>
+        <div>Authorised signature</div>
+    </div>
+
+    {% if doc.isSample is truthy %}
+        <div class="sample-strip">
+            <p>SAMPLE — this is a worst-case example invoice shown as a live preview. Nothing on it was sold.</p>
+        </div>
+    {% endif %}
+
+    <div class="footer">
+        {% if doc.business.footerNote is not null %}
+            <p style="font-weight:600; margin-bottom:1mm">{{ doc.business.footerNote }}</p>
+        {% endif %}
+        <p>Software by Vellix Global &middot; Call Us: +94 77 320 8478 &middot; +94 76 375 5374</p>
+    </div>
+</div>

@@ -20,7 +20,10 @@ pub struct Pwa {
     pub background_color: String,
     #[env("PWA_THEME_COLOR", default = "#0f172a")]
     pub theme_color: String,
-    #[env("PWA_DESCRIPTION", default = "Point of sale, inventory, sales and purchasing for your business.")]
+    #[env(
+        "PWA_DESCRIPTION",
+        default = "Point of sale, inventory, sales and purchasing for your business."
+    )]
     pub description: String,
     #[env("APP_LOCALE", default = "en")]
     pub locale: String,
@@ -96,7 +99,9 @@ pub async fn tenant_icon_file(variant: &str, size: i64) -> laravel::Result<Optio
         return Ok(None);
     }
 
-    let file = laravel::config().app.storage_path(format!("app/pwa-icons/{}-{variant}-{size}.png", logo_hash(&logo)));
+    let file = laravel::config()
+        .app
+        .storage_path(format!("app/pwa-icons/{}-{variant}-{size}.png", logo_hash(&logo)));
     let path = file.to_string_lossy().into_owned();
     if tokio::fs::metadata(&file).await.is_ok_and(|found| found.is_file()) {
         return Ok(Some(path));
@@ -130,7 +135,11 @@ fn object(value: Value) -> Map<String, Value> {
 }
 
 async fn tenant_manifest(tenant: &Tenant) -> laravel::Result<Map<String, Value>> {
-    let base = if path_mode() { format!("/{}", tenant.slug) } else { String::new() };
+    let base = if path_mode() {
+        format!("/{}", tenant.slug)
+    } else {
+        String::new()
+    };
     let start = laravel::url::to(&format!("{base}/app"));
     let shortcut_icons = json!([{ "src": icon_url("icon", 96).await?, "sizes": "96x96", "type": "image/png" }]);
 
@@ -160,12 +169,19 @@ async fn tenant_manifest(tenant: &Tenant) -> laravel::Result<Map<String, Value>>
 
 async fn central_manifest() -> laravel::Result<Map<String, Value>> {
     let prefix = if path_mode() {
-        format!("/{}", laravel::config().section::<Tenancy>().central_prefix.trim_matches('/'))
+        format!(
+            "/{}",
+            laravel::config().section::<Tenancy>().central_prefix.trim_matches('/')
+        )
     } else {
         String::new()
     };
     let start = laravel::url::to(if prefix.is_empty() { "/" } else { &prefix });
-    let scope = if prefix.is_empty() { format!("{}/", laravel::url::to("/")) } else { start.clone() };
+    let scope = if prefix.is_empty() {
+        format!("{}/", laravel::url::to("/"))
+    } else {
+        start.clone()
+    };
 
     let mut manifest = base_manifest().await?;
     manifest.extend(object(json!({
@@ -223,9 +239,16 @@ async fn icon_url(variant: &str, size: i64) -> laravel::Result<String> {
         && pwa_icons::can_render()
         && let Some(tenant) = tenant().await?
     {
-        let workspace = if path_mode() { format!("{}/", tenant.slug) } else { String::new() };
+        let workspace = if path_mode() {
+            format!("{}/", tenant.slug)
+        } else {
+            String::new()
+        };
 
-        return Ok(laravel::url::to(&format!("{workspace}app-icon/{variant}-{size}.png?v={}", logo_hash(&logo))));
+        return Ok(laravel::url::to(&format!(
+            "{workspace}app-icon/{variant}-{size}.png?v={}",
+            logo_hash(&logo)
+        )));
     }
 
     Ok(laravel::url::to(&pwa_icons::platform_path(variant, size)))
@@ -233,7 +256,10 @@ async fn icon_url(variant: &str, size: i64) -> laravel::Result<String> {
 
 async fn name() -> laravel::Result<String> {
     if tenant().await?.is_some() {
-        return Ok(safely(tenant_branding::brand_name().await, laravel::config().app.name.clone()));
+        return Ok(safely(
+            tenant_branding::brand_name().await,
+            laravel::config().app.name.clone(),
+        ));
     }
     let name = format!("{} Master Control", laravel::config().app.name);
 
@@ -262,7 +288,10 @@ async fn theme_color() -> laravel::Result<String> {
     let color = tenant_branding::current_theme().await.map(|theme| {
         let colors = theme.filament_colors();
 
-        colors.get("primary").and_then(|ramp| ramp.get(&600)).and_then(|primary| css_color_to_hex(primary))
+        colors
+            .get("primary")
+            .and_then(|ramp| ramp.get(&600))
+            .and_then(|primary| css_color_to_hex(primary))
     });
 
     Ok(safely(color, None).unwrap_or(fallback))
@@ -324,7 +353,11 @@ pub fn css_color_to_hex(color: &str) -> Option<String> {
     let mut hex = String::from("#");
     for channel in linear {
         let channel = channel.clamp(0.0, 1.0);
-        let srgb = if channel <= 0.0031308 { 12.92 * channel } else { 1.055 * channel.powf(1.0 / 2.4) - 0.055 };
+        let srgb = if channel <= 0.0031308 {
+            12.92 * channel
+        } else {
+            1.055 * channel.powf(1.0 / 2.4) - 0.055
+        };
         let byte = crate::support::php::round(srgb.clamp(0.0, 1.0) * 255.0, 0) as u8;
         hex.push_str(&format!("{byte:02x}"));
     }
@@ -338,7 +371,9 @@ fn parse_oklch(color: &str) -> Option<(f64, f64, f64)> {
     let body = lower.strip_prefix("oklch(")?.strip_suffix(')')?;
     let space = |c: char| matches!(c, ' ' | '\t' | '\n' | '\r' | '\u{b}' | '\u{c}');
     let number = |text: &mut &str| -> Option<f64> {
-        let end = text.find(|c: char| !c.is_ascii_digit() && c != '.').unwrap_or(text.len());
+        let end = text
+            .find(|c: char| !c.is_ascii_digit() && c != '.')
+            .unwrap_or(text.len());
         let (digits, rest) = text.split_at(end);
         *text = rest;
         (!digits.is_empty()).then(|| crate::support::php::float_from_str(digits))
@@ -363,7 +398,9 @@ fn parse_oklch(color: &str) -> Option<(f64, f64, f64)> {
     rest = rest.strip_prefix("deg").unwrap_or(rest).trim_start_matches(space);
     if let Some(alpha) = rest.strip_prefix('/') {
         let alpha = alpha.trim_start_matches(space);
-        let end = alpha.find(|c: char| !c.is_ascii_digit() && c != '.' && c != '%').unwrap_or(alpha.len());
+        let end = alpha
+            .find(|c: char| !c.is_ascii_digit() && c != '.' && c != '%')
+            .unwrap_or(alpha.len());
         if end == 0 {
             return None;
         }

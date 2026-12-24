@@ -1,0 +1,105 @@
+{# Standalone print document. Wraps whichever paper layout was asked for in a
+    bare HTML page with the right @page size, then triggers the browser print
+    dialog. The layouts themselves are shared with the Master Control live
+    preview, so what a landlord approves is what comes out of the printer. #}
+{%- set is_thermal = paper == "thermal80" %}
+{%- set template = template|coalesce("default") %}
+{#- Determine the layout based on template and paper #}
+{%- if template == "default" %}
+    {%- set layout = "invoices.print.thermal80" if is_thermal else "invoices.print.a4" %}
+{%- elif template == "template2" %}
+    {%- set layout = "invoices.print.template2.thermal80" if is_thermal else "invoices.print.template2.a4" %}
+{%- elif template == "template3" %}
+    {%- set layout = "invoices.print.template3.thermal80" if is_thermal else "invoices.print.template3.a4" %}
+{%- elif template is numeric and custom_template is truthy %}
+    {#- Custom templates with a drag-and-drop layout use the layout renderer;
+otherwise fall back to the section-based thermal80 template. #}
+    {%- if custom_template.layout is not empty %}
+        {%- set layout = "invoices.print.custom.layout" %}
+    {%- elif is_thermal %}
+        {%- set layout = "invoices.print.custom.thermal80" %}
+    {%- else %}
+        {%- set layout = "invoices.print.thermal80" %}
+    {%- endif %}
+{%- else %}
+    {#- Fallback to default #}
+    {%- set layout = "invoices.print.thermal80" if is_thermal else "invoices.print.a4" %}
+{%- endif %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ doc.number }}</title>
+    <style>
+        @page {
+            {% if is_thermal %}
+                /* Continuous roll: 80mm stock, 72mm printable. A fixed height
+                   would clip a long bill, so the page grows with content. */
+                size: 80mm auto;
+                margin: 0;
+            {% else %}
+                size: A4 portrait;
+                margin: 0;
+            {% endif %}
+        }
+
+        html, body { margin: 0; padding: 0; background: #f3f4f6; }
+
+        @media print {
+            html, body { background: #fff; }
+            .no-print { display: none !important; }
+        }
+
+        .toolbar { position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; align-items: center;
+            justify-content: center; padding: 10px; background: #1f2937; color: #f9fafb;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+        .toolbar button, .toolbar a { appearance: none; border: 1px solid #4b5563; background: #374151;
+            color: #f9fafb; padding: 6px 14px; border-radius: 6px; font: inherit; cursor: pointer;
+            text-decoration: none; }
+        .toolbar button:hover, .toolbar a:hover { background: #4b5563; }
+        .toolbar .spacer { flex: 1 1 auto; max-width: 24px; }
+
+        /* fit-content, so the drop shadow hugs the paper rather than the window:
+           each layout declares its own stock width (210mm / 72mm) and centres
+           itself inside this. */
+        .sheet { width: fit-content; margin: 16px auto; background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+        @media print { .sheet { width: auto; margin: 0; box-shadow: none; } }
+    </style>
+</head>
+<body>
+    <div class="toolbar no-print">
+        <span>{{ "80mm receipt" if is_thermal else "A4 invoice" }} — {{ doc.number }}</span>
+        <span class="spacer"></span>
+        <button type="button" id="printBtn">Print</button>
+        <a href="{{ invoices_print_url }}">
+            Switch to {{ "A4" if is_thermal else "80mm" }}
+        </a>
+    </div>
+
+    <div class="sheet" id="sheet">
+        {# Real print: `preview` (the letterhead placeholder flag) is
+             deliberately left unset here, distinct from `$embed` above. +#}
+        {% with template = custom_template, show_discount_details = show_discount_details|coalesce(false) %}{% include layout %}{% endwith %}
+    </div>
+
+    {% if embed|coalesce(false) is not truthy %}
+    <script>
+        const printBtn = document.getElementById('printBtn');
+        const sheet = document.getElementById('sheet');
+
+        printBtn.addEventListener('click', function() {
+            window.print();
+        });
+
+        // Auto-open the dialog on arrival
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                window.print();
+            }, 250);
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

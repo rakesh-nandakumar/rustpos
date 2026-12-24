@@ -1,0 +1,85 @@
+{% call mail.message() %}
+# New Sales Order Received
+
+**Order Reference:** {{ order.order_number }}
+**Order Date:** {{ order.order_date|opt|date_format("d M Y") }}
+{% if order.deadline_date is truthy %}
+**Delivery Deadline:** {{ order.deadline_date|date_format("d M Y") }}
+{% endif %}
+
+---
+
+## Customer Details
+
+{% if customer is truthy %}
+**{{ customer.business_name }}**
+{% if customer.phone is truthy %}
+Phone: {{ customer.phone }}
+{% endif %}
+{%- if customer.email is truthy %}
+Email: {{ customer.email }}
+{% endif %}
+{%- else %}
+Not recorded
+{% endif %}
+
+---
+
+## Order Summary
+
+{% call mail.table() %}
+| Item | Qty | Unit Price | Total |
+|:-----|----:|-----------:|------:|
+{% for item in items|values %}
+| {{ item.product_name }}{{ " *(custom)*" if item.is_custom is truthy else "" }} | {{ item.quantity|quantity(item.unit) }} | LKR {{ item.unit_price|number_format(2) }} | LKR {{ item.line_total|number_format(2) }} |
+{% endfor %}
+ {% endcall %}
+
+{% set custom_items = items|where("is_custom", true) %}
+{%- if custom_items|count > 0 %}
+---
+
+## Custom Item Details
+
+{% for item in custom_items|values %}
+**{{ item.product_name }}** — {{ item.quantity|quantity(item.unit) }} × LKR {{ item.unit_price|number_format(2) }}
+{% if item.custom_description is truthy %}{{ item.custom_description }}
+{% endif %}
+{%- if item.custom_specification is truthy %}
+*Exact details:* {{ item.custom_specification }}
+{% endif %}
+
+{% endfor %}
+{%- endif %}
+
+---
+
+{% if order.discount is gt(0) %}
+**Subtotal:** LKR {{ order.subtotal|number_format(2) }}
+**Discount:** LKR {{ order.discount|number_format(2) }}
+{% endif %}
+{%- if order.vat_total is gt(0) %}
+**VAT:** LKR {{ order.vat_total|number_format(2) }}
+{% endif %}
+
+**Order Value: LKR {{ order.net_total|number_format(2) }}**
+
+{% if order.advance_paid is gt(0) %}
+**Advance Paid:** LKR {{ order.advance_paid|number_format(2) }}
+**Balance Due on Invoicing:** LKR {{ order.balance|number_format(2) }}
+{% else %}
+No payment has been taken yet — the balance falls due when the order is invoiced.
+{% endif %}
+
+{% if order.note is truthy %}
+---
+**Order Note:** {{ order.note }}
+{% endif %}
+
+---
+
+*This is an automated notification from {{ app_name }}.*
+
+Thanks,<br>
+{{ app_name }}
+ {% endcall %}

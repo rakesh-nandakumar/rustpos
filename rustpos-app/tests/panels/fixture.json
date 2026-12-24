@@ -1,0 +1,996 @@
+{
+    "brand": {
+        "name": "Vellix Global",
+        "logo": "/images/vellix-global-logo.png",
+        "logoHeight": "1.75rem",
+        "favicon": "/images/vellix-point-logo.png"
+    },
+    "css": "<link\n            href=\"http://localhost/css/app/tenant-preview.css?v=5.7.5.0\"\n            rel=\"stylesheet\"\n            data-navigate-track\n        />\n                <link\n            href=\"http://localhost/fonts/filament/filament/inter\\index.css?v=5.7.5.0\"\n            rel=\"stylesheet\"\n            data-navigate-track\n        />\n    \n<style>\n    :root {\n         --danger-50:oklch(0.971 0.013 17.38);  --danger-100:oklch(0.936 0.032 17.717);  --danger-200:oklch(0.885 0.062 18.334);  --danger-300:oklch(0.808 0.114 19.571);  --danger-400:oklch(0.704 0.191 22.216);  --danger-500:oklch(0.637 0.237 25.331);  --danger-600:oklch(0.577 0.245 27.325);  --danger-700:oklch(0.505 0.213 27.518);  --danger-800:oklch(0.444 0.177 26.899);  --danger-900:oklch(0.396 0.141 25.723);  --danger-950:oklch(0.258 0.092 26.042);  --gray-50:oklch(0.985 0.005 258);  --gray-100:oklch(0.965 0.008 258);  --gray-200:oklch(0.92 0.01 258);  --gray-300:oklch(0.87 0.012 258);  --gray-400:oklch(0.68 0.02 258);  --gray-500:oklch(0.5 0.025 258);  --gray-600:oklch(0.42 0.025 258);  --gray-700:oklch(0.35 0.028 258);  --gray-800:oklch(0.27 0.03 258);  --gray-900:oklch(0.21 0.03 258);  --gray-950:oklch(0.17 0.025 258);  --info-50:oklch(0.97 0.014 254.604);  --info-100:oklch(0.932 0.032 255.585);  --info-200:oklch(0.882 0.059 254.128);  --info-300:oklch(0.809 0.105 251.813);  --info-400:oklch(0.707 0.165 254.624);  --info-500:oklch(0.623 0.214 259.815);  --info-600:oklch(0.546 0.245 262.881);  --info-700:oklch(0.488 0.243 264.376);  --info-800:oklch(0.424 0.199 265.638);  --info-900:oklch(0.379 0.146 265.522);  --info-950:oklch(0.282 0.091 267.935);  --primary-50:oklch(0.9515 0.0304 258);  --primary-100:oklch(0.9013 0.057 258);  --primary-200:oklch(0.8443 0.095 258);  --primary-300:oklch(0.7606 0.1368 258);  --primary-400:oklch(0.65 0.1786 258);  --primary-500:oklch(0.585 0.19 258);  --primary-600:oklch(0.52 0.19 258);  --primary-700:oklch(0.4624 0.1824 258);  --primary-800:oklch(0.3976 0.1672 258);  --primary-900:oklch(0.3508 0.152 258);  --primary-950:oklch(0.25 0.114 258);  --success-50:oklch(0.982 0.018 155.826);  --success-100:oklch(0.962 0.044 156.743);  --success-200:oklch(0.925 0.084 155.995);  --success-300:oklch(0.871 0.15 154.449);  --success-400:oklch(0.792 0.209 151.711);  --success-500:oklch(0.723 0.219 149.579);  --success-600:oklch(0.627 0.194 149.214);  --success-700:oklch(0.527 0.154 150.069);  --success-800:oklch(0.448 0.119 151.328);  --success-900:oklch(0.393 0.095 152.535);  --success-950:oklch(0.266 0.065 152.934);  --warning-50:oklch(0.987 0.022 95.277);  --warning-100:oklch(0.962 0.059 95.617);  --warning-200:oklch(0.924 0.12 95.746);  --warning-300:oklch(0.879 0.169 91.605);  --warning-400:oklch(0.828 0.189 84.429);  --warning-500:oklch(0.769 0.188 70.08);  --warning-600:oklch(0.666 0.179 58.318);  --warning-700:oklch(0.555 0.163 48.998);  --warning-800:oklch(0.473 0.137 46.201);  --warning-900:oklch(0.414 0.112 45.904);  --warning-950:oklch(0.279 0.077 45.635);  --blue-50:oklch(0.97 0.014 254.604);  --blue-100:oklch(0.932 0.032 255.585);  --blue-200:oklch(0.882 0.059 254.128);  --blue-300:oklch(0.809 0.105 251.813);  --blue-400:oklch(0.707 0.165 254.624);  --blue-500:oklch(0.623 0.214 259.815);  --blue-600:oklch(0.546 0.245 262.881);  --blue-700:oklch(0.488 0.243 264.376);  --blue-800:oklch(0.424 0.199 265.638);  --blue-900:oklch(0.379 0.146 265.522);  --blue-950:oklch(0.282 0.091 267.935);  --amber-50:oklch(0.987 0.022 95.277);  --amber-100:oklch(0.962 0.059 95.617);  --amber-200:oklch(0.924 0.12 95.746);  --amber-300:oklch(0.879 0.169 91.605);  --amber-400:oklch(0.828 0.189 84.429);  --amber-500:oklch(0.769 0.188 70.08);  --amber-600:oklch(0.666 0.179 58.318);  --amber-700:oklch(0.555 0.163 48.998);  --amber-800:oklch(0.473 0.137 46.201);  --amber-900:oklch(0.414 0.112 45.904);  --amber-950:oklch(0.279 0.077 45.635);  --indigo-50:oklch(0.962 0.018 272.314);  --indigo-100:oklch(0.93 0.034 272.788);  --indigo-200:oklch(0.87 0.065 274.039);  --indigo-300:oklch(0.785 0.115 274.713);  --indigo-400:oklch(0.673 0.182 276.935);  --indigo-500:oklch(0.585 0.233 277.117);  --indigo-600:oklch(0.511 0.262 276.966);  --indigo-700:oklch(0.457 0.24 277.023);  --indigo-800:oklch(0.398 0.195 277.366);  --indigo-900:oklch(0.359 0.144 278.697);  --indigo-950:oklch(0.257 0.09 281.288);  --purple-50:oklch(0.977 0.014 308.299);  --purple-100:oklch(0.946 0.033 307.174);  --purple-200:oklch(0.902 0.063 306.703);  --purple-300:oklch(0.827 0.119 306.383);  --purple-400:oklch(0.714 0.203 305.504);  --purple-500:oklch(0.627 0.265 303.9);  --purple-600:oklch(0.558 0.288 302.321);  --purple-700:oklch(0.496 0.265 301.924);  --purple-800:oklch(0.438 0.218 303.724);  --purple-900:oklch(0.381 0.176 304.987);  --purple-950:oklch(0.291 0.149 302.717);  --slate-50:oklch(0.984 0.003 247.858);  --slate-100:oklch(0.968 0.007 247.896);  --slate-200:oklch(0.929 0.013 255.508);  --slate-300:oklch(0.869 0.022 252.894);  --slate-400:oklch(0.704 0.04 256.788);  --slate-500:oklch(0.554 0.046 257.417);  --slate-600:oklch(0.446 0.043 257.281);  --slate-700:oklch(0.372 0.044 257.287);  --slate-800:oklch(0.279 0.041 260.031);  --slate-900:oklch(0.208 0.042 265.755);  --slate-950:oklch(0.129 0.042 264.695);  --orange-50:oklch(0.98 0.016 73.684);  --orange-100:oklch(0.954 0.038 75.164);  --orange-200:oklch(0.901 0.076 70.697);  --orange-300:oklch(0.837 0.128 66.29);  --orange-400:oklch(0.75 0.183 55.934);  --orange-500:oklch(0.705 0.213 47.604);  --orange-600:oklch(0.646 0.222 41.116);  --orange-700:oklch(0.553 0.195 38.402);  --orange-800:oklch(0.47 0.157 37.304);  --orange-900:oklch(0.408 0.123 38.172);  --orange-950:oklch(0.266 0.079 36.259);  --green-50:oklch(0.982 0.018 155.826);  --green-100:oklch(0.962 0.044 156.743);  --green-200:oklch(0.925 0.084 155.995);  --green-300:oklch(0.871 0.15 154.449);  --green-400:oklch(0.792 0.209 151.711);  --green-500:oklch(0.723 0.219 149.579);  --green-600:oklch(0.627 0.194 149.214);  --green-700:oklch(0.527 0.154 150.069);  --green-800:oklch(0.448 0.119 151.328);  --green-900:oklch(0.393 0.095 152.535);  --green-950:oklch(0.266 0.065 152.934);  --red-50:oklch(0.971 0.013 17.38);  --red-100:oklch(0.936 0.032 17.717);  --red-200:oklch(0.885 0.062 18.334);  --red-300:oklch(0.808 0.114 19.571);  --red-400:oklch(0.704 0.191 22.216);  --red-500:oklch(0.637 0.237 25.331);  --red-600:oklch(0.577 0.245 27.325);  --red-700:oklch(0.505 0.213 27.518);  --red-800:oklch(0.444 0.177 26.899);  --red-900:oklch(0.396 0.141 25.723);  --red-950:oklch(0.258 0.092 26.042);  --teal-50:oklch(0.984 0.014 180.72);  --teal-100:oklch(0.953 0.051 180.801);  --teal-200:oklch(0.91 0.096 180.426);  --teal-300:oklch(0.855 0.138 181.071);  --teal-400:oklch(0.777 0.152 181.912);  --teal-500:oklch(0.704 0.14 182.503);  --teal-600:oklch(0.6 0.118 184.704);  --teal-700:oklch(0.511 0.096 186.391);  --teal-800:oklch(0.437 0.078 188.216);  --teal-900:oklch(0.386 0.063 188.416);  --teal-950:oklch(0.277 0.046 192.524);  --rose-50:oklch(0.969 0.015 12.422);  --rose-100:oklch(0.941 0.03 12.58);  --rose-200:oklch(0.892 0.058 10.001);  --rose-300:oklch(0.81 0.117 11.638);  --rose-400:oklch(0.712 0.194 13.428);  --rose-500:oklch(0.645 0.246 16.439);  --rose-600:oklch(0.586 0.253 17.585);  --rose-700:oklch(0.514 0.222 16.935);  --rose-800:oklch(0.455 0.188 13.697);  --rose-900:oklch(0.41 0.159 10.272);  --rose-950:oklch(0.271 0.105 12.094);  --cyan-50:oklch(0.984 0.019 200.873);  --cyan-100:oklch(0.956 0.045 203.388);  --cyan-200:oklch(0.917 0.08 205.041);  --cyan-300:oklch(0.865 0.127 207.078);  --cyan-400:oklch(0.789 0.154 211.53);  --cyan-500:oklch(0.715 0.143 215.221);  --cyan-600:oklch(0.609 0.126 221.723);  --cyan-700:oklch(0.52 0.105 223.128);  --cyan-800:oklch(0.45 0.085 224.283);  --cyan-900:oklch(0.398 0.07 227.392);  --cyan-950:oklch(0.302 0.056 229.695);  --emerald-50:oklch(0.979 0.021 166.113);  --emerald-100:oklch(0.95 0.052 163.051);  --emerald-200:oklch(0.905 0.093 164.15);  --emerald-300:oklch(0.845 0.143 164.978);  --emerald-400:oklch(0.765 0.177 163.223);  --emerald-500:oklch(0.696 0.17 162.48);  --emerald-600:oklch(0.596 0.145 163.225);  --emerald-700:oklch(0.508 0.118 165.612);  --emerald-800:oklch(0.432 0.095 166.913);  --emerald-900:oklch(0.378 0.077 168.94);  --emerald-950:oklch(0.262 0.051 172.552);  --violet-50:oklch(0.969 0.016 293.756);  --violet-100:oklch(0.943 0.029 294.588);  --violet-200:oklch(0.894 0.057 293.283);  --violet-300:oklch(0.811 0.111 293.571);  --violet-400:oklch(0.702 0.183 293.541);  --violet-500:oklch(0.606 0.25 292.717);  --violet-600:oklch(0.541 0.281 293.009);  --violet-700:oklch(0.491 0.27 292.581);  --violet-800:oklch(0.432 0.232 292.759);  --violet-900:oklch(0.38 0.189 293.745);  --violet-950:oklch(0.283 0.141 291.089);  --pink-50:oklch(0.971 0.014 343.198);  --pink-100:oklch(0.948 0.028 342.258);  --pink-200:oklch(0.899 0.061 343.231);  --pink-300:oklch(0.823 0.12 346.018);  --pink-400:oklch(0.718 0.202 349.761);  --pink-500:oklch(0.656 0.241 354.308);  --pink-600:oklch(0.592 0.249 0.584);  --pink-700:oklch(0.525 0.223 3.958);  --pink-800:oklch(0.459 0.187 3.815);  --pink-900:oklch(0.408 0.153 2.432);  --pink-950:oklch(0.284 0.109 3.907);  --lime-50:oklch(0.986 0.031 120.757);  --lime-100:oklch(0.967 0.067 122.328);  --lime-200:oklch(0.938 0.127 124.321);  --lime-300:oklch(0.897 0.196 126.665);  --lime-400:oklch(0.841 0.238 128.85);  --lime-500:oklch(0.768 0.233 130.85);  --lime-600:oklch(0.648 0.2 131.684);  --lime-700:oklch(0.532 0.157 131.589);  --lime-800:oklch(0.453 0.124 130.933);  --lime-900:oklch(0.405 0.101 131.063);  --lime-950:oklch(0.274 0.072 132.109);  --sky-50:oklch(0.977 0.013 236.62);  --sky-100:oklch(0.951 0.026 236.824);  --sky-200:oklch(0.901 0.058 230.902);  --sky-300:oklch(0.828 0.111 230.318);  --sky-400:oklch(0.746 0.16 232.661);  --sky-500:oklch(0.685 0.169 237.323);  --sky-600:oklch(0.588 0.158 241.966);  --sky-700:oklch(0.5 0.134 242.749);  --sky-800:oklch(0.443 0.11 240.79);  --sky-900:oklch(0.391 0.09 240.876);  --sky-950:oklch(0.293 0.066 243.157);  --fuchsia-50:oklch(0.977 0.017 320.058);  --fuchsia-100:oklch(0.952 0.037 318.852);  --fuchsia-200:oklch(0.903 0.076 319.62);  --fuchsia-300:oklch(0.833 0.145 321.434);  --fuchsia-400:oklch(0.74 0.238 322.16);  --fuchsia-500:oklch(0.667 0.295 322.15);  --fuchsia-600:oklch(0.591 0.293 322.896);  --fuchsia-700:oklch(0.518 0.253 323.949);  --fuchsia-800:oklch(0.452 0.211 324.591);  --fuchsia-900:oklch(0.401 0.17 325.612);  --fuchsia-950:oklch(0.293 0.136 325.661);  --stone-50:oklch(0.985 0.001 106.423);  --stone-100:oklch(0.97 0.001 106.424);  --stone-200:oklch(0.923 0.003 48.717);  --stone-300:oklch(0.869 0.005 56.366);  --stone-400:oklch(0.709 0.01 56.259);  --stone-500:oklch(0.553 0.013 58.071);  --stone-600:oklch(0.444 0.011 73.639);  --stone-700:oklch(0.374 0.01 67.558);  --stone-800:oklch(0.268 0.007 34.298);  --stone-900:oklch(0.216 0.006 56.043);  --stone-950:oklch(0.147 0.004 49.25);  --zinc-50:oklch(0.985 0 0);  --zinc-100:oklch(0.967 0.001 286.375);  --zinc-200:oklch(0.92 0.004 286.32);  --zinc-300:oklch(0.871 0.006 286.286);  --zinc-400:oklch(0.705 0.015 286.067);  --zinc-500:oklch(0.552 0.016 285.938);  --zinc-600:oklch(0.442 0.017 285.786);  --zinc-700:oklch(0.37 0.013 285.805);  --zinc-800:oklch(0.274 0.006 286.033);  --zinc-900:oklch(0.21 0.006 285.885);  --zinc-950:oklch(0.141 0.005 285.823);  --neutral-50:oklch(0.985 0 0);  --neutral-100:oklch(0.97 0 0);  --neutral-200:oklch(0.922 0 0);  --neutral-300:oklch(0.87 0 0);  --neutral-400:oklch(0.708 0 0);  --neutral-500:oklch(0.556 0 0);  --neutral-600:oklch(0.439 0 0);  --neutral-700:oklch(0.371 0 0);  --neutral-800:oklch(0.269 0 0);  --neutral-900:oklch(0.205 0 0);  --neutral-950:oklch(0.145 0 0);     }\n\n     .fi-color-blue {  --color-50:var(--blue-50);  --color-100:var(--blue-100);  --color-200:var(--blue-200);  --color-300:var(--blue-300);  --color-400:var(--blue-400);  --color-500:var(--blue-500);  --color-600:var(--blue-600);  --color-700:var(--blue-700);  --color-800:var(--blue-800);  --color-900:var(--blue-900);  --color-950:var(--blue-950);  }  .fi-color-amber {  --color-50:var(--amber-50);  --color-100:var(--amber-100);  --color-200:var(--amber-200);  --color-300:var(--amber-300);  --color-400:var(--amber-400);  --color-500:var(--amber-500);  --color-600:var(--amber-600);  --color-700:var(--amber-700);  --color-800:var(--amber-800);  --color-900:var(--amber-900);  --color-950:var(--amber-950);  }  .fi-color-indigo {  --color-50:var(--indigo-50);  --color-100:var(--indigo-100);  --color-200:var(--indigo-200);  --color-300:var(--indigo-300);  --color-400:var(--indigo-400);  --color-500:var(--indigo-500);  --color-600:var(--indigo-600);  --color-700:var(--indigo-700);  --color-800:var(--indigo-800);  --color-900:var(--indigo-900);  --color-950:var(--indigo-950);  }  .fi-color-purple {  --color-50:var(--purple-50);  --color-100:var(--purple-100);  --color-200:var(--purple-200);  --color-300:var(--purple-300);  --color-400:var(--purple-400);  --color-500:var(--purple-500);  --color-600:var(--purple-600);  --color-700:var(--purple-700);  --color-800:var(--purple-800);  --color-900:var(--purple-900);  --color-950:var(--purple-950);  }  .fi-color-slate {  --color-50:var(--slate-50);  --color-100:var(--slate-100);  --color-200:var(--slate-200);  --color-300:var(--slate-300);  --color-400:var(--slate-400);  --color-500:var(--slate-500);  --color-600:var(--slate-600);  --color-700:var(--slate-700);  --color-800:var(--slate-800);  --color-900:var(--slate-900);  --color-950:var(--slate-950);  }  .fi-color-orange {  --color-50:var(--orange-50);  --color-100:var(--orange-100);  --color-200:var(--orange-200);  --color-300:var(--orange-300);  --color-400:var(--orange-400);  --color-500:var(--orange-500);  --color-600:var(--orange-600);  --color-700:var(--orange-700);  --color-800:var(--orange-800);  --color-900:var(--orange-900);  --color-950:var(--orange-950);  }  .fi-color-green {  --color-50:var(--green-50);  --color-100:var(--green-100);  --color-200:var(--green-200);  --color-300:var(--green-300);  --color-400:var(--green-400);  --color-500:var(--green-500);  --color-600:var(--green-600);  --color-700:var(--green-700);  --color-800:var(--green-800);  --color-900:var(--green-900);  --color-950:var(--green-950);  }  .fi-color-red {  --color-50:var(--red-50);  --color-100:var(--red-100);  --color-200:var(--red-200);  --color-300:var(--red-300);  --color-400:var(--red-400);  --color-500:var(--red-500);  --color-600:var(--red-600);  --color-700:var(--red-700);  --color-800:var(--red-800);  --color-900:var(--red-900);  --color-950:var(--red-950);  }  .fi-color-teal {  --color-50:var(--teal-50);  --color-100:var(--teal-100);  --color-200:var(--teal-200);  --color-300:var(--teal-300);  --color-400:var(--teal-400);  --color-500:var(--teal-500);  --color-600:var(--teal-600);  --color-700:var(--teal-700);  --color-800:var(--teal-800);  --color-900:var(--teal-900);  --color-950:var(--teal-950);  }  .fi-color-rose {  --color-50:var(--rose-50);  --color-100:var(--rose-100);  --color-200:var(--rose-200);  --color-300:var(--rose-300);  --color-400:var(--rose-400);  --color-500:var(--rose-500);  --color-600:var(--rose-600);  --color-700:var(--rose-700);  --color-800:var(--rose-800);  --color-900:var(--rose-900);  --color-950:var(--rose-950);  }  .fi-color-cyan {  --color-50:var(--cyan-50);  --color-100:var(--cyan-100);  --color-200:var(--cyan-200);  --color-300:var(--cyan-300);  --color-400:var(--cyan-400);  --color-500:var(--cyan-500);  --color-600:var(--cyan-600);  --color-700:var(--cyan-700);  --color-800:var(--cyan-800);  --color-900:var(--cyan-900);  --color-950:var(--cyan-950);  }  .fi-color-emerald {  --color-50:var(--emerald-50);  --color-100:var(--emerald-100);  --color-200:var(--emerald-200);  --color-300:var(--emerald-300);  --color-400:var(--emerald-400);  --color-500:var(--emerald-500);  --color-600:var(--emerald-600);  --color-700:var(--emerald-700);  --color-800:var(--emerald-800);  --color-900:var(--emerald-900);  --color-950:var(--emerald-950);  }  .fi-color-violet {  --color-50:var(--violet-50);  --color-100:var(--violet-100);  --color-200:var(--violet-200);  --color-300:var(--violet-300);  --color-400:var(--violet-400);  --color-500:var(--violet-500);  --color-600:var(--violet-600);  --color-700:var(--violet-700);  --color-800:var(--violet-800);  --color-900:var(--violet-900);  --color-950:var(--violet-950);  }  .fi-color-pink {  --color-50:var(--pink-50);  --color-100:var(--pink-100);  --color-200:var(--pink-200);  --color-300:var(--pink-300);  --color-400:var(--pink-400);  --color-500:var(--pink-500);  --color-600:var(--pink-600);  --color-700:var(--pink-700);  --color-800:var(--pink-800);  --color-900:var(--pink-900);  --color-950:var(--pink-950);  }  .fi-color-lime {  --color-50:var(--lime-50);  --color-100:var(--lime-100);  --color-200:var(--lime-200);  --color-300:var(--lime-300);  --color-400:var(--lime-400);  --color-500:var(--lime-500);  --color-600:var(--lime-600);  --color-700:var(--lime-700);  --color-800:var(--lime-800);  --color-900:var(--lime-900);  --color-950:var(--lime-950);  }  .fi-color-sky {  --color-50:var(--sky-50);  --color-100:var(--sky-100);  --color-200:var(--sky-200);  --color-300:var(--sky-300);  --color-400:var(--sky-400);  --color-500:var(--sky-500);  --color-600:var(--sky-600);  --color-700:var(--sky-700);  --color-800:var(--sky-800);  --color-900:var(--sky-900);  --color-950:var(--sky-950);  }  .fi-color-fuchsia {  --color-50:var(--fuchsia-50);  --color-100:var(--fuchsia-100);  --color-200:var(--fuchsia-200);  --color-300:var(--fuchsia-300);  --color-400:var(--fuchsia-400);  --color-500:var(--fuchsia-500);  --color-600:var(--fuchsia-600);  --color-700:var(--fuchsia-700);  --color-800:var(--fuchsia-800);  --color-900:var(--fuchsia-900);  --color-950:var(--fuchsia-950);  }  .fi-color-stone {  --color-50:var(--stone-50);  --color-100:var(--stone-100);  --color-200:var(--stone-200);  --color-300:var(--stone-300);  --color-400:var(--stone-400);  --color-500:var(--stone-500);  --color-600:var(--stone-600);  --color-700:var(--stone-700);  --color-800:var(--stone-800);  --color-900:var(--stone-900);  --color-950:var(--stone-950);  }  .fi-color-zinc {  --color-50:var(--zinc-50);  --color-100:var(--zinc-100);  --color-200:var(--zinc-200);  --color-300:var(--zinc-300);  --color-400:var(--zinc-400);  --color-500:var(--zinc-500);  --color-600:var(--zinc-600);  --color-700:var(--zinc-700);  --color-800:var(--zinc-800);  --color-900:var(--zinc-900);  --color-950:var(--zinc-950);  }  .fi-color-neutral {  --color-50:var(--neutral-50);  --color-100:var(--neutral-100);  --color-200:var(--neutral-200);  --color-300:var(--neutral-300);  --color-400:var(--neutral-400);  --color-500:var(--neutral-500);  --color-600:var(--neutral-600);  --color-700:var(--neutral-700);  --color-800:var(--neutral-800);  --color-900:var(--neutral-900);  --color-950:var(--neutral-950);  } </style>\n",
+    "user": {
+        "name": "Admin User",
+        "avatar": "https://ui-avatars.com/api/?name=A+U&format=svg&color=FFFFFF&background=%2309101a",
+        "menu": [
+            {
+                "name": "profile",
+                "label": "Profile",
+                "color": null,
+                "icon": "heroicon-user-circle",
+                "url": "/vellix/app/profile",
+                "keyBindings": null,
+                "submit": null,
+                "script": null
+            },
+            {
+                "name": "logout",
+                "label": "Sign out",
+                "color": null,
+                "icon": "heroicon-arrow-left-end-on-rectangle",
+                "url": "/vellix/app/logout",
+                "keyBindings": null,
+                "submit": null,
+                "script": null
+            }
+        ]
+    },
+    "navigation": [
+        {
+            "label": null,
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Dashboard",
+                    "icon": "heroicon-o-home",
+                    "url": "/vellix/app",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Point of Sale",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "POS Terminal",
+                    "icon": "heroicon-o-shopping-cart",
+                    "url": "/vellix/app/pos",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Stock Withdrawals",
+                    "icon": "heroicon-o-archive-box-arrow-down",
+                    "url": "/vellix/app/stock-withdrawals",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Tills",
+                    "icon": "heroicon-o-calculator",
+                    "url": "/vellix/app/tills",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Card Machines",
+                    "icon": "heroicon-o-credit-card",
+                    "url": "/vellix/app/card-machines",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Till History",
+                    "icon": "heroicon-o-clock",
+                    "url": "/vellix/app/till-sessions",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Sale Sync Issues",
+                    "icon": "heroicon-o-exclamation-triangle",
+                    "url": "/vellix/app/sale-sync-issues",
+                    "badge": null,
+                    "badgeColor": "danger",
+                    "badgeTooltip": "Till sales waiting for a manager",
+                    "children": []
+                },
+                {
+                    "label": "Day Book",
+                    "icon": "heroicon-o-book-open",
+                    "url": "/vellix/app/reports/sales-accumulation",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Sales",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Sales Orders",
+                    "icon": "heroicon-o-clipboard-document-list",
+                    "url": "/vellix/app/sales-orders",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Invoices",
+                    "icon": "heroicon-o-document-text",
+                    "url": "/vellix/app/invoices",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Archived",
+                    "icon": "heroicon-o-document-text",
+                    "url": "/vellix/app/t-a-invoices/hidden",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Quotations",
+                    "icon": "heroicon-o-document-duplicate",
+                    "url": "/vellix/app/quotations",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Custom Orders",
+                    "icon": "heroicon-o-sparkles",
+                    "url": "/vellix/app/custom-orders",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Transactions",
+                    "icon": "heroicon-o-banknotes",
+                    "url": "/vellix/app/transactions",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Returns",
+                    "icon": "heroicon-o-arrow-uturn-left",
+                    "url": "/vellix/app/returns",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Return Box",
+                    "icon": "heroicon-o-archive-box",
+                    "url": "/vellix/app/return-box",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Repairs",
+                    "icon": "heroicon-o-wrench-screwdriver",
+                    "url": "/vellix/app/repairs",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Credit Notes",
+                    "icon": "heroicon-o-calculator",
+                    "url": "/vellix/app/credit-notes",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Master Data",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Expense Categories",
+                    "icon": "heroicon-o-tag",
+                    "url": "/vellix/app/expense-categories",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Other Income Categories",
+                    "icon": "heroicon-o-tag",
+                    "url": "/vellix/app/other-income-categories",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Products",
+                    "icon": "heroicon-o-cube",
+                    "url": "/vellix/app/products",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Departments",
+                    "icon": "heroicon-o-building-office-2",
+                    "url": "/vellix/app/departments",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Main Categories",
+                    "icon": "heroicon-o-rectangle-stack",
+                    "url": "/vellix/app/main-categories",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Sub Categories",
+                    "icon": "heroicon-o-rectangle-group",
+                    "url": "/vellix/app/sub-categories",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Units of Measure",
+                    "icon": "heroicon-o-scale",
+                    "url": "/vellix/app/unit-of-measures",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Unlisted Item Codes",
+                    "icon": "heroicon-o-hashtag",
+                    "url": "/vellix/app/unlisted-item-codes",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Packaging & Add-ons",
+                    "icon": "heroicon-o-gift-top",
+                    "url": "/vellix/app/packaging-products",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Customers",
+                    "icon": "heroicon-o-users",
+                    "url": "/vellix/app/customers",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Suppliers",
+                    "icon": "heroicon-o-truck",
+                    "url": "/vellix/app/suppliers",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Branches",
+                    "icon": "heroicon-o-building-storefront",
+                    "url": "/vellix/app/branches",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "HRIS",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Employee Master",
+                    "icon": "heroicon-o-user-group",
+                    "url": "/vellix/app/hris/employees",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Employee Invoices",
+                    "icon": "heroicon-o-receipt-percent",
+                    "url": "/vellix/app/hris/employee-invoices",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Inventory",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "GRN",
+                    "icon": "heroicon-o-inbox",
+                    "url": "/vellix/app/grns",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "PRN",
+                    "icon": "heroicon-o-arrow-uturn-down",
+                    "url": "/vellix/app/return-grns",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Stock Transfers",
+                    "icon": "heroicon-o-arrows-right-left",
+                    "url": "/vellix/app/stock-transfers",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Stock Adjustments",
+                    "icon": "heroicon-o-adjustments-horizontal",
+                    "url": "/vellix/app/stock-adjustments",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Damages",
+                    "icon": "heroicon-o-exclamation-triangle",
+                    "url": "/vellix/app/damages",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Stock Batches",
+                    "icon": "heroicon-o-cube-transparent",
+                    "url": "/vellix/app/stock-batches",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Serial Numbers",
+                    "icon": "heroicon-o-hashtag",
+                    "url": "/vellix/app/product-serials",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Barcode Labels",
+                    "icon": "heroicon-o-qr-code",
+                    "url": "/vellix/app/barcode-labels",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Purchasing",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "AI Recommendations",
+                    "icon": "heroicon-o-sparkles",
+                    "url": "/vellix/app/ai-order-recommendations",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Purchase Orders",
+                    "icon": "heroicon-o-clipboard-document-list",
+                    "url": "/vellix/app/purchase-orders",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Supply Payments",
+                    "icon": "heroicon-o-banknotes",
+                    "url": "/vellix/app/supplier-payments",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Cheque Writer",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Write Cheque",
+                    "icon": "heroicon-o-pencil-square",
+                    "url": "/vellix/app/write-cheque",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Cheque Details",
+                    "icon": "heroicon-o-clipboard-document-list",
+                    "url": "/vellix/app/cheques",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Bank Accounts",
+                    "icon": "heroicon-o-building-library",
+                    "url": "/vellix/app/cheque-accounts",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Reports",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Invoice Report",
+                    "icon": "heroicon-o-receipt-percent",
+                    "url": "/vellix/app/reports/invoices",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Inventory Report",
+                    "icon": "heroicon-o-archive-box",
+                    "url": "/vellix/app/reports/inventory",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Payment Collections",
+                    "icon": "heroicon-o-banknotes",
+                    "url": "/vellix/app/reports/payments",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Sales Analytics",
+                    "icon": "heroicon-o-presentation-chart-line",
+                    "url": "/vellix/app/reports/sales-analytics",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Stock Movements Report",
+                    "icon": "heroicon-o-queue-list",
+                    "url": "/vellix/app/reports/stock-movements",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Stock & Reorder",
+                    "icon": "heroicon-o-archive-box-arrow-down",
+                    "url": "/vellix/app/reports/stock-reorder",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Cash Movements Report",
+                    "icon": "heroicon-o-banknotes",
+                    "url": "/vellix/app/isms.cash-movements.index",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Customer Report",
+                    "icon": "heroicon-o-users",
+                    "url": "/vellix/app/reports/customers",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Employee Sales & KPI Report",
+                    "icon": "heroicon-o-trophy",
+                    "url": "/vellix/app/reports/employee-kpi",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Payment Method Report",
+                    "icon": "heroicon-o-credit-card",
+                    "url": "/vellix/app/reports/payment-method-report",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Discount Report",
+                    "icon": "heroicon-o-tag",
+                    "url": "/vellix/app/reports/discount-report",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Returns Report",
+                    "icon": "heroicon-o-arrow-uturn-left",
+                    "url": "/vellix/app/reports/purchases",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Unlisted Item Sales",
+                    "icon": "heroicon-o-hashtag",
+                    "url": "/vellix/app/reports/unlisted-item-sales",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Gross Profit",
+                    "icon": "heroicon-o-chart-bar",
+                    "url": "/vellix/app/reports/gross-profit",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Net Profit",
+                    "icon": "heroicon-o-scale",
+                    "url": "/vellix/app/reports/net-profit",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Supplier Report",
+                    "icon": "heroicon-o-building-office-2",
+                    "url": "/vellix/app/reports/suppliers",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Expiry Report",
+                    "icon": "heroicon-o-clock",
+                    "url": "/vellix/app/reports/expiry",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Missing Cost Report",
+                    "icon": "heroicon-o-exclamation-triangle",
+                    "url": "/vellix/app/reports/missing-cost",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Invoice Operations & Audit",
+                    "icon": "heroicon-o-document-text",
+                    "url": "/vellix/app/reports/invoice-operations-audit",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Voucher Sales Report",
+                    "icon": "heroicon-o-ticket",
+                    "url": "/vellix/app/reports/vouchers",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Voucher Cash-out Report",
+                    "icon": "heroicon-o-receipt-refund",
+                    "url": "/vellix/app/reports/voucher-cash-outs",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Analysis",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Sales Analysis",
+                    "icon": "heroicon-o-bolt",
+                    "url": "/vellix/app/analysis.sales",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Product Movement Analysis",
+                    "icon": "heroicon-o-globe-alt",
+                    "url": "/vellix/app/analysis.product-movement",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Outstanding Analysis",
+                    "icon": "heroicon-o-arrow-trending-up",
+                    "url": "/vellix/app/analysis.outstanding",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Promotions & Loyalty",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Vouchers",
+                    "icon": "heroicon-o-ticket",
+                    "url": "/vellix/app/vouchers",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Voucher Types",
+                    "icon": "heroicon-o-rectangle-stack",
+                    "url": "/vellix/app/voucher-types",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Loyalty Programs",
+                    "icon": "heroicon-o-sparkles",
+                    "url": "/vellix/app/loyalty-programs",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Loyalty Balances",
+                    "icon": "heroicon-o-star",
+                    "url": "/vellix/app/loyalty-balances",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Points History",
+                    "icon": "heroicon-o-clock",
+                    "url": "/vellix/app/loyalty-transactions",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Bundles",
+                    "icon": "heroicon-o-archive-box",
+                    "url": "/vellix/app/product-bundles",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Cart Discounts",
+                    "icon": "heroicon-o-shopping-bag",
+                    "url": "/vellix/app/cart-discounts",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Deals",
+                    "icon": "heroicon-o-tag",
+                    "url": "/vellix/app/deals",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "label": "Administration",
+            "icon": null,
+            "collapsible": true,
+            "items": [
+                {
+                    "label": "Business Settings",
+                    "icon": "heroicon-o-building-storefront",
+                    "url": "/vellix/app/site-settings",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Expenses",
+                    "icon": "heroicon-o-banknotes",
+                    "url": "/vellix/app/expenses",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Users",
+                    "icon": "heroicon-o-users",
+                    "url": "/vellix/app/users",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Roles",
+                    "icon": "heroicon-o-shield-check",
+                    "url": "/vellix/app/roles",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Audit Logs",
+                    "icon": "heroicon-o-clipboard-document-check",
+                    "url": "/vellix/app/audit-logs",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                },
+                {
+                    "label": "Other Income",
+                    "icon": "heroicon-o-banknotes",
+                    "url": "/vellix/app/other-incomes",
+                    "badge": null,
+                    "badgeColor": null,
+                    "badgeTooltip": null,
+                    "children": []
+                }
+            ]
+        }
+    ],
+    "pages": {
+        "index": {
+            "title": "Departments",
+            "heading": "Departments",
+            "breadcrumbs": [
+                {
+                    "label": "Departments",
+                    "url": "/vellix/app/departments"
+                },
+                {
+                    "label": "List",
+                    "url": null
+                }
+            ],
+            "headerActions": [
+                {
+                    "name": "create",
+                    "label": "New department",
+                    "color": null,
+                    "icon": null,
+                    "url": "/vellix/app/departments/create",
+                    "keyBindings": null,
+                    "submit": null,
+                    "script": null
+                }
+            ],
+            "formActions": []
+        },
+        "create": {
+            "title": "Create Department",
+            "heading": "Create Department",
+            "breadcrumbs": [
+                {
+                    "label": "Departments",
+                    "url": "/vellix/app/departments"
+                },
+                {
+                    "label": "Create",
+                    "url": null
+                }
+            ],
+            "headerActions": [],
+            "formActions": [
+                {
+                    "name": "create",
+                    "label": "Create",
+                    "color": null,
+                    "icon": null,
+                    "url": null,
+                    "keyBindings": [
+                        "mod+s"
+                    ],
+                    "submit": "create",
+                    "script": null
+                },
+                {
+                    "name": "createAnother",
+                    "label": "Create & create another",
+                    "color": "gray",
+                    "icon": null,
+                    "url": null,
+                    "keyBindings": [
+                        "mod+shift+s"
+                    ],
+                    "submit": null,
+                    "script": null
+                },
+                {
+                    "name": "cancel",
+                    "label": "Cancel",
+                    "color": "gray",
+                    "icon": null,
+                    "url": null,
+                    "keyBindings": null,
+                    "submit": null,
+                    "script": "document.referrer ? window.history.back() : Livewire.navigate('http:\\/\\/localhost')"
+                }
+            ]
+        },
+        "edit": {
+            "title": "Edit Department",
+            "heading": "Edit Department",
+            "breadcrumbs": [
+                {
+                    "label": "Departments",
+                    "url": "/vellix/app/departments"
+                },
+                {
+                    "label": "Edit",
+                    "url": null
+                }
+            ],
+            "headerActions": [],
+            "formActions": [
+                {
+                    "name": "save",
+                    "label": "Save changes",
+                    "color": null,
+                    "icon": null,
+                    "url": null,
+                    "keyBindings": [
+                        "mod+s"
+                    ],
+                    "submit": "save",
+                    "script": null
+                },
+                {
+                    "name": "cancel",
+                    "label": "Cancel",
+                    "color": "gray",
+                    "icon": null,
+                    "url": null,
+                    "keyBindings": null,
+                    "submit": null,
+                    "script": "document.referrer ? window.history.back() : Livewire.navigate('http:\\/\\/localhost')"
+                }
+            ]
+        }
+    }
+}

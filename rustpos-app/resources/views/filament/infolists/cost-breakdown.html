@@ -1,0 +1,5 @@
+{% filter ltrim %}
+{# A GRN line's cost breakdown, on the GRN's own page (see ViewGrn). +#}
+{% if state is array %}
+    {% with breakdown = state.breakdown, currency = state.currency %}{% include "filament.partials.cost-breakdown" %}{% endwith %}
+    {%- endif %}{% endfilter %}

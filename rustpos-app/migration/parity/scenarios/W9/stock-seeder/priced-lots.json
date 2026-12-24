@@ -1,0 +1,40 @@
+{
+    "id": "W9/stock-seeder/priced-lots",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_batches SET sale_price = NULL WHERE product_id > 3"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_batches SET sale_price = 0 WHERE product_id = 3"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_batches SET batch_cost = NULL WHERE product_id = 2"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\StockSeederService@seedPricedBatches"
+        },
+        {
+            "call": "App\\Services\\StockSeederService@seedPricedBatches",
+            "now": "2026-06-15 11:00:00",
+            "args": [
+                7
+            ]
+        }
+    ]
+}

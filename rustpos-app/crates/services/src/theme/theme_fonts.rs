@@ -18,32 +18,214 @@ pub struct Font {
 }
 
 const FONTS: [Font; 26] = [
-    Font { key: "system", label: "System UI", category: "Sans", family: None, stack: "ui-sans-serif, system-ui, -apple-system, sans-serif", bunny: None },
-    Font { key: "inter", label: "Inter", category: "Sans", family: Some("Inter"), stack: "'Inter', ui-sans-serif, system-ui, sans-serif", bunny: Some("inter:400,500,600,700") },
-    Font { key: "dm-sans", label: "DM Sans", category: "Sans", family: Some("DM Sans"), stack: "'DM Sans', ui-sans-serif, system-ui, sans-serif", bunny: Some("dm-sans:400,500,700") },
-    Font { key: "plus-jakarta-sans", label: "Plus Jakarta Sans", category: "Sans", family: Some("Plus Jakarta Sans"), stack: "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif", bunny: Some("plus-jakarta-sans:400,500,600,700") },
-    Font { key: "manrope", label: "Manrope", category: "Sans", family: Some("Manrope"), stack: "'Manrope', ui-sans-serif, system-ui, sans-serif", bunny: Some("manrope:400,500,600,700") },
-    Font { key: "figtree", label: "Figtree", category: "Sans", family: Some("Figtree"), stack: "'Figtree', ui-sans-serif, system-ui, sans-serif", bunny: Some("figtree:400,500,600,700") },
-    Font { key: "outfit", label: "Outfit", category: "Sans", family: Some("Outfit"), stack: "'Outfit', ui-sans-serif, system-ui, sans-serif", bunny: Some("outfit:400,500,600,700") },
-    Font { key: "poppins", label: "Poppins", category: "Sans", family: Some("Poppins"), stack: "'Poppins', ui-sans-serif, system-ui, sans-serif", bunny: Some("poppins:400,500,600,700") },
-    Font { key: "montserrat", label: "Montserrat", category: "Sans", family: Some("Montserrat"), stack: "'Montserrat', ui-sans-serif, system-ui, sans-serif", bunny: Some("montserrat:400,500,600,700") },
-    Font { key: "work-sans", label: "Work Sans", category: "Sans", family: Some("Work Sans"), stack: "'Work Sans', ui-sans-serif, system-ui, sans-serif", bunny: Some("work-sans:400,500,600,700") },
-    Font { key: "nunito-sans", label: "Nunito Sans", category: "Sans", family: Some("Nunito Sans"), stack: "'Nunito Sans', ui-sans-serif, system-ui, sans-serif", bunny: Some("nunito-sans:400,500,600,700") },
-    Font { key: "rubik", label: "Rubik", category: "Sans", family: Some("Rubik"), stack: "'Rubik', ui-sans-serif, system-ui, sans-serif", bunny: Some("rubik:400,500,600,700") },
-    Font { key: "source-sans-3", label: "Source Sans 3", category: "Sans", family: Some("Source Sans 3"), stack: "'Source Sans 3', ui-sans-serif, system-ui, sans-serif", bunny: Some("source-sans-3:400,500,600,700") },
-    Font { key: "ibm-plex-sans", label: "IBM Plex Sans", category: "Sans", family: Some("IBM Plex Sans"), stack: "'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif", bunny: Some("ibm-plex-sans:400,500,600,700") },
-    Font { key: "space-grotesk", label: "Space Grotesk", category: "Sans", family: Some("Space Grotesk"), stack: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif", bunny: Some("space-grotesk:400,500,600,700") },
-    Font { key: "lato", label: "Lato", category: "Sans", family: Some("Lato"), stack: "'Lato', ui-sans-serif, system-ui, sans-serif", bunny: Some("lato:400,700") },
-    Font { key: "open-sans", label: "Open Sans", category: "Sans", family: Some("Open Sans"), stack: "'Open Sans', ui-sans-serif, system-ui, sans-serif", bunny: Some("open-sans:400,500,600,700") },
-    Font { key: "roboto", label: "Roboto", category: "Sans", family: Some("Roboto"), stack: "'Roboto', ui-sans-serif, system-ui, sans-serif", bunny: Some("roboto:400,500,700") },
-    Font { key: "karla", label: "Karla", category: "Sans", family: Some("Karla"), stack: "'Karla', ui-sans-serif, system-ui, sans-serif", bunny: Some("karla:400,500,600,700") },
-    Font { key: "public-sans", label: "Public Sans", category: "Sans", family: Some("Public Sans"), stack: "'Public Sans', ui-sans-serif, system-ui, sans-serif", bunny: Some("public-sans:400,500,600,700") },
-    Font { key: "playfair-display", label: "Playfair Display", category: "Serif", family: Some("Playfair Display"), stack: "'Playfair Display', ui-serif, Georgia, serif", bunny: Some("playfair-display:400,500,600,700") },
-    Font { key: "merriweather", label: "Merriweather", category: "Serif", family: Some("Merriweather"), stack: "'Merriweather', ui-serif, Georgia, serif", bunny: Some("merriweather:400,700") },
-    Font { key: "lora", label: "Lora", category: "Serif", family: Some("Lora"), stack: "'Lora', ui-serif, Georgia, serif", bunny: Some("lora:400,500,600,700") },
-    Font { key: "source-serif-4", label: "Source Serif 4", category: "Serif", family: Some("Source Serif 4"), stack: "'Source Serif 4', ui-serif, Georgia, serif", bunny: Some("source-serif-4:400,600,700") },
-    Font { key: "ibm-plex-mono", label: "IBM Plex Mono", category: "Mono", family: Some("IBM Plex Mono"), stack: "'IBM Plex Mono', ui-monospace, monospace", bunny: Some("ibm-plex-mono:400,500,600") },
-    Font { key: "jetbrains-mono", label: "JetBrains Mono", category: "Mono", family: Some("JetBrains Mono"), stack: "'JetBrains Mono', ui-monospace, monospace", bunny: Some("jetbrains-mono:400,500,700") },
+    Font {
+        key: "system",
+        label: "System UI",
+        category: "Sans",
+        family: None,
+        stack: "ui-sans-serif, system-ui, -apple-system, sans-serif",
+        bunny: None,
+    },
+    Font {
+        key: "inter",
+        label: "Inter",
+        category: "Sans",
+        family: Some("Inter"),
+        stack: "'Inter', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("inter:400,500,600,700"),
+    },
+    Font {
+        key: "dm-sans",
+        label: "DM Sans",
+        category: "Sans",
+        family: Some("DM Sans"),
+        stack: "'DM Sans', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("dm-sans:400,500,700"),
+    },
+    Font {
+        key: "plus-jakarta-sans",
+        label: "Plus Jakarta Sans",
+        category: "Sans",
+        family: Some("Plus Jakarta Sans"),
+        stack: "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("plus-jakarta-sans:400,500,600,700"),
+    },
+    Font {
+        key: "manrope",
+        label: "Manrope",
+        category: "Sans",
+        family: Some("Manrope"),
+        stack: "'Manrope', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("manrope:400,500,600,700"),
+    },
+    Font {
+        key: "figtree",
+        label: "Figtree",
+        category: "Sans",
+        family: Some("Figtree"),
+        stack: "'Figtree', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("figtree:400,500,600,700"),
+    },
+    Font {
+        key: "outfit",
+        label: "Outfit",
+        category: "Sans",
+        family: Some("Outfit"),
+        stack: "'Outfit', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("outfit:400,500,600,700"),
+    },
+    Font {
+        key: "poppins",
+        label: "Poppins",
+        category: "Sans",
+        family: Some("Poppins"),
+        stack: "'Poppins', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("poppins:400,500,600,700"),
+    },
+    Font {
+        key: "montserrat",
+        label: "Montserrat",
+        category: "Sans",
+        family: Some("Montserrat"),
+        stack: "'Montserrat', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("montserrat:400,500,600,700"),
+    },
+    Font {
+        key: "work-sans",
+        label: "Work Sans",
+        category: "Sans",
+        family: Some("Work Sans"),
+        stack: "'Work Sans', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("work-sans:400,500,600,700"),
+    },
+    Font {
+        key: "nunito-sans",
+        label: "Nunito Sans",
+        category: "Sans",
+        family: Some("Nunito Sans"),
+        stack: "'Nunito Sans', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("nunito-sans:400,500,600,700"),
+    },
+    Font {
+        key: "rubik",
+        label: "Rubik",
+        category: "Sans",
+        family: Some("Rubik"),
+        stack: "'Rubik', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("rubik:400,500,600,700"),
+    },
+    Font {
+        key: "source-sans-3",
+        label: "Source Sans 3",
+        category: "Sans",
+        family: Some("Source Sans 3"),
+        stack: "'Source Sans 3', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("source-sans-3:400,500,600,700"),
+    },
+    Font {
+        key: "ibm-plex-sans",
+        label: "IBM Plex Sans",
+        category: "Sans",
+        family: Some("IBM Plex Sans"),
+        stack: "'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("ibm-plex-sans:400,500,600,700"),
+    },
+    Font {
+        key: "space-grotesk",
+        label: "Space Grotesk",
+        category: "Sans",
+        family: Some("Space Grotesk"),
+        stack: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("space-grotesk:400,500,600,700"),
+    },
+    Font {
+        key: "lato",
+        label: "Lato",
+        category: "Sans",
+        family: Some("Lato"),
+        stack: "'Lato', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("lato:400,700"),
+    },
+    Font {
+        key: "open-sans",
+        label: "Open Sans",
+        category: "Sans",
+        family: Some("Open Sans"),
+        stack: "'Open Sans', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("open-sans:400,500,600,700"),
+    },
+    Font {
+        key: "roboto",
+        label: "Roboto",
+        category: "Sans",
+        family: Some("Roboto"),
+        stack: "'Roboto', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("roboto:400,500,700"),
+    },
+    Font {
+        key: "karla",
+        label: "Karla",
+        category: "Sans",
+        family: Some("Karla"),
+        stack: "'Karla', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("karla:400,500,600,700"),
+    },
+    Font {
+        key: "public-sans",
+        label: "Public Sans",
+        category: "Sans",
+        family: Some("Public Sans"),
+        stack: "'Public Sans', ui-sans-serif, system-ui, sans-serif",
+        bunny: Some("public-sans:400,500,600,700"),
+    },
+    Font {
+        key: "playfair-display",
+        label: "Playfair Display",
+        category: "Serif",
+        family: Some("Playfair Display"),
+        stack: "'Playfair Display', ui-serif, Georgia, serif",
+        bunny: Some("playfair-display:400,500,600,700"),
+    },
+    Font {
+        key: "merriweather",
+        label: "Merriweather",
+        category: "Serif",
+        family: Some("Merriweather"),
+        stack: "'Merriweather', ui-serif, Georgia, serif",
+        bunny: Some("merriweather:400,700"),
+    },
+    Font {
+        key: "lora",
+        label: "Lora",
+        category: "Serif",
+        family: Some("Lora"),
+        stack: "'Lora', ui-serif, Georgia, serif",
+        bunny: Some("lora:400,500,600,700"),
+    },
+    Font {
+        key: "source-serif-4",
+        label: "Source Serif 4",
+        category: "Serif",
+        family: Some("Source Serif 4"),
+        stack: "'Source Serif 4', ui-serif, Georgia, serif",
+        bunny: Some("source-serif-4:400,600,700"),
+    },
+    Font {
+        key: "ibm-plex-mono",
+        label: "IBM Plex Mono",
+        category: "Mono",
+        family: Some("IBM Plex Mono"),
+        stack: "'IBM Plex Mono', ui-monospace, monospace",
+        bunny: Some("ibm-plex-mono:400,500,600"),
+    },
+    Font {
+        key: "jetbrains-mono",
+        label: "JetBrains Mono",
+        category: "Mono",
+        family: Some("JetBrains Mono"),
+        stack: "'JetBrains Mono', ui-monospace, monospace",
+        bunny: Some("jetbrains-mono:400,500,700"),
+    },
 ];
 
 pub const DEFAULT_BODY: &str = "inter";
@@ -84,7 +266,10 @@ pub fn has(key: &str) -> bool {
 
 /// A font key's full CSS font stack, falling back to the default.
 pub fn stack(key: Option<&str>) -> String {
-    let font = key.and_then(font).or_else(|| self::font(DEFAULT_BODY)).expect("the default font exists");
+    let font = key
+        .and_then(font)
+        .or_else(|| self::font(DEFAULT_BODY))
+        .expect("the default font exists");
 
     format!("{}, {EMOJI}", font.stack)
 }
@@ -97,7 +282,11 @@ pub fn bunny(key: Option<&str>) -> Option<String> {
 fn option(options: &[(&str, &str, &'static str)], key: Option<&str>, default: &str) -> String {
     let find = |key: &str| options.iter().find(|option| option.0 == key);
 
-    key.and_then(find).or_else(|| find(default)).expect("the default exists").2.to_owned()
+    key.and_then(find)
+        .or_else(|| find(default))
+        .expect("the default exists")
+        .2
+        .to_owned()
 }
 
 pub fn radius(key: Option<&str>) -> String {
@@ -111,7 +300,10 @@ pub fn scale(key: Option<&str>) -> String {
 /// The shape of the Inertia prop that drives the typography controls.
 pub fn catalogue() -> Value {
     let options = |options: &[(&str, &str, &str)]| -> Vec<Value> {
-        options.iter().map(|(key, label, value)| json!({ "key": key, "label": label, "value": value })).collect()
+        options
+            .iter()
+            .map(|(key, label, value)| json!({ "key": key, "label": label, "value": value }))
+            .collect()
     };
 
     json!({

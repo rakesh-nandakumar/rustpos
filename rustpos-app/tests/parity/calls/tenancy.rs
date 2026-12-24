@@ -18,6 +18,10 @@ pub async fn current_context(method: &str, args: &Args) -> Option<laravel::Resul
             context.forget_tenant();
             json(Ok(()))
         }
+        "setTenant" => {
+            context.set_tenant_id(args.to(0, "tenant"));
+            json(Ok(()))
+        }
         "tenantId" => json(Ok(context.tenant_id())),
         "hasTenant" => json(Ok(context.has_tenant())),
         "brandingTenant" => Some(
@@ -41,7 +45,10 @@ pub async fn current_context(method: &str, args: &Args) -> Option<laravel::Resul
 
             json(
                 context
-                    .resolve_from_request(request[5]["HTTP_X_BRANCH_ID"].as_str(), request[0]["branch_id"].as_str())
+                    .resolve_from_request(
+                        request[5]["HTTP_X_BRANCH_ID"].as_str(),
+                        request[0]["branch_id"].as_str(),
+                    )
                     .await,
             )
         }
@@ -131,7 +138,10 @@ async fn tenant_url_on_a_subdomain() -> laravel::Result<()> {
             .create();
 
         app.scope(async || {
-            let tenant = Tenant::unscoped().filter(Tenant::slug.eq("vellix")).first_or_fail().await?;
+            let tenant = Tenant::unscoped()
+                .filter(Tenant::slug.eq("vellix"))
+                .first_or_fail()
+                .await?;
             assert_eq!(tenant.url("/app"), expected);
 
             Ok::<_, laravel::Error>(())

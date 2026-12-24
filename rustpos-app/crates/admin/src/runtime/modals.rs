@@ -85,7 +85,9 @@ impl Open {
     }
 
     async fn form_nodes(&self, screen: &Cx) -> laravel::Result<(Vec<Value>, Option<Value>)> {
-        let Some(form) = &self.form else { return Ok((Vec::new(), None)) };
+        let Some(form) = &self.form else {
+            return Ok((Vec::new(), None));
+        };
         let cx = self.form_cx(screen);
         let columns = form.props.get("columns", &cx).await?;
 
@@ -100,13 +102,20 @@ impl Open {
         }
         let label = match props.text("modalSubmitActionLabel", &self.cx).await? {
             Some(label) => label,
-            None => defaults.submit.unwrap_or(if confirms { "Confirm" } else { "Submit" }).to_owned(),
+            None => defaults
+                .submit
+                .unwrap_or(if confirms { "Confirm" } else { "Submit" })
+                .to_owned(),
         };
-        let color = color.filter(|color| color != "gray").unwrap_or_else(|| "primary".to_owned());
+        let color = color
+            .filter(|color| color != "gray")
+            .unwrap_or_else(|| "primary".to_owned());
         let attributes = props.get("modalSubmitActionAttributes", &self.cx).await?;
         let attributes = if attributes.is_null() { json!({}) } else { attributes };
 
-        Ok(Some(json!({ "label": label, "color": color, "attributes": attributes })))
+        Ok(Some(
+            json!({ "label": label, "color": color, "attributes": attributes }),
+        ))
     }
 
     async fn cancel_button(&self) -> laravel::Result<Option<Value>> {

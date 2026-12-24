@@ -1,0 +1,18 @@
+{% call filament.panel_page() %}
+    <div x-data="returnDocument($wire, {{ {"walkinOnly": pos_settings_walkin_only, "indexUrl": return_resource_get_url_index}|js }})" x-on:return-customer-created.window="customers = [...customers, $event.detail.customer]; retNameCustomer($event.detail.customer.id)">
+        <label class="mb-4 block max-w-sm text-sm font-medium">Branch
+            <select wire:model.live="returnBranchId" x-bind:disabled="retBusy || retLoading" class="fi-input mt-1 w-full rounded-lg border-gray-300 dark:border-white/15 dark:bg-white/5">
+                <option value="">Select a branch</option>
+                {% for branch in current_context_branches|values %}
+                    <option value="{{ branch.id }}">{{ branch.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <div wire:ignore>
+            {% with standalone = true %}{% include "filament.pos.return-panel" %}{% endwith %}
+        </div>
+        {% if pos_settings_has_customers is truthy %}
+            {{ quick_customer_create|safe }}{##}
+        {% endif %}
+    </div>
+ {% endcall %}

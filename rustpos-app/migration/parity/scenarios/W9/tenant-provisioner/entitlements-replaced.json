@@ -1,0 +1,68 @@
+{
+    "id": "W9/tenant-provisioner/entitlements-replaced",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Central\\Tenant::create",
+            "args": [
+                {
+                    "name": "Second Shop",
+                    "slug": "second",
+                    "status": "active",
+                    "is_ta_enabled": false,
+                    "ta_percentage": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\TenantProvisioner@grantEntitlements",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                [
+                    "pos.access",
+                    "dashboard.access",
+                    "isms_invoices.view"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\TenantProvisioner@grantEntitlements",
+            "now": "2026-06-15 11:00:00",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                [
+                    "isms_invoices.view",
+                    "isms_invoices.edit",
+                    "pos.access"
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\TenantProvisioner@grantEntitlements",
+            "now": "2026-06-15 12:00:00",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\TenantProvisioner@grantEntitlements",
+            "now": "2026-06-15 13:00:00",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        }
+    ]
+}

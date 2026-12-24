@@ -1,0 +1,32 @@
+{# How this product's Cost Price was arrived at: its latest receipts, newest
+    first, each with the full calculation (App\Services\CostBreakdown). Shown on
+    the product form; read-only. #}
+<div class="space-y-3">
+    <div>
+        <h4 class="text-sm font-semibold">How the Cost Price is calculated</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+            Supplier Price, less unit and line discounts, less this item's share of the bill discounts - then spread over everything received, free goods included.
+            {% if pools != [] %}
+                Stock of this product is one pool per branch, valued at the weighted average of its receipts:
+                {{ pools.map_implode }}.
+            {% endif %}
+        </p>
+    </div>
+
+    {% for receipt in receipts|values %}
+        <details class="rounded-lg border border-gray-200 dark:border-white/10" {% if loop.first %} open {% endif %}>
+            <summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-2 p-3 text-sm">
+                <span>
+                    <span class="font-medium">{{ receipt.grn_number }}</span>
+                    <span class="text-gray-500 dark:text-gray-400">· {{ receipt.supplier|coalesce("No supplier") }} · {{ receipt.branch }} · {{ receipt.date }} · {{ receipt.quantity }}</span>
+                </span>
+                <span class="font-semibold tabular-nums">Cost Price {{ "Unknown" if receipt.breakdown.cost is null else currency|string ~ " " ~ receipt.breakdown.cost|float|number_format(2) }}</span>
+            </summary>
+            <div class="border-t border-gray-100 p-3 dark:border-white/5">
+                {% with breakdown = receipt.breakdown %}{% include "filament.partials.cost-breakdown" %}{% endwith %}
+            </div>
+        </details>
+    {% else %}
+        <p class="rounded-lg border border-gray-200 p-3 text-sm text-gray-500 dark:border-white/10 dark:text-gray-400">Nothing has been received on a GRN yet, so there is no cost to break down.</p>
+    {% endfor %}
+</div>

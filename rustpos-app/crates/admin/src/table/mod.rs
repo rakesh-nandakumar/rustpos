@@ -87,6 +87,8 @@ pub struct Table {
     pub query: Option<Hook<Query>>,
     /// Array records in place of a query.
     pub records: Option<Hook<Vec<Record>>>,
+    /// The query with soft-deleted rows, for a resource's table: the trashed filter needs it.
+    pub(crate) trashed_query: Option<Hook<Query>>,
     pub modify_query: Vec<QueryHook>,
     pub columns: Vec<Column>,
     pub filters: Vec<Filter>,

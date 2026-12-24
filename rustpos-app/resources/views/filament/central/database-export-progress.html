@@ -1,0 +1,40 @@
+{% call filament.panel_page() %}
+    <div {% if operation.is_finished is not truthy %} wire:poll.2s="refreshProgress" {% endif %}>
+        {% call filament.section({"heading": "" ~ operation.stage|headline|e ~ ""}) %}
+            <div class="space-y-4" role="status" aria-live="polite">
+                {% set percent = min(100, (operation.processed_rows|num * 100 / operation.total_rows|num)|floor) if operation.total_rows is gt(0) else 0 %}
+                {%- set elapsed = max(1, operation.started_at.diff_in_seconds|int) if operation.started_at is truthy else 0 %}
+                {%- set copying = operation.stage is starting_with("Exporting ") %}
+                {%- set remaining = ((operation.total_rows|num - operation.processed_rows|num) * elapsed / operation.processed_rows|num)|ceil|int if copying and elapsed >= 5 and operation.processed_rows is gt(0) else none %}
+
+                {% if operation.status == "queued" %}
+                    <p>Your export request is saved and waiting to start. You can cancel it or leave this page; it will continue in the background.</p>
+                    {% if operation.created_at.diff_in_seconds is gt(30) %}
+                        <p class="text-sm text-gray-500">Still waiting for an available export worker. If this continues, ask your system operator to check the export worker.</p>
+                    {% endif %}
+                {% elif operation.status == "running" or operation.status == "cancelling" %}
+                    <progress max="100" value="{{ percent }}" class="w-full h-4" aria-label="Database rows written to SQL">{{ percent }}%</progress>
+                    <p>{{ operation.processed_rows|number_format }} of {{ operation.total_rows|number_format }} rows written ({{ percent }}%).</p>
+                    <p class="text-sm text-gray-500">{{ (operation.bytes|num / 1048576)|number_format(1) }} MiB written · {{ elapsed|number_format }} seconds elapsed</p>
+                    {% if remaining is not null and remaining is gt(0) %}
+                        <p>About {{ remaining|string ~ " seconds" if remaining is lt(60) else (remaining|num / 60)|ceil|string ~ " minutes" }} of row writing remaining, followed by saving and verification. This estimate updates with actual throughput.</p>
+                    {% elif copying %}
+                        <p>Calculating remaining time from actual throughput…</p>
+                    {% elif operation.processed_rows is truthy and operation.processed_rows == operation.total_rows %}
+                        <p>All rows are written. The archive is being finalized, saved and verified before download.</p>
+                    {% endif %}
+                    <p class="text-sm text-gray-500">You can leave this page and return later. Normal business activity can continue during export.</p>
+                {% elif operation.status == "completed" %}
+                    <p>Your verified database backup is ready. Use <strong>Download SQL</strong> above. It is also available in Database Backups.</p>
+                    <p>{{ operation.processed_rows|number_format }} rows · {{ (operation.bytes|num / 1048576)|number_format(1) }} MiB</p>
+                {% elif operation.status == "cancelled" %}
+                    <p>The export was cancelled. No partial backup is available for download. Your business data is unchanged.</p>
+                {% else %}
+                    <p class="text-danger-600">{{ operation.error }}</p>
+                    <p>Your business data is unchanged. Return to the business database page to retry.</p>
+                {% endif %}
+                <p class="text-sm text-gray-500">Export reference: {{ operation.id }}</p>
+            </div>
+         {% endcall %}
+    </div>
+ {% endcall %}

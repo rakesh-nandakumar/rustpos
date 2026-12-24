@@ -53,7 +53,9 @@ impl Live<'_> {
     /// `callMountedAction($arguments)`: submits the innermost one.
     pub async fn call_mounted_action(&self, arguments: &Value) -> laravel::Result<()> {
         let mounted = self.names();
-        let Some(mut open) = self.open_actions().await?.pop() else { return Ok(()) };
+        let Some(mut open) = self.open_actions().await?.pop() else {
+            return Ok(());
+        };
         open.cx = open.cx.with_action(Value::Null, merged(open.cx.arguments(), arguments));
         if open.action.is_disabled(&open.cx).await? {
             return Ok(());
@@ -88,7 +90,11 @@ impl Live<'_> {
     }
 
     fn mounted(&self) -> Vec<Value> {
-        self.cx.property("mountedActions").as_array().cloned().unwrap_or_default()
+        self.cx
+            .property("mountedActions")
+            .as_array()
+            .cloned()
+            .unwrap_or_default()
     }
 
     /// The open actions without their data, to see whether one was replaced.
@@ -163,7 +169,10 @@ impl Live<'_> {
     async fn deselects(&self, action: &Action, cx: &Cx) -> laravel::Result<bool> {
         let default = !matches!(action.kind, ActionKind::Bulk | ActionKind::ExportBulk);
 
-        action.props.flag_or("deselectRecordsAfterCompletion", default, cx).await
+        action
+            .props
+            .flag_or("deselectRecordsAfterCompletion", default, cx)
+            .await
     }
 
     /// What the action does. The handle that it returns has the record as it's now.
@@ -205,7 +214,8 @@ impl Live<'_> {
                 record: Some(record.clone()),
                 ..form
             };
-            form.save_relationships(&open.form_cx(&self.cx).with_record(record.clone())).await?;
+            form.save_relationships(&open.form_cx(&self.cx).with_record(record.clone()))
+                .await?;
         }
         if open.edits_the_page() {
             self.cx.set_record(record.clone());

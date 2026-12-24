@@ -31,7 +31,9 @@ pub(crate) async fn screen(name: &str, params: &Value) -> laravel::Result<Locate
         return Ok(page);
     }
     if let Some(widget) = name.strip_prefix("widgets.") {
-        return widget_of(panel, widget, params).await?.ok_or_else(|| laravel::abort(404));
+        return widget_of(panel, widget, params)
+            .await?
+            .ok_or_else(|| laravel::abort(404));
     }
     if let Some((resource, relation)) = name.split_once(".relations.") {
         return relation_of(panel, resource, relation, params).await;
@@ -123,19 +125,29 @@ async fn widget_of(panel: &'static Panel, name: &str, params: &Value) -> laravel
     widgets.extend(page.footer_widgets(&cx).await?);
     widgets.extend(panel.widgets.iter().chain(&panel.embedded_widgets).copied());
 
-    Ok(widgets.into_iter().find(|widget| widget.name() == name).map(|widget| Located {
-        screen: Box::new(WidgetScreen {
-            widget,
-            record: cx.screen_record(),
-        }),
-        host: Host::default(),
-    }))
+    Ok(widgets
+        .into_iter()
+        .find(|widget| widget.name() == name)
+        .map(|widget| Located {
+            screen: Box::new(WidgetScreen {
+                widget,
+                record: cx.screen_record(),
+            }),
+            host: Host::default(),
+        }))
 }
 
 async fn relation_of(panel: &Panel, slug: &str, name: &str, params: &Value) -> laravel::Result<Located> {
     let missing = || laravel::abort(404);
-    let resource = panel.resources.iter().find(|resource| resource.config().slug == slug).ok_or_else(missing)?;
-    let relation = resource.relations().into_iter().find(|relation| relation.relationship() == name);
+    let resource = panel
+        .resources
+        .iter()
+        .find(|resource| resource.config().slug == slug)
+        .ok_or_else(missing)?;
+    let relation = resource
+        .relations()
+        .into_iter()
+        .find(|relation| relation.relationship() == name);
     let relation = relation.ok_or_else(missing)?;
     let (page, cx) = owner_of(params).await?;
     if page.resource().map(|owner| owner.config().slug) != Some(slug) {

@@ -2,8 +2,8 @@
 
 use std::collections::BTreeMap;
 
-use app::support::shared;
 use crate::args::scalar;
+use app::support::shared;
 use laravel::db;
 use serde_json::{Map, Value, json};
 
@@ -35,7 +35,12 @@ async fn statement(sql: String) -> laravel::Result<()> {
 }
 
 async fn write(start: String, values: &Row, key: &Row) -> laravel::Result<()> {
-    let assign = |row: &Row, separator| row.keys().map(|name| format!("`{name}` = ?")).collect::<Vec<_>>().join(separator);
+    let assign = |row: &Row, separator| {
+        row.keys()
+            .map(|name| format!("`{name}` = ?"))
+            .collect::<Vec<_>>()
+            .join(separator)
+    };
     let mut sql = format!("{start} {}", assign(values, ", "));
     if !key.is_empty() {
         sql += &format!(" WHERE {}", assign(key, " AND "));
@@ -95,7 +100,13 @@ impl Snapshot {
             let rows = text_rows(format!("SELECT {} FROM `{table}`", list.join(", "))).await?;
             let rows = rows
                 .into_iter()
-                .map(|row| columns.iter().cloned().zip(row.into_iter().map(|text| json!(text))).collect())
+                .map(|row| {
+                    columns
+                        .iter()
+                        .cloned()
+                        .zip(row.into_iter().map(|text| json!(text)))
+                        .collect()
+                })
                 .collect();
             snapshot.insert(table, Table { key, rows });
         }
@@ -109,17 +120,31 @@ impl Snapshot {
         statement("SET FOREIGN_KEY_CHECKS = 0".into()).await?;
         for (table, changes) in changes.as_object().into_iter().flatten() {
             let list = |name: &str| changes[name].as_array().into_iter().flatten();
-            let key = |row: &Value| self.0[table].key.iter().map(|name| (name.clone(), row[name].clone())).collect::<Row>();
+            let key = |row: &Value| {
+                self.0[table]
+                    .key
+                    .iter()
+                    .map(|name| (name.clone(), row[name].clone()))
+                    .collect::<Row>()
+            };
             for row in list("deleted") {
                 write(format!("DELETE FROM `{table}`"), &Row::new(), &key(row)).await?;
             }
             for row in list("updated") {
                 let values = row["changes"].as_object().expect("an update has changes");
-                let values = values.iter().map(|(name, change)| (name.clone(), change[1].clone())).collect();
+                let values = values
+                    .iter()
+                    .map(|(name, change)| (name.clone(), change[1].clone()))
+                    .collect();
                 write(format!("UPDATE `{table}` SET"), &values, &key(&row["key"])).await?;
             }
             for row in list("inserted") {
-                write(format!("INSERT INTO `{table}` SET"), row.as_object().expect("a row has columns"), &Row::new()).await?;
+                write(
+                    format!("INSERT INTO `{table}` SET"),
+                    row.as_object().expect("a row has columns"),
+                    &Row::new(),
+                )
+                .await?;
             }
         }
 
@@ -145,7 +170,11 @@ impl Table {
             return Value::Object(row.clone()).to_string();
         }
 
-        self.key.iter().map(|column| row[column].to_string()).collect::<Vec<_>>().join("|")
+        self.key
+            .iter()
+            .map(|column| row[column].to_string())
+            .collect::<Vec<_>>()
+            .join("|")
     }
 
     fn changes(&self, after: &Self) -> Map<String, Value> {
@@ -161,7 +190,11 @@ impl Table {
                         .filter(|(column, value)| before[*column] != **value)
                         .map(|(column, value)| (column.clone(), json!([before[column], value])))
                         .collect();
-                    let key: Row = self.key.iter().map(|column| (column.clone(), row[column].clone())).collect();
+                    let key: Row = self
+                        .key
+                        .iter()
+                        .map(|column| (column.clone(), row[column].clone()))
+                        .collect();
                     updated.push(json!({ "key": key, "changes": changes }));
                 }
                 Some(_) => {}

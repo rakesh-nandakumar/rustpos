@@ -1,0 +1,574 @@
+<style>
+    /*
+     * The Sales Order actions are rendered manually inside
+     * the card's top row.
+     *
+     * Keep the Filament actions registered because the custom
+     * buttons use mountTableAction() to execute them.
+     *
+     * .fi-ta-record-actions doesn't exist in this Filament version —
+     * the actions column actually renders as .fi-ta-actions (and its
+     * wrapping .fi-ta-actions-cell). Covering all of these so this
+     * keeps working regardless of version.
+     */
+    .fi-ta-record-actions,
+    .fi-ta-actions,
+    .fi-ta-actions-cell {
+        display: none !important;
+    }
+</style>
+
+{% set total = max(record.net_total|float, 0) %}
+{%- set paid = max(record.advance_paid|float, 0) %}
+{%- set balance = max(record.balance|float, 0) %}
+{%- set payment_percent = min(100, max(0, paid / total * 100)) if total > 0 else 0 %}
+{%- set status_code = (record.status|opt).code|opt %}
+{%- set current_step = 0 if status_code == "confirmed" else 1 if status_code == "in_production" else 2 if status_code == "ready" else 3 if status_code == "invoiced" else none %}
+{#- Ties the left rail's accent to where the order actually is, instead of
+a flat gray that barely registers against a white card in light mode. #}
+{%- set rail_color = "bg-success-500" if current_step == 3 else "bg-primary-500" if current_step == 2 else "bg-warning-500" if current_step == 1 else "bg-gray-400 dark:bg-gray-500" if current_step == 0 else "bg-gray-300 dark:bg-gray-600" %}
+{%- set deadline_text = "No deadline" if deadline_days is null else deadline_days|abs|string ~ " day(s) overdue" if deadline_days is lt(0) else "Due today" if deadline_days == 0 else "Due tomorrow" if deadline_days == 1 else "In " ~ deadline_days|string ~ " days" %}
+{#- Look the status column up by name rather than a numeric array index —
+->components([...]) order is easy to reshuffle later, and an index
+lookup silently renders the wrong column (or errors) the moment it does. #}
+{#- Where "WhatsApp" sends this order, per Master Control → tenant → Sales
+Orders. Null (no destination configured, or one that isn't a usable
+number/link) hides the button rather than offering one that goes nowhere. #}
+{%- set whatsapp_is_group = whatsapp_link is not null and app_settings_sales_order_whatsapp_is_group is truthy %}
+{#- Only built for the group case — a one-to-one link already carries it. #}
+{%- set whatsapp_message = sales_order_service_whatsapp_message if whatsapp_is_group else none %}
+
+<div
+    class="
+        group
+        relative
+        overflow-hidden
+        rounded-xl
+        border
+        border-gray-200
+        bg-white
+        shadow-sm
+        ring-1
+        ring-gray-950/[0.02]
+        transition
+        duration-200
+        hover:shadow-md
+        hover:ring-gray-950/[0.04]
+        dark:border-white/10
+        dark:bg-gray-900
+        dark:ring-0
+        dark:hover:ring-0
+    "
+>
+    {# Status-coded left rail +#}
+    <div class="absolute inset-y-0 left-0 w-1 {{ rail_color }}"></div>
+
+    <div class="p-5 pl-6">
+
+        {# ========================================================= +#}
+        {# TOP ROW +#}
+        {# ========================================================= +#}
+
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+
+            {# LEFT +#}
+            <div class="min-w-0 flex-1">
+
+                <div class="flex flex-wrap items-center gap-2">
+
+                    <div class="text-sm font-semibold tracking-tight text-primary-600 dark:text-primary-400">
+                        {{ record.order_number }}
+                    </div>
+
+                    {# Status +#}
+                    {% if status_column is truthy %}
+                        <div class="min-w-[130px]">
+                            {{ status_column.record_record_key_row_loop_render_in_layout }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                {# Customer +#}
+                <div class="mt-2 text-lg font-semibold text-gray-950 dark:text-white">
+                    {{ (record.customer|opt).business_name|coalesce("Walk-in customer") }}
+                </div>
+
+                {% if (record.customer|opt).phone|opt is truthy %}
+                    <div class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
+                        {{ record.customer.phone }}
+                    </div>
+                {% endif %}
+
+                {# Meta +#}
+                <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
+
+                    <span class="inline-flex items-center gap-1.5">
+                        {{ filament.svg({"icon": "heroicon-o-calendar", "class": "h-4 w-4"}) }}{##}
+                        {{ record.order_date|opt|date_format("d M Y") }}
+                    </span>
+
+                    {% if record.branch is truthy %}
+                        <span class="inline-flex items-center gap-1.5">
+                            {{ filament.svg({"icon": "heroicon-o-building-storefront", "class": "h-4 w-4"}) }}{##}
+                            {{ record.branch.name }}
+                        </span>
+                    {% endif %}
+
+                    {% if record.creator is truthy %}
+                        <span class="inline-flex items-center gap-1.5">
+                            {{ filament.svg({"icon": "heroicon-o-user", "class": "h-4 w-4"}) }}{##}
+                            {{ record.creator.name }}
+                        </span>
+                    {% endif %}
+
+                    <span class="inline-flex items-center gap-1.5">
+                        {{ filament.svg({"icon": "heroicon-o-cube", "class": "h-4 w-4"}) }}{##}
+                        {{ record.items_count|coalesce(record.items_count_2) }} lines
+                    </span>
+
+                    {% if record.custom_items_count|coalesce(record.custom_items_count_2) is gt(0) %}
+                        <span class="inline-flex items-center gap-1.5">
+                            {{ filament.svg({"icon": "heroicon-o-sparkles", "class": "h-4 w-4"}) }}{##}
+                            {{ record.custom_items_count|coalesce(record.custom_items_count_2) }} custom
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            {# ========================================================= +#}
+            {# TOP-RIGHT ACTIONS +#}
+            {# ========================================================= +#}
+
+            <div class="flex shrink-0 flex-wrap items-center justify-end gap-2">
+
+                {# View +#}
+                {% if sales_order_resource_can_view is truthy %}
+                    <a
+                        href="{{ view_sales_order_get_url }}"
+                        class="
+                            inline-flex items-center gap-2
+                            rounded-lg
+                            bg-gray-600
+                            px-4 py-2.5
+                            text-sm font-semibold
+                            text-white
+                            shadow-sm
+                            transition
+                            hover:bg-gray-500
+                        "
+                    >
+                        {{ filament.svg({"icon": "heroicon-o-eye", "class": "h-5 w-5"}) }}{##}
+                        View
+                    </a>
+                {% endif %}
+
+
+                {# Edit +#}
+                {% if sales_order_resource_can_edit is truthy %}
+                    <a
+                        href="{{ edit_sales_order_get_url }}"
+                        class="
+                            inline-flex items-center gap-2
+                            rounded-lg
+                            bg-primary-600
+                            px-4 py-2.5
+                            text-sm font-semibold
+                            text-white
+                            shadow-sm
+                            transition
+                            hover:bg-primary-500
+                        "
+                    >
+                        {{ filament.svg({"icon": "heroicon-o-pencil-square", "class": "h-5 w-5"}) }}{##}
+                        Edit
+                    </a>
+                {% endif %}
+
+
+                {# Add Payment — offered on a converted order too, but never on
+                     a cancelled one: the same gate addPaymentAction() and
+                     SalesOrderService::recordPayment() apply. +#}
+                {% if record.is_cancelled is not truthy and record.balance|float > 0.001 and perm_can_isms_sales_orders_edit is truthy and sales_order_resource_owns_or_view_all is truthy %}
+                    <button
+                        type="button"
+                        wire:click="mountTableAction('addPayment', '{{ get_record_key }}')"
+                        class="
+                            inline-flex items-center gap-2
+                            rounded-lg
+                            bg-primary-600
+                            px-4 py-2.5
+                            text-sm font-semibold
+                            text-white
+                            shadow-sm
+                            transition
+                            hover:bg-primary-500
+                        "
+                    >
+                        {{ filament.svg({"icon": "heroicon-o-banknotes", "class": "h-5 w-5"}) }}{##}
+                        Add payment
+                    </button>
+                {% endif %}
+
+
+                {# Invoice +#}
+                {% if record.is_open is truthy and perm_can_isms_sales_orders_invoice is truthy and sales_order_resource_owns_or_view_all is truthy %}
+                    <button
+                        type="button"
+                        wire:click="mountTableAction('convertToInvoice', '{{ get_record_key }}')"
+                        class="
+                            inline-flex items-center gap-2
+                            rounded-lg
+                            bg-success-600
+                            px-4 py-2.5
+                            text-sm font-semibold
+                            text-white
+                            shadow-sm
+                            transition
+                            hover:bg-success-500
+                        "
+                    >
+                        {{ filament.svg({"icon": "heroicon-o-document-text", "class": "h-5 w-5"}) }}{##}
+                        Invoice
+                    </button>
+                {% endif %}
+
+
+                {# Cancel +#}
+                {% if record.is_open is truthy and perm_can_isms_sales_orders_cancel is truthy and sales_order_resource_owns_or_view_all is truthy %}
+                    <button
+                        type="button"
+                        wire:click="mountTableAction('cancel', '{{ get_record_key }}')"
+                        class="
+                            inline-flex items-center gap-2
+                            rounded-lg
+                            bg-danger-600
+                            px-4 py-2.5
+                            text-sm font-semibold
+                            text-white
+                            shadow-sm
+                            transition
+                            hover:bg-danger-500
+                        "
+                    >
+                        {{ filament.svg({"icon": "heroicon-o-x-circle", "class": "h-5 w-5"}) }}{##}
+                        Cancel
+                    </button>
+                {% endif %}
+
+
+                {# WhatsApp +#}
+                {% if whatsapp_link is not null %}
+                    {# Two shapes, and the difference is WhatsApp's, not ours:
+
+                        - A one-to-one chat (wa.me/<number>) takes ?text=, so
+                          the whole order arrives pre-filled and the sender only
+                          has to hit send. A plain link is all that needs.
+
+                        - A group invite (chat.whatsapp.com/…) accepts no
+                          message parameter at all — there is no way to pre-fill
+                          a group message from a link. So the order text is
+                          copied to the clipboard first and the group is opened
+                          for pasting, which is the closest WhatsApp allows. +#}
+                    <a
+                        href="{{ whatsapp_link }}"
+                        target="_blank"
+                        rel="noopener"
+                        {% if whatsapp_is_group %}
+                            x-data="{
+                                message: {{ whatsapp_message|js }},
+                                async copyThenOpen() {
+                                    try {
+                                        await navigator.clipboard.writeText(this.message);
+                                        new FilamentNotification()
+                                            .title('Order copied')
+                                            .body('Paste it into the group — WhatsApp cannot pre-fill a group message.')
+                                            .success()
+                                            .send();
+                                    } catch (e) {
+                                        // Clipboard blocked (insecure origin, or
+                                        // permission denied): the group still
+                                        // opens, so say what did not happen
+                                        // rather than failing silently.
+                                        new FilamentNotification()
+                                            .title('Could not copy the order')
+                                            .body('The group is opening — copy the order details across by hand.')
+                                            .warning()
+                                            .send();
+                                    }
+                                },
+                            }"
+                            x-on:click="copyThenOpen()"
+                        {% endif %}
+                        class="
+                            inline-flex items-center gap-2
+                            rounded-lg
+                            bg-success-600
+                            px-4 py-2.5
+                            text-sm font-semibold
+                            text-white
+                            shadow-sm
+                            transition
+                            hover:bg-success-500
+                        "
+                    >
+                        {{ filament.svg({"icon": "heroicon-o-chat-bubble-left-right", "class": "h-5 w-5"}) }}{##}
+                        WhatsApp
+                    </a>
+                {% endif %}
+
+            </div>
+
+
+            {# RIGHT FINANCIAL AREA +#}
+            <div class="shrink-0 lg:min-w-[220px] lg:text-right">
+
+                <div class="text-xl font-bold tracking-tight text-gray-950 dark:text-white">
+                    {{ total|number_format(2) }}
+                </div>
+
+                <div class="mt-0.5 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                    Order value
+                </div>
+
+                <div class="mt-3 text-sm font-semibold text-success-600 dark:text-success-400">
+                    {{ paid|number_format(2) }}
+                </div>
+
+                <div class="text-xs text-gray-500 dark:text-gray-400">
+                    Advance paid
+                </div>
+
+                {% if balance > 0.001 %}
+                    <div class="mt-2 text-sm font-semibold text-danger-600 dark:text-danger-400">
+                        {{ balance|number_format(2) }}
+                    </div>
+
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                        Outstanding
+                    </div>
+                {% else %}
+                    <div class="mt-2 text-sm font-semibold text-success-600 dark:text-success-400">
+                        Fully paid
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        {# ========================================================= +#}
+        {# DELIVERY / DEADLINE +#}
+        {# ========================================================= +#}
+
+        <div
+            class="
+                mt-5
+                flex
+                flex-col
+                gap-2
+                rounded-lg
+                border
+                border-gray-200
+                bg-gray-50
+                px-4
+                py-3
+                dark:border-white/10
+                dark:bg-white/[0.03]
+                sm:flex-row
+                sm:items-center
+                sm:justify-between
+            "
+        >
+
+            <div class="flex items-center gap-2">
+
+                {% if deadline_days is not null and deadline_days is le(0) %}
+                    {{ filament.svg({"icon": "heroicon-o-exclamation-triangle", "class": "h-4 w-4 text-danger-500"}) }}{##}
+                {% else %}
+                    {{ filament.svg({"icon": "heroicon-o-truck", "class": "h-4 w-4 text-gray-500 dark:text-gray-400"}) }}{##}
+                {% endif %}
+
+                <span class="text-sm font-medium text-gray-700 dark:text-gray-200">
+                    Delivery
+                </span>
+
+                {% if record.deadline_date is truthy %}
+                    <span class="text-sm text-gray-500 dark:text-gray-400">
+                        {{ record.deadline_date|date_format("d M Y") }}
+                    </span>
+                {% else %}
+                    <span class="text-sm text-gray-500 dark:text-gray-400">
+                        No deadline
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <div
+                class="
+                    text-sm
+                    font-semibold
+                    {{ "text-danger-600 dark:text-danger-400" if deadline_days is not null and deadline_days is lt(0) else "text-warning-600 dark:text-warning-400" if deadline_days is not null and deadline_days is le(3) else "text-gray-600 dark:text-gray-300" }}
+                "
+            >
+                {{ deadline_text }}
+            </div>
+
+        </div>
+
+
+        {# ========================================================= +#}
+        {# PAYMENT PROGRESS +#}
+        {# ========================================================= +#}
+
+        <div class="mt-5">
+
+            <div class="mb-2 flex items-center justify-between text-xs">
+
+                <span class="font-medium text-gray-600 dark:text-gray-300">
+                    Payment progress
+                </span>
+
+                <span class="font-semibold text-gray-700 dark:text-gray-200">
+                    {{ payment_percent|number_format(0) }}%
+                </span>
+
+            </div>
+
+            <div
+                class="
+                    h-2
+                    overflow-hidden
+                    rounded-full
+                    bg-gray-200
+                    dark:bg-white/10
+                "
+            >
+                <div
+                    class="
+                        h-full
+                        rounded-full
+                        bg-success-500
+                        transition-all
+                        duration-500
+                    "
+                    style="width: {{ payment_percent }}%"
+                ></div>
+            </div>
+
+            <div class="mt-2 flex justify-between text-xs text-gray-500 dark:text-gray-400">
+
+                <span>
+                    Paid {{ paid|number_format(2) }}
+                </span>
+
+                <span>
+                    {{ "Due " ~ balance|number_format(2) if balance > 0.001 else "Paid in full" }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        {# ========================================================= +#}
+        {# STATUS WORKFLOW (Confirmed → Invoiced only) +#}
+        {# ========================================================= +#}
+
+        {% if current_step is not null %}
+
+            <div class="mt-5 hidden md:block">
+
+                <div class="flex items-center">
+
+                    {# Confirmed +#}
+                    <div class="flex items-center gap-2 shrink-0">
+
+                        <div
+                            class="
+                                flex h-7 w-7 items-center justify-center
+                                rounded-full
+                                border border-success-500
+                                bg-success-500
+                                text-xs font-semibold text-white
+                            "
+                        >
+                            ✓
+                        </div>
+
+                        <span class="text-xs font-medium text-gray-200">
+                            Confirmed
+                        </span>
+
+                    </div>
+
+
+                    {# Connector +#}
+                    <div
+                        class="
+                            mx-4
+                            h-px
+                            flex-1
+                            {{ "bg-success-500" if current_step == 3 else "bg-gray-600 dark:bg-gray-700" }}
+                        "
+                    ></div>
+
+
+                    {# Invoiced +#}
+                    <div class="flex items-center gap-2 shrink-0">
+
+                        <div
+                            class="
+                                flex h-7 w-7 items-center justify-center
+                                rounded-full
+                                border
+                                text-xs font-semibold
+                                {{ "border-success-500 bg-success-500 text-white" if current_step == 3 else "border-gray-600 bg-gray-800 text-gray-500" }}
+                            "
+                        >
+                            {% if current_step == 3 %}
+                                ✓
+                            {% else %}
+                                2
+                            {% endif %}
+                        </div>
+
+                        <span
+                            class="
+                                text-xs font-medium
+                                {{ "text-gray-200" if current_step == 3 else "text-gray-500 dark:text-gray-400" }}
+                            "
+                        >
+                            Invoiced
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        {# ========================================================= +#}
+        {# INVOICE +#}
+        {# ========================================================= +#}
+
+        {% if record.invoice is truthy %}
+            <div class="mt-4 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                {{ filament.svg({"icon": "heroicon-o-document-text", "class": "h-4 w-4"}) }}{##}
+                Invoice:
+                <span class="font-medium text-gray-700 dark:text-gray-200">
+                    {{ record.invoice.invoice_number }}
+                </span>
+            </div>
+        {% endif %}
+
+    </div>
+</div>

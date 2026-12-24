@@ -10,6 +10,7 @@ use crate::action::{Action, ActionKind};
 use crate::cx::{Cancel, Cx, Halt};
 use crate::page::PageKind;
 use crate::record::Record;
+use crate::registry;
 use crate::schema::Schema;
 use crate::screen::Screen;
 use crate::table::Table;
@@ -36,7 +37,11 @@ pub(crate) struct Open {
 impl Open {
     /// What the closures of the modal's form see.
     pub fn form_cx(&self, cx: &Cx) -> Cx {
-        let path = self.form.as_ref().map(|form| form.state_path.as_str()).unwrap_or_default();
+        let path = self
+            .form
+            .as_ref()
+            .map(|form| form.state_path.as_str())
+            .unwrap_or_default();
         let form = cx
             .with_action(Value::Null, self.cx.arguments().clone())
             .with_operation(self.operation)
@@ -60,13 +65,34 @@ impl Live<'_> {
             let index: usize = index.parse().unwrap_or(usize::MAX);
             let open = self.open_actions().await?;
 
-            return Ok(open.get(index).and_then(|open| Some((open.form.clone()?, open.form_cx(&self.cx)))));
+            return Ok(open
+                .get(index)
+                .and_then(|open| Some((open.form.clone()?, open.form_cx(&self.cx)))));
         }
 
         self.page_schema(name).await
     }
 
+    /// The table's filters, whose selects search and run `afterStateUpdated` like a form's.
+    async fn filters_schema(&self) -> laravel::Result<Option<(Schema, Cx)>> {
+        let Some(table) = self.table().await? else {
+            return Ok(None);
+        };
+        let path = match table.deferred(&self.cx).await? {
+            true => "tableDeferredFilters",
+            false => "tableFilters",
+        };
+
+        Ok(table
+            .filters_schema(&self.cx, path)
+            .await?
+            .map(|schema| (schema, self.cx.clone())))
+    }
+
     async fn page_schema(&self, name: &str) -> laravel::Result<Option<(Schema, Cx)>> {
+        if name == "tableFiltersForm" {
+            return self.filters_schema().await;
+        }
         let schemas = self.screen.schemas(&self.cx).await?;
 
         Ok(schemas
@@ -82,6 +108,7 @@ impl Live<'_> {
             .into_iter()
             .map(|(name, schema)| (schema.named(name), self.cx.clone()))
             .collect();
+        schemas.extend(self.filters_schema().await?);
         for open in self.open_actions().await? {
             let cx = open.form_cx(&self.cx);
             schemas.extend(open.form.map(|form| (form, cx)));
@@ -151,7 +178,9 @@ impl Live<'_> {
     }
 
     async fn find_in_table(&self, context: &Value, name: &str) -> laravel::Result<Option<(Action, Cx)>> {
-        let Some(table) = self.table().await? else { return Ok(None) };
+        let Some(table) = self.table().await? else {
+            return Ok(None);
+        };
         if context.at("bulk").truthy()
             && let Some(action) = named(&table.toolbar_actions, name, Some(true))
         {
@@ -161,14 +190,20 @@ impl Live<'_> {
         }
         let key = context.at("recordKey");
         if key.blank() {
-            let actions = [&table.header_actions, &table.toolbar_actions, &table.empty_state_actions];
+            let actions = [
+                &table.header_actions,
+                &table.toolbar_actions,
+                &table.empty_state_actions,
+            ];
 
             return Ok(actions
                 .iter()
                 .find_map(|actions| named(actions, name, Some(false)))
                 .map(|action| (action, self.cx.clone())));
         }
-        let Some(record) = table.record(&self.cx, key).await? else { return Ok(None) };
+        let Some(record) = table.record(&self.cx, key).await? else {
+            return Ok(None);
+        };
 
         Ok(named(&table.record_actions, name, Some(false)).map(|action| (action, self.cx.with_record(record))))
     }
@@ -188,7 +223,11 @@ impl Live<'_> {
             schema.props.set("disabled", crate::props::dynamic(true));
         }
         let record = open.record();
-        schema.model = record.as_ref().map_or(self.cx.host().model, Record::class);
+        // A select's new option is a row of its relationship.
+        schema.model = match open.action.props.fixed("model") {
+            Some(class) => registry::model(&class.text())?.class,
+            None => record.as_ref().map_or(self.cx.host().model, Record::class),
+        };
         schema.record = record;
         schema.operation = open.operation;
 
@@ -200,9 +239,13 @@ impl Live<'_> {
         let [key, method, rest] = [0, 1, 2].map(|index| arguments.get(index).cloned().unwrap_or_default());
         let key = key.text();
         let name = key.split('.').next().unwrap_or_default();
-        let Some((schema, cx)) = self.schema(name).await? else { return Ok(Value::Null) };
+        let Some((schema, cx)) = self.schema(name).await? else {
+            return Ok(Value::Null);
+        };
 
-        schema.call(&cx, &key, &method.text(), rest.as_array().map_or(&[], Vec::as_slice)).await
+        schema
+            .call(&cx, &key, &method.text(), rest.as_array().map_or(&[], Vec::as_slice))
+            .await
     }
 }
 

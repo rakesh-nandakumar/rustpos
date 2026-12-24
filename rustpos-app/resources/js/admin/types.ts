@@ -230,7 +230,10 @@ export interface Action {
     badgeColor?: Color;
     url?: string | null;
     newTab?: boolean;
+    /** The id of the form that the button submits. */
     submit?: string | null;
+    /** A method of the screen that a click calls. */
+    call?: { method: string; arguments: Json[] } | null;
     script?: string | null;
     attributes?: Attributes;
     mount?: Mount | null;
@@ -337,6 +340,7 @@ export interface TableNode {
         columns?: Columns;
         width?: string;
         deferred?: boolean;
+        open?: boolean;
         path?: string;
         form: ComponentNode[];
         indicators?: { label: string; filter: string; field?: string | null }[];

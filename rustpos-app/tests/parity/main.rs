@@ -61,7 +61,10 @@ async fn shard_4() -> laravel::Result<()> {
 /// The `migration` folder. A work copy (`migration/tools/work.php`) uses the main folder's.
 fn migration_dir() -> PathBuf {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let main = root.parent().filter(|parent| parent.ends_with(".work")).and_then(Path::parent);
+    let main = root
+        .parent()
+        .filter(|parent| parent.ends_with(".work"))
+        .and_then(Path::parent);
 
     main.unwrap_or(root).join("migration")
 }
@@ -178,7 +181,9 @@ async fn run(app: &Application, scenario: &Value, setup: &Value, before: &Snapsh
                 Some(Snapshot::take().await?)
             };
             travel_to(app, scenario["now"].as_str().unwrap_or("2026-06-15 10:00:00")).await?;
-            let steps = CurrentContext::console().scope(play(app, scenario, &setup["results"])).await?;
+            let steps = CurrentContext::console()
+                .scope(play(app, scenario, &setup["results"]))
+                .await?;
             let changes = start.as_ref().unwrap_or(before).changes(&Snapshot::take().await?);
 
             Ok((steps, changes))
@@ -212,7 +217,9 @@ async fn play(app: &Application, scenario: &Value, setup: &Value) -> laravel::Re
         .run_for_tenant(Arc::new(tenant), async {
             let context = app::tenancy::context::current();
             if let Some(email) = scenario["actor"].as_str() {
-                context.set_user(Arc::new(User::unscoped().filter(User::email.eq(email)).first_or_fail().await?));
+                context.set_user(Arc::new(
+                    User::unscoped().filter(User::email.eq(email)).first_or_fail().await?,
+                ));
             }
             if let Some(branch) = scenario["branch"].as_u64() {
                 context.set_branch(branch);

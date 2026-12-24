@@ -80,7 +80,11 @@ pub fn from_settings(settings: &Value) -> InvoiceBusiness {
         description: clean(&invoice["business_description"]),
         branches: TenantSetting::normalize_branches(&invoice["branches"])
             .into_iter()
-            .map(|row| BranchRow { label: row.label, address: row.address, phone: row.phone })
+            .map(|row| BranchRow {
+                label: row.label,
+                address: row.address,
+                phone: row.phone,
+            })
             .collect(),
         vat_enabled: truthy(&invoice["vat_enabled"]),
         footer_note: clean(&invoice["invoice_note"]),
@@ -91,7 +95,10 @@ pub fn from_settings(settings: &Value) -> InvoiceBusiness {
 pub async fn for_tenant(tenant: Option<&Tenant>) -> laravel::Result<InvoiceBusiness> {
     let row = match tenant {
         Some(tenant) => {
-            TenantSetting::unscoped().filter(TenantSetting::tenant_id.eq(tenant.id)).first().await?
+            TenantSetting::unscoped()
+                .filter(TenantSetting::tenant_id.eq(tenant.id))
+                .first()
+                .await?
         }
         None => None,
     };
@@ -119,23 +126,40 @@ impl InvoiceBusiness {
 
     /// The single letter used when no logo has been uploaded.
     pub fn monogram(&self, fallback: Option<&str>) -> String {
-        self.display_name(fallback).chars().take(1).flat_map(char::to_uppercase).collect()
+        self.display_name(fallback)
+            .chars()
+            .take(1)
+            .flat_map(char::to_uppercase)
+            .collect()
     }
 
     pub fn registration_lines(&self) -> Vec<LabelValue> {
         let vat = self.tax_registration_no.as_ref().filter(|_| self.vat_enabled);
 
-        labelled([("Reg. No", self.registration_no.as_ref()), ("TIN", self.tin.as_ref()), ("VAT No", vat)])
+        labelled([
+            ("Reg. No", self.registration_no.as_ref()),
+            ("TIN", self.tin.as_ref()),
+            ("VAT No", vat),
+        ])
     }
 
     pub fn contact_lines(&self) -> Vec<LabelValue> {
-        labelled([("Tel", self.phone.as_ref()), ("Email", self.email.as_ref()), ("Web", self.website.as_ref())])
+        labelled([
+            ("Tel", self.phone.as_ref()),
+            ("Email", self.email.as_ref()),
+            ("Web", self.website.as_ref()),
+        ])
     }
 }
 
 fn labelled(lines: [(&str, Option<&String>); 3]) -> Vec<LabelValue> {
     lines
         .into_iter()
-        .filter_map(|(label, value)| Some(LabelValue { label: label.into(), value: value?.clone() }))
+        .filter_map(|(label, value)| {
+            Some(LabelValue {
+                label: label.into(),
+                value: value?.clone(),
+            })
+        })
         .collect()
 }

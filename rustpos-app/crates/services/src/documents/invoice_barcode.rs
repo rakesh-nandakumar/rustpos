@@ -42,17 +42,33 @@ pub fn values(code: &str) -> Vec<i64> {
     if bytes.len() >= 2 && bytes.iter().all(u8::is_ascii_digit) {
         values.push(START_C);
         let even = bytes.len() - bytes.len() % 2;
-        values.extend(bytes[..even].chunks(2).map(|pair| i64::from((pair[0] - b'0') * 10 + (pair[1] - b'0'))));
+        values.extend(
+            bytes[..even]
+                .chunks(2)
+                .map(|pair| i64::from((pair[0] - b'0') * 10 + (pair[1] - b'0'))),
+        );
         if even < bytes.len() {
             values.push(CODE_B);
             values.push(i64::from(bytes[even]) - 32);
         }
     } else {
         values.push(START_B);
-        values.extend(bytes.iter().map(|&byte| if (32..=126).contains(&byte) { i64::from(byte) - 32 } else { 0 }));
+        values.extend(bytes.iter().map(|&byte| {
+            if (32..=126).contains(&byte) {
+                i64::from(byte) - 32
+            } else {
+                0
+            }
+        }));
     }
 
-    let sum: i64 = values[0] + values.iter().zip(0..).skip(1).map(|(value, place)| place * value).sum::<i64>();
+    let sum: i64 = values[0]
+        + values
+            .iter()
+            .zip(0..)
+            .skip(1)
+            .map(|(value, place)| place * value)
+            .sum::<i64>();
     values.push(sum % 103);
     values.push(STOP);
 
@@ -89,5 +105,8 @@ fn draw(code: &str) -> String {
 }
 
 fn mm(value: f64) -> String {
-    php::number_format_with(value, 3, ".", "").trim_end_matches('0').trim_end_matches('.').to_owned()
+    php::number_format_with(value, 3, ".", "")
+        .trim_end_matches('0')
+        .trim_end_matches('.')
+        .to_owned()
 }

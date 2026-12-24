@@ -43,8 +43,8 @@ pub fn link_for_target(target: &str, message: &str) -> Option<String> {
     if pasted {
         let (path, query) = parse_url(target)?;
         let path = path.trim_end_matches('/');
-        let phone = query_value(query, "phone")
-            .unwrap_or_else(|| path.rsplit('/').next().unwrap_or_default().to_owned());
+        let phone =
+            query_value(query, "phone").unwrap_or_else(|| path.rsplit('/').next().unwrap_or_default().to_owned());
         let phone = e164_digits(&phone);
 
         return (!phone.is_empty()).then(|| wa_me(&phone, message));
@@ -60,7 +60,9 @@ fn trim(text: &str) -> &str {
 }
 
 fn starts_with_ignoring_case(text: &str, prefix: &str) -> bool {
-    text.as_bytes().get(..prefix.len()).is_some_and(|start| start.eq_ignore_ascii_case(prefix.as_bytes()))
+    text.as_bytes()
+        .get(..prefix.len())
+        .is_some_and(|start| start.eq_ignore_ascii_case(prefix.as_bytes()))
 }
 
 /// What follows `http://` or `https://`, in any case.

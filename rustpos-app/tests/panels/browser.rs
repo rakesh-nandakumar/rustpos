@@ -1,0 +1,170 @@
+//! A browser for the kit: it opens pages, keeps their snapshots and posts to `_screen`.
+
+use std::path::Path;
+
+use laravel::db;
+use laravel::testing::prelude::*;
+use laravel::testing::{TestRequest, TestResponse};
+use serde_json::{Value, json};
+
+use app::models::User;
+use app::models::central::CentralAdmin;
+use app::support::{digest, shared};
+use app::tenancy::Scoped;
+
+/// What PHP says: see `main.rs`.
+pub fn fixture() -> Value {
+    let file = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/panels/fixture.json");
+    let text = std::fs::read_to_string(file).expect("the fixture is there");
+
+    serde_json::from_str(&text).expect("the fixture is JSON")
+}
+
+/// Runs the test on the demo data. The harness holds the shared database's connection in one
+/// transaction that's never committed, which the test's requests see too.
+pub async fn on_demo_data(test: impl AsyncFnOnce(&Application) -> laravel::Result<()>) -> laravel::Result<()> {
+    let app = app::testing::create();
+
+    app.scope(async || test(&app).await).await
+}
+
+pub async fn user(email: &str) -> laravel::Result<User> {
+    User::unscoped().filter(User::email.eq(email)).first_or_fail().await
+}
+
+pub async fn admin() -> laravel::Result<User> {
+    user("admin@vellix.com").await
+}
+
+/// Who is at the browser.
+#[derive(Clone, Copy)]
+pub enum Visitor<'a> {
+    User(&'a User),
+    Operator(&'a CentralAdmin),
+}
+
+impl<'a> From<&'a User> for Visitor<'a> {
+    fn from(user: &'a User) -> Self {
+        Self::User(user)
+    }
+}
+
+impl<'a> From<&'a CentralAdmin> for Visitor<'a> {
+    fn from(admin: &'a CentralAdmin) -> Self {
+        Self::Operator(admin)
+    }
+}
+
+impl Visitor<'_> {
+    fn sign_in(self, request: TestRequest) -> TestRequest {
+        match self {
+            Self::User(user) => request.acting_as(user),
+            Self::Operator(admin) => {
+                let fingerprint = digest::keyed(admin.password.as_str());
+                request.with_session(json!({ "login_central": { "id": admin.id, "fingerprint": fingerprint } }))
+            }
+        }
+    }
+}
+
+/// Another workspace, `other`, with a copy of the administrator.
+pub async fn other_tenant() -> laravel::Result<()> {
+    for sql in [
+        "INSERT INTO tenants (name, slug, status, created_at, updated_at) VALUES ('Other', 'other', 'active', NOW(), NOW())",
+        "INSERT INTO departments (tenant_id, name, is_active) SELECT id, 'Theirs', 1 FROM tenants WHERE slug = 'other'",
+        "INSERT INTO users (tenant_id, name, email, status, password) \
+         SELECT id, 'Other User', 'user@other.test', 'active', 'x' FROM tenants WHERE slug = 'other'",
+    ] {
+        shared::connection()?
+            .query(db::AssertSqlSafe(sql.to_owned()))
+            .insert()
+            .await?;
+    }
+
+    Ok(())
+}
+
+/// A page that the user has open.
+pub struct Page<'a> {
+    app: &'a Application,
+    visitor: Visitor<'a>,
+    panel_url: String,
+    pub panel: Value,
+    pub screen: Value,
+}
+
+pub async fn get<'a>(app: &Application, visitor: impl Into<Visitor<'a>>, url: &str) -> TestResponse {
+    let visitor = visitor.into();
+
+    visitor
+        .sign_in(app.get(url))
+        .header("x-inertia", "true")
+        .header("x-inertia-version", &asset_version(app).await)
+        .await
+}
+
+/// The version of the built assets, from a full page load. A visit that names another one is
+/// answered with 409, and before the first `npm run build` there is none to name.
+async fn asset_version(app: &Application) -> String {
+    let html = app.get("/vellix/app/login").await.text();
+    let version = html
+        .split_once(r#""version":""#)
+        .and_then(|(_, rest)| rest.split_once('"'));
+
+    version.map(|(version, _)| version.to_owned()).unwrap_or_default()
+}
+
+impl<'a> Page<'a> {
+    pub async fn open(app: &'a Application, visitor: impl Into<Visitor<'a>>, url: &str) -> Self {
+        let visitor = visitor.into();
+        let response = get(app, visitor, url).await;
+        response.assert_ok();
+        let page = response.json();
+        assert_eq!(page["component"], "admin/Screen");
+        let panel = page["props"]["panel"].clone();
+
+        Self {
+            app,
+            visitor,
+            panel_url: panel["url"].as_str().expect("the panel has an address").to_owned(),
+            panel,
+            screen: page["props"]["screen"].clone(),
+        }
+    }
+
+    pub async fn post(&self, updates: Value, calls: Value) -> TestResponse {
+        let message = json!({
+            "snapshot": self.screen["snapshot"],
+            "checksum": self.screen["checksum"],
+            "updates": updates,
+            "calls": calls,
+        });
+
+        self.visitor
+            .sign_in(self.app.post(&format!("{}/_screen", self.panel_url)))
+            .header("accept", "application/json")
+            .json(&message)
+            .await
+    }
+
+    /// Posts and shows what comes back.
+    pub async fn send(&mut self, updates: Value, calls: Value) -> &Value {
+        let response = self.post(updates, calls).await;
+        response.assert_ok();
+        self.screen = response.json();
+
+        &self.screen
+    }
+
+    pub async fn call(&mut self, method: &str, arguments: Value) -> &Value {
+        self.send(json!({}), json!([{ "method": method, "arguments": arguments }]))
+            .await
+    }
+
+    pub fn state(&self) -> Value {
+        let snapshot: Value = serde_json::from_str(self.screen["snapshot"].as_str().expect("a snapshot is a text"))
+            .expect("a snapshot is JSON");
+
+        snapshot["state"].clone()
+    }
+}

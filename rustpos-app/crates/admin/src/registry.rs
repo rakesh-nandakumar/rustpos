@@ -21,13 +21,35 @@ pub use write::*;
 /// How two models are related, with the columns that join them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RelationKind {
-    BelongsTo { foreign_key: &'static str, owner_key: &'static str },
-    HasOne { foreign_key: &'static str, local_key: &'static str },
-    HasMany { foreign_key: &'static str, local_key: &'static str },
-    BelongsToMany { pivot: &'static str, foreign_key: &'static str, related_key: &'static str },
-    MorphOne { type_column: &'static str, id_column: &'static str },
-    MorphMany { type_column: &'static str, id_column: &'static str },
-    MorphTo { type_column: &'static str, id_column: &'static str },
+    BelongsTo {
+        foreign_key: &'static str,
+        owner_key: &'static str,
+    },
+    HasOne {
+        foreign_key: &'static str,
+        local_key: &'static str,
+    },
+    HasMany {
+        foreign_key: &'static str,
+        local_key: &'static str,
+    },
+    BelongsToMany {
+        pivot: &'static str,
+        foreign_key: &'static str,
+        related_key: &'static str,
+    },
+    MorphOne {
+        type_column: &'static str,
+        id_column: &'static str,
+    },
+    MorphMany {
+        type_column: &'static str,
+        id_column: &'static str,
+    },
+    MorphTo {
+        type_column: &'static str,
+        id_column: &'static str,
+    },
 }
 
 #[derive(Clone, Copy)]
@@ -60,7 +82,9 @@ impl Cast {
             (_, Value::Null) => Value::Null,
             (Self::Decimal(places), value) => {
                 let decimal = laravel::numeric::Decimal::from_json(&value);
-                decimal.map_or(value, |decimal| format!("{:.*}", places as usize, decimal.round(places.into())).into())
+                decimal.map_or(value, |decimal| {
+                    format!("{:.*}", places as usize, decimal.round(places.into())).into()
+                })
             }
             (Self::Float, value) => value.float().into(),
             (Self::Integer, value) => value.int().into(),
@@ -134,9 +158,15 @@ pub(crate) fn is_hidden(class: &str, column: &str) -> bool {
 
 impl ModelEntry {
     pub fn relation(&self, name: &str) -> laravel::Result<&'static Relation> {
-        self.relations.iter().find(|relation| relation.name == name).ok_or_else(|| {
-            exceptions::logic(format!("Call to undefined relationship [{name}] on model [{}].", self.class))
-        })
+        self.relations
+            .iter()
+            .find(|relation| relation.name == name)
+            .ok_or_else(|| {
+                exceptions::logic(format!(
+                    "Call to undefined relationship [{name}] on model [{}].",
+                    self.class
+                ))
+            })
     }
 
     /// `$relation->create($values)`: what isn't fillable is left out of `values`, but not of `own`,

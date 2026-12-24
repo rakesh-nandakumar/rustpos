@@ -147,7 +147,9 @@ impl WidgetScreen {
     }
 
     async fn html(&self, cx: &Cx) -> laravel::Result<Value> {
-        let Some(view) = self.widget.view() else { return Ok(Value::Null) };
+        let Some(view) = self.widget.view() else {
+            return Ok(Value::Null);
+        };
         let mut data = cx.snapshot();
         for (name, value) in value::entries(&self.widget.view_data(cx).await?) {
             data[name] = value;

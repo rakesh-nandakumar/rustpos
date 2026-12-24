@@ -1,0 +1,44 @@
+{# Every sale a discount authorization code was spent on, and what it allowed.
+    Opened from the list of codes — see DiscountAuthorizationResource. #}
+<div class="space-y-4">
+    {% for use in uses|values %}
+        <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-white/10">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-semibold">{{ (use.invoice|opt).invoice_number|coalesce("Invoice removed") }}{% if use.invoice.trashed|opt is truthy %} <span class="font-normal text-gray-500 dark:text-gray-400">(voided)</span>{% endif %}</span>
+                <span class="text-gray-500 dark:text-gray-400">{{ use.used_at|opt|date_format("d M Y, H:i") }} · {{ (use.cashier|opt).name|coalesce("Unknown cashier") }} · {{ (use.branch|opt).name|coalesce("—") }}</span>
+            </div>
+            <div class="mt-2 overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-left text-xs text-gray-500 dark:text-gray-400">
+                            <th class="py-1 pr-3 font-medium">Item</th>
+                            <th class="py-1 pr-3 text-right font-medium">Selling Price</th>
+                            <th class="py-1 pr-3 text-right font-medium">Cashier limit</th>
+                            <th class="py-1 pr-3 text-right font-medium">Minimum</th>
+                            <th class="py-1 text-right font-medium">Sold at</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for line in use.details|coalesce([])|values %}
+                            <tr class="border-t border-gray-100 dark:border-white/5">
+                                {% if line.bill_discount is set %}
+                                    <td class="py-1 pr-3" colspan="4">Discount on the whole bill</td>
+                                    <td class="py-1 text-right tabular-nums">−{{ "—" if line.bill_discount is null else currency|string ~ " " ~ line.bill_discount|float|number_format(2) }}</td>
+                                {% else %}
+                                    <td class="py-1 pr-3">{{ line.product|coalesce("Item") }} × {{ line.quantity|coalesce(0)|float|number_format(4, ".", "")|rtrim("0")|rtrim(".") }}</td>
+                                    <td class="py-1 pr-3 text-right tabular-nums">{{ "—" if line.selling|coalesce(none) is null else currency|string ~ " " ~ line.selling|coalesce(none)|float|number_format(2) }}</td>
+                                    <td class="py-1 pr-3 text-right tabular-nums">{{ "—" if line.limit|coalesce(none) is null else currency|string ~ " " ~ line.limit|coalesce(none)|float|number_format(2) }}</td>
+                                    <td class="py-1 pr-3 text-right tabular-nums">{{ "—" if line.minimum|coalesce(none) is null else currency|string ~ " " ~ line.minimum|coalesce(none)|float|number_format(2) }}</td>
+                                    <td class="py-1 text-right font-semibold tabular-nums">{{ "—" if line.charged|coalesce(none) is null else currency|string ~ " " ~ line.charged|coalesce(none)|float|number_format(2) }}</td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Given below the cashier limit: {{ "—" if use.below_limit_total is null else currency|string ~ " " ~ use.below_limit_total|float|number_format(2) }}</p>
+        </div>
+    {% else %}
+        <p class="text-sm text-gray-500 dark:text-gray-400">This code has not been used.</p>
+    {% endfor %}
+</div>

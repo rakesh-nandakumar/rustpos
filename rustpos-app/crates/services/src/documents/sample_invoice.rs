@@ -1,9 +1,7 @@
 //! Port of `App\Support\Invoice\SampleInvoice`: the worst-case invoice of the live preview.
 
 use super::invoice_business::InvoiceBusiness;
-use super::invoice_document::{
-    CustomerBlock, DiscountRow, InvoiceDocument, MetaBlock, PaymentRow, vat_breakdown,
-};
+use super::invoice_document::{CustomerBlock, DiscountRow, InvoiceDocument, MetaBlock, PaymentRow, vat_breakdown};
 use super::invoice_document_line::InvoiceDocumentLine;
 use crate::support::{clock, php};
 
@@ -26,7 +24,10 @@ pub fn build(business: &InvoiceBusiness, currency_symbol: &str) -> InvoiceDocume
         ("Invoice discount", 750.00),
     ]
     .into_iter()
-    .map(|(label, amount)| DiscountRow { label: label.into(), amount })
+    .map(|(label, amount)| DiscountRow {
+        label: label.into(),
+        amount,
+    })
     .collect();
     let mut invoice_discount_total = 0.0;
     for row in &discount_breakdown {
@@ -40,7 +41,13 @@ pub fn build(business: &InvoiceBusiness, currency_symbol: &str) -> InvoiceDocume
     let payments: Vec<PaymentRow> = [
         ("Cash", None, 20000.00, "Approved", false),
         ("Card", Some("VISA ****4192 · auth 8830QK"), 15000.00, "Approved", false),
-        ("Cheque", Some("Cheque 004417 · Sampath Bank"), 10000.00, "Pending", true),
+        (
+            "Cheque",
+            Some("Cheque 004417 · Sampath Bank"),
+            10000.00,
+            "Pending",
+            true,
+        ),
     ]
     .into_iter()
     .map(|(method, reference, amount, status, pending)| PaymentRow {

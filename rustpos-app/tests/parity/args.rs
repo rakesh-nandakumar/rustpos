@@ -19,7 +19,9 @@ impl Results {
         let results = setup.as_array().into_iter().flatten();
 
         Self {
-            setup: results.map(|step| json!({ "result": from_golden(&step["result"]) })).collect(),
+            setup: results
+                .map(|step| json!({ "result": from_golden(&step["result"]) }))
+                .collect(),
             steps: Vec::new(),
             session: session.clone(),
         }
@@ -40,7 +42,10 @@ fn from_golden(value: &Value) -> Value {
             "key": map["attributes"]["id"],
             "relations": from_golden(&value["relations"]),
         }),
-        Value::Object(map) => map.iter().map(|(key, value)| (key.clone(), from_golden(value))).collect(),
+        Value::Object(map) => map
+            .iter()
+            .map(|(key, value)| (key.clone(), from_golden(value)))
+            .collect(),
         value => value.clone(),
     }
 }
@@ -49,6 +54,16 @@ fn from_golden(value: &Value) -> Value {
 pub struct Args {
     values: Value,
     session: Value,
+}
+
+impl From<Value> for Args {
+    /// Arguments that are resolved already.
+    fn from(values: Value) -> Self {
+        Self {
+            values,
+            session: Value::Null,
+        }
+    }
 }
 
 impl Args {
@@ -78,7 +93,8 @@ impl Args {
     pub fn to<T: DeserializeOwned>(&self, index: usize, name: &str) -> T {
         let value = self.get(index, name);
 
-        serde_json::from_value(value.clone()).unwrap_or_else(|error| panic!("argument {index} `{name}` = {value}: {error}"))
+        serde_json::from_value(value.clone())
+            .unwrap_or_else(|error| panic!("argument {index} `{name}` = {value}: {error}"))
     }
 
     pub fn text(&self, index: usize, name: &str) -> String {
@@ -106,7 +122,10 @@ impl Args {
     where
         M::Key: DeserializeOwned,
     {
-        Ok(self.optional_model(index, name).await?.unwrap_or_else(|| panic!("argument {index} `{name}` is null")))
+        Ok(self
+            .optional_model(index, name)
+            .await?
+            .unwrap_or_else(|| panic!("argument {index} `{name}` is null")))
     }
 
     pub async fn optional_model<M: Scoped>(&self, index: usize, name: &str) -> laravel::Result<Option<M>>
@@ -127,7 +146,11 @@ impl Args {
 /// A returned model. Its row is compared with the other changed rows, so only its key is here.
 pub fn model<M: Scoped>(model: &M) -> Value {
     let key = M::META.key.name();
-    let field = M::META.columns.iter().find(|field| field.name == key).expect("a model has its key");
+    let field = M::META
+        .columns
+        .iter()
+        .find(|field| field.name == key)
+        .expect("a model has its key");
     let key = match (field.value)(model) {
         db::Value::UnsignedInteger(key) => json!(key),
         db::Value::Integer(key) => json!(key),
@@ -185,7 +208,8 @@ async fn resolve(value: &Value, results: &Results) -> laravel::Result<Value> {
 
         // A number stays a number, as PDO returns it.
         return Ok(text.map_or(Value::Null, |text| {
-            text.parse::<i64>().map_or_else(|_| Value::String(text.clone()), Value::from)
+            text.parse::<i64>()
+                .map_or_else(|_| Value::String(text.clone()), Value::from)
         }));
     }
     if let Some(time) = map.get("$carbon") {
@@ -208,7 +232,10 @@ async fn reference(path: &str, results: &Results) -> laravel::Result<Value> {
         Some(_) => results.setup.as_array().map_or(&[][..], Vec::as_slice),
         None => &results.steps,
     };
-    let index: usize = parts.next().and_then(|index| index.parse().ok()).expect("a $ref names a step");
+    let index: usize = parts
+        .next()
+        .and_then(|index| index.parse().ok())
+        .expect("a $ref names a step");
     let mut value = steps.get(index).cloned().unwrap_or(Value::Null);
     for part in parts {
         if let Some(class) = value.get("$model").and_then(Value::as_str) {
@@ -225,7 +252,8 @@ async fn reference(path: &str, results: &Results) -> laravel::Result<Value> {
                 .value(db::raw!(db::AssertSqlSafe(format!("CAST(`{part}` AS CHAR)"))))
                 .await?;
             value = text.flatten().map_or(Value::Null, |text| {
-                text.parse::<i64>().map_or_else(|_| Value::String(text.clone()), Value::from)
+                text.parse::<i64>()
+                    .map_or_else(|_| Value::String(text.clone()), Value::from)
             });
             continue;
         }

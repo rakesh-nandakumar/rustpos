@@ -49,7 +49,9 @@ impl Resolver {
     pub fn amount(&self, lot: impl Into<Lot>, limit: Option<f64>) -> Option<f64> {
         let lot = lot.into();
         let rules = self.rules.get(&lot.product_id)?;
-        let supplier = lot.grn_id.and_then(|grn_id| self.suppliers.get(&grn_id).copied().flatten());
+        let supplier = lot
+            .grn_id
+            .and_then(|grn_id| self.suppliers.get(&grn_id).copied().flatten());
         let rule = match (supplier, &rules[..]) {
             (Some(supplier), rules) => rules.iter().find(|rule| rule.supplier_id == supplier),
             (None, [only]) => Some(only),

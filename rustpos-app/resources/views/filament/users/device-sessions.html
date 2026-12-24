@@ -1,0 +1,20 @@
+<div class="space-y-4">
+    {% if available is not truthy %}
+        <p>Device sessions are available when database session storage is enabled.</p>
+    {% else %}
+        {% for session in sessions|values %}
+            <div class="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+                <p class="break-words text-sm font-medium">{{ session.user_agent|or_else("Unknown device") }}</p>
+                <p class="mt-1 text-sm">IP address: {{ session.ip_address|or_else("Unknown") }}</p>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    Last active {{ session.last_active }}
+                    {% if session.is_current is truthy %}
+                        <span class="font-medium">· This device</span>
+                    {% endif %}
+                </p>
+            </div>
+        {% else %}
+            <p>No active sessions.</p>
+        {% endfor %}
+    {% endif %}
+</div>

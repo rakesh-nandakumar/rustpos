@@ -148,7 +148,11 @@ fn num(value: f64) -> String {
     let formatted = php::number_format_with(value, 4, ".", "");
     let formatted = formatted.trim_end_matches('0').trim_end_matches('.');
 
-    if formatted.is_empty() || formatted == "-" { "0".into() } else { formatted.into() }
+    if formatted.is_empty() || formatted == "-" {
+        "0".into()
+    } else {
+        formatted.into()
+    }
 }
 
 fn wrap_hue(hue: f64) -> f64 {
@@ -278,7 +282,11 @@ pub fn dark(spec: &PaletteSpec) -> Tokens {
 
 fn sidebar(tokens: &mut Tokens, s: &Spec<'_>, dark: bool) {
     let (hue, chroma, nh, nc) = (s.hue, s.chroma, s.neutral_hue, s.neutral_chroma);
-    let mode = if dark && s.sidebar == SIDEBAR_LIGHT { "raised" } else { s.sidebar };
+    let mode = if dark && s.sidebar == SIDEBAR_LIGHT {
+        "raised"
+    } else {
+        s.sidebar
+    };
 
     let (l, c, h, is_light) = match mode {
         SIDEBAR_INK if dark => (0.14, nc, nh, false),
@@ -291,30 +299,50 @@ fn sidebar(tokens: &mut Tokens, s: &Spec<'_>, dark: bool) {
         _ => (0.21, (chroma * 0.22).min(0.04), hue, false),
     };
 
-    let brand_l = if is_light { s.primary_l } else { (s.primary_l + 0.10).max(0.62) };
+    let brand_l = if is_light {
+        s.primary_l
+    } else {
+        (s.primary_l + 0.10).max(0.62)
+    };
 
     put(tokens, "--sidebar", oklch(l, c, h));
     put(
         tokens,
         "--sidebar-foreground",
-        if is_light { oklch(0.32, nc * 3.0, nh) } else { oklch(0.85, 0.02, h) },
+        if is_light {
+            oklch(0.32, nc * 3.0, nh)
+        } else {
+            oklch(0.85, 0.02, h)
+        },
     );
     put(tokens, "--sidebar-primary", oklch(brand_l, chroma, hue));
     put(tokens, "--sidebar-primary-foreground", on_color(brand_l, hue, chroma));
     put(
         tokens,
         "--sidebar-accent",
-        if is_light { oklch(l - 0.05, c * 1.6, h) } else { oklch(l + 0.06, c * 1.25, h) },
+        if is_light {
+            oklch(l - 0.05, c * 1.6, h)
+        } else {
+            oklch(l + 0.06, c * 1.25, h)
+        },
     );
     put(
         tokens,
         "--sidebar-accent-foreground",
-        if is_light { oklch(0.22, chroma * 0.4, hue) } else { oklch(0.98, 0.005, h) },
+        if is_light {
+            oklch(0.22, chroma * 0.4, hue)
+        } else {
+            oklch(0.98, 0.005, h)
+        },
     );
     put(
         tokens,
         "--sidebar-border",
-        if is_light { oklch(l - 0.07, c * 1.4, h) } else { oklch(l + 0.06, c * 1.1, h) },
+        if is_light {
+            oklch(l - 0.07, c * 1.4, h)
+        } else {
+            oklch(l + 0.06, c * 1.1, h)
+        },
     );
     put(tokens, "--sidebar-ring", oklch(brand_l, chroma, hue));
 }
@@ -334,17 +362,29 @@ fn login_panel(tokens: &mut Tokens, s: &Spec<'_>) {
     put(
         tokens,
         "--login-panel-muted",
-        if is_light { oklch(0.38, c * 0.8, hue) } else { oklch((l + 0.48).min(0.78), c * 0.6, hue) },
+        if is_light {
+            oklch(0.38, c * 0.8, hue)
+        } else {
+            oklch((l + 0.48).min(0.78), c * 0.6, hue)
+        },
     );
     put(
         tokens,
         "--login-panel-border",
-        if is_light { oklch(l - 0.12, c, hue) } else { oklch(l + 0.12, c * 1.2, hue) },
+        if is_light {
+            oklch(l - 0.12, c, hue)
+        } else {
+            oklch(l + 0.12, c * 1.2, hue)
+        },
     );
 }
 
 fn charts(tokens: &mut Tokens, s: &Spec<'_>, dark: bool) {
-    let base = if dark { (s.primary_l + 0.13).max(0.62) } else { clamp(s.primary_l + 0.03, 0.5, 0.7) };
+    let base = if dark {
+        (s.primary_l + 0.13).max(0.62)
+    } else {
+        clamp(s.primary_l + 0.03, 0.5, 0.7)
+    };
     let offsets = [0.0, 130.0, 205.0, 62.0, 285.0];
     let lightness = [base, base + 0.08, base + 0.13, base + 0.05, base + 0.02];
     let chromas = [s.chroma, 0.16, 0.17, 0.2, 0.18];
@@ -420,7 +460,12 @@ fn ramp(l600: f64, l400: f64, chroma: f64, hue: f64) -> Ramp {
 
     RAMP_CHROMA
         .into_iter()
-        .map(|(shade, multiple)| (shade, oklch(clamp(lightness[&shade], 0.10, 0.985), chroma * multiple, hue)))
+        .map(|(shade, multiple)| {
+            (
+                shade,
+                oklch(clamp(lightness[&shade], 0.10, 0.985), chroma * multiple, hue),
+            )
+        })
         .collect()
 }
 
@@ -470,12 +515,20 @@ pub fn login_panel_from_hex(hex: &str) -> Option<Tokens> {
     put(
         &mut t,
         "--login-panel-muted",
-        if is_light { oklch(0.38, c * 0.8, h) } else { oklch((l + 0.48).min(0.78), (c * 0.6).max(0.01), h) },
+        if is_light {
+            oklch(0.38, c * 0.8, h)
+        } else {
+            oklch((l + 0.48).min(0.78), (c * 0.6).max(0.01), h)
+        },
     );
     put(
         &mut t,
         "--login-panel-border",
-        if is_light { oklch((l - 0.12).max(0.0), c, h) } else { oklch(l + 0.12, c * 1.2, h) },
+        if is_light {
+            oklch((l - 0.12).max(0.0), c, h)
+        } else {
+            oklch(l + 0.12, c * 1.2, h)
+        },
     );
 
     Some(t)
@@ -483,7 +536,9 @@ pub fn login_panel_from_hex(hex: &str) -> Option<Tokens> {
 
 /// PHP's `ltrim(trim($hex), '#')` with a short form doubled; `None` unless six hex digits remain.
 pub(crate) fn hex_channels(hex: &str) -> Option<[u8; 3]> {
-    let trimmed = hex.trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}']).trim_start_matches('#');
+    let trimmed = hex
+        .trim_matches([' ', '\t', '\n', '\r', '\0', '\u{b}'])
+        .trim_start_matches('#');
     let mut bytes = trimmed.as_bytes().to_vec();
     if bytes.len() == 3 {
         bytes = vec![bytes[0], bytes[0], bytes[1], bytes[1], bytes[2], bytes[2]];
@@ -503,7 +558,11 @@ pub(crate) fn hex_channels(hex: &str) -> Option<[u8; 3]> {
 /// `#rgb` / `#rrggbb` as `[lightness, chroma, hue]`.
 pub fn hex_to_oklch(hex: &str) -> Option<[f64; 3]> {
     let to_linear = |channel: f64| {
-        if channel <= 0.04045 { channel / 12.92 } else { ((channel + 0.055) / 1.055).powf(2.4) }
+        if channel <= 0.04045 {
+            channel / 12.92
+        } else {
+            ((channel + 0.055) / 1.055).powf(2.4)
+        }
     };
     let [r, g, b] = hex_channels(hex)?.map(|channel| to_linear(f64::from(channel) / 255.0));
 
@@ -512,14 +571,24 @@ pub fn hex_to_oklch(hex: &str) -> Option<[f64; 3]> {
         0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b,
         0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b,
     ];
-    let [l_, m_, s_] = lms.map(|v| if v < 0.0 { -((-v).powf(1.0 / 3.0)) } else { v.powf(1.0 / 3.0) });
+    let [l_, m_, s_] = lms.map(|v| {
+        if v < 0.0 {
+            -((-v).powf(1.0 / 3.0))
+        } else {
+            v.powf(1.0 / 3.0)
+        }
+    });
 
     let lightness = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
     let lab_a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
     let lab_b = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
 
     let chroma = (lab_a.powf(2.0) + lab_b.powf(2.0)).sqrt();
-    let hue = if chroma < 0.0001 { 0.0 } else { wrap_hue(lab_b.atan2(lab_a) * 180.0 / PI) };
+    let hue = if chroma < 0.0001 {
+        0.0
+    } else {
+        wrap_hue(lab_b.atan2(lab_a) * 180.0 / PI)
+    };
 
     Some([clamp(lightness, 0.0, 1.0), chroma, hue])
 }

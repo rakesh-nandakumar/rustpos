@@ -1,0 +1,57 @@
+{% set active_credit = prn_credits|where("status", "!=", "Released")|sum("amount") %}
+<div class="space-y-3">
+    {% if show_heading|coalesce(true) is truthy %}
+        <h3 class="text-base font-semibold">Payment details</h3>
+    {% endif %}
+    {% for credit in prn_credits|values %}
+        <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-semibold">
+                <span>PRN credit: {{ credit.reference }}</span>
+                <span>{{ currency }} {{ credit.amount|number_format(2) }}</span>
+            </div>
+            <div class="mt-2 text-gray-500 dark:text-gray-400">{{ credit.status }}</div>
+            {% for item in credit.items|values %}
+                <div class="mt-1 flex justify-between gap-2">
+                    <span>{{ item.product }} × {{ item.quantity }}</span>
+                    <span>{{ currency }} {{ item.amount|number_format(2) }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    {% if active_credit > 0 and grn.net_total is not null %}
+        <div class="flex justify-between gap-2 text-sm font-semibold">
+            <span>Amount after PRN credit</span>
+            <span>{{ currency }} {{ max(0, grn.net_total|float - active_credit)|number_format(2) }}</span>
+        </div>
+    {% endif %}
+    {% if payments == [] %}
+        <p class="text-sm text-gray-500 dark:text-gray-400">No payment details recorded.</p>
+    {% else %}
+        {% for payment in payments|values %}
+            <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-semibold">
+                    <span>{{ payment.method }}</span>
+                    <span>{{ "Amount unavailable" if payment.amount is null else currency|string ~ " " ~ payment.amount|float|number_format(2) }}</span>
+                </div>
+                <dl class="mt-2 grid gap-2 sm:grid-cols-2">
+                    <div><dt class="text-gray-500 dark:text-gray-400">Status</dt><dd>{{ payment.status }}</dd></div>
+                    {% if payment.payment_number is filled %}
+                        <div><dt class="text-gray-500 dark:text-gray-400">Payment number</dt><dd>{{ payment.payment_number }}</dd></div>
+                    {% endif %}
+                    {% if payment.reference is filled %}
+                        <div><dt class="text-gray-500 dark:text-gray-400">Transaction reference</dt><dd>{{ payment.reference }}</dd></div>
+                    {% endif %}
+                    {% if payment.cheque_number is filled %}
+                        <div><dt class="text-gray-500 dark:text-gray-400">Cheque number</dt><dd>{{ payment.cheque_number }}</dd></div>
+                    {% endif %}
+                    {% if payment.cheque_bank is filled %}
+                        <div><dt class="text-gray-500 dark:text-gray-400">Bank drawn on</dt><dd>{{ payment.cheque_bank }}</dd></div>
+                    {% endif %}
+                    {% if payment.cheque_date is filled %}
+                        <div><dt class="text-gray-500 dark:text-gray-400">Cheque maturity date</dt><dd>{{ payment.cheque_date }}</dd></div>
+                    {% endif %}
+                </dl>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>

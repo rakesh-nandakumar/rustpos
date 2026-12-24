@@ -18,6 +18,7 @@ pub mod runtime;
 pub mod schema;
 pub mod screen;
 pub mod table;
+pub mod upload;
 pub mod value;
 pub mod widget;
 
@@ -41,6 +42,7 @@ pub mod prelude {
         Column, Filter, IconColumn, SelectColumn, SelectFilter, Sum, Table, TernaryFilter, TextColumn, ToggleColumn,
         TrashedFilter, ViewColumn, direction, filter_state,
     };
+    pub use crate::upload::Upload;
     pub use crate::value::{State, pairs};
     pub use crate::widget::{Chart, Stat, Widget, WidgetKind};
 }

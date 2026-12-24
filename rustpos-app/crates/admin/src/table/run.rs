@@ -1,46 +1,799 @@
-//! A table's state and query: search, sort, filters, pages and selection.
+//! A table's state and query: search, sort, filters, pages and selection. Filament's
+//! `InteractsWithTable` and its concerns, with the app's `LiveTableFilters` defaults.
 
-use data::support::exceptions::not_ported;
-use serde_json::Value;
+use data::support::exceptions::{self, not_ported};
+use data::tenancy::scope::Without;
+use laravel::db::{self, Condition, Direction, col};
+use serde_json::{Map, Value, json};
 
-use super::Table;
+use super::{Column, DefaultSort, Filter, FilterKind, Lookup, Table};
 use crate::cx::Cx;
 use crate::query::Query;
-use crate::record::Record;
+use crate::record::{Record, Related};
+use crate::registry::{self, ModelEntry, Relation, RelationKind};
+use crate::value::{self, State};
+
+/// Filament's choices of rows per page.
+const PAGE_OPTIONS: [u64; 4] = [5, 10, 25, 50];
+
+/// Where a page of rows is, among all of them.
+pub(super) struct Paging {
+    pub page: u64,
+    /// A number, or `"all"`.
+    pub per_page: Value,
+    pub options: Vec<Value>,
+    pub total: u64,
+    pub last_page: u64,
+}
 
 impl Table {
-    /// Sets the table's properties: defaults, and what the session remembers.
-    pub async fn mount(&self, _cx: &Cx) -> laravel::Result<()> {
-        not_ported("Table::mount")
+    /// Sets the table's properties: defaults, and what the address asked for.
+    pub async fn mount(&self, cx: &Cx) -> laravel::Result<()> {
+        if !cx.has_property("tableSearch") {
+            cx.set_property("tableSearch", "");
+        }
+        for name in ["tableSort", "tableGrouping"] {
+            if !cx.has_property(name) {
+                cx.set_property(name, Value::Null);
+            }
+        }
+        cx.set_property("tableColumnSearches", json!({}));
+        let from_address = cx.property("tableFilters");
+        self.fill_filters(cx, from_address.filled().then_some(from_address))
+            .await?;
+        cx.set_property("tableRecordsPerPage", self.default_per_page(cx).await?);
+        let page = cx.param("page").int().max(1);
+        cx.set_property("paginators", json!({ "page": page }));
+        let mut toggled = Map::new();
+        for column in self.columns.iter().filter(|column| column.props.has("toggleable")) {
+            let hidden = column.props.flag("toggledHiddenByDefault", cx).await?;
+            toggled.insert(column.name.clone(), Value::Bool(!hidden));
+        }
+        cx.set_property("toggledTableColumns", Value::Object(toggled));
+        cx.set_property("selectedTableRecords", json!([]));
+
+        Ok(())
     }
 
     /// After the browser changed `tableSearch`, `tableFilters` or another of its properties.
-    pub async fn updated(&self, _cx: &Cx, _path: &str) -> laravel::Result<()> {
-        not_ported("Table::updated")
+    pub async fn updated(&self, cx: &Cx, path: &str) -> laravel::Result<()> {
+        match path.split('.').next().unwrap_or_default() {
+            "tableSearch" | "tableFilters" | "tableColumnSearches" => filtered_changed(cx),
+            "tableRecordsPerPage" | "tableGrouping" => reset_page(cx),
+            _ => {}
+        }
+
+        Ok(())
     }
 
     /// Answers one of the table's methods in `KIT.md`; `None` when it isn't one.
-    pub async fn call(&self, _cx: &Cx, _method: &str, _arguments: &[Value]) -> laravel::Result<Option<Value>> {
-        not_ported("Table::call")
+    pub async fn call(&self, cx: &Cx, method: &str, arguments: &[Value]) -> laravel::Result<Option<Value>> {
+        let text = |index: usize| arguments.get(index).and_then(Value::as_str).map(str::to_owned);
+        match method {
+            "sortTable" => sort_table(cx, text(0), text(1)),
+            "resetTableSort" => {
+                cx.set_property("tableSort", Value::Null);
+                reset_page(cx);
+            }
+            "resetTableSearch" => {
+                cx.set_property("tableSearch", "");
+                filtered_changed(cx);
+            }
+            "resetTableFiltersForm" => {
+                self.fill_filters(cx, None).await?;
+                filtered_changed(cx);
+            }
+            "applyTableFilters" => {
+                cx.set_property("tableFilters", cx.property("tableDeferredFilters"));
+                filtered_changed(cx);
+            }
+            "removeTableFilter" => {
+                if let Some(name) = text(0) {
+                    self.remove_filter(cx, &name, text(1).as_deref());
+                    filtered_changed(cx);
+                }
+            }
+            "removeTableFilters" => {
+                for filter in &self.filters {
+                    self.remove_filter(cx, &filter.name, None);
+                }
+                cx.set_property("tableSearch", "");
+                filtered_changed(cx);
+            }
+            "gotoPage" => {
+                let page = arguments.first().map_or(1, State::int).max(1);
+                cx.set_property("paginators.page", page);
+            }
+            "toggleTableColumn" => {
+                if let Some(column) = text(0).and_then(|name| self.column(&name))
+                    && column.props.has("toggleable")
+                {
+                    // Set as a whole: a column's name may have dots, which a path would split.
+                    let mut toggled = cx.property("toggledTableColumns");
+                    let shown = toggled.get(&column.name).is_none_or(State::truthy);
+                    toggled[column.name.as_str()] = Value::Bool(!shown);
+                    cx.set_property("toggledTableColumns", toggled);
+                }
+            }
+            "getAllSelectableTableRecordKeys" => {
+                let query = self.filtered_query(cx).await?;
+                let keys = query.pluck(query.key()).await?;
+                let keys: Vec<String> = keys.iter().map(State::text).collect();
+
+                return Ok(Some(json!(keys)));
+            }
+            "updateTableColumnState" => return not_ported("Table::updateTableColumnState"),
+            "reorderTable" => return not_ported("Table::reorderTable"),
+            _ => return Ok(None),
+        }
+
+        Ok(Some(Value::Null))
     }
 
     /// `$livewire->getFilteredSortedTableQuery()`.
-    pub async fn filtered_sorted_query(&self, _cx: &Cx) -> laravel::Result<Query> {
-        not_ported("Table::getFilteredSortedTableQuery")
+    pub async fn filtered_sorted_query(&self, cx: &Cx) -> laravel::Result<Query> {
+        let query = self.filtered_query(cx).await?;
+
+        self.sorted(cx, query).await
     }
 
     /// `$livewire->getFilteredTableQuery()`.
-    pub async fn filtered_query(&self, _cx: &Cx) -> laravel::Result<Query> {
-        not_ported("Table::getFilteredTableQuery")
+    pub async fn filtered_query(&self, cx: &Cx) -> laravel::Result<Query> {
+        let trashed = self.wants_trashed(cx);
+        let mut query = self.base_query(cx, trashed).await?;
+        for filter in &self.filters {
+            if !filter.props.hidden(cx).await? {
+                query = self.apply_filter(cx, filter, query).await?;
+            }
+        }
+
+        self.searched(cx, query).await
     }
 
     /// `getTableRecord($key)`: a row that the table may show, with what `with(..)` loads.
-    pub async fn record(&self, _cx: &Cx, _key: &Value) -> laravel::Result<Option<Record>> {
-        not_ported("Table::getTableRecord")
+    pub async fn record(&self, cx: &Cx, key: &Value) -> laravel::Result<Option<Record>> {
+        if key.blank() {
+            return Ok(None);
+        }
+        let key = key_value(key);
+        if self.records.is_some() {
+            let records = self.array_records(cx).await?;
+            return Ok(records.into_iter().find(|record| record.key().text() == key.text()));
+        }
+        // As in Filament: a deleted row is found when the table can show deleted rows, whatever
+        // the trashed filter says now, and the other filters still apply.
+        let trashed = self
+            .filters
+            .iter()
+            .any(|filter| filter.kind == FilterKind::TrashedFilter);
+        let mut query = self.base_query(cx, trashed).await?;
+        for filter in &self.filters {
+            if filter.kind != FilterKind::TrashedFilter && !filter.props.hidden(cx).await? {
+                query = self.apply_filter(cx, filter, query).await?;
+            }
+        }
+        let column = col(format!("{}.{}", query.table(), query.key())).eq(value::to_db(&key));
+        let mut records = query.filter(column).rows(0, Some(1)).await?;
+        self.load_with(&mut records).await?;
+
+        Ok(records.pop())
     }
 
     /// `getSelectedTableRecords()`.
-    pub async fn selected_records(&self, _cx: &Cx) -> laravel::Result<Vec<Record>> {
-        not_ported("Table::getSelectedTableRecords")
+    pub async fn selected_records(&self, cx: &Cx) -> laravel::Result<Vec<Record>> {
+        let selected = cx.property("selectedTableRecords");
+        let keys: Vec<Value> = selected
+            .as_array()
+            .map(|keys| keys.iter().map(key_value).collect())
+            .unwrap_or_default();
+        if keys.is_empty() {
+            return Ok(Vec::new());
+        }
+        let query = self.filtered_query(cx).await?;
+        let column = col(format!("{}.{}", query.table(), query.key()));
+        let keys: Vec<_> = keys.iter().map(value::to_db).collect();
+        let mut records = query.filter(column.is_in(keys)).all().await?;
+        self.load_with(&mut records).await?;
+
+        Ok(records)
     }
+
+    /// The rows of the current page.
+    pub(super) async fn page_rows(&self, cx: &Cx) -> laravel::Result<(Vec<Record>, Paging)> {
+        let options = self.page_options(cx).await?;
+        let per_page = self.per_page(cx).await?;
+        let paginated = self.props.flag_or("paginated", true, cx).await?;
+        let size = (paginated && per_page != "all").then(|| per_page.int().max(1).unsigned_abs());
+        let (mut records, total, page) = match &self.records {
+            Some(_) => {
+                let all = self.array_records(cx).await?;
+                let total = all.len() as u64;
+                let page = page_of(cx, total, size);
+                let skipped = size.map_or(0, |size| (page - 1) * size);
+                let rows = all
+                    .into_iter()
+                    .skip(skipped as usize)
+                    .take(size.map_or(usize::MAX, |size| size as usize));
+                (rows.collect::<Vec<_>>(), total, page)
+            }
+            None => {
+                let query = self.filtered_sorted_query(cx).await?;
+                let total = query.count().await?;
+                let page = page_of(cx, total, size);
+                let skipped = size.map_or(0, |size| (page - 1) * size);
+                (query.rows(skipped, size).await?, total, page)
+            }
+        };
+        self.load_with(&mut records).await?;
+        let paging = Paging {
+            page,
+            per_page,
+            options,
+            total,
+            last_page: size.map_or(1, |size| total.div_ceil(size).max(1)),
+        };
+
+        Ok((records, paging))
+    }
+
+    pub(crate) async fn deferred(&self, cx: &Cx) -> laravel::Result<bool> {
+        self.props.flag_or("deferFilters", true, cx).await
+    }
+
+    async fn array_records(&self, cx: &Cx) -> laravel::Result<Vec<Record>> {
+        match &self.records {
+            Some(records) => records(cx.clone()).await,
+            None => Ok(Vec::new()),
+        }
+    }
+
+    async fn page_options(&self, cx: &Cx) -> laravel::Result<Vec<Value>> {
+        match self.props.get("paginationPageOptions", cx).await? {
+            Value::Array(options) if !options.is_empty() => Ok(options),
+            _ => Ok(PAGE_OPTIONS.iter().map(|&size| Value::from(size)).collect()),
+        }
+    }
+
+    async fn default_per_page(&self, cx: &Cx) -> laravel::Result<Value> {
+        let chosen = self.props.get("defaultPaginationPageOption", cx).await?;
+        if chosen.filled() {
+            return Ok(chosen);
+        }
+        let options = self.page_options(cx).await?;
+
+        Ok(match options.iter().any(|option| option.int() == 10) {
+            true => Value::from(10),
+            false => options.first().cloned().unwrap_or_else(|| Value::from(10)),
+        })
+    }
+
+    /// The browser's choice, when it's one of the offered sizes.
+    async fn per_page(&self, cx: &Cx) -> laravel::Result<Value> {
+        let chosen = cx.property("tableRecordsPerPage").text();
+        let options = self.page_options(cx).await?;
+
+        match options.into_iter().find(|option| option.text() == chosen) {
+            Some(option) => Ok(option),
+            None => self.default_per_page(cx).await,
+        }
+    }
+
+    /// Whether the trashed filter asks for deleted rows: with them, or only them.
+    fn wants_trashed(&self, cx: &Cx) -> bool {
+        self.filters
+            .iter()
+            .find(|filter| filter.kind == FilterKind::TrashedFilter)
+            .is_some_and(|filter| cx.property(&format!("tableFilters.{}.value", filter.name)).filled())
+    }
+
+    /// The table's rows before filters, search and order. With `trashed`, soft-deleted rows are
+    /// among them.
+    pub(super) async fn base_query(&self, cx: &Cx, trashed: bool) -> laravel::Result<Query> {
+        let mut query = match (&self.trashed_query, &self.query) {
+            (Some(with_trashed), _) if trashed => with_trashed(cx.clone()).await?,
+            (_, Some(query)) => query(cx.clone()).await?,
+            (_, None) => return Err(exceptions::logic("a table needs a query or records")),
+        };
+        if trashed && self.trashed_query.is_none() {
+            let without = Without {
+                soft_deletes: true,
+                ..Without::default()
+            };
+            query = (registry::model(query.class())?.query)(without).await?;
+        }
+        for modify in &self.modify_query {
+            query = modify(cx.clone(), query).await?;
+        }
+
+        Ok(query)
+    }
+
+    async fn apply_filter(&self, cx: &Cx, filter: &Filter, query: Query) -> laravel::Result<Query> {
+        let data = cx.property(&format!("tableFilters.{}", filter.name));
+        let value = data.at("value").clone();
+        if filter.kind == FilterKind::TrashedFilter {
+            // Blank leaves deleted rows out, `1` shows them too, `0` shows only them.
+            return Ok(match value.filled() && !value.truthy() {
+                true => {
+                    let column = col(format!("{}.deleted_at", query.table()));
+                    query.filter(column.is_not_null())
+                }
+                false => query,
+            });
+        }
+        if let Some(custom) = &filter.query {
+            let active = data.get("isActive").is_none_or(State::truthy);
+            return match active {
+                true => custom(cx.with_action(data, Value::Null), query).await,
+                false => Ok(query),
+            };
+        }
+        let attribute = filter
+            .props
+            .text("attribute", cx)
+            .await?
+            .unwrap_or_else(|| filter.name.clone());
+        let column = match attribute.contains('.') {
+            true => attribute,
+            false => format!("{}.{attribute}", query.table()),
+        };
+        match filter.kind {
+            FilterKind::TernaryFilter if value.filled() => {
+                let nullable = filter.props.flag("nullable", cx).await?;
+                Ok(match (nullable, value.truthy()) {
+                    (true, true) => query.filter(col(column).is_not_null()),
+                    (true, false) => query.filter(col(column).is_null()),
+                    (false, chosen) => query.filter(col(column).eq(chosen)),
+                })
+            }
+            FilterKind::SelectFilter => {
+                let multiple = filter.props.flag("multiple", cx).await?;
+                let chosen: Vec<Value> = match multiple {
+                    true => data.at("values").as_array().cloned().unwrap_or_default(),
+                    false => vec![value],
+                };
+                let chosen: Vec<Value> = chosen.into_iter().filter(State::filled).collect();
+                if chosen.is_empty() {
+                    return Ok(query);
+                }
+                let Some(relationship) = &filter.relationship else {
+                    let values: Vec<_> = chosen.iter().map(value::to_db).collect();
+                    return Ok(query.filter(col(column).is_in(values)));
+                };
+                let model = registry::model(query.class())?;
+                let relation = model.relation(&relationship.name)?;
+                let related = registry::model(relation.class)?;
+                let rows = relationship.limit(cx, relation_query(relation, related).await?).await?;
+                let keys: Vec<_> = chosen.iter().map(|key| value::to_db(&key_value(key))).collect();
+                let key = col(format!("{}.{}", related.table, option_key(relation, related)));
+                let rows = rows.filter(correlation(relation, related, model)? & key.is_in(keys));
+
+                Ok(query.filter(rows.exists()))
+            }
+            _ => Ok(query),
+        }
+    }
+
+    /// `applyGlobalSearchToTableQuery`: every word must be found in one of the searchable columns.
+    async fn searched(&self, cx: &Cx, mut query: Query) -> laravel::Result<Query> {
+        let search = cx.property("tableSearch").text();
+        if search.trim().is_empty() {
+            return Ok(query);
+        }
+        let mut columns = Vec::new();
+        for column in &self.columns {
+            if column.search.is_some() && !self.column_hidden(cx, column).await? {
+                columns.push(column);
+            }
+        }
+        let model = registry::model(query.class())?;
+        for word in search_words(&search) {
+            let pattern = format!("%{word}%");
+            let mut any: Option<Condition> = None;
+            for column in &columns {
+                let names = match &column.search {
+                    Some(Lookup::Columns(names)) => names.clone(),
+                    Some(Lookup::Query(_)) => return not_ported("Column::searchable(query:)"),
+                    _ => vec![column.name.clone()],
+                };
+                for name in names {
+                    let condition = match name.split_once('.') {
+                        Some((relation, attribute)) => {
+                            let relation = model.relation(relation)?;
+                            let related = registry::model(relation.class)?;
+                            let matches = col(format!("{}.{attribute}", related.table)).like(pattern.as_str());
+                            let rows = relation_query(relation, related)
+                                .await?
+                                .filter(correlation(relation, related, model)? & matches);
+                            rows.exists()
+                        }
+                        None => col(format!("{}.{name}", query.table())).like(pattern.as_str()),
+                    };
+                    any = Some(match any {
+                        Some(known) => known | condition,
+                        None => condition,
+                    });
+                }
+            }
+            if let Some(any) = any {
+                query = query.filter(any);
+            }
+        }
+
+        Ok(query)
+    }
+
+    /// `applySortingToTableQuery`: the chosen column, then the default one, then the key.
+    async fn sorted(&self, cx: &Cx, mut query: Query) -> laravel::Result<Query> {
+        let (chosen, chosen_direction) = sort_state(cx);
+        let mut ordered_by_key = false;
+        if let Some(column) = self.sortable(cx, chosen.as_deref()).await? {
+            let direction = chosen_direction.unwrap_or(Direction::Asc);
+            ordered_by_key = column.name == query.key();
+            query = self.order_by_column(cx, query, column, direction).await?;
+        }
+        let default_direction = match &self.default_sort {
+            Some(DefaultSort::Column(_, direction)) => Some(*direction),
+            _ => None,
+        };
+        let direction = default_direction.or(chosen_direction).unwrap_or(Direction::Asc);
+        match &self.default_sort {
+            Some(DefaultSort::Column(name, _)) if Some(name.as_str()) != chosen.as_deref() => {
+                ordered_by_key |= name == query.key();
+                query = match self.sortable(cx, Some(name)).await? {
+                    Some(column) => self.order_by_column(cx, query, column, direction).await?,
+                    None => {
+                        let column = col(format!("{}.{name}", query.table()));
+                        query.order_by(column.order(direction))
+                    }
+                };
+            }
+            Some(DefaultSort::Query(order)) => query = order(cx.clone(), query).await?,
+            _ => {}
+        }
+        if !ordered_by_key {
+            let key = col(format!("{}.{}", query.table(), query.key()));
+            query = query.order_by(key.order(direction));
+        }
+
+        Ok(query)
+    }
+
+    async fn sortable(&self, cx: &Cx, name: Option<&str>) -> laravel::Result<Option<&Column>> {
+        let Some(column) = name.and_then(|name| self.column(name)) else {
+            return Ok(None);
+        };
+        let sortable = column.sort.is_some() && !self.column_hidden(cx, column).await?;
+
+        Ok(sortable.then_some(column))
+    }
+
+    async fn order_by_column(
+        &self,
+        cx: &Cx,
+        query: Query,
+        column: &Column,
+        direction: Direction,
+    ) -> laravel::Result<Query> {
+        let names = match &column.sort {
+            Some(Lookup::Query(order)) => {
+                let state = if direction == Direction::Desc { "desc" } else { "asc" };
+                return order(cx.with_state(state.into()), query).await;
+            }
+            // Filament adds them in reverse.
+            Some(Lookup::Columns(names)) => names.iter().rev().cloned().collect(),
+            _ => vec![column.name.clone()],
+        };
+        let model = registry::model(query.class())?;
+        let mut query = query;
+        for name in names {
+            if let Some((relation, _)) = column.counts.as_ref().filter(|_| name == column.name) {
+                let relation = model.relation(relation)?;
+                let related = registry::model(relation.class)?;
+                let count = db::table(related.table)
+                    .select([col("*").count()])
+                    .filter(correlated_rows(relation, related, model)?);
+                query = query.order_by(db::expr(count).order(direction));
+                continue;
+            }
+            query = match name.split_once('.') {
+                Some((relation, attribute)) => {
+                    let relation = model.relation(relation)?;
+                    let related = registry::model(relation.class)?;
+                    let value = db::table(related.table)
+                        .select([col(format!("{}.{attribute}", related.table))])
+                        .filter(correlated_rows(relation, related, model)?)
+                        .limit(1);
+                    query.order_by(db::expr(value).order(direction))
+                }
+                None => {
+                    let column = col(format!("{}.{name}", query.table()));
+                    query.order_by(column.order(direction))
+                }
+            };
+        }
+
+        Ok(query)
+    }
+
+    /// Loads what the columns and `with(..)` read next to the rows, a query for each relation,
+    /// and counts what `counts(..)` and `sum(..)` ask for.
+    async fn load_with(&self, records: &mut [Record]) -> laravel::Result<()> {
+        let Some(first) = records.first() else { return Ok(()) };
+        if first.class().is_empty() {
+            return Ok(());
+        }
+        let model = registry::model(first.class())?;
+        let mut names: Vec<&str> = self.with.iter().map(String::as_str).collect();
+        for column in &self.columns {
+            if let Some((relation, _)) = column.name.split_once('.') {
+                names.push(relation);
+            }
+        }
+        names.sort_unstable();
+        names.dedup();
+        for name in names {
+            // A dot may also lead into a JSON column.
+            if let Ok(relation) = model.relation(name) {
+                load_relation(records, relation).await?;
+            }
+        }
+        for column in &self.columns {
+            if let Some((name, limit)) = &column.counts {
+                if limit.is_some() {
+                    return not_ported("Column::counts() with a query");
+                }
+                let relation = model.relation(name)?;
+                let related = registry::model(relation.class)?;
+                for record in records.iter_mut() {
+                    let count = owned_rows(relation, related, record).await?.count().await?;
+                    *record = record
+                        .clone()
+                        .with_related(column.name.clone(), Related::Value(count.into()));
+                }
+            }
+            if let Some((name, summed)) = &column.sums {
+                let relation = model.relation(name)?;
+                let related = registry::model(relation.class)?;
+                for record in records.iter_mut() {
+                    let total = owned_rows(relation, related, record).await?.sum(summed).await?;
+                    *record = record
+                        .clone()
+                        .with_related(column.name.clone(), Related::Value(total.into()));
+                }
+            }
+        }
+
+        Ok(())
+    }
+
+    /// Whether a column isn't shown at all: hidden, or a cost while the shop doesn't track costs.
+    pub(super) async fn column_hidden(&self, cx: &Cx, column: &Column) -> laravel::Result<bool> {
+        // What point-filament's `AppServiceProvider` sets on every text column of these names.
+        const COSTS: [&str; 6] = [
+            "unit_cost",
+            "batch_cost",
+            "cost_override",
+            "total_cost",
+            "total_damage_cost",
+            "value_at_risk",
+        ];
+        if column.props.hidden(cx).await? {
+            return Ok(true);
+        }
+
+        Ok(COSTS.contains(&column.name.as_str()) && !data::services::cost_tracking::enabled().await?)
+    }
+
+    /// Fills the filters with `data`, or with their defaults.
+    async fn fill_filters(&self, cx: &Cx, data: Option<Value>) -> laravel::Result<()> {
+        match self.filters_schema(cx, "tableFilters").await? {
+            Some(schema) => schema.fill(cx, data).await?,
+            None => cx.set_property("tableFilters", json!({})),
+        }
+        cx.set_property("tableDeferredFilters", cx.property("tableFilters"));
+
+        Ok(())
+    }
+
+    /// `removeTableFilter($name, $field)`: blank again.
+    fn remove_filter(&self, cx: &Cx, name: &str, field: Option<&str>) {
+        if self.filter(name).is_none() {
+            return;
+        }
+        for property in ["tableFilters", "tableDeferredFilters"] {
+            let path = format!("{property}.{name}");
+            let Value::Object(mut fields) = cx.property(&path) else {
+                continue;
+            };
+            for (known, state) in &mut fields {
+                if field.is_some_and(|field| field != known) {
+                    continue;
+                }
+                *state = match state {
+                    Value::Array(_) => json!([]),
+                    Value::Bool(_) => Value::Bool(false),
+                    _ => Value::Null,
+                };
+            }
+            cx.set_property(&path, Value::Object(fields));
+        }
+    }
+}
+
+fn reset_page(cx: &Cx) {
+    cx.set_property("paginators.page", 1);
+}
+
+/// Filament goes back to the first page and drops the selection when the rows change.
+fn filtered_changed(cx: &Cx) {
+    reset_page(cx);
+    cx.set_property("selectedTableRecords", json!([]));
+}
+
+/// The column and direction of `tableSort`, `"name:desc"`.
+pub(super) fn sort_state(cx: &Cx) -> (Option<String>, Option<Direction>) {
+    let state = cx.property("tableSort").text();
+    if state.is_empty() {
+        return (None, None);
+    }
+    let (column, direction) = state.split_once(':').unwrap_or((&state, "asc"));
+    let direction = if direction == "desc" {
+        Direction::Desc
+    } else {
+        Direction::Asc
+    };
+
+    (Some(column.to_owned()), Some(direction))
+}
+
+/// `sortTable`: ascending, then descending, then not at all.
+fn sort_table(cx: &Cx, column: Option<String>, direction: Option<String>) {
+    let Some(column) = column else { return };
+    let (current, current_direction) = sort_state(cx);
+    let direction = direction.or_else(
+        || match (current.as_deref() == Some(column.as_str()), current_direction) {
+            (true, Some(Direction::Asc)) => Some("desc".to_owned()),
+            (true, Some(Direction::Desc)) => None,
+            _ => Some("asc".to_owned()),
+        },
+    );
+    let state = direction.map_or(Value::Null, |direction| Value::from(format!("{column}:{direction}")));
+    cx.set_property("tableSort", state);
+    reset_page(cx);
+}
+
+/// The page that the browser is on, within what there is.
+fn page_of(cx: &Cx, total: u64, size: Option<u64>) -> u64 {
+    let last = size.map_or(1, |size| total.div_ceil(size).max(1));
+
+    cx.property("paginators.page").int().max(1).unsigned_abs().min(last)
+}
+
+/// `extractTableSearchWords`: split by spaces, but not inside double quotes.
+fn search_words(search: &str) -> Vec<String> {
+    let mut words = Vec::new();
+    let mut word = String::new();
+    let mut quoted = false;
+    for character in search.chars() {
+        match character {
+            '"' => quoted = !quoted,
+            space if space.is_whitespace() && !quoted => words.push(std::mem::take(&mut word)),
+            character => word.push(character),
+        }
+    }
+    words.push(word);
+    words.retain(|word| !word.trim().is_empty());
+
+    words
+}
+
+/// A key as a number when it looks like one, as the browser sends keys as texts.
+fn key_value(value: &Value) -> Value {
+    match value {
+        Value::String(text) => text.parse::<i64>().map_or_else(|_| value.clone(), Value::from),
+        _ => value.clone(),
+    }
+}
+
+pub(super) fn option_key(relation: &Relation, related: &ModelEntry) -> &'static str {
+    match relation.kind {
+        RelationKind::BelongsTo { owner_key, .. } => owner_key,
+        _ => related.key,
+    }
+}
+
+/// The relation's own rows, whoever they belong to.
+pub(super) async fn relation_query(relation: &Relation, related: &ModelEntry) -> laravel::Result<Query> {
+    let query = (related.query)(relation.without).await?;
+
+    Ok(match relation.limit {
+        Some(limit) => limit(query),
+        None => query,
+    })
+}
+
+/// What joins a related row to the row of the outer query.
+fn correlation(relation: &Relation, related: &ModelEntry, owner: &ModelEntry) -> laravel::Result<Condition> {
+    if related.table == owner.table {
+        return not_ported("a table query through a relation of a model with itself");
+    }
+    let of_related = |name: &str| col(format!("{}.{name}", related.table));
+    let of_owner = |name: &str| col(format!("{}.{name}", owner.table));
+
+    Ok(match relation.kind {
+        RelationKind::BelongsTo { foreign_key, owner_key } => of_related(owner_key).eq(of_owner(foreign_key)),
+        RelationKind::HasOne { foreign_key, local_key } | RelationKind::HasMany { foreign_key, local_key } => {
+            of_related(foreign_key).eq(of_owner(local_key))
+        }
+        _ => return not_ported("a table query through this kind of relationship"),
+    })
+}
+
+/// [`correlation`] for a plain subquery, which has no scopes: deleted rows are left out here.
+fn correlated_rows(relation: &Relation, related: &ModelEntry, owner: &ModelEntry) -> laravel::Result<Condition> {
+    let joined = correlation(relation, related, owner)?;
+
+    Ok(match related.soft_deletes && !relation.without.soft_deletes {
+        true => joined & col(format!("{}.deleted_at", related.table)).is_null(),
+        false => joined,
+    })
+}
+
+/// The related rows of one record.
+async fn owned_rows(relation: &Relation, related: &ModelEntry, record: &Record) -> laravel::Result<Query> {
+    let (own, theirs) = match relation.kind {
+        RelationKind::BelongsTo { foreign_key, owner_key } => (foreign_key, owner_key),
+        RelationKind::HasOne { foreign_key, local_key } | RelationKind::HasMany { foreign_key, local_key } => {
+            (local_key, foreign_key)
+        }
+        _ => return not_ported("a table column through this kind of relationship"),
+    };
+    let condition = col(format!("{}.{theirs}", related.table)).eq(value::to_db(&record.get(own)));
+
+    Ok(relation_query(relation, related).await?.filter(condition))
+}
+
+/// Eager loads a relation into every row.
+async fn load_relation(records: &mut [Record], relation: &Relation) -> laravel::Result<()> {
+    let related = registry::model(relation.class)?;
+    let (own, theirs) = match relation.kind {
+        RelationKind::BelongsTo { foreign_key, owner_key } => (foreign_key, owner_key),
+        RelationKind::HasOne { foreign_key, local_key } | RelationKind::HasMany { foreign_key, local_key } => {
+            (local_key, foreign_key)
+        }
+        _ => return not_ported("a table column through this kind of relationship"),
+    };
+    let keys: Vec<_> = records
+        .iter()
+        .map(|record| record.get(own))
+        .filter(State::filled)
+        .collect();
+    let rows = match keys.is_empty() {
+        true => Vec::new(),
+        false => {
+            let keys: Vec<_> = keys.iter().map(value::to_db).collect();
+            let column = col(format!("{}.{theirs}", related.table));
+            relation_query(relation, related)
+                .await?
+                .filter(column.is_in(keys))
+                .all()
+                .await?
+        }
+    };
+    let single = !matches!(relation.kind, RelationKind::HasMany { .. });
+    for record in records.iter_mut() {
+        let key = record.get(own);
+        let mut matching = rows
+            .iter()
+            .filter(|row| key.filled() && row.get(theirs) == key)
+            .cloned();
+        let loaded = match single {
+            true => Related::One(matching.next()),
+            false => Related::Many(matching.collect()),
+        };
+        *record = record.clone().with_related(relation.name, loaded);
+    }
+
+    Ok(())
 }

@@ -157,6 +157,27 @@ pub(crate) const LOYALTY_EARN_RULE: ModelEntry = ModelEntry {
             without: Without { tenant: false, branch: false, soft_deletes: false },
         },
         Relation {
+            name: "scopeProduct",
+            kind: RelationKind::BelongsTo { foreign_key: "scope_id", owner_key: "id" },
+            class: "App\\Models\\Catalog\\Product",
+            limit: None,
+            without: Without { tenant: false, branch: false, soft_deletes: false },
+        },
+        Relation {
+            name: "scopeSubCategory",
+            kind: RelationKind::BelongsTo { foreign_key: "scope_id", owner_key: "id" },
+            class: "App\\Models\\Catalog\\SubCategory",
+            limit: None,
+            without: Without { tenant: false, branch: false, soft_deletes: false },
+        },
+        Relation {
+            name: "scopeMainCategory",
+            kind: RelationKind::BelongsTo { foreign_key: "scope_id", owner_key: "id" },
+            class: "App\\Models\\Catalog\\MainCategory",
+            limit: None,
+            without: Without { tenant: false, branch: false, soft_deletes: false },
+        },
+        Relation {
             name: "tenant",
             kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
             class: "App\\Models\\Central\\Tenant",

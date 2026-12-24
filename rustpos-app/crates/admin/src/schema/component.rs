@@ -4,8 +4,9 @@ use std::sync::Arc;
 
 use laravel::db::Condition;
 use serde::Serialize;
-use serde_json::Value;
+use serde_json::{Map, Value};
 
+use data::services::cost_tracking;
 use data::tenancy::Scoped;
 
 use crate::action::Action;
@@ -64,11 +65,12 @@ pub enum Kind {
 impl Kind {
     /// Whether it's a form field, whose state is validated and saved.
     pub fn is_field(self) -> bool {
-        (self as u8) <= (Self::ViewField as u8)
+        (self as u8) <= (Self::ViewField as u8) && !self.is_entry()
     }
 
+    /// Whether it only shows a value. Filament's `Placeholder` is a `TextEntry`.
     pub fn is_entry(self) -> bool {
-        !self.is_field() && (self as u8) <= (Self::ViewEntry as u8)
+        self == Self::Placeholder || ((Self::IconEntry as u8)..=(Self::ViewEntry as u8)).contains(&(self as u8))
     }
 
     /// Whether its state is several values.
@@ -80,16 +82,24 @@ impl Kind {
 /// The components inside another: given directly, or by a closure.
 #[derive(Clone)]
 pub enum Children {
-    Fixed(Vec<Component>),
+    Fixed(Arc<Vec<Component>>),
     Closure(Hook<Vec<Component>>),
 }
 
 impl Children {
     pub async fn get(&self, cx: &Cx) -> laravel::Result<Vec<Component>> {
+        Ok(Arc::unwrap_or_clone(self.shared(cx).await?))
+    }
+
+    pub(crate) async fn shared(&self, cx: &Cx) -> laravel::Result<Arc<Vec<Component>>> {
         match self {
             Self::Fixed(components) => Ok(components.clone()),
-            Self::Closure(closure) => closure(cx.clone()).await,
+            Self::Closure(closure) => Ok(Arc::new(closure(cx.clone()).await?)),
         }
+    }
+
+    pub(crate) fn is_empty(&self) -> bool {
+        matches!(self, Self::Fixed(components) if components.is_empty())
     }
 }
 
@@ -103,7 +113,7 @@ pub struct ClosureChildren;
 
 impl<I: IntoIterator<Item = Component>> IntoChildren<FixedChildren> for I {
     fn into_children(self) -> Children {
-        Children::Fixed(self.into_iter().collect())
+        Children::Fixed(Arc::new(self.into_iter().collect()))
     }
 }
 
@@ -123,6 +133,9 @@ pub struct Relationship {
     pub name: String,
     pub title: Option<String>,
     pub query: Option<QueryHook>,
+    /// What each row of a many-to-many table also has: `->withPivotValue('is_exempt', false)`.
+    pub pivot: Map<String, Value>,
+    pub has_pivot_timestamps: bool,
 }
 
 /// A `->unique(..)`. The record itself is left out, as Filament does by default.
@@ -169,11 +182,75 @@ impl Unique {
     }
 }
 
-/// A validation rule that has no method of its own.
+/// Laravel's `Password` rule: `Password::min(12).mixed_case().numbers().uncompromised()`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Password {
+    pub min: usize,
+    pub needs_letters: bool,
+    pub needs_mixed_case: bool,
+    pub needs_numbers: bool,
+    pub needs_symbols: bool,
+    pub is_uncompromised: bool,
+}
+
+impl Password {
+    pub fn min(size: usize) -> Self {
+        Self {
+            min: size.max(1),
+            ..Self::default()
+        }
+    }
+
+    #[must_use]
+    pub fn letters(self) -> Self {
+        Self {
+            needs_letters: true,
+            ..self
+        }
+    }
+
+    #[must_use]
+    pub fn mixed_case(self) -> Self {
+        Self {
+            needs_mixed_case: true,
+            ..self
+        }
+    }
+
+    #[must_use]
+    pub fn numbers(self) -> Self {
+        Self {
+            needs_numbers: true,
+            ..self
+        }
+    }
+
+    #[must_use]
+    pub fn symbols(self) -> Self {
+        Self {
+            needs_symbols: true,
+            ..self
+        }
+    }
+
+    /// Asks haveibeenpwned.com whether the password has leaked, as Laravel does.
+    #[must_use]
+    pub fn uncompromised(self) -> Self {
+        Self {
+            is_uncompromised: true,
+            ..self
+        }
+    }
+}
+
+/// A validation rule. A component runs them in the order of its builder's calls, as Filament does.
 #[derive(Clone)]
 pub enum Rule {
+    /// A method such as `min_value(..)`, by the property that it set.
+    Property(&'static str),
     /// Laravel rules: `"integer|min:1"`.
     Text(Dynamic),
+    Password(Password),
     /// A closure rule: the message when the state isn't valid.
     Check(Hook<Option<String>>),
     Unique(Unique),
@@ -194,6 +271,8 @@ pub struct Hooks {
     /// The label of a chosen value, `cx.state()`, that isn't one of the options.
     pub option_label: Option<Dynamic>,
     pub option_labels: Option<Dynamic>,
+    /// The label of a relationship's row, which is `cx.record()`.
+    pub record_label: Option<Dynamic>,
     pub create_option: Option<Hook<Value>>,
     /// A repeater's `mutateRelationshipDataBeforeCreateUsing`; the row is `cx.state()`.
     pub before_row_create: Option<Hook<Value>>,
@@ -221,6 +300,8 @@ pub struct Component {
     pub actions: Vec<(&'static str, Action)>,
     /// `->createOptionForm(..)`.
     pub option_form: Option<Children>,
+    /// `->createOptionAction(..)`: how the button and its modal look.
+    pub option_action: Option<Action>,
 }
 
 macro_rules! named {
@@ -231,8 +312,35 @@ macro_rules! named {
         impl $kind {
             /// A component for the state at `name`.
             pub fn make(name: impl Into<String>) -> Component {
-                Component { name: Some(name.into()), ..Component::new(Kind::$kind) }
+                Component { name: Some(name.into()), ..Component::new(Kind::$kind) }.configured()
             }
+        }
+    )+};
+}
+
+/// Methods that add a rule and take its value.
+macro_rules! rule_setters {
+    ($($(#[$doc:meta])* $method:ident => $name:literal;)+) => {$(
+        $(#[$doc])*
+        #[must_use]
+        pub fn $method<Marker>(self, value: impl IntoDynamic<Marker>) -> Self {
+            self.prop($name, value).ruled($name)
+        }
+    )+};
+}
+
+/// Flags that add a rule.
+macro_rules! rule_flags {
+    ($($(#[$doc:meta])* $method:ident, $when:ident => $name:literal;)+) => {$(
+        $(#[$doc])*
+        #[must_use]
+        pub fn $method(self) -> Self {
+            self.$when(true)
+        }
+
+        #[must_use]
+        pub fn $when<Marker>(self, condition: impl IntoDynamic<Marker>) -> Self {
+            self.prop($name, condition).ruled($name)
         }
     )+};
 }
@@ -264,9 +372,30 @@ macro_rules! headed {
 }
 
 named!(
-    Checkbox, CheckboxList, ColorPicker, DatePicker, DateTimePicker, FileUpload, Hidden, OneTimeCodeInput,
-    Placeholder, Radio, Repeater, Select, TagsInput, Textarea, TextInput, TimePicker, Toggle, ToggleButtons,
-    ViewField, IconEntry, KeyValueEntry, RepeatableEntry, TextEntry, ViewEntry,
+    Checkbox,
+    CheckboxList,
+    ColorPicker,
+    DatePicker,
+    DateTimePicker,
+    FileUpload,
+    Hidden,
+    OneTimeCodeInput,
+    Placeholder,
+    Radio,
+    Repeater,
+    Select,
+    TagsInput,
+    Textarea,
+    TextInput,
+    TimePicker,
+    Toggle,
+    ToggleButtons,
+    ViewField,
+    IconEntry,
+    KeyValueEntry,
+    RepeatableEntry,
+    TextEntry,
+    ViewEntry,
 );
 layouts!(Form, Group);
 headed!(
@@ -290,7 +419,9 @@ impl Actions {
     pub fn make(actions: impl IntoIterator<Item = Action>) -> Component {
         actions
             .into_iter()
-            .fold(Component::new(Kind::Actions), |component, action| component.action("items", action))
+            .fold(Component::new(Kind::Actions), |component, action| {
+                component.action("items", action)
+            })
     }
 }
 
@@ -301,13 +432,58 @@ impl Component {
             name: None,
             state_path: None,
             props: Props::default(),
-            children: Children::Fixed(Vec::new()),
+            children: Children::Fixed(Arc::default()),
             hooks: Hooks::default(),
             rules: Vec::new(),
             relationship: None,
             actions: Vec::new(),
             option_form: None,
+            option_action: None,
         }
+    }
+
+    /// What point-filament's `AppServiceProvider` sets on every component of a class.
+    fn configured(self) -> Self {
+        const COSTS: [&str; 6] = [
+            "unit_cost",
+            "batch_cost",
+            "cost_override",
+            "total_cost",
+            "total_damage_cost",
+            "value_at_risk",
+        ];
+
+        let component = match self.kind {
+            Kind::TextInput | Kind::Textarea => self.autocomplete(false),
+            _ => self,
+        };
+        let is_cost = matches!(component.kind, Kind::TextInput | Kind::TextEntry)
+            && component.name.as_deref().is_some_and(|name| COSTS.contains(&name));
+        if !is_cost {
+            return component;
+        }
+
+        component.hidden_when(|_: Cx| async { Ok(!cost_tracking::enabled().await?) })
+    }
+
+    /// The component's own part of its state path, when it has one.
+    pub(crate) fn relative_path(&self) -> Option<&str> {
+        self.state_path
+            .as_deref()
+            .or(self.name.as_deref())
+            .filter(|path| !path.trim().is_empty())
+    }
+
+    /// Adds the rule that belongs to a property. Calling its method again only changes the value.
+    fn ruled(mut self, name: &'static str) -> Self {
+        let is_new = !self
+            .rules
+            .iter()
+            .any(|rule| matches!(rule, Rule::Property(property) if *property == name));
+        if is_new {
+            self.rules.push(Rule::Property(name));
+        }
+        self
     }
 
     /// Sets a property that has no method.
@@ -351,15 +527,8 @@ impl Component {
         disable_option_when => "disableOptionWhen";
         max_length => "maxLength";
         min_length => "minLength";
-        min_value => "minValue";
-        max_value => "maxValue";
-        max_size => "maxSize";
-        min_items => "minItems";
-        max_items => "maxItems";
-        default_items => "defaultItems";
         add_action_label => "addActionLabel";
         item_label => "itemLabel";
-        order_column => "orderColumn";
         table_columns => "tableColumns";
         step => "step";
         rows => "rows";
@@ -368,12 +537,9 @@ impl Component {
         autocomplete => "autocomplete";
         datalist => "datalist";
         mask => "mask";
-        accepted_file_types => "acceptedFileTypes";
         directory => "directory";
         disk => "disk";
         visibility => "visibility";
-        min_date => "minDate";
-        max_date => "maxDate";
         display_format => "displayFormat";
         timezone => "timezone";
         search_prompt => "searchPrompt";
@@ -411,10 +577,33 @@ impl Component {
         validation_attribute => "validationAttribute";
         /// Messages by rule name: `{"required": ".."}`.
         validation_messages => "validationMessages";
-        // Rules that take a value.
         length => "length";
         regex => "regex";
+        /// `->in([..])`: the values that a field accepts. Options have theirs by themselves.
+        in_values => "in";
+        after_label => "afterLabel";
+        below_content => "belowContent";
+        suggestions => "suggestions";
+        /// What a text of several values is split by.
+        separator => "separator";
+        on_icon => "onIcon";
+        off_icon => "offIcon";
+        on_color => "onColor";
+        off_color => "offColor";
+    }
+
+    rule_setters! {
+        min_value => "minValue";
+        max_value => "maxValue";
+        max_size => "maxSize";
+        min_items => "minItems";
+        max_items => "maxItems";
+        accepted_file_types => "acceptedFileTypes";
+        min_date => "minDate";
+        max_date => "maxDate";
+        /// The other field's path, or a list of them.
         required_with => "requiredWith";
+        /// `[path, value, ..]`.
         required_if => "requiredIf";
         same => "same";
         different => "different";
@@ -431,20 +620,11 @@ impl Component {
     flags! {
         required, required_when => "required";
         mark_as_required, mark_as_required_when => "markAsRequired";
-        nullable, nullable_when => "nullable";
-        numeric, numeric_when => "numeric";
-        integer, integer_when => "integer";
-        email, email_when => "email";
-        tel, tel_when => "tel";
-        url_input, url_input_when => "urlInput";
         password, password_when => "password";
         revealable, revealable_when => "revealable";
-        current_password, current_password_when => "currentPassword";
-        alpha_dash, alpha_dash_when => "alphaDash";
-        alpha_num, alpha_num_when => "alphaNum";
-        accepted, accepted_when => "accepted";
-        confirmed, confirmed_when => "confirmed";
-        distinct, distinct_when => "distinct";
+        grouped, grouped_when => "grouped";
+        contained, contained_when => "contained";
+        aside, aside_when => "aside";
         autofocus, autofocus_when => "autofocus";
         read_only, read_only_when => "readOnly";
         hidden_label, hidden_label_when => "hiddenLabel";
@@ -463,7 +643,6 @@ impl Component {
         autosize, autosize_when => "autosize";
         seconds, seconds_when => "seconds";
         close_on_date_selection, close_on_date_selection_when => "closeOnDateSelection";
-        image, image_when => "image";
         store_files, store_files_when => "storeFiles";
         addable, addable_when => "addable";
         deletable, deletable_when => "deletable";
@@ -484,6 +663,93 @@ impl Component {
         open_url_in_new_tab, open_url_in_new_tab_when => "openUrlInNewTab";
         dehydrated, dehydrated_when => "dehydrated";
         dehydrated_when_hidden, dehydrated_when_hidden_when => "dehydratedWhenHidden";
+        /// Whether the field is saved, unless `dehydrated(..)` says otherwise.
+        saved, saved_when => "saved";
+    }
+
+    rule_flags! {
+        numeric, numeric_when => "numeric";
+        email, email_when => "email";
+        url_input, url_input_when => "urlInput";
+        current_password, current_password_when => "currentPassword";
+        alpha_dash, alpha_dash_when => "alphaDash";
+        alpha_num, alpha_num_when => "alphaNum";
+        accepted, accepted_when => "accepted";
+        confirmed, confirmed_when => "confirmed";
+        distinct, distinct_when => "distinct";
+    }
+
+    /// `->integer()`: a numeric field with the `integer` rule.
+    #[must_use]
+    pub fn integer(self) -> Self {
+        self.integer_when(true)
+    }
+
+    #[must_use]
+    pub fn integer_when<Marker>(self, condition: impl IntoDynamic<Marker>) -> Self {
+        let condition = dynamic(condition);
+
+        self.numeric_when(condition.clone())
+            .prop("integer", condition)
+            .ruled("integer")
+    }
+
+    /// `->nullable()`, which is `->required(false)`.
+    #[must_use]
+    pub fn nullable(self) -> Self {
+        self.required_when(false)
+    }
+
+    #[must_use]
+    pub fn nullable_when<Marker>(self, condition: impl IntoDynamic<Marker>) -> Self {
+        self.required_when(dynamic(condition).negated())
+    }
+
+    /// `->tel()`, which replaces `regex(..)`.
+    #[must_use]
+    pub fn tel(self) -> Self {
+        self.tel_when(true)
+    }
+
+    #[must_use]
+    pub fn tel_when<Marker>(self, condition: impl IntoDynamic<Marker>) -> Self {
+        let condition = dynamic(condition);
+        let is_tel = condition.clone();
+
+        self.prop("tel", condition).regex(move |cx: Cx| {
+            let is_tel = is_tel.clone();
+            async move {
+                let is_tel = is_tel.get(&cx).await?.truthy();
+                Ok(if is_tel { Value::from(TEL) } else { Value::Null })
+            }
+        })
+    }
+
+    /// `->image()`: any image, unless `accepted_file_types(..)` follows.
+    #[must_use]
+    pub fn image(self) -> Self {
+        self.prop("image", true).accepted_file_types(vec!["image/*"])
+    }
+
+    /// `->defaultItems(2)`, in place of `default(..)`.
+    #[must_use]
+    pub fn default_items<Marker>(mut self, count: impl IntoDynamic<Marker>) -> Self {
+        self.hooks.default = None;
+        self.prop("defaultItems", count)
+    }
+
+    /// `->orderColumn('sort')`, which also lets the rows be dragged.
+    #[must_use]
+    pub fn order_column<Marker>(self, column: impl IntoDynamic<Marker>) -> Self {
+        let column = dynamic(column);
+
+        self.prop("orderColumn", column.clone()).reorderable_when(column)
+    }
+
+    /// `->searchable(['name', 'sku'])`: the columns that a relationship's search looks in.
+    #[must_use]
+    pub fn searchable_columns(self, columns: &'static [&'static str]) -> Self {
+        self.searchable().prop("searchColumns", columns.to_vec())
     }
 
     #[must_use]
@@ -501,13 +767,7 @@ impl Component {
     pub fn disabled_when<Marker>(mut self, condition: impl IntoDynamic<Marker>) -> Self {
         let condition = dynamic(condition);
         self.props.set("disabled", condition.clone());
-        self.props.set(
-            "dehydrated",
-            Dynamic::Closure(hook(move |cx: Cx| {
-                let condition = condition.clone();
-                async move { Ok(Value::Bool(!condition.get(&cx).await?.truthy())) }
-            })),
-        );
+        self.props.set("saved", condition.negated());
         self
     }
 
@@ -575,13 +835,16 @@ impl Component {
 
     #[must_use]
     pub fn default<Marker>(mut self, value: impl IntoDynamic<Marker>) -> Self {
+        self.props.forget("defaultItems");
         self.hooks.default = Some(dynamic(value));
         self
     }
 
-    /// The closure's `cx.state()` is the value to show.
+    /// The closure's `cx.state()` is the value to show. On a field it replaces
+    /// `after_state_hydrated(..)`, as in Filament.
     #[must_use]
     pub fn format_state_using<Marker>(mut self, value: impl IntoDynamic<Marker>) -> Self {
+        self.hooks.after_hydrated = None;
         self.hooks.format = Some(dynamic(value));
         self
     }
@@ -599,6 +862,7 @@ impl Component {
         F: Fn(Cx) -> Fut + Send + Sync + 'static,
         Fut: Future<Output = laravel::Result<()>> + Send + 'static,
     {
+        self.hooks.format = None;
         self.hooks.after_hydrated = Some(hook(callback));
         self
     }
@@ -646,14 +910,39 @@ impl Component {
         self
     }
 
-    /// `->relationship('customer', 'name')`: the relation's PHP name and the column to show.
+    /// `->getOptionLabelFromRecordUsing(..)`: the relationship's row is `cx.record()`.
+    #[must_use]
+    pub fn option_label_from_record_using<Marker>(mut self, label: impl IntoDynamic<Marker>) -> Self {
+        self.hooks.record_label = Some(dynamic(label));
+        self
+    }
+
+    /// `->relationship('customer', 'name')`: the relation's PHP name and the column to show. A
+    /// repeater has no column: `relationship("items", None)`.
     #[must_use]
     pub fn relationship(mut self, name: impl Into<String>, title: impl Into<Option<&'static str>>) -> Self {
-        self.relationship = Some(Relationship {
-            name: name.into(),
-            title: title.into().map(str::to_owned),
-            query: None,
-        });
+        self.relationship = Some(Relationship::new(name, title.into().map(str::to_owned)));
+        if self.kind == Kind::Repeater {
+            return self.dehydrated_when(false).reorderable_when(false);
+        }
+        self
+    }
+
+    /// The relation's `->withPivotValue(..)`, after `relationship(..)`.
+    #[must_use]
+    pub fn pivot_value(mut self, column: &str, value: impl Into<Value>) -> Self {
+        if let Some(relationship) = &mut self.relationship {
+            relationship.pivot.insert(column.to_owned(), value.into());
+        }
+        self
+    }
+
+    /// The relation's `->withTimestamps()`, after `relationship(..)`.
+    #[must_use]
+    pub fn pivot_timestamps(mut self) -> Self {
+        if let Some(relationship) = &mut self.relationship {
+            relationship.has_pivot_timestamps = true;
+        }
         self
     }
 
@@ -674,8 +963,25 @@ impl Component {
         F: Fn(Cx) -> Fut + Send + Sync + 'static,
         Fut: Future<Output = laravel::Result<Value>> + Send + 'static,
     {
-        self.option_form = Some(form.into_children());
         self.hooks.create_option = Some(hook(create));
+        self.create_option_form(form)
+    }
+
+    /// `->createOptionForm([..])` alone: a relationship's row is made from the form's data.
+    #[must_use]
+    pub fn create_option_form<Marker>(mut self, form: impl IntoChildren<Marker>) -> Self {
+        self.option_form = Some(form.into_children());
+        self
+    }
+
+    /// `->createOptionAction(fn (Action $action) => $action->label('New customer'))`.
+    #[must_use]
+    pub fn create_option_action(mut self, change: impl FnOnce(Action) -> Action) -> Self {
+        let action = self
+            .option_action
+            .take()
+            .unwrap_or_else(|| Action::make("createOption"));
+        self.option_action = Some(change(action));
         self
     }
 
@@ -692,7 +998,8 @@ impl Component {
 
     // Validation.
 
-    /// `->rules(['integer', 'min:1'])` as `rules("integer|min:1")`.
+    /// `->rules(['integer', 'min:1'])` as `rules("integer|min:1")`. A list keeps a `|` that belongs
+    /// to a rule, and a closure's empty text is no rule. See also [`one_of`] and [`none_of`].
     #[must_use]
     pub fn rules<Marker>(mut self, rules: impl IntoDynamic<Marker>) -> Self {
         self.rules.push(Rule::Text(dynamic(rules)));
@@ -707,6 +1014,13 @@ impl Component {
         Fut: Future<Output = laravel::Result<Option<String>>> + Send + 'static,
     {
         self.rules.push(Rule::Check(hook(check)));
+        self
+    }
+
+    /// `->rule(Password::min(12)->numbers())`.
+    #[must_use]
+    pub fn password_rule(mut self, password: Password) -> Self {
+        self.rules.push(Rule::Password(password));
         self
     }
 
@@ -755,12 +1069,16 @@ impl Component {
 
     #[must_use]
     pub fn header_actions(self, actions: impl IntoIterator<Item = Action>) -> Self {
-        actions.into_iter().fold(self, |component, action| component.action("header", action))
+        actions
+            .into_iter()
+            .fold(self, |component, action| component.action("header", action))
     }
 
     #[must_use]
     pub fn footer_actions(self, actions: impl IntoIterator<Item = Action>) -> Self {
-        actions.into_iter().fold(self, |component, action| component.action("footer", action))
+        actions
+            .into_iter()
+            .fold(self, |component, action| component.action("footer", action))
     }
 
     #[must_use]
@@ -770,8 +1088,40 @@ impl Component {
     }
 }
 
-/// A relation's rows, limited by its closure.
+/// The pattern of `->tel()`.
+const TEL: &str = r"/^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\.\/0-9]*$/";
+
+fn quoted(name: &str, values: impl IntoIterator<Item = impl ToString>) -> String {
+    let values: Vec<_> = values
+        .into_iter()
+        .map(|value| format!("\"{}\"", value.to_string().replace('"', "\"\"")))
+        .collect();
+
+    format!("{name}:{}", values.join(","))
+}
+
+/// `Rule::in($values)`, for `rules(..)`.
+pub fn one_of(values: impl IntoIterator<Item = impl ToString>) -> String {
+    quoted("in", values)
+}
+
+/// `Rule::notIn($values)`.
+pub fn none_of(values: impl IntoIterator<Item = impl ToString>) -> String {
+    quoted("not_in", values)
+}
+
 impl Relationship {
+    pub(crate) fn new(name: impl Into<String>, title: Option<String>) -> Self {
+        Self {
+            name: name.into(),
+            title,
+            query: None,
+            pivot: Map::new(),
+            has_pivot_timestamps: false,
+        }
+    }
+
+    /// A relation's rows, limited by its closure.
     pub async fn limit(&self, cx: &Cx, query: Query) -> laravel::Result<Query> {
         match &self.query {
             Some(closure) => closure(cx.clone(), query).await,
@@ -779,4 +1129,3 @@ impl Relationship {
         }
     }
 }
-

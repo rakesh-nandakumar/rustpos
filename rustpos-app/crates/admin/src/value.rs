@@ -91,7 +91,9 @@ impl State for Value {
 
     fn int(&self) -> i64 {
         match self {
-            Value::Number(number) => number.as_i64().unwrap_or_else(|| number.as_f64().unwrap_or_default() as i64),
+            Value::Number(number) => number
+                .as_i64()
+                .unwrap_or_else(|| number.as_f64().unwrap_or_default() as i64),
             Value::String(text) => php::int(text),
             value => i64::from(value.truthy()),
         }
@@ -104,7 +106,11 @@ impl State for Value {
 
 /// Laravel's `data_set($target, 'items.0.name', $value)`.
 pub fn set(target: &mut Value, path: &str, value: Value) {
-    let Some((part, rest)) = path.split_once('.').map(|(part, rest)| (part, Some(rest))).or(Some((path, None))) else {
+    let Some((part, rest)) = path
+        .split_once('.')
+        .map(|(part, rest)| (part, Some(rest)))
+        .or(Some((path, None)))
+    else {
         return;
     };
     if let (Value::Array(items), Ok(index)) = (&mut *target, part.parse::<usize>()) {
@@ -132,11 +138,14 @@ pub fn set(target: &mut Value, path: &str, value: Value) {
 /// Laravel's `Arr::forget($target, 'data.name')`.
 pub fn forget(target: &mut Value, path: &str) {
     let (parent, name) = path.rsplit_once('.').unwrap_or(("", path));
-    let parent = parent.split('.').filter(|part| !part.is_empty()).try_fold(target, |value, part| match value {
-        Value::Object(map) => map.get_mut(part),
-        Value::Array(items) => part.parse::<usize>().ok().and_then(|index| items.get_mut(index)),
-        _ => None,
-    });
+    let parent = parent
+        .split('.')
+        .filter(|part| !part.is_empty())
+        .try_fold(target, |value, part| match value {
+            Value::Object(map) => map.get_mut(part),
+            Value::Array(items) => part.parse::<usize>().ok().and_then(|index| items.get_mut(index)),
+            _ => None,
+        });
     match parent {
         Some(Value::Object(map)) => {
             map.shift_remove(name);
@@ -166,7 +175,11 @@ pub fn has(target: &Value, path: &str) -> bool {
 /// A repeater's or list's entries, whether PHP would hold them by position or by key.
 pub fn entries(value: &Value) -> Vec<(String, Value)> {
     match value {
-        Value::Array(items) => items.iter().enumerate().map(|(index, item)| (index.to_string(), item.clone())).collect(),
+        Value::Array(items) => items
+            .iter()
+            .enumerate()
+            .map(|(index, item)| (index.to_string(), item.clone()))
+            .collect(),
         Value::Object(map) => map.iter().map(|(key, item)| (key.clone(), item.clone())).collect(),
         _ => Vec::new(),
     }
@@ -184,13 +197,17 @@ pub fn from_db(value: &db::Value<'_>) -> Value {
         Db::UnsignedInteger(value) => Value::from(*value),
         Db::Real(value) => Value::from(*value),
         Db::Double(value) => Value::from(*value),
-        Db::Text(value) => value.as_ref().map_or(Value::Null, |text| Value::String(text.to_string())),
-        Db::Decimal(value) => value.as_ref().map_or(Value::Null, |decimal| Value::String(decimal.to_string())),
+        Db::Text(value) => value
+            .as_ref()
+            .map_or(Value::Null, |text| Value::String(text.to_string())),
+        Db::Decimal(value) => value
+            .as_ref()
+            .map_or(Value::Null, |decimal| Value::String(decimal.to_string())),
         Db::Date(value) => value.map_or(Value::Null, |date| Value::String(date.to_string())),
         Db::Time(value) => value.map_or(Value::Null, |time| Value::String(time.strftime("%H:%M:%S").to_string())),
-        Db::DateTime(value) => {
-            value.map_or(Value::Null, |time| Value::String(time.strftime("%Y-%m-%d %H:%M:%S").to_string()))
-        }
+        Db::DateTime(value) => value.map_or(Value::Null, |time| {
+            Value::String(time.strftime("%Y-%m-%d %H:%M:%S").to_string())
+        }),
         Db::Uuid(value) => value.map_or(Value::Null, |id| Value::String(id.to_string())),
         Db::Ulid(value) => value.map_or(Value::Null, |id| Value::String(id.to_string())),
         Db::Json(value) => value

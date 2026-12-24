@@ -1,0 +1,114 @@
+{% set sym = doc.currencySymbol %}
+{%- set date = doc.issuedAt %}
+{%- set b = doc.business %}
+<div style="width:80mm;margin:0 auto;background:#fff;color:#111;font-family:Helvetica,Arial,sans-serif;font-size:11px;line-height:1.45;box-sizing:border-box;">
+
+    {# Header block +#}
+    <div style="background:#111;color:#fff;text-align:center;padding:5mm 3mm;">
+        {% if b.logo is truthy %}<img src="{{ b.logo }}" alt="logo" style="max-width:40mm;max-height:15mm;margin-bottom:2mm;"><br>{% endif %}
+        <div style="font-size:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;">{{ b.name }}</div>
+        <div style="font-size:10px;opacity:.85;">{{ b.address }}</div>
+        <div style="font-size:10px;opacity:.85;">{{ b.phone }} · {{ b.email }}</div>
+        {% if b.website is truthy %}<div style="font-size:10px;opacity:.85;">{{ b.website }}</div>{% endif %}
+    </div>
+
+    <div style="padding:3mm;">
+        {% if b.branches is not empty %}
+            {% for br in b.branches|values %}
+                <div style="text-align:center;font-size:10px;color:#555;">{{ br.label|coalesce("") }} — {{ br.address|coalesce("") }}{{ " — " ~ br.phone|string if br.phone is not empty else "" }}</div>
+            {% endfor %}
+        {% endif %}
+        <div style="text-align:center;font-size:9px;color:#555;margin-top:1mm;">
+            {% if b.registrationNo is truthy %}Reg {{ b.registrationNo }}{% endif %}
+            {% if b.tin is truthy %} · TIN {{ b.tin }}{% endif %}
+            {% if b.vatEnabled is truthy and b.taxRegistrationNo is truthy %} · VAT {{ b.taxRegistrationNo }}{% endif %}
+        </div>
+
+        {% if doc.isSample is truthy %}
+            <div style="text-align:center;margin:2mm 0;font-weight:bold;letter-spacing:3px;color:#999;">*** SAMPLE ***</div>
+        {% endif %}
+
+        {# Meta box +#}
+        <div style="border:1.5px solid #111;border-radius:2mm;padding:2mm;margin:3mm 0;">
+            <div style="display:flex;justify-content:space-between;"><span>Invoice</span><strong>{{ doc.number }}</strong></div>
+            {% if doc.physicalReference is truthy %}<div style="display:flex;justify-content:space-between;"><span>Ref</span><strong>{{ doc.physicalReference }}</strong></div>{% endif %}
+            <div style="display:flex;justify-content:space-between;"><span>Date</span><strong>{{ date }}</strong></div>
+            {% if (doc.meta|opt).branch is not empty %}<div style="display:flex;justify-content:space-between;"><span>Branch</span><strong>{{ doc.meta.branch }}</strong></div>{% endif %}
+            {% if (doc.meta|opt).rep is not empty %}<div style="display:flex;justify-content:space-between;"><span>Rep</span><strong>{{ doc.meta.rep }}</strong></div>{% endif %}
+            {% if doc.employees is truthy and doc.employees|count > 0 %}<div style="display:flex;justify-content:space-between;"><span>Employee(s)</span><strong>{{ doc.employees|pluck("name")|implode(", ") }}</strong></div>{% endif %}
+            {% if (doc.meta|opt).offlineReference is not empty %}<div style="display:flex;justify-content:space-between;"><span>Offline Ref</span><strong>{{ doc.meta.offlineReference }}</strong></div>{% endif %}
+            {% if (doc.meta|opt).offlineSoldAt is not empty %}<div style="display:flex;justify-content:space-between;"><span>Offline Sold</span><strong>{{ doc.meta.offlineSoldAt }}</strong></div>{% endif %}
+            {% if doc.amendedFrom is truthy %}<div style="display:flex;justify-content:space-between;"><span>Amended From</span><strong>{{ doc.amendedFrom }}</strong></div>{% endif %}
+            <div style="display:flex;justify-content:space-between;"><span>Status</span><strong>{{ doc.paymentStatus }}{{ " / " ~ doc.orderStatus|string if doc.orderStatus is truthy else "" }}</strong></div>
+        </div>
+
+        {# Customer +#}
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#777;">Customer</div>
+        <div style="font-weight:bold;">{{ doc.customer.name }}</div>
+        {% if (doc.customer|opt).address is not empty %}<div>{{ doc.customer.address }}</div>{% endif %}
+        {% if (doc.customer|opt).phone is not empty %}<div>{{ doc.customer.phone }}</div>{% endif %}
+        {% if (doc.customer|opt).email is not empty %}<div>{{ doc.customer.email }}</div>{% endif %}
+        {% if (doc.customer|opt).nic is not empty %}<div>NIC: {{ doc.customer.nic }}</div>{% endif %}
+        {% if (doc.customer|opt).deliveryAddress is not empty %}<div><em>Deliver to:</em> {{ doc.customer.deliveryAddress }}</div>{% endif %}
+
+        {# Items +#}
+        <div style="margin-top:3mm;border-top:2px solid #111;border-bottom:1px solid #111;padding:1mm 0;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;display:flex;justify-content:space-between;">
+            <span>Item</span><span>Amount</span>
+        </div>
+        {% for line in doc.lines|values %}
+            <div style="padding:1.5mm 0;border-bottom:1px dashed #bbb;">
+                <div style="display:flex;justify-content:space-between;">
+                    <strong style="max-width:48mm;">{{ line.name }}</strong>
+                    <strong>{{ sym }} {{ line.lineTotal|float|number_format(2) }}</strong>
+                </div>
+                <div style="font-size:9px;color:#666;">
+                    {{ line.quantity }}{{ " " ~ line.unit|string if line.unit is truthy else "" }} × {{ sym }} {{ line.unitPrice|float|number_format(2) }}
+                    {% if line.sku is truthy %} · {{ line.sku }}{% endif %}
+                    {% if line.discountAmount is gt(0) %} · Disc -{{ sym }} {{ line.discountAmount|float|number_format(2) }}{% endif %}
+                </div>
+            </div>
+        {% endfor %}
+
+        {% if show_discount_details|coalesce(false and (doc.lineDiscountTotal is gt(0) or doc.invoiceDiscountTotal is gt(0))) is truthy %}
+            <div style="margin-top:2mm;border:2px solid #000;padding:2mm;background:#fff;">
+                <div style="text-align:center;font-weight:bold;font-size:9px;">YOUR TOTAL DISCOUNT FOR THE BILL IS</div>
+                <div style="text-align:center;font-weight:bold;font-size:12px;">-{{ sym }} {{ (doc.lineDiscountTotal|num + doc.invoiceDiscountTotal|num)|float|number_format(2) }}</div>
+            </div>
+        {% endif %}
+
+        {# Totals +#}
+        <div style="margin-top:2mm;">
+            <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>{{ sym }} {{ doc.grossSubtotal|float|number_format(2) }}</span></div>
+            {% if doc.lineDiscountTotal is gt(0) and show_discount_details|coalesce(false) is not truthy %}<div style="display:flex;justify-content:space-between;"><span>Line Discounts</span><span>-{{ sym }} {{ doc.lineDiscountTotal|float|number_format(2) }}</span></div>{% endif %}
+            {% if doc.invoiceDiscountTotal is gt(0) %}<div style="display:flex;justify-content:space-between;"><span>Invoice Discount</span><span>-{{ sym }} {{ doc.invoiceDiscountTotal|float|number_format(2) }}</span></div>{% endif %}
+            {% if b.vatEnabled is truthy or doc.vatTotal is gt(0) %}<div style="display:flex;justify-content:space-between;"><span>VAT</span><span>{{ sym }} {{ doc.vatTotal|float|number_format(2) }}</span></div>{% endif %}
+        </div>
+        <div style="background:#111;color:#fff;display:flex;justify-content:space-between;padding:2mm;margin:2mm 0;font-size:14px;font-weight:bold;">
+            <span>TOTAL</span><span>{{ sym }} {{ doc.netTotal|float|number_format(2) }}</span>
+        </div>
+        {% with %}{% include "invoices.print.partials.exchange" %}{% endwith %}
+
+        {# Payments +#}
+        {% if doc.payments is not empty %}
+            {% for p in doc.payments|values %}
+                <div style="display:flex;justify-content:space-between;"><span>{{ p|dig("method")|coalesce(p|dig("name")|coalesce("Payment")) }}</span><span>{{ sym }} {{ p|dig("amount")|coalesce(0)|float|number_format(2) }}</span></div>
+            {% endfor %}
+        {% endif %}
+        <div style="display:flex;justify-content:space-between;"><span>Paid</span><strong>{{ sym }} {{ doc.paidAmount|float|number_format(2) }}</strong></div>
+        {% if doc.tenderedAmount is gt(0) %}<div style="display:flex;justify-content:space-between;color:#666;"><span>Tendered</span><span>{{ sym }} {{ doc.tenderedAmount|float|number_format(2) }}</span></div>{% endif %}
+        {% if doc.changeAmount is gt(0) %}<div style="display:flex;justify-content:space-between;color:#666;"><span>Change</span><span>{{ sym }} {{ doc.changeAmount|float|number_format(2) }}</span></div>{% endif %}
+        <div style="display:flex;justify-content:space-between;font-weight:bold;"><span>Balance</span><span>{{ sym }} {{ doc.balance|float|number_format(2) }}</span></div>
+
+        {% if doc.note is truthy %}
+            <div style="margin-top:3mm;padding:2mm;border:1px dashed #111;font-style:italic;">{{ doc.note }}</div>
+        {% endif %}
+
+        {% if doc.loyalty is truthy %}
+            <div style="margin-top:2mm;font-size:9px;color:#666;">Loyalty: {{ doc.loyalty|json_encode if doc.loyalty is array else doc.loyalty }}</div>
+        {% endif %}
+
+        <div style="margin-top:4mm;text-align:center;font-size:10px;color:#555;border-top:2px solid #111;padding-top:2mm;">
+            {{ b.footerNote|coalesce("Thank you for your business!") }}
+        </div>
+    </div>
+</div>

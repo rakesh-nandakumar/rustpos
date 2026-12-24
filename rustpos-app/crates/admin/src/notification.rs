@@ -86,7 +86,8 @@ impl Notification {
     /// A link button below the message.
     #[must_use]
     pub fn link(mut self, label: impl Into<String>, url: impl Into<String>, new_tab: bool) -> Self {
-        self.actions.push(json!({ "label": label.into(), "url": url.into(), "newTab": new_tab }));
+        self.actions
+            .push(json!({ "label": label.into(), "url": url.into(), "newTab": new_tab }));
         self
     }
 

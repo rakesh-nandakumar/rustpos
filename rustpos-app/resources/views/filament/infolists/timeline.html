@@ -1,0 +1,36 @@
+<div class="fi-timeline">
+    {% set events = entry.get_state|coalesce([]) %}
+
+    {% for event in events|values %}
+        {% set row_8 = event.timeline_classes_for %}{% set icon = row_8[0] %}{% set node = row_8[1] %}{% set ring = row_8[2] %}
+        {%- set date = event.date|coalesce(none) %}
+        {%- set detail = [event.reference|coalesce(none), event.method|coalesce(none)]|array_filter|implode(" · ") %}
+
+        <div class="fi-timeline-row">
+            <div class="fi-timeline-node {{ ring }}">
+                {{ filament.icon({"icon": icon|e, "class": "fi-timeline-node-icon " ~ node|e ~ " h-4 w-4 text-white"}) }}{##}
+            </div>
+
+            <div class="fi-timeline-body">
+                <div class="fi-timeline-label">
+                    {{ event.label|coalesce("") }}
+                </div>
+
+                <div class="fi-timeline-meta">
+                    <span class="fi-timeline-date">{{ date }}</span>
+                    {% if detail != "" %}
+                        <span class="fi-timeline-detail">{{ detail }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if event|at("amount") is defined and event.amount is not null %}
+                <div class="fi-timeline-amount">
+                    Rs. {{ event.amount|float|number_format(2) }}
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <p class="fi-timeline-empty">No activity recorded yet.</p>
+    {% endfor %}
+</div>

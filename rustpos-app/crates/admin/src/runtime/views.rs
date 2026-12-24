@@ -2,8 +2,8 @@
 
 use serde_json::Value;
 
-use crate::props::Props;
 use crate::cx::Cx;
+use crate::props::Props;
 
 /// Draws a view with `data` as its variables.
 pub(crate) fn render(name: &str, data: &Value) -> laravel::Result<String> {

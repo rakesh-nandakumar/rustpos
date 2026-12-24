@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use laravel::db::col;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use crate::action::Action;
 use crate::cx::Cx;
@@ -54,6 +54,7 @@ pub(crate) async fn of_page(
     }
     if let (None, None, Some(resource)) = (&table.query, &table.records, resource) {
         table.query = Some(hook(move |_| resource.query()));
+        table.trashed_query = Some(hook(move |_| resource.query_with_trashed()));
     }
     if let Some(query) = active_tab(tabs, cx) {
         table.modify_query.insert(0, query);
@@ -82,7 +83,9 @@ pub(crate) fn of_relation(mut table: Table, relation: &'static str, owner: &Reco
             let condition = col(column.clone()).eq(key.clone());
             async move {
                 let query = related.visible().await?.filter(condition);
-                Ok(relation.limit.map_or_else(|| query.clone(), |limit| limit(query.clone())))
+                Ok(relation
+                    .limit
+                    .map_or_else(|| query.clone(), |limit| limit(query.clone())))
             }
         }));
     }
@@ -92,6 +95,18 @@ pub(crate) fn of_relation(mut table: Table, relation: &'static str, owner: &Reco
 
 /// The labels of the rows, and what a click on one opens, unless the table says it.
 pub(crate) fn with_row_defaults(mut table: Table, resource: Option<&'static dyn Resource>, cx: &Cx) -> Table {
+    // `LiveTableFilters`, which point-filament's `AppServiceProvider` applies to every table:
+    // filters above it, open, and applied as they change.
+    let live_filters = [
+        ("deferFilters", json!(false)),
+        ("filtersLayout", json!("aboveContentCollapsible")),
+        ("extraAttributes", json!({ "x-init": "areFiltersOpen = true" })),
+    ];
+    for (name, value) in live_filters {
+        if !table.props.has(name) {
+            table.props.set(name, dynamic(value));
+        }
+    }
     let host = cx.host();
     let texts = [
         ("modelLabel", Some(&host.label)),
@@ -103,13 +118,24 @@ pub(crate) fn with_row_defaults(mut table: Table, resource: Option<&'static dyn 
             table.props.set(name, dynamic(text.clone()));
         }
     }
-    let actions: Arc<Vec<Action>> = Arc::new(["view", "edit"].iter().filter_map(|name| row_action(&table, name)).collect());
+    let actions: Arc<Vec<Action>> = Arc::new(
+        ["view", "edit"]
+            .iter()
+            .filter_map(|name| row_action(&table, name))
+            .collect(),
+    );
     if !table.props.has("recordUrl") {
         let actions = actions.clone();
-        table.props.set("recordUrl", dynamic(move |cx: Cx| url_of_row(cx, actions.clone(), resource)));
+        table.props.set(
+            "recordUrl",
+            dynamic(move |cx: Cx| url_of_row(cx, actions.clone(), resource)),
+        );
     }
     if !table.props.has("recordAction") {
-        table.props.set("recordAction", dynamic(move |cx: Cx| action_of_row(cx, actions.clone())));
+        table.props.set(
+            "recordAction",
+            dynamic(move |cx: Cx| action_of_row(cx, actions.clone())),
+        );
     }
 
     table
@@ -139,7 +165,9 @@ async fn url_of_row(
             return Ok(url.into());
         }
     }
-    let (Some(resource), Some(record)) = (resource, cx.any_record()) else { return Ok(Value::Null) };
+    let (Some(resource), Some(record)) = (resource, cx.any_record()) else {
+        return Ok(Value::Null);
+    };
     if resource.has_page("view") && resource.can_view(&record).await? {
         return resource.url("view", Some(&record)).await.map(Value::from);
     }

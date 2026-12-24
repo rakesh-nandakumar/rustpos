@@ -23,6 +23,7 @@ function useAction(action: Action) {
     const click = () => {
         if (action.script) window.Alpine?.evaluate(document.body, action.script);
         else if (action.mount && !action.url) void mountAction(store, action.mount);
+        else if (action.call) void store.call(action.call.method, action.call.arguments);
     };
     return { click, loading: action.mount && !action.url ? loading : undefined };
 }

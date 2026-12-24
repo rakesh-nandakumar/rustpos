@@ -1,0 +1,187 @@
+{% set active_credit = prn_credits|where("status", "!=", "Released")|sum("amount") %}
+{%- set net_total_without_expenses = grn.net_total|num - grn.expense_total|num %}
+{%- set payment_amount = max(0, net_total_without_expenses - active_credit) %}
+{%- set payment_type = grn.payment_type|coalesce(none) %}
+<div class="space-y-4">
+    {% if show_heading|coalesce(true) is truthy %}
+        <h3 class="text-base font-semibold">Payment details</h3>
+    {% endif %}
+
+    {# Amount to pay +#}
+    <div class="rounded-lg border-2 border-blue-500 bg-blue-50 p-4 dark:bg-blue-900/20">
+        <div class="flex justify-between items-center">
+            <span class="font-bold text-lg">Amount to pay</span>
+            <span class="font-bold text-xl text-blue-600 dark:text-blue-400">{{ "—" if payment_amount is null else currency|string ~ " " ~ payment_amount|float|number_format(2) }}</span>
+        </div>
+    </div>
+
+    {# Payment Method Selection +#}
+    <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+        <h4 class="font-semibold mb-3">Payment method</h4>
+        <div class="grid grid-cols-5 gap-2">
+            <button type="button" class="px-3 py-2 rounded border {% if payment_type == "cash" %} border-blue-500 bg-blue-50 dark:bg-blue-900/20 {% else %} border-gray-300 dark:border-gray-600 {% endif %} text-center text-sm" disabled>
+                Cash
+            </button>
+            <button type="button" class="px-3 py-2 rounded border {% if payment_type == "card" %} border-blue-500 bg-blue-50 dark:bg-blue-900/20 {% else %} border-gray-300 dark:border-gray-600 {% endif %} text-center text-sm" disabled>
+                Card
+            </button>
+            <button type="button" class="px-3 py-2 rounded border {% if payment_type == "bank_transfer" %} border-blue-500 bg-blue-50 dark:bg-blue-900/20 {% else %} border-gray-300 dark:border-gray-600 {% endif %} text-center text-sm" disabled>
+                Bank transfer
+            </button>
+            <button type="button" class="px-3 py-2 rounded border {% if payment_type == "cheque" %} border-blue-500 bg-blue-50 dark:bg-blue-900/20 {% else %} border-gray-300 dark:border-gray-600 {% endif %} text-center text-sm" disabled>
+                Cheque
+            </button>
+            <button type="button" class="px-3 py-2 rounded border {% if payment_type == "split" %} border-blue-500 bg-blue-50 dark:bg-blue-900/20 {% else %} border-gray-300 dark:border-gray-600 {% endif %} text-center text-sm" disabled>
+                Split payment
+            </button>
+        </div>
+    </div>
+
+    {# Transaction Reference +#}
+    {% if grn.payment_reference is filled %}
+        <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+            <div class="flex justify-between items-center gap-2">
+                <span>Transaction reference</span>
+                <span>{{ grn.payment_reference }}</span>
+            </div>
+        </div>
+    {% endif %}
+
+    {# Cheque Details +#}
+    {% if payment_type == "cheque" %}
+        <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+            <h4 class="font-semibold mb-2">Cheque details</h4>
+            <div class="space-y-2">
+                {% if grn.cheque_number is filled %}
+                    <div class="flex justify-between items-center gap-2">
+                        <span>Cheque number</span>
+                        <span>{{ grn.cheque_number }}</span>
+                    </div>
+                {% endif %}
+                {% if grn.cheque_bank is filled %}
+                    <div class="flex justify-between items-center gap-2">
+                        <span>Bank drawn on</span>
+                        <span>{{ grn.cheque_bank }}</span>
+                    </div>
+                {% endif %}
+                {% if grn.cheque_date is filled %}
+                    <div class="flex justify-between items-center gap-2">
+                        <span>Cheque maturity date</span>
+                        <span>{{ grn.cheque_date }}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+
+    {# Split Payment Allocations +#}
+    {% if payment_type == "split" and grn.payment_allocations is not empty %}
+        <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+            <h4 class="font-semibold mb-2">Split payment allocations</h4>
+            <div class="space-y-2">
+                {% for allocation in grn.payment_allocations|values %}
+                    <div class="flex justify-between items-center gap-2">
+                        <span>{{ allocation.method|coalesce("")|ucfirst }}</span>
+                        <span>{{ "—" if allocation.amount|coalesce(none) is null else currency|string ~ " " ~ allocation.amount|coalesce(none)|float|number_format(2) }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    {# PRN Credits +#}
+    {% if prn_credits is not empty %}
+        <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+            <h4 class="font-semibold mb-2">PRN Credits</h4>
+            {% for credit in prn_credits|values %}
+                <div class="flex justify-between items-center gap-2 mb-1">
+                    <span>{{ credit.reference }}</span>
+                    <span>{{ "—" if credit.amount is null else currency|string ~ " " ~ credit.amount|float|number_format(2) }}</span>
+                </div>
+                <div class="text-gray-500 dark:text-gray-400 text-xs">{{ credit.status }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {# Supplier Adjustment +#}
+    {% if grn.supplier_adjustment_amount is gt(0) %}
+        <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+            <div class="flex justify-between items-center gap-2">
+                <span>Supplier Adjustment</span>
+                <span>{{ "—" if grn.supplier_adjustment_amount is null else currency|string ~ " " ~ grn.supplier_adjustment_amount|float|number_format(2) }}</span>
+            </div>
+            {% if grn.supplier_adjustment_reason is filled %}
+                <div class="text-gray-500 dark:text-gray-400 text-xs mt-1">
+                    {% if grn.supplier_adjustment_reason == "shortage" %}
+                        Shortage
+                    {% elif grn.supplier_adjustment_reason == "return" %}
+                        Return
+                    {% elif grn.supplier_adjustment_reason == "damage" %}
+                        Damage
+                    {% elif grn.supplier_adjustment_reason == "other" %}
+                        Other: {{ grn.supplier_adjustment_other_reason }}
+                    {% else %}
+                        {{ grn.supplier_adjustment_reason }}
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {# Payment Breakdown +#}
+    <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+        <h4 class="font-semibold mb-2">Payment Breakdown</h4>
+        <div class="space-y-2">
+            <div class="flex justify-between items-center gap-2">
+                <span>Before discounts</span>
+                <span>{{ "—" if grn.gross_total is null else currency|string ~ " " ~ grn.gross_total|float|number_format(2) }}</span>
+            </div>
+            <div class="flex justify-between items-center gap-2">
+                <span>Free goods saving</span>
+                <span>{{ "—" if grn.free_discount_total is null else currency|string ~ " " ~ grn.free_discount_total|float|number_format(2) }}</span>
+            </div>
+            <div class="flex justify-between items-center gap-2">
+                <span>Unit and line discounts</span>
+                <span>{{ "—" if grn.line_discount_total is null else currency|string ~ " " ~ grn.line_discount_total|float|number_format(2) }}</span>
+            </div>
+            <div class="flex justify-between items-center gap-2">
+                <span>Bill discounts</span>
+                <span>{{ "—" if grn.bill_discount_total is null else currency|string ~ " " ~ grn.bill_discount_total|float|number_format(2) }}</span>
+            </div>
+            {% if grn.expense_total is gt(0) %}
+                <div class="flex justify-between items-center gap-2 text-gray-500 dark:text-gray-400">
+                    <span>Expenses (excluded from payment)</span>
+                    <span>{{ "—" if grn.expense_total is null else currency|string ~ " " ~ grn.expense_total|float|number_format(2) }}</span>
+                </div>
+            {% endif %}
+            <div class="flex justify-between items-center gap-2 font-semibold border-t pt-2">
+                <span>Net purchase total (excluding expenses)</span>
+                <span>{{ "—" if net_total_without_expenses is null else currency|string ~ " " ~ net_total_without_expenses|float|number_format(2) }}</span>
+            </div>
+        </div>
+    </div>
+
+    {# Saved Payments +#}
+    {% if payments is not empty %}
+        <div class="rounded-lg border border-gray-200 p-3 text-sm dark:border-gray-700">
+            <h4 class="font-semibold mb-2">Recorded Payments</h4>
+            {% for payment in payments|values %}
+                <div class="mb-2 pb-2 border-b last:border-0 last:pb-0 last:mb-0">
+                    <div class="flex justify-between items-center gap-2 font-semibold">
+                        <span>{{ payment.method }}</span>
+                        <span>{{ "Amount unavailable" if payment.amount is null else "—" if payment.amount is null else currency|string ~ " " ~ payment.amount|float|number_format(2) }}</span>
+                    </div>
+                    <div class="text-gray-500 dark:text-gray-400 text-xs mt-1">{{ payment.status }}</div>
+                    {% if payment.reference is filled %}
+                        <div class="text-xs mt-1">Ref: {{ payment.reference }}</div>
+                    {% endif %}
+                    {% if payment.cheque_number is filled %}
+                        <div class="text-xs">Cheque: {{ payment.cheque_number }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-sm text-gray-500 dark:text-gray-400">No payment details recorded.</p>
+    {% endif %}
+</div>

@@ -1,0 +1,28 @@
+{% set trend = profit.trend %}
+{%- set colors = ["#3b82f6", "#f97316", "#0d9488"] %}
+<section class="profit-card" x-data="{ visible: [true, true, true] }">
+    <div class="profit-card-heading"><div><p class="profit-eyebrow">PERFORMANCE OVER TIME</p><h3>{{ "Monthly Net Profit" if profit.kind == "net" else "Daily Gross Profit" }}</h3></div></div>
+    <div class="profit-chart-legend">
+        {% for index, dataset in trend.datasets|pairs %}
+            <button type="button" x-on:click="visible[{{ index }}] = ! visible[{{ index }}]" :aria-pressed="visible[{{ index }}]" :class="{ 'profit-series-muted': ! visible[{{ index }}] }"><i style="background: {{ colors|at(index) }}"></i>{{ dataset.label }}</button>
+        {% endfor %}
+    </div>
+    {% if trend.count is gt(0) %}
+        <div class="profit-chart-scroll"><svg viewBox="0 0 640 226" class="profit-trend-svg" role="img" aria-label="Sales, COGS and profit trend. Negative values represent losses or net return credits.">
+            {% for tick in trend.ticks|values %}<line x1="62" x2="610" y1="{{ tick.y }}" y2="{{ tick.y }}" class="profit-grid-line"/><text x="53" y="{{ tick.y|num + 4 }}" text-anchor="end" class="profit-axis-text">{{ "−" if tick.value is lt(0) else "" }}{{ (tick.value|abs / 1000000)|number_format(1) ~ "m" if tick.value|abs >= 1000000 else (tick.value|abs / 1000)|number_format(1) ~ "k" if tick.value|abs >= 1000 else tick.value|abs|number_format(0) }}</text>{% endfor %}
+            <line x1="62" x2="610" y1="{{ trend.zero }}" y2="{{ trend.zero }}" class="profit-zero-line" />
+            {% for index, dataset in trend.datasets|pairs %}
+                <g x-show="visible[{{ index }}]">
+                    <polyline points="{{ dataset.points.map_implode_ }}" fill="none" stroke="{{ colors|at(index) }}" stroke-width="2.5" stroke-linejoin="round" />
+                    {% for point in dataset.points|values %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="3.5" fill="{{ colors|at(index) }}" tabindex="0" aria-label="{{ dataset.label }} {{ point.label }}: {{ point.money }}"><title>{{ dataset.label }} · {{ point.label }} · {{ point.money }}</title></circle>{% endfor %}
+                </g>
+            {% endfor %}
+            {% for index, point in trend.datasets[0].points|pairs %}
+                {% if index|num % max(1, (trend.count|num / 5)|ceil|int) == 0 or loop.last %}<text x="{{ point.x }}" y="213" text-anchor="middle" class="profit-axis-text">{{ point.label }}</text>{% endif %}
+            {% endfor %}
+        </svg></div>
+    {% else %}
+        <p class="profit-empty">No sales or returns in this period.</p>
+    {% endif %}
+    <p class="profit-footnote">Toggle a legend to compare series; hover a point for its value. Long daily ranges are grouped by month. Values are in {{ currency }}.</p>
+</section>

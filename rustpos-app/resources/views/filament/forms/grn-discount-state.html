@@ -1,0 +1,4 @@
+{# Bill discounts are edited in the Alpine items table; retain their schema validation. #}
+{%- if error(get_state_path) is truthy %}{% set message = error(get_state_path) %}
+<p class="text-sm text-danger-600 dark:text-danger-400" role="alert">{{ message }}</p>
+{% endif %}

@@ -136,6 +136,13 @@ pub(crate) const MAIN_CATEGORY: ModelEntry = ModelEntry {
             without: Without { tenant: false, branch: false, soft_deletes: false },
         },
         Relation {
+            name: "department",
+            kind: RelationKind::BelongsTo { foreign_key: "department_id", owner_key: "id" },
+            class: "App\\Models\\Department",
+            limit: None,
+            without: Without { tenant: false, branch: false, soft_deletes: false },
+        },
+        Relation {
             name: "creator",
             kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
             class: "App\\Models\\User",
@@ -264,6 +271,13 @@ pub(crate) const PRODUCT: ModelEntry = ModelEntry {
             name: "baseUnit",
             kind: RelationKind::BelongsTo { foreign_key: "base_unit_id", owner_key: "id" },
             class: "App\\Models\\Lookups\\UnitOfMeasure",
+            limit: None,
+            without: Without { tenant: false, branch: false, soft_deletes: true },
+        },
+        Relation {
+            name: "department",
+            kind: RelationKind::BelongsTo { foreign_key: "department_id", owner_key: "id" },
+            class: "App\\Models\\Department",
             limit: None,
             without: Without { tenant: false, branch: false, soft_deletes: true },
         },

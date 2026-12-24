@@ -69,7 +69,9 @@ pub async fn from_item(item: &InvoiceItem) -> laravel::Result<InvoiceDocumentLin
         vat_amount: php::float(item.vat_amount.clone()),
         serial_number: serial.map(|serial| serial.serial_number),
         batch_number: batch.as_ref().map(|batch| batch.internal_batch_number.clone()),
-        batch_expiry: batch.and_then(|batch| batch.expiry_date).map(|date| date.strftime("%d %b %Y").to_string()),
+        batch_expiry: batch
+            .and_then(|batch| batch.expiry_date)
+            .map(|date| date.strftime("%d %b %Y").to_string()),
         bundle_name: bundle.map(|bundle| bundle.name),
         bundle_group_key: item.bundle_group_key.clone(),
         deal_discount_amount: deal_discount,
@@ -109,7 +111,11 @@ impl InvoiceDocumentLine {
             lines.push(format!("S/N {serial}"));
         }
         if let Some(batch) = &self.batch_number {
-            let expiry = self.batch_expiry.as_ref().map(|date| format!(" · exp {date}")).unwrap_or_default();
+            let expiry = self
+                .batch_expiry
+                .as_ref()
+                .map(|date| format!(" · exp {date}"))
+                .unwrap_or_default();
             lines.push(format!("Batch {batch}{expiry}"));
         }
 
@@ -119,5 +125,8 @@ impl InvoiceDocumentLine {
 
 /// `number_format` without trailing zeros.
 pub(super) fn trimmed_number(value: f64, decimals: usize) -> String {
-    php::number_format_with(value, decimals, ".", "").trim_end_matches('0').trim_end_matches('.').to_owned()
+    php::number_format_with(value, decimals, ".", "")
+        .trim_end_matches('0')
+        .trim_end_matches('.')
+        .to_owned()
 }

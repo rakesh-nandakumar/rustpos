@@ -1,0 +1,139 @@
+{# Custom layout-based invoice renderer.
+
+Renders a drag-and-drop designed invoice template. Elements are positioned
+absolutely (in mm) on a sheet sized to the template's paper_size
+(thermal80 = 72mm wide roll; a4 = 210x297mm sheet).
+
+Variables resolve against the InvoiceDocument ($doc) and its business. #}
+{%- set paper = template.paper_size|coalesce("thermal80") %}
+{%- set sheet_width = 210 if paper == "a4" else 72 %}
+{%- set layout = template.layout|coalesce([]) %}
+{%- set sym = doc.currencySymbol %}
+{%- set b = doc.business %}
+{#- ── Variable resolver ────────────────────────────────────────────── #}
+{% if paper == "a4" %}
+<style>
+        .inv-layout-a4 {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            position: relative;
+            box-sizing: border-box;
+            font-family: "Segoe UI", system-ui, -apple-ui, Arial, sans-serif;
+        }
+    </style>
+    <div class="inv-layout-a4" style="position: relative; width: 210mm; min-height: 297mm; background: #fff;">
+{% else %}
+<style>
+        .inv-layout-thermal {
+            width: 72mm;
+            margin: 0 auto;
+            background: #fff;
+            position: relative;
+            box-sizing: border-box;
+            font-family: "Courier New", monospace;
+        }
+    </style>
+    <div class="inv-layout-thermal" style="width: 72mm; margin: 0 auto; background: #fff; position: relative;">
+{% endif %}
+
+    {% for el in layout|values %}
+        {% set type = el.type|coalesce("text") %}
+        {%- set variable = el.variable|coalesce(none) %}
+        {%- set content = el.content|coalesce(none) %}
+        {%- set x = el.x|coalesce(0)|float %}
+        {%- set y = el.y|coalesce(0)|float %}
+        {%- set w = el.width|coalesce(40)|float %}
+        {%- set h = el.height|coalesce(6)|float %}
+        {%- set style = el.style|coalesce([]) %}
+        {%- set font_family = style.fontFamily|coalesce("Courier New") %}
+        {%- set font_size = style.fontSize|coalesce(10) %}
+        {%- set font_weight = style.fontWeight|coalesce("normal") %}
+        {%- set color = style.color|coalesce("#000000") %}
+        {%- set text_align = style.textAlign|coalesce("left") %}
+        {%- set display_content = content %}
+        {%- if variable is truthy %}
+            {%- set resolved = b.name|coalesce("") if variable == "business_name" else b.description|coalesce("") if variable == "business_description" else b.address|coalesce("") if variable == "business_address" else b.phone|coalesce("") if variable == "business_phone" else b.email|coalesce("") if variable == "business_email" else b.website|coalesce("") if variable == "business_website" else b.registrationNo|coalesce("") if variable == "business_registration_no" else b.taxRegistrationNo|coalesce("") if variable == "tax_registration_no" else b.tin|coalesce("") if variable == "tin" else b.logo|coalesce("") if variable == "logo" else doc.number|coalesce("") if variable == "invoice_number" else doc.issuedAt|coalesce("") if variable == "invoice_date" else doc.physicalReference|coalesce("") if variable == "physical_reference" else doc.title|coalesce("Invoice") if variable == "invoice_title" else (doc.customer|opt).name|coalesce("") if variable == "customer_name" else (doc.customer|opt).address|coalesce("") if variable == "customer_address" else (doc.customer|opt).phone|coalesce("") if variable == "customer_phone" else (doc.customer|opt).email|coalesce("") if variable == "customer_email" else (doc.customer|opt).nic|coalesce("") if variable == "customer_nic" else (doc.customer|opt).deliveryAddress|coalesce("") if variable == "customer_delivery_address" else (doc.meta|opt).branch|coalesce("") if variable == "branch" else (doc.meta|opt).branchAddress|coalesce("") if variable == "branch_address" else (doc.meta|opt).branchPhone|coalesce("") if variable == "branch_phone" else (doc.meta|opt).till|coalesce("") if variable == "till" else (doc.meta|opt).rep|coalesce("") if variable == "rep" else (doc.meta|opt).channel|coalesce("") if variable == "channel" else sym|string ~ " " ~ doc.grossSubtotal|float|number_format(2) if variable == "subtotal" else "-" ~ sym|string ~ " " ~ doc.lineDiscountTotal|float|number_format(2) if variable == "line_discount" else "-" ~ sym|string ~ " " ~ doc.invoiceDiscountTotal|float|number_format(2) if variable == "invoice_discount" else sym|string ~ " " ~ doc.vatTotal|float|number_format(2) if variable == "vat" else sym|string ~ " " ~ doc.netTotal|float|number_format(2) if variable == "total" else sym|string ~ " " ~ doc.paidAmount|float|number_format(2) if variable == "paid" else sym|string ~ " " ~ doc.balance|float|number_format(2) if variable == "balance" else (sym|string ~ " " ~ doc.tenderedAmount|float|number_format(2) if doc.tenderedAmount is not null else "") if variable == "tendered" else (sym|string ~ " " ~ doc.changeAmount|float|number_format(2) if doc.changeAmount is not null else "") if variable == "change" else variable %}
+            {%- if variable == "logo" and resolved is truthy %}
+                {%- set display_content = "<img src=\"" ~ resolved|e ~ "\" style=\"width:100%;height:auto;\">" %}
+            {%- else %}
+                {%- set display_content = resolved|e %}
+            {%- endif %}
+        {%- elif type == "divider" %}
+            {%- set display_content = "" %}
+        {%- elif type == "spacer" %}
+            {%- set display_content = "" %}
+        {%- elif type == "items_table" %}
+            {%- set display_content = "" %}
+        {%- else %}
+            {%- set display_content = content|coalesce("")|e %}
+        {%- endif %}
+        {%- set css = "left:" ~ x|string ~ "mm;top:" ~ y|string ~ "mm;width:" ~ w|string ~ "mm;height:" ~ h|string ~ "mm;" %}
+        {%- set css = css|string ~ "font-family:" ~ font_family|string ~ ",monospace;font-size:" ~ font_size|string ~ "px;font-weight:" ~ font_weight|string ~ ";color:" ~ color|string ~ ";text-align:" ~ text_align|string ~ ";" %}
+        {%- set css = css|string ~ "position:absolute;box-sizing:border-box;overflow:hidden;white-space:pre-wrap;word-wrap:break-word;" %}
+        {%- set extra_class = "" %}
+        {%- if type == "divider" %}
+            {%- set css = css|string ~ "border-bottom:1px solid #000;display:flex;align-items:flex-end;padding-bottom:1px;" %}
+            {%- set extra_class = "layout-divider" %}
+        {%- endif %}
+        {%- if type == "items_table" %}
+            {%- set css = css|string ~ "border:1px solid #999;font-size:8px;padding:1px;" %}
+            {%- set extra_class = "layout-items" %}
+        {%- endif %}
+        {%- if type == "image" %}
+            {%- set css = css|string ~ "display:flex;align-items:center;justify-content:center;" %}
+            {%- set extra_class = "layout-image" %}
+        {%- endif %}
+
+        <div class="{{ extra_class }}" style="{{ css }}">
+            {% if type == "items_table" %}
+                {% set item_cols = template.item_columns|coalesce([]) %}
+                {%- set visible_cols = item_cols|where("visible", true)|array_keys %}
+                {%- set show_sku = "sku" is loosely_in(visible_cols) %}
+                {%- set show_qty = "quantity" is loosely_in(visible_cols) %}
+                {%- set show_price = "unit_price" is loosely_in(visible_cols) %}
+                {%- set show_disc = "discount" is loosely_in(visible_cols) %}
+                {%- set show_total = "total" is loosely_in(visible_cols) %}
+                <table style="width:100%;border-collapse:collapse;font-size:8px;">
+                    <thead>
+                        <tr style="border-bottom:1px solid #000;">
+                            <th style="text-align:left;padding:1px;">Item</th>
+                            {% if show_sku %}<th style="text-align:center;padding:1px;">SKU</th>{% endif %}
+                            {% if show_qty %}<th style="text-align:center;padding:1px;">Qty</th>{% endif %}
+                            {% if show_price %}<th style="text-align:right;padding:1px;">Price</th>{% endif %}
+                            {% if show_disc %}<th style="text-align:right;padding:1px;">Disc</th>{% endif %}
+                            {% if show_total %}<th style="text-align:right;padding:1px;">Total</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for line in doc.lines|values %}
+                            <tr style="border-bottom:1px solid #ddd;">
+                                <td style="text-align:left;padding:1px;">{{ line.name }}</td>
+                                {% if show_sku %}<td style="text-align:center;padding:1px;">{{ line.sku|coalesce("") }}</td>{% endif %}
+                                {% if show_qty %}<td style="text-align:center;padding:1px;">{{ line.quantity }}</td>{% endif %}
+                                {% if show_price %}<td style="text-align:right;padding:1px;">{{ sym }} {{ line.unitPrice|float|number_format(2) }}</td>{% endif %}
+                                {% if show_disc %}<td style="text-align:right;padding:1px;">{{ "-" ~ sym|string ~ " " ~ line.discountAmount|float|number_format(2) if line.discountAmount is gt(0) else "" }}</td>{% endif %}
+                                {% if show_total %}<td style="text-align:right;padding:1px;">{{ sym }} {{ line.grossTotal|float|number_format(2) }}</td>{% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% elif type == "image" and variable == "logo" and b.logo is truthy %}
+                <img src="{{ b.logo }}" alt="Logo" style="width:100%;height:auto;max-width:{{ w }}mm;max-height:{{ h }}mm;">
+            {% else %}
+                {{ display_content|safe }}
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    {# Items table fallback: only if the design has no items_table element +#}
+    {% if layout|where("type", "items_table")|count == 0 and doc.lines|count > 0 %}
+        <div style="position:absolute;top:100mm;left:2mm;width:{{ sheet_width - 4 }}mm;font-family:Courier New,monospace;font-size:8px;">
+            {% for line in doc.lines|values %}
+                <div style="white-space:nowrap;">{{ line.name }} {{ sym }} {{ line.grossTotal|float|number_format(2) }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</div>

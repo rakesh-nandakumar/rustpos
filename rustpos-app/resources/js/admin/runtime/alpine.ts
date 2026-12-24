@@ -128,7 +128,7 @@ export function bootAlpine(): Promise<void> {
             dispatch: (name: string, detail?: unknown) => window.dispatchEvent(new CustomEvent(name, { detail })),
         };
         window.filamentData = window.filamentData ?? {};
-        const source = '/admin/alpine.js';
+        const source = '/vendor/admin/alpine.js';
         const { Alpine } = (await import(/* @vite-ignore */ source)) as { Alpine: AlpineLike };
         window.Alpine = Alpine;
         await loadScript('/js/filament/support/support.js');

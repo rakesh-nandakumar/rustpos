@@ -16,6 +16,26 @@ impl Props {
         self.0.insert(name, value);
     }
 
+    pub fn forget(&mut self, name: &str) {
+        self.0.remove(name);
+    }
+
+    /// A value that's set directly, not by a closure.
+    pub fn fixed(&self, name: &str) -> Option<&Value> {
+        match self.0.get(name) {
+            Some(Dynamic::Fixed(value)) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub(crate) fn dynamic_of(&self, name: &str) -> Option<&Dynamic> {
+        self.0.get(name)
+    }
+
+    pub(crate) fn names(&self) -> impl Iterator<Item = &'static str> {
+        self.0.keys().copied()
+    }
+
     pub fn has(&self, name: &str) -> bool {
         self.0.contains_key(name)
     }

@@ -8,6 +8,7 @@ import { cn } from '../ui/cn';
 import { colorClasses } from '../ui/colors';
 import { Icon } from '../ui/Icon';
 import { grid, InputWrapper } from '../ui/layout';
+import { OneTimeCode } from '../ui/OneTimeCode';
 import { FieldWrapper, fieldId } from './FieldWrapper';
 import { ColorPicker, DateTimePicker, FileUpload, JsSelect } from './pickers';
 import { Repeater } from './Repeater';
@@ -655,44 +656,16 @@ function NativeDate({ node }: FieldProps) {
 
 function OneTimeCodeInput({ node }: FieldProps) {
     const field = useField(node);
-    const length = node.props?.length ?? 6;
-    const value = text(field.value);
-    const type = (index: number, character: string, element: HTMLInputElement) => {
-        const digits = character.replace(/\D/g, '');
-        const next = (value.slice(0, index) + digits + value.slice(index + Math.max(digits.length, 1))).slice(
-            0,
-            length,
-        );
-        field.set(next);
-        const boxes = element.parentElement?.querySelectorAll('input');
-        boxes?.[Math.min(digits ? index + digits.length : index, length - 1)]?.focus();
-    };
 
     return (
-        <div>
-            <div role="group" className="fi-one-time-code-input-ctn">
-                {Array.from({ length }, (_, index) => (
-                    <input
-                        key={index}
-                        className="fi-one-time-code-input-digit"
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete={index === 0 ? 'one-time-code' : 'off'}
-                        aria-label={index === 0 ? undefined : `Character ${index + 1} of ${length}`}
-                        id={index === 0 ? fieldId(node) : undefined}
-                        autoFocus={index === 0 && node.props?.autofocus}
-                        disabled={node.disabled}
-                        value={value[index] ?? ''}
-                        onChange={(event) => type(index, event.target.value, event.target)}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Backspace' && !value[index] && index > 0) {
-                                event.currentTarget.parentElement?.querySelectorAll('input')[index - 1].focus();
-                            }
-                        }}
-                    />
-                ))}
-            </div>
-        </div>
+        <OneTimeCode
+            id={fieldId(node)}
+            length={node.props?.length}
+            value={text(field.value)}
+            onChange={field.set}
+            autoFocus={node.props?.autofocus}
+            disabled={node.disabled}
+        />
     );
 }
 

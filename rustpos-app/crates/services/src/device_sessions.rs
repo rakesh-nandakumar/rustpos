@@ -13,6 +13,10 @@ use serde::Serialize;
 
 use crate::support::shared;
 
+/// Where a session on this app holds the landlord operator, as `{"id": .., "fingerprint": ..}`. The
+/// framework's guard is for the tenants' users.
+pub const CENTRAL_LOGIN: &str = "login_central";
+
 /// `Auth::guard($guard)->getName()` ends with `sha1(SessionGuard::class)`.
 const LOGIN_KEY_SUFFIX: &str = "59ba36addc2b2f9401580f014c7f58ea4e30989d";
 
@@ -29,20 +33,22 @@ struct Seen {
     session: DeviceSession,
 }
 
+/// Whether there are sessions to list: only the database can be asked for them.
+pub fn are_available() -> bool {
+    matches!(laravel::config().session.driver, Driver::Database)
+}
+
 /// The sessions in which the user is signed in on `guard` (`web` for a tenant's user, `central` for
 /// a central admin), on either app, latest first. `current` is the id of the session that asks.
 ///
 /// Empty unless sessions are in the database.
 pub async fn for_user(user_id: u64, guard: &str, current: Option<&str>) -> laravel::Result<Vec<DeviceSession>> {
-    let config = laravel::config();
-    if !matches!(config.session.driver, Driver::Database) {
+    if !are_available() {
         return Ok(Vec::new());
     }
 
     let mut seen = on_php(user_id, guard).await?;
-    if guard == "web" {
-        seen.extend(on_rust(user_id, current).await?);
-    }
+    seen.extend(on_rust(user_id, guard, current).await?);
     seen.sort_by_key(|seen| std::cmp::Reverse(seen.at));
 
     Ok(seen.into_iter().map(|seen| seen.session).collect())
@@ -77,24 +83,27 @@ async fn on_php(user_id: u64, guard: &str) -> laravel::Result<Vec<Seen>> {
         .collect())
 }
 
-/// This app has one session guard, for the tenants' users, and `user_id` is its user.
-async fn on_rust(user_id: u64, current: Option<&str>) -> laravel::Result<Vec<Seen>> {
+/// `user_id` is the tenants' user. An operator is in the session itself.
+async fn on_rust(user_id: u64, guard: &str, current: Option<&str>) -> laravel::Result<Vec<Seen>> {
     let config = laravel::config();
     let connection = match &config.session.connection {
         Some(name) => db::connection(name)?,
         None => db::default_connection()?,
     };
-    let rows: Vec<(String, Option<String>, Option<String>, Timestamp)> = connection
+    let sessions = connection
         .table(config.session.table.as_str())
-        .select(["id", "ip_address", "user_agent", "last_activity"])
-        .filter(col("user_id").eq(user_id))
-        .filter(col("last_activity").gt(idle_since()))
-        .get()
-        .await?;
+        .select(["id", "ip_address", "user_agent", "last_activity", "payload"])
+        .filter(col("last_activity").gt(idle_since()));
+    let sessions = match guard {
+        "web" => sessions.filter(col("user_id").eq(user_id)),
+        _ => sessions,
+    };
+    let rows: Vec<(String, Option<String>, Option<String>, Timestamp, String)> = sessions.get().await?;
 
     Ok(rows
         .into_iter()
-        .map(|(id, ip_address, user_agent, at)| Seen {
+        .filter(|(.., payload)| guard == "web" || operator_of(payload) == Some(user_id))
+        .map(|(id, ip_address, user_agent, at, _)| Seen {
             at: at.as_second(),
             session: DeviceSession {
                 ip_address,
@@ -104,6 +113,17 @@ async fn on_rust(user_id: u64, current: Option<&str>) -> laravel::Result<Vec<See
             },
         })
         .collect())
+}
+
+/// Who is signed in to Master Control in a session of this app.
+fn operator_of(payload: &str) -> Option<u64> {
+    let session: serde_json::Value = if laravel::config().session.encrypt {
+        serde_json::from_str(&crypt::decrypt_string(payload).ok()?).ok()?
+    } else {
+        serde_json::from_str(payload).ok()?
+    };
+
+    session[CENTRAL_LOGIN]["id"].as_u64()
 }
 
 fn idle_since() -> Timestamp {
@@ -264,7 +284,7 @@ mod tests {
     #[test]
     fn reads_the_user_of_a_php_session() {
         let session = concat!(
-            r#"a:6:{s:6:"_token";s:4:"abcd";s:3:"url";a:1:{s:8:"intended";s:6:"/a";i:9";}"#,
+            r#"a:6:{s:6:"_token";s:4:"abcd";s:3:"url";a:1:{s:8:"intended";s:7:"/a";i:9";}"#,
             r#"s:4:"when";O:13:"Carbon\Carbon":2:{s:4:"date";s:3:"now";s:13:"timezone_type";i:3;}"#,
             r#"s:4:"rate";d:1.5;s:4:"kind";E:9:"Kind:Open";"#,
             r#"s:50:"login_web_59ba36addc2b2f9401580f014c7f58ea4e30989d";i:5;}"#,

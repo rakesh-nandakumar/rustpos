@@ -1,0 +1,22 @@
+{# A4 till activity report for a single session. Printed from Till History
+    (TillSessionPrintController, in the browser) and downloaded as a PDF
+    (DomPDF, through the same controller). Same figures as the 80mm Z-report
+    in session-close-80, laid out for a manager's file.
+
+    Expects $business, $session, $detail (TillHistoryService::detail()),
+    $currencySymbol and $forPdf. #}
+{%- include "pos.print.partials.till-a4-styles" %}
+
+<div class="till-a4">
+    {% with title = "Till Status Report" if detail.is_open is truthy else "Till Closing Report",
+        subtitle = [
+        (session.till|opt).name|coalesce("Till")|string ~ " · " ~ session.opened_at|opt|date_format("d M Y")|coalesce(""),
+        "Session #" ~ session.id|string
+    ] %}{% include "pos.print.partials.till-a4-letterhead" %}{% endwith %}
+
+    <div class="section">
+        {% with %}{% include "pos.print.partials.till-a4-session" %}{% endwith %}
+    </div>
+
+    <p class="footer">Printed {{ now()|date_format("d M Y, H:i") }}</p>
+</div>

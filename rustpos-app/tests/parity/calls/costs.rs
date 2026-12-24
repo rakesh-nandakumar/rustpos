@@ -49,10 +49,12 @@ pub async fn missing(method: &str, args: &Args) -> Option<laravel::Result<Value>
 
 async fn run_missing(method: &str, args: &Args) -> laravel::Result<Value> {
     Ok(match method {
-        // PHP's query has nothing to compare: see [`rows`].
-        "query" => missing_cost_service::query(args.to(0, "branchId"))
-            .await
-            .map(|_| Value::Null)?,
+        // All that PHP's query object shows. Its rows are compared in [`rows`].
+        "query" => {
+            missing_cost_service::query(args.to(0, "branchId")).await?;
+
+            value!({ "pendingAttributes": [] })
+        }
         "canCorrect" => value!(missing_cost_service::can_correct().await?),
         "amounts" => {
             value!(missing_cost_service::amounts(&args.model::<InvoiceItem>(0, "item").await?).await?)

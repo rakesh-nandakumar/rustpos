@@ -1,0 +1,201 @@
+{% set ns = namespace() %}
+{% set are_html_error_messages_allowed = are_html_error_messages_allowed|coalesce(none) %}{% set ns.error_message = ns.error_message|coalesce(none) %}{% set error_messages = error_messages|coalesce(none) %}{% set field = field|coalesce(none) %}{% set has_errors = has_errors|coalesce(true) %}{% set has_inline_label = has_inline_label|coalesce(none) %}{% set has_nested_recursive_validation_rules = has_nested_recursive_validation_rules|coalesce(none) %}{% set id = id|coalesce(none) %}{% set inline_label_vertical_alignment = inline_label_vertical_alignment|coalesce("start") %}{% set is_disabled = is_disabled|coalesce(none) %}{% set label = label|coalesce(none) %}{% set label_prefix = label_prefix|coalesce(none) %}{% set label_suffix = label_suffix|coalesce(none) %}{% set label_tag = label_tag|coalesce("label") %}{% set required = required|coalesce(none) %}{% set should_show_all_validation_messages = should_show_all_validation_messages|coalesce(none) %}{% set state_path = state_path|coalesce(none) %}
+{% if field is truthy %}
+    {%- set has_inline_label = has_inline_label|coalesce(field.has_inline_label) %}
+    {%- set has_nested_recursive_validation_rules = has_nested_recursive_validation_rules|coalesce(field_is_has_nested_recursive_validation_rules) %}
+    {%- set id = id|coalesce(field.get_id) %}
+    {%- set is_disabled = is_disabled|coalesce(field.is_disabled) %}
+    {%- set label = label|coalesce(field.get_label) %}
+    {%- set label_sr_only = label_sr_only|coalesce(field.is_label_hidden) %}
+    {%- set required = required|coalesce(field.is_marked_as_required) %}
+    {%- set state_path = state_path|coalesce(field.get_state_path) %}
+    {%- set are_html_error_messages_allowed = are_html_error_messages_allowed|coalesce(field.are_html_validation_messages_allowed) %}
+    {%- set should_show_all_validation_messages = should_show_all_validation_messages|coalesce(field.should_show_all_validation_messages) %}
+{%- endif %}
+{%- set above_label_schema = field.get_child_schema_to_html_string|opt %}
+{%- set below_label_schema = field.get_child_schema_to_html_string_2|opt %}
+{%- set before_label_schema = field.get_child_schema_to_html_string_3|opt %}
+{%- set after_label_schema = field.get_child_schema_to_html_string_4|opt %}
+{%- set above_content_schema = field.get_child_schema_to_html_string_5|opt %}
+{%- set below_content_schema = field.get_child_schema_to_html_string_6|opt %}
+{%- set before_content_schema = field.get_child_schema_to_html_string_7|opt %}
+{%- set after_content_schema = field.get_child_schema_to_html_string_8|opt %}
+{%- set above_error_message_schema = field.get_child_schema_to_html_string_9|opt %}
+{%- set below_error_message_schema = field.get_child_schema_to_html_string_10|opt %}
+{%- set has_error = has_errors is truthy and (ns.error_message is filled or error_messages is filled or state_path is filled and (errors|at(state_path) is defined or has_nested_recursive_validation_rules is truthy and errors|at(state_path|string ~ ".*") is defined)) %}
+{#- The helper text (added via ->helperText()) is rendered below the field
+content. When it is present we show an eye icon next to the label and
+keep the text collapsed until the user hovers or clicks the icon. #}
+{%- set has_helper_text = below_content_schema is filled %}
+{%- if has_error and state_path is filled and ns.error_message is blank and error_messages is blank %}
+    {%- if should_show_all_validation_messages is truthy %}
+        {%- set error_messages = errors|at(state_path) if errors|at(state_path) is defined else errors|at(state_path|string ~ ".*") if has_nested_recursive_validation_rules is truthy else [] %}
+        {%- if error_messages|count == 1 %}
+            {%- set ns.error_message = arr_first %}
+            {%- set error_messages = [] %}
+        {%- endif %}
+    {%- else %}
+        {%- set ns.error_message = errors|first(state_path) if errors|at(state_path) is defined else errors|first(state_path|string ~ ".*") if has_nested_recursive_validation_rules is truthy else none %}
+    {%- endif %}
+{%- endif %}
+<div
+    data-field-wrapper
+    x-data="{ open: false, clicked: false }"
+    {{ attributes.merge_class }}
+>
+    {% if label is filled and label_sr_only is truthy %}
+        <{{ label_tag }}
+            {% if label_tag == "label" %}
+                for="{{ id }}"
+            {% else %}
+                id="{{ id }}-label"
+            {% endif %}
+            class="fi-fo-field-label fi-sr-only"
+        >
+            {{ label }}
+        </{{ label_tag }}>
+    {% endif %}
+
+    {% if label is filled and label_sr_only is not truthy or has_inline_label is truthy or above_label_schema is truthy or below_label_schema is truthy or before_label_schema is truthy or after_label_schema is truthy or label_prefix is truthy or label_suffix is truthy %}
+        <div
+            class="{{ css_classes(
+                "fi-fo-field-label-col",
+                {"fi-vertical-align-" ~ inline_label_vertical_alignment.value|string: has_inline_label}
+            ) }}"
+        >
+            {{ above_label_schema }}
+
+            <div
+                class="{{ css_classes(
+                    "fi-fo-field-label-ctn",
+                    label.attributes|at("class") if label_is_component_slot is truthy else none,
+                    {"flex items-center gap-2": has_helper_text}
+                ) }}"
+            >
+                {{ before_label_schema }}
+
+                {% if label is filled and label_sr_only is not truthy or label_prefix is truthy or label_suffix is truthy %}
+                    <{{ label_tag }}
+                        {% if label_tag == "label" %}
+                            for="{{ id }}"
+                        {% else %}
+                            id="{{ id }}-label"
+                        {% endif %}
+                        class="{{ css_classes("fi-fo-field-label", {"flex items-center gap-2": has_helper_text}) }}"
+                    >
+                        {{ label_prefix }}
+
+                        {% if label is filled and label_sr_only is not truthy %}
+                            <span class="fi-fo-field-label-content">
+                                {{ label }}{% if required is truthy and is_disabled is not truthy %}<sup class="fi-fo-field-label-required-mark">*</sup>
+                                {% endif %}
+                            </span>
+                        {% endif %}
+
+                        {{ label_suffix }}
+
+                        {% if has_helper_text %}
+                            <div
+                                @mouseenter="open = true"
+                                @mouseleave="if (! clicked) open = false"
+                                @click.stop="clicked = ! clicked; open = clicked"
+                                @keydown.enter.stop="clicked = ! clicked; open = clicked"
+                                @keydown.space.stop="clicked = ! clicked; open = clicked"
+                                role="button"
+                                tabindex="0"
+                                aria-label="{{ field.get_label if field is truthy else "" }} help"
+                                :aria-expanded="open"
+                                class="shrink-0 p-1 rounded text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors cursor-pointer select-none fi-fo-helper-info"
+                            >
+                                {{ filament.icon({"icon": "heroicon-m-information-circle", "class": "h-4 w-4 shrink-0"}) }}{##}
+                                <span class="fi-sr-only" x-text="open ? 'Hide help' : 'Show help'"></span>
+                            </div>
+                        {% endif %}
+                    </{{ label_tag }}>
+                {% endif %}
+
+                {{ after_label_schema }}
+            </div>
+
+            {{ below_label_schema }}
+        </div>
+    {% endif %}
+
+    {% if is_slot_empty is not truthy or has_error or above_content_schema is truthy or below_content_schema is truthy or before_content_schema is truthy or after_content_schema is truthy or above_error_message_schema is truthy or below_error_message_schema is truthy %}
+        <div class="fi-fo-field-content-col">
+            {{ above_content_schema }}
+
+            {% if before_content_schema is truthy or after_content_schema is truthy %}
+                <div class="fi-fo-field-content-ctn">
+                    {{ before_content_schema }}
+
+                    <div class="fi-fo-field-content">
+                        {{ slot }}
+                    </div>
+
+                    {{ after_content_schema }}
+                </div>
+            {% else %}
+                {{ slot }}
+            {% endif %}
+
+            {% if not has_helper_text %}
+                {{ below_content_schema }}
+            {% endif %}
+
+            {% if has_helper_text %}
+                <!-- Collapsible helper text: hidden by default, expands downward on hover/click of the eye icon. -->
+                <div
+                    x-show="open"
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 -translate-y-1"
+                    x-transition:enter-end="opacity-100 translate-y-0"
+                    x-transition:leave="transition ease-in duration-150"
+                    x-transition:leave-start="opacity-100 translate-y-0"
+                    x-transition:leave-end="opacity-0 -translate-y-1"
+                    class="mt-1.5 text-xs text-gray-500 dark:text-gray-400 leading-relaxed fi-fo-helper-text"
+                >
+                    {{ below_content_schema }}
+                </div>
+            {% endif %}
+
+            {% if has_error %}
+                {{ above_error_message_schema }}
+
+                {% if error_messages is filled %}
+                    <ul
+                        data-validation-error
+                        class="fi-fo-field-wrp-error-list"
+                    >
+                        {% for error_message in error_messages|values %}
+                            {%- set ns.error_message = error_message %}
+                            <li class="fi-fo-field-wrp-error-message">
+                                {% if are_html_error_messages_allowed is truthy %}
+                                    {{ ns.error_message|safe }}
+                                {% else %}
+                                    {{ ns.error_message }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% elif are_html_error_messages_allowed is truthy %}
+                    <div
+                        data-validation-error
+                        class="fi-fo-field-wrp-error-message"
+                    >
+                        {{ ns.error_message|safe }}
+                    </div>
+                {% else %}
+                    <p
+                        data-validation-error
+                        class="fi-fo-field-wrp-error-message"
+                    >
+                        {{ ns.error_message }}
+                    </p>
+                {% endif %}
+
+                {{ below_error_message_schema }}
+            {% endif %}
+        </div>
+    {% endif %}
+</div>

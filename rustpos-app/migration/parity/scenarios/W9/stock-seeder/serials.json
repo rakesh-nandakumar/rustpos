@@ -1,0 +1,31 @@
+{
+    "id": "W9/stock-seeder/serials",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_batches SET sale_price = NULL WHERE product_id <> 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET is_serial_tracked = 1 WHERE id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\StockSeederService@seedPricedBatches",
+            "args": [
+                1
+            ]
+        }
+    ],
+    "mask": [
+        "db.product_serials.inserted.*.serial_number"
+    ]
+}

@@ -45,7 +45,9 @@ pub async fn invoice_business(method: &str, args: &Args) -> Option<laravel::Resu
     match method {
         "fromSettings" => json(Ok(invoice_business::from_settings(args.get(0, "settings")))),
         "forTenant" => json(tenant_business(args).await),
-        "displayName" => json(Ok(business(args, 1).display_name(optional(args, 0, "fallback").as_deref()))),
+        "displayName" => json(Ok(
+            business(args, 1).display_name(optional(args, 0, "fallback").as_deref())
+        )),
         "monogram" => json(Ok(business(args, 1).monogram(optional(args, 0, "fallback").as_deref()))),
         "registrationLines" => json(Ok(business(args, 0).registration_lines())),
         "contactLines" => json(Ok(business(args, 0).contact_lines())),
@@ -65,7 +67,11 @@ pub async fn invoice_document(method: &str, args: &Args) -> Option<laravel::Resu
     match method {
         "fromInvoice" => json(from_invoice(args).await),
         "quantityText" => json(Ok(document::quantity_text(args.float(0, "quantity")))),
-        "issuedAt" => json(args.model::<Invoice>(0, "invoice").await.map(|invoice| document::issued_at(&invoice))),
+        "issuedAt" => json(
+            args.model::<Invoice>(0, "invoice")
+                .await
+                .map(|invoice| document::issued_at(&invoice)),
+        ),
         "money" => json(Ok(document(1).money(args.float(0, "amount")))),
         "amountInWords" => json(Ok(document(0).amount_in_words())),
         "groupedLines" => json(Ok(document(0).grouped_lines())),
@@ -126,7 +132,11 @@ pub async fn sample(method: &str, args: &Args) -> Option<laravel::Result<Value>>
 
 pub async fn receipt(method: &str, args: &Args) -> Option<laravel::Result<Value>> {
     match method {
-        "letterhead" => json(provisional_receipt::letterhead(args.to(0, "branchId")).await.map(|head| value!(head))),
+        "letterhead" => json(
+            provisional_receipt::letterhead(args.to(0, "branchId"))
+                .await
+                .map(|head| value!(head)),
+        ),
         "css" => json(Ok(provisional_receipt::css())),
         _ => None,
     }

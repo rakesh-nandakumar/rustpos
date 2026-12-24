@@ -62,18 +62,28 @@ async fn try_fetch(url: &str) -> laravel::Result<Option<Vec<u8>>> {
         let Some((meta, data)) = url[5..].split_once(',') else {
             return Ok(None);
         };
-        let bytes = if meta.contains(";base64") { base64_decode(data) } else { Some(raw_url_decode(data)) };
+        let bytes = if meta.contains(";base64") {
+            base64_decode(data)
+        } else {
+            Some(raw_url_decode(data))
+        };
 
         return Ok(bytes.filter(|bytes| bytes.len() <= MAX_SOURCE_BYTES));
     }
 
-    let url = if url.starts_with("//") { format!("https:{url}") } else { url.to_owned() };
+    let url = if url.starts_with("//") {
+        format!("https:{url}")
+    } else {
+        url.to_owned()
+    };
     if url.starts_with('/') {
         return read_public_file(path_of(&url)).await;
     }
 
     let lower = url.to_ascii_lowercase();
-    let Some(after) = ["http://", "https://"].iter().find_map(|scheme| lower.starts_with(scheme).then(|| &url[scheme.len()..]))
+    let Some(after) = ["http://", "https://"]
+        .iter()
+        .find_map(|scheme| lower.starts_with(scheme).then(|| &url[scheme.len()..]))
     else {
         return Ok(None);
     };
@@ -118,7 +128,10 @@ fn base64_decode(data: &str) -> Option<Vec<u8>> {
             .with_decode_padding_mode(DecodePaddingMode::Indifferent)
             .with_decode_allow_trailing_bits(true),
     );
-    let clean: String = data.chars().filter(|&c| !matches!(c, ' ' | '\t' | '\n' | '\r')).collect();
+    let clean: String = data
+        .chars()
+        .filter(|&c| !matches!(c, ' ' | '\t' | '\n' | '\r'))
+        .collect();
     if clean.ends_with('=') && !clean.len().is_multiple_of(4) {
         return general_purpose::STANDARD.decode(&clean).ok();
     }

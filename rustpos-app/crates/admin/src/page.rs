@@ -90,7 +90,9 @@ pub trait Page: Send + Sync + 'static {
 
     /// A public method that the page's view calls: `wire:click="save"`.
     async fn call(&self, cx: &Cx, method: &str, arguments: &[Value]) -> laravel::Result<()> {
-        Err(data::support::exceptions::runtime(format!("Public method [{method}] not found on component")))
+        Err(data::support::exceptions::runtime(format!(
+            "Public method [{method}] not found on component"
+        )))
     }
 
     async fn title(&self, cx: &Cx) -> laravel::Result<Option<String>> {
