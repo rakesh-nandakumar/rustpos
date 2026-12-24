@@ -15634,3 +15634,5 @@ focus-trap/dist/focus-trap.js:
   (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
 */
 //# sourceMappingURL=livewire.esm.js.map
+
+export const plugins = [import_morph.default, import_intersect.default, import_sort.default, import_resize.default, import_collapse.default, import_anchor.default, import_focus.default, module_default, import_mask.default];

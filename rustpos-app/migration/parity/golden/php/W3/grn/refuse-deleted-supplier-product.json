@@ -1,0 +1,80 @@
+{
+    "id": "W3/grn/refuse-deleted-supplier-product",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 41
+                        },
+                        "changes": {
+                            "supplier_id": [
+                                null,
+                                12
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "supplier_id": [
+                                null,
+                                3
+                            ]
+                        }
+                    }
+                ]
+            },
+            "suppliers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-01-01 00:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "suppliers": 19
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "\"Cappuccino\" is bought from Ebert Stores, not Hintz (Pvt) Ltd. Choose Ebert Stores for this GRN, or add the goods from Hintz (Pvt) Ltd as a separate product.",
+                "errors": {
+                    "items.0.product_id": [
+                        "\"Cappuccino\" is bought from Ebert Stores, not Hintz (Pvt) Ltd. Choose Ebert Stores for this GRN, or add the goods from Hintz (Pvt) Ltd as a separate product."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,77 @@
+{
+    "id": "W9/data-purge/lock-of-a-dead-process",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "sales_returns",
+                        "filters": {
+                            "branch": [
+                                3
+                            ]
+                        }
+                    }
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgePlanner@plan",
+            "args": [
+                1,
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `cache_locks` (`key`, `owner`, `expiration`) values (?, ?, ?)",
+                [
+                    "laravel-cache-tenant-data-operation:1",
+                    "other",
+                    1000
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataPurgeService@execute",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$ref": "0.result"
+                },
+                {
+                    "$ref": "1.result.fingerprint"
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                false,
+                null
+            ]
+        }
+    ],
+    "mask": [
+        "files.*.bytes",
+        "files.*.sha1",
+        "db.tenant_data_purges.inserted.*.backup_bytes",
+        "db.tenant_data_purges.inserted.*.backup_sha256",
+        "steps.*.result.attributes.backup_bytes",
+        "steps.*.result.attributes.backup_sha256"
+    ]
+}

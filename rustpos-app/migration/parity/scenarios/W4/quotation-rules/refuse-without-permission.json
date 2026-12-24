@@ -1,0 +1,24 @@
+{
+    "id": "W4/quotation-rules/refuse-without-permission",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "DELETE FROM tenant_permissions WHERE permission_id = (SELECT id FROM permissions WHERE name = 'isms_quotations.access')"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@authorize",
+            "args": [
+                "access"
+            ]
+        }
+    ]
+}

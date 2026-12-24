@@ -1,0 +1,200 @@
+{
+    "id": "W4/held-sale/hold-little",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\HeldSale",
+                "attributes": {
+                    "reference": "H-000001",
+                    "branch_id": 1,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "customer_id": null,
+                    "discount_type": null,
+                    "discount_value": 0.0,
+                    "note": null,
+                    "exchange": null,
+                    "held_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 1
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Sales\\HeldSaleItem",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "held_sale_id": 1,
+                                "product_id": null,
+                                "product_bundle_id": null,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "unit_id": null,
+                                "product_name": "A",
+                                "quantity": "1.0000",
+                                "unit_price": "1.00",
+                                "price_override": 0,
+                                "vat_rate": "0.00",
+                                "discount_type": null,
+                                "discount_value": "0.00",
+                                "stock_batch_id": null,
+                                "selected_serial_ids": null,
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\HeldSale",
+                "attributes": {
+                    "reference": "H-000002",
+                    "branch_id": 1,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "customer_id": null,
+                    "discount_type": null,
+                    "discount_value": 0.0,
+                    "note": null,
+                    "exchange": null,
+                    "held_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 2
+                },
+                "relations": {
+                    "items": []
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "held_sale.created",
+                    "description": "Admin User held sale #H-000001 (1 item(s)).",
+                    "subject_type": "App\\Models\\Sales\\HeldSale",
+                    "subject_id": 1,
+                    "context": "{\"items\": 1, \"reference\": \"H-000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "held_sale.created",
+                    "description": "Admin User held sale #H-000002.",
+                    "subject_type": "App\\Models\\Sales\\HeldSale",
+                    "subject_id": 2,
+                    "context": "{\"items\": 0, \"reference\": \"H-000002\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "held_sale",
+                    "next_value": 3,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "held_sale_items": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "held_sale_id": 1,
+                    "product_id": null,
+                    "product_bundle_id": null,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "unit_id": null,
+                    "product_name": "A",
+                    "quantity": "1.0000",
+                    "unit_price": "1.00",
+                    "price_override": 0,
+                    "vat_rate": "0.00",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "stock_batch_id": null,
+                    "selected_serial_ids": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "held_sales": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "reference": "H-000001",
+                    "branch_id": 1,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "customer_id": null,
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "note": null,
+                    "exchange": null,
+                    "held_at": "2026-06-15 10:00:00",
+                    "status": "held",
+                    "invoice_id": null,
+                    "ended_at": null,
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "reference": "H-000002",
+                    "branch_id": 1,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "customer_id": null,
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "note": null,
+                    "exchange": null,
+                    "held_at": "2026-06-15 10:00:00",
+                    "status": "held",
+                    "invoice_id": null,
+                    "ended_at": null,
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

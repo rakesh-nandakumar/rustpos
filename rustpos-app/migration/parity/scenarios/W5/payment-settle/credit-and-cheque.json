@@ -1,0 +1,46 @@
+{
+    "id": "W5/payment-settle/credit-and-cheque",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@settleInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                [
+                    {
+                        "method": "credit",
+                        "amount": 601.39
+                    },
+                    {
+                        "method": "cheque",
+                        "amount": 37085.86,
+                        "cheque_number": "000123",
+                        "cheque_bank": "BOC",
+                        "cheque_branch_code": "660",
+                        "cheque_date": "2026-07-01"
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\PaymentService@recomputeInvoicePayment",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "id": "W4/sales-order-create/refuse-credit-note-void",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "credit_notes": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "status_id": [
+                                23,
+                                25
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "credit_notes": 87
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "That credit note is not available to apply."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

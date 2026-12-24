@@ -76,10 +76,16 @@ impl Hooks for SupplierLedger {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Purchasing/SupplierLedger.php:36-43
+use laravel::str;
+
+use crate::support::php;
 
 impl SupplierLedger {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if php::empty(draft.get(Self::uuid).map(String::as_str)) {
+            draft.set(Self::uuid, str::ulid().to_string());
+        }
+
         Ok(())
     }
 

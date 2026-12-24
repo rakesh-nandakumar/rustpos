@@ -1,0 +1,51 @@
+{
+    "id": "W4/quotation-save/refuse-half-a-serial",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ],
+                            "is_serial_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Ball Valve 1/2in: serial-tracked products require a whole-number quantity.",
+                "errors": {
+                    "quotation": [
+                        "Ball Valve 1/2in: serial-tracked products require a whole-number quantity."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -125,6 +125,33 @@ impl Upload {
         Ok(disk()?.get(&self.path()).await?.to_vec())
     }
 
+    /// `$file->temporaryUrl()`: where the browser sees an image that isn't kept yet, or `None` for
+    /// a file that it can't show.
+    pub async fn temporary_url(&self) -> laravel::Result<Option<String>> {
+        if self.preview_type().is_none() {
+            return Ok(None);
+        }
+
+        Ok(Some(format!(
+            "{}/_upload/{}",
+            crate::panel::current()?.url().await?,
+            self.id
+        )))
+    }
+
+    /// The type that `GET _upload/{id}` answers with. Livewire also previews sounds, videos and SVG
+    /// files; no form here takes one, and an SVG could carry a script.
+    pub fn preview_type(&self) -> Option<&str> {
+        const IMAGES: [&str; 5] = ["image/png", "image/gif", "image/bmp", "image/jpeg", "image/webp"];
+
+        self.mime.as_deref().filter(|mime| IMAGES.contains(mime))
+    }
+
+    /// The file that `GET _upload/{id}` asks for.
+    pub async fn find(id: &str) -> laravel::Result<Option<Self>> {
+        Self::from_state(&format!("{PREFIX}{id}").into()).await
+    }
+
     /// `$file->delete()`.
     pub async fn delete(&self) -> laravel::Result<()> {
         let disk = disk()?;

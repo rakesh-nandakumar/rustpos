@@ -6,8 +6,9 @@ import { str } from '../runtime/state';
 import { useLoading, useSnapshot, useStore, useValue } from '../runtime/context';
 import { Cells, Schema } from '../schema/Schema';
 import type { Action, ComponentNode, Columns, PageTabs, PageView } from '../types';
-import { Badge } from '../ui/Button';
+import { Badge, Button } from '../ui/Button';
 import { cn } from '../ui/cn';
+import { Dropdown } from '../ui/Dropdown';
 import { Html } from '../ui/Html';
 import { Icon, LoadingIndicator } from '../ui/Icon';
 import { followLink } from '../ui/link';
@@ -130,6 +131,44 @@ function Widget({ node }: { node: ComponentNode }): ReactNode {
     return node.screen ? <ScreenView data={node.screen} /> : null;
 }
 
+/** The record's pages on a small screen, where the tabs are hidden. */
+function SubNavigationMenu({ items }: { items: NonNullable<PageView['subNavigation']> }) {
+    return (
+        <>
+            <div className="fi-page-main-sub-navigation-mobile-menu-render-hook-ctn" />
+            <Dropdown
+                className="fi-page-sub-navigation-dropdown"
+                width="xs"
+                trigger={(toggle) => (
+                    <Button
+                        color="gray"
+                        icon="heroicon-m-chevron-down"
+                        iconAfter
+                        label={items.find((item) => item.active)?.label ?? ''}
+                        onClick={toggle}
+                    />
+                )}
+            >
+                <div className="fi-dropdown-list">
+                    {items.map((item) => (
+                        <a
+                            key={item.url}
+                            href={item.url}
+                            aria-current={item.active ? 'page' : undefined}
+                            className="fi-dropdown-list-item"
+                            onClick={(event) => followLink(event, item.url)}
+                        >
+                            {item.icon && <Icon name={item.icon} />}
+                            <span className="fi-dropdown-list-item-label">{item.label}</span>
+                        </a>
+                    ))}
+                </div>
+            </Dropdown>
+            <div className="fi-page-main-sub-navigation-mobile-menu-render-hook-ctn" />
+        </>
+    );
+}
+
 /** Warns before the form's changes are lost, as `unsavedChangesAlerts()` does. */
 function useUnsavedAlert(enabled: boolean) {
     const store = useStore();
@@ -149,6 +188,7 @@ export function Page({ view, unsavedAlerts }: { view: PageView; unsavedAlerts?: 
     const busy = useSnapshot((snapshot) => snapshot.loading.size > 0);
     useUnsavedAlert(Boolean(unsavedAlerts && view.submit));
 
+    const subNavigation = view.subNavigation?.length ? view.subNavigation : null;
     const content = view.content?.length ? <Schema nodes={view.content} /> : null;
     const actions = view.formActions?.length ? (
         <div className={cn('fi-sc-actions', view.stickyFormActions && 'fi-sticky')}>
@@ -161,8 +201,16 @@ export function Page({ view, unsavedAlerts }: { view: PageView; unsavedAlerts?: 
     ) : null;
 
     return (
-        <div className={cn('fi-page', `fi-resource-${view.kind}`)} aria-busy={busy || undefined}>
+        <div
+            className={cn(
+                'fi-page',
+                subNavigation && 'fi-page-has-sub-navigation fi-page-has-sub-navigation-top',
+                `fi-resource-${view.kind}`,
+            )}
+            aria-busy={busy || undefined}
+        >
             <div className="fi-page-header-main-ctn">
+                {subNavigation && <SubNavigationMenu items={subNavigation} />}
                 {Boolean(view.heading || view.breadcrumbs?.length || view.headerActions?.length) && (
                     <PageHeader
                         heading={view.heading}
@@ -172,12 +220,13 @@ export function Page({ view, unsavedAlerts }: { view: PageView; unsavedAlerts?: 
                     />
                 )}
                 <div className="fi-page-main">
-                    {view.subNavigation && view.subNavigation.length > 0 && (
+                    {subNavigation && (
                         <nav className="fi-tabs fi-page-sub-navigation-tabs">
-                            {view.subNavigation.map((item) => (
+                            {subNavigation.map((item) => (
                                 <a
                                     key={item.url}
                                     href={item.url}
+                                    aria-current={item.active ? 'page' : undefined}
                                     className={cn('fi-tabs-item', item.active && 'fi-active')}
                                     onClick={(event) => followLink(event, item.url)}
                                 >

@@ -1,0 +1,36 @@
+{
+    "id": "W4/held-sale/hold-little",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\HeldSaleService@hold",
+            "args": [
+                {
+                    "branch_id": 1
+                },
+                [
+                    {
+                        "product_id": null,
+                        "product_name": "A",
+                        "quantity": 1.0,
+                        "unit_price": 1.0,
+                        "unlisted_item_code_id": 5
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\HeldSaleService@hold",
+            "args": [
+                {
+                    "branch_id": 1
+                },
+                []
+            ]
+        }
+    ]
+}

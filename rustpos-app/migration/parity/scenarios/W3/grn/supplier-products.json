@@ -1,0 +1,110 @@
+{
+    "id": "W3/grn/supplier-products",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET supplier_id = 3 WHERE id = 120"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET supplier_id = 12 WHERE id = 41"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@assertSupplierProducts",
+            "args": [
+                null,
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 10.0,
+                        "unit_cost": 100.5,
+                        "sale_price": 180
+                    },
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@assertSupplierProducts",
+            "args": [
+                12,
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@assertSupplierProducts",
+            "args": [
+                12,
+                [
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    }
+                ],
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@assertSupplierProducts",
+            "args": [
+                12,
+                [
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    },
+                    {
+                        "product_id": 121,
+                        "quantity": 1.0,
+                        "unit_cost": 1,
+                        "sale_price": 1
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@assertSupplierProducts",
+            "args": [
+                12,
+                [
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    },
+                    {
+                        "product_id": 121,
+                        "quantity": 1.0,
+                        "unit_cost": 1,
+                        "sale_price": 1
+                    }
+                ],
+                true
+            ]
+        }
+    ]
+}

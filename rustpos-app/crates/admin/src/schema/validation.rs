@@ -8,6 +8,7 @@ use super::rules::{Check, Target, Uniqueness, Validator};
 use super::tree::{Branch, Node, Tree};
 use super::{Kind, Rule, Schema, Unique, dates};
 use crate::cx::Cx;
+use crate::record::Record;
 use crate::registry;
 use crate::value::{self, State};
 
@@ -301,7 +302,14 @@ fn unique_check(node: &Node, unique: &Unique) -> laravel::Result<Option<Check>> 
         None if node.container.model.is_empty() => return Ok(None),
         None => registry::model(node.container.model)?.table,
     };
-    let record = node.cx.any_record().filter(|_| !unique.keep_record);
+    // On a relation manager's create form the screen's record is the owner, which is no row of
+    // the table: PHP has no `$record` there.
+    let owner = node.cx.host().relation.and_then(|_| node.cx.screen_record());
+    let record = node.cx.any_record().filter(|record| {
+        let is_owner = |owner: &Record| owner.class() == record.class() && owner.key() == record.key();
+
+        !unique.keep_record && !owner.as_ref().is_some_and(is_owner)
+    });
 
     Ok(Some(Check::Unique(Uniqueness {
         table,

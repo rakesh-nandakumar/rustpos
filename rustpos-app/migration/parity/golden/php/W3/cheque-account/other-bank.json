@@ -1,0 +1,119 @@
+{
+    "id": "W3/cheque-account/other-bank",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Cheques\\ChequeAccount",
+                "attributes": {
+                    "feed": "cheque",
+                    "offset_x": 0,
+                    "offset_y": 0,
+                    "is_active": true,
+                    "bank_key": "other",
+                    "bank_name": " Village Bank ",
+                    "account_number": "9",
+                    "seal_text": "For Us\nDirector",
+                    "last_cheque_number": "999",
+                    "century_printed": true,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 1
+                }
+            }
+        },
+        {
+            "result": "9 ·  Village Bank "
+        },
+        {
+            "result": "For Us\nDirector"
+        },
+        {
+            "result": "1000"
+        },
+        {
+            "result": {
+                "id": 1,
+                "bank_key": "other",
+                "bank_name": " Village Bank ",
+                "branch_name": "",
+                "account_number": "9",
+                "label": "9 ·  Village Bank ",
+                "seal_text": "For Us\nDirector",
+                "last_number": "999",
+                "next_number": "1000",
+                "century_printed": true,
+                "feed": "cheque",
+                "offset_x": 0.0,
+                "offset_y": 0.0,
+                "nudges": {
+                    "date": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "payee": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "words": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "amount": {
+                        "x": 0.0,
+                        "y": 0.0
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cheque_account.created",
+                    "description": "Cheque Account - Created on ChequeAccount#1.",
+                    "subject_type": "App\\Models\\Cheques\\ChequeAccount",
+                    "subject_id": 1,
+                    "context": "{\"account\": \"9 ·  Village Bank \"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "cheque_accounts": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "bank_key": "other",
+                    "bank_name": " Village Bank ",
+                    "branch_name": null,
+                    "account_number": "9",
+                    "account_name": null,
+                    "seal_text": "For Us\nDirector",
+                    "last_cheque_number": "999",
+                    "century_printed": 1,
+                    "feed": "cheque",
+                    "offset_x": "0.0",
+                    "offset_y": "0.0",
+                    "field_offsets": null,
+                    "is_active": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

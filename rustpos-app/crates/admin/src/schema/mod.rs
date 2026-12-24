@@ -10,7 +10,7 @@ mod render;
 mod rules;
 mod state;
 pub(crate) mod tree;
-mod validation;
+pub(crate) mod validation;
 
 pub use component::*;
 

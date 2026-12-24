@@ -1,0 +1,116 @@
+{
+    "id": "W5/legacy-invoice/lump-sum",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Invoice",
+                "attributes": {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "invoice_number": "OLD-1",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "legacy",
+                    "is_legacy": 1,
+                    "order_status_id": 13,
+                    "payment_status_id": 15,
+                    "subtotal": "1234.57",
+                    "vat_total": "0.00",
+                    "total": "1234.57",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "1234.57",
+                    "invoice_payable": "1234.57",
+                    "paid_amount": "0.00",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "1234.57",
+                    "note": "From the book",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2024-02-29 00:00:00",
+                    "updated_at": "2024-02-29 00:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice.legacy_created",
+                    "description": "Admin User created a legacy invoice record #OLD-1 — total: 1234.57.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 603,
+                    "context": "{\"total\": \"1234.57\", \"reference\": \"OLD-1\", \"invoice_date\": \"2024-02-29 00:00\", \"bill_discounts\": [], \"line_discounts\": \"0\", \"already_settled\": \"0\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "invoices": {
+            "inserted": [
+                {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "invoice_number": "OLD-1",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "legacy",
+                    "is_legacy": 1,
+                    "order_status_id": 13,
+                    "payment_status_id": 15,
+                    "subtotal": "1234.57",
+                    "vat_total": "0.00",
+                    "total": "1234.57",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "1234.57",
+                    "invoice_payable": "1234.57",
+                    "paid_amount": "0.00",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "1234.57",
+                    "note": "From the book",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2024-02-29 00:00:00",
+                    "updated_at": "2024-02-29 00:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

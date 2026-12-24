@@ -1,0 +1,27 @@
+{
+    "id": "W5/payment-allocated/refuse-paid-invoice",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@createAllocatedTransaction",
+            "args": [
+                {
+                    "customer_id": 23,
+                    "payment_method_id": 1,
+                    "amount": 5000,
+                    "branch_id": 1
+                },
+                [
+                    {
+                        "invoice_id": 411,
+                        "amount": 1
+                    }
+                ]
+            ]
+        }
+    ]
+}

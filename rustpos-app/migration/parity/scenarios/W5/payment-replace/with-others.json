@@ -1,0 +1,64 @@
+{
+    "id": "W5/payment-replace/with-others",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    }
+                ],
+                [
+                    {
+                        "method": "cash",
+                        "amount": 1000.0
+                    },
+                    {
+                        "method": "cash",
+                        "amount": 2000.0
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@replaceInvoicePayments",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                },
+                [
+                    {
+                        "method": "cash",
+                        "amount": 10.0
+                    },
+                    {
+                        "method": "other",
+                        "amount": 20.0
+                    }
+                ]
+            ]
+        }
+    ]
+}

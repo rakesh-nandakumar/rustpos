@@ -1,0 +1,76 @@
+{
+    "id": "W5/cash-movement/of-a-return",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE invoices SET is_ta_invoice = 1 WHERE id = 594"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CashMovementService@recordRefundCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Returns\\ReturnDoc",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                },
+                12.345
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@recordRefundCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Returns\\ReturnDoc",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                },
+                0.0
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@expectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@taCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,62 @@
+{
+    "id": "W4/quotation-at-the-till/refuse-another-branch",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\QuotationService@save",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "items": [
+                        {
+                            "product_id": 85,
+                            "quantity": 2,
+                            "unit_price": 3500
+                        },
+                        {
+                            "product_id": 120,
+                            "quantity": "3",
+                            "unit_price": "313.65"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@confirm",
+            "args": [
+                {
+                    "$ref": "setup.0.result.id"
+                },
+                true,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@sendToPos",
+            "args": [
+                {
+                    "$ref": "setup.0.result.id"
+                },
+                2,
+                true
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@forTill",
+            "args": [
+                {
+                    "$ref": "setup.0.result.id"
+                },
+                2
+            ]
+        }
+    ]
+}

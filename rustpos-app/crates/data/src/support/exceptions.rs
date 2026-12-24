@@ -1,6 +1,7 @@
 //! The exceptions point-filament throws, so that callers, screens and the parity runner see the
 //! same class and message on both apps.
 
+use laravel::db::DatabaseError;
 use laravel::validation::InvalidInput;
 
 /// A PHP exception by class name. It responds with a 500 like any uncaught PHP exception, unless
@@ -20,6 +21,34 @@ pub fn exception(class: &'static str, message: impl Into<String>) -> laravel::Er
         message: message.into(),
     }
     .into()
+}
+
+/// What `PDOException::getMessage()` says for this MySQL error.
+pub fn pdo_message(error: &DatabaseError) -> String {
+    let DatabaseError::Database(server) = error else {
+        return error.to_string();
+    };
+    let (Some(state), Some(number)) = (&server.code, server.mysql_errno) else {
+        return error.to_string();
+    };
+    // From PDO's own list, which has no words for the other states.
+    let name = match state.as_str() {
+        "01000" => "Warning",
+        "21S01" => "Insert value list does not match column list",
+        "22001" => "String data, right truncated",
+        "22003" => "Numeric value out of range",
+        "22007" => "Invalid datetime format",
+        "22012" => "Division by zero",
+        "23000" => "Integrity constraint violation",
+        "40001" => "Serialization failure",
+        "42000" => "Syntax error or access violation",
+        "42S02" => "Base table or view not found",
+        "42S22" => "Column not found",
+        "HY000" => "General error",
+        _ => "<<Unknown error>>",
+    };
+
+    format!("SQLSTATE[{state}]: {name}: {number} {}", server.message)
 }
 
 /// `throw new RuntimeException($message)`.

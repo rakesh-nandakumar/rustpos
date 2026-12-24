@@ -80,6 +80,8 @@ It answers a `Screen`:
 
 The browser keeps the parsed `state`, edits its copy, and sends the changed paths. A field with `live` sends at once (`"change"`), when it loses focus (`"blur"`) or after a pause (a number of milliseconds); any other field waits for the next request. Requests of one screen run one after another. The server applies `updates` in order, running `updated` hooks and `after_state_updated`, then `calls`, then renders. A wrong checksum is HTTP 419 with the message "This page has expired."; the browser then offers to reload, as Livewire does.
 
+A file goes first to `POST <panel url>/_upload` (one `file`, at most 12 MB), which answers `{ "name": "…" }`; the field's value is then `livewire-file:<name>` until the form is saved. `GET <panel url>/_upload/<name>` shows an image that isn't saved yet: `Upload::temporary_url()`.
+
 A widget, a relation manager and an embedded screen are screens of their own, inside the page's `view` as an `Embedded` node, with their own snapshot and requests. A lazy one has no `view` yet: the browser asks for it with an empty request.
 
 ### Methods that the kit answers
@@ -172,7 +174,7 @@ A property that has no value is left out. Texts are plain unless the name ends i
     "group": { "key": "…", "title": "…", "description": null },
     "cells": [Cell], "actions": [Action], "selectable": true
   }],
-  "summaries": { "page": [[{ "label": "Sum", "text": "…" }]], "all": [[…]] },
+  "summaries": { "label": "departments", "page": [[{ "label": "Sum", "text": "…" }], []], "all": [[…], []] },
   "pagination": { "page": 1, "perPage": 10, "options": [5, 10, 25, 50, "all"], "total": 42, "lastPage": 5, "extremeLinks": false },
   "empty": { "heading": "No departments yet", "description": "…", "icon": "heroicon-o-x-mark", "actions": [Action] },
   "poll": null, "striped": true, "contentHtml": null
@@ -207,9 +209,11 @@ What a page's screen draws:
   "tabs": { "active": "all", "items": [{ "key": "all", "label": "All", "badge": null, "badgeColor": null, "icon": null }] },
   "content": [Node], "formActions": [Action], "stickyFormActions": false, "submit": "save",
   "relationManagers": { "active": "0", "items": [{ "key": "0", "label": "Products", "badge": null, "icon": null }], "content": [Node] },
-  "subNavigation": [], "maxContentWidth": null, "html": null, "modals": [Modal]
+  "subNavigation": [{ "label": "Settings", "icon": null, "url": "…", "active": true }], "maxContentWidth": null, "html": null, "modals": [Modal]
 }
 ```
+
+`subNavigation` has the record's own pages: `Resource::record_sub_navigation()` names their routes, and each page's `navigation()` has the label and icon. They stand as tabs under the heading.
 
 A widget's view has `"type": "widget"` and its `kind`: `stats` with `Stats`, `chart` with `Chart`, a `table`, or `html`.
 
@@ -225,12 +229,17 @@ What surrounds every page. It comes with each GET and never changes by itself:
     { "label": "Departments", "icon": "heroicon-o-building-office-2", "url": "…", "active": true, "badge": null, "badgeColor": null, "badgeTooltip": null, "children": [] }
   ] }],
   "user": { "name": "…", "email": "…", "avatar": "…", "menu": [Action] },
+  "scripts": ["/js/app/preview-bridge.js"],
   "hooks": { "topbarEnd": "<html>", "sidebarNavStart": "<html>" },
   "notificationsUrl": "…", "spa": true, "unsavedChangesAlerts": true
 }
 ```
 
-`hooks` has the panel's render hooks by their Filament names in camel case, drawn from their Jinja views.
+`hooks` has the panel's render hooks by their Filament names in camel case, drawn from their Jinja views. `scripts` are the panel's own (`->assets([Js::make(..)])`), run once the page is drawn. They find a small `window.Livewire`: `hook('commit', ..)` with `respond`, `succeed` and `fail`, and the `livewire:init` event.
+
+Notifications that come with a redirect show on the page it loads, as Filament keeps them in the session.
+
+HTML that the server draws (a `View`, a `ViewField`, a `Placeholder`) keeps its Alpine state when it changes: the next HTML is morphed into the page as Livewire does, by `wire:key` or `id`. `extra_input_attributes(..)` may hold Alpine's `x-on:input`, and values that a script types into a field reach the state.
 
 ## Icons
 

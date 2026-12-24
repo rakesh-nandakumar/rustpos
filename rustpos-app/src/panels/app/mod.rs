@@ -81,6 +81,7 @@ pub async fn look(screen: &str, session: &Session) -> laravel::Result<Look> {
         css: look::css(colors),
         head: format!("{EXPORT_BUTTON}{}{head}", theme_head(&theme)),
         hooks,
+        scripts: Vec::new(),
         user,
         notifications_url: None,
         unsaved_changes_alerts: false,
@@ -147,7 +148,11 @@ async fn hooks(screen: &str, session: &Session) -> laravel::Result<Hooks> {
         hooks.view(
             "topbarBefore",
             "impersonation-banner",
-            json!({ "impersonate_stop_url": format!("/{tenant}/impersonate/stop") }),
+            json!({
+                "impersonate_stop_url": format!("/{tenant}/impersonate/stop"),
+                "impersonator": session.get::<Value>("impersonator"),
+                "auth_web_user": user.as_ref().map(|user| json!({ "name": user.name })),
+            }),
         )?;
     }
     let clock = json!({ "locale_tag": context.locale_tag().await?, "timezone": context.timezone().await? });

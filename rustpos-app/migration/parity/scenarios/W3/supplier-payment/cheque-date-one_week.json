@@ -1,0 +1,39 @@
+{
+    "id": "W3/supplier-payment/cheque-date-one_week",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE suppliers SET cheque_maturity_period = 'one_week', cheque_maturity_custom_value = NULL, cheque_maturity_custom_unit = NULL WHERE id = 12"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPaymentService@save",
+            "args": [
+                {
+                    "$new": "App\\Models\\Purchasing\\SupplierPayment",
+                    "args": {}
+                },
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "payment_method_id": 4,
+                    "amount": "250.50",
+                    "payment_date": "2026-01-31",
+                    "status": "pending",
+                    "settled_date": null,
+                    "cheque_number": "000123",
+                    "cheque_bank": "BOC",
+                    "bank_account": "55-1",
+                    "cheque_date": ""
+                }
+            ]
+        }
+    ]
+}

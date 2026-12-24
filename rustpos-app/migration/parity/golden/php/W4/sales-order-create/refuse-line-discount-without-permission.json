@@ -1,0 +1,38 @@
+{
+    "id": "W4/sales-order-create/refuse-line-discount-without-permission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_permissions": {
+                "deleted": [
+                    {
+                        "id": 75,
+                        "tenant_id": 1,
+                        "permission_id": 59,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_permissions": 349
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "You do not have permission to apply a discount to a sales order."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

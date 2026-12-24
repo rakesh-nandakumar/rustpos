@@ -4,7 +4,7 @@
 //! a model's hooks call live in the `data` crate, and are listed here too.
 
 pub use data::services::*;
-pub use data::{models, support, tenancy};
+pub use data::{config, models, support, tenancy};
 
 pub mod ai;
 pub mod ai_brand;
@@ -77,4 +77,16 @@ pub mod mail;
 pub mod menu_renderer;
 pub mod menu_sync;
 pub mod opening_stock_service;
+pub mod user_access;
 pub mod user_landing;
+
+pub mod cheque_leaf;
+pub mod cheque_service;
+pub mod form_rules;
+pub mod grn_payment_service;
+pub mod grn_prn_credit_service;
+pub mod grn_service;
+pub mod purchase_order_service;
+pub mod return_grn_service;
+pub mod supplier_invoice_service;
+pub mod supplier_payment_service;

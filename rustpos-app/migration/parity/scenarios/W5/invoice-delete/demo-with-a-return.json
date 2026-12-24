@@ -1,0 +1,21 @@
+{
+    "id": "W5/invoice-delete/demo-with-a-return",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@delete",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 594
+                    }
+                }
+            ]
+        }
+    ]
+}

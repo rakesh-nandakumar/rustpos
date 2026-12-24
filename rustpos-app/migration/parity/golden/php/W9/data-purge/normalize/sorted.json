@@ -1,0 +1,43 @@
+{
+    "id": "W9/data-purge/normalize/sorted",
+    "steps": [
+        {
+            "result": [
+                {
+                    "key": "customers",
+                    "filters": {
+                        "date": {
+                            "from": null,
+                            "to": "2026-02-01"
+                        }
+                    }
+                },
+                {
+                    "key": "sales_invoices",
+                    "filters": []
+                },
+                {
+                    "key": "vouchers",
+                    "filters": {
+                        "branch": [
+                            1,
+                            2
+                        ],
+                        "date": {
+                            "from": "2026-01-01",
+                            "to": "2026-01-01"
+                        },
+                        "status": [
+                            62,
+                            65
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

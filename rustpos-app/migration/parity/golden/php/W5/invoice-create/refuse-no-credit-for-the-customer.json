@@ -1,0 +1,42 @@
+{
+    "id": "W5/invoice-create/refuse-no-credit-for-the-customer",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "customers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 55
+                        },
+                        "changes": {
+                            "allow_credit": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "customers": 76
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CreditLimitExceededException",
+                "message": "Joany Klocko is not approved for credit purchases — this sale must be paid in full."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

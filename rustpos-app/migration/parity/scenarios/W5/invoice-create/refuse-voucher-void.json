@@ -1,0 +1,40 @@
+{
+    "id": "W5/invoice-create/refuse-voucher-void",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "voucher_codes": [
+                        "CANCELLED50"
+                    ]
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

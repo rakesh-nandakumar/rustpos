@@ -85,6 +85,12 @@ pub trait Resource: Send + Sync + 'static {
         Vec::new()
     }
 
+    /// `getRecordSubNavigation($page)`, by the routes' names: tabs under the heading of each of these
+    /// pages, as with `SubNavigationPosition::Top`.
+    fn record_sub_navigation(&self) -> Vec<&'static str> {
+        Vec::new()
+    }
+
     async fn form(&self, _cx: &Cx) -> laravel::Result<Schema> {
         Ok(Schema::components([]))
     }

@@ -1,0 +1,79 @@
+{
+    "id": "W5/payment-void/refuse-shared-payment",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\PaymentService@createAllocatedTransaction",
+            "args": [
+                {
+                    "customer_id": 55,
+                    "payment_method_id": 1,
+                    "amount": 5000,
+                    "branch_id": 1
+                },
+                [
+                    {
+                        "invoice_id": 1,
+                        "amount": 1000
+                    },
+                    {
+                        "invoice_id": {
+                            "$ref": "setup.0.result.id"
+                        },
+                        "amount": 100
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@voidInvoicePayment",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\TransactionClaim",
+                    "where": {
+                        "invoice_id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

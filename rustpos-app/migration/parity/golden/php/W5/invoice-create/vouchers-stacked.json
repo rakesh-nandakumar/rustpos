@@ -1,0 +1,546 @@
+{
+    "id": "W5/invoice-create/vouchers-stacked",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Invoice",
+                "attributes": {
+                    "uuid": "01J00000000000000000000002",
+                    "invoice_number": "I2606000001",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "sales",
+                    "order_status_id": 8,
+                    "payment_status_id": 15,
+                    "subtotal": 8537.49,
+                    "vat_total": 0.0,
+                    "total": 8537.49,
+                    "discount": 750.0,
+                    "cart_discount_amount": 0.0,
+                    "cart_discount_name": null,
+                    "net_total": 7787.49,
+                    "invoice_payable": 7787.49,
+                    "paid_amount": 0,
+                    "balance": 7787.49,
+                    "note": null,
+                    "is_ta_invoice": false,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 603
+                },
+                "relations": {
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 55,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000324",
+                            "business_name": "Joany Klocko",
+                            "phone": "0786164687",
+                            "nic": "976916159837",
+                            "email": "joany.klocko961@gmail.com",
+                            "street_line1": "No. 195, Orin Cliffs",
+                            "street_line2": null,
+                            "city_id": 53,
+                            "legacy_city": null,
+                            "assigned_rep_id": null,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    },
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1832,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 85,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 85,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 8,
+                                "product_name": "Ball Valve 1/2in",
+                                "product_sku": null,
+                                "product_barcode": null,
+                                "quantity": "2.0000",
+                                "unit_price": "3798.27",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "7596.54",
+                                "gross_total": "7596.54",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": "5325.400000",
+                                "original_net_sales": 6929.2
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1833,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 120,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 120,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 1,
+                                "product_name": "Cappuccino",
+                                "product_sku": null,
+                                "product_barcode": null,
+                                "quantity": "3.0000",
+                                "unit_price": "313.65",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "940.95",
+                                "gross_total": "940.95",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": "609.870000",
+                                "original_net_sales": 858.29
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#85\" at \"Branch#1\" via Sale: qty 184 → 182 (2 unit(s) out). Reference: I2606000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#85\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 182, \"quantity_before\": 184, \"quantity_change\": -2, \"reference_number\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#120\" at \"Branch#1\" via Sale: qty 87 → 84 (3 unit(s) out). Reference: I2606000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#120\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 84, \"quantity_before\": 87, \"quantity_change\": -3, \"reference_number\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.redeemed",
+                    "description": "Admin User redeemed voucher SAVE10.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 3,
+                    "context": "{\"code\": \"SAVE10\", \"amount\": \"500\", \"invoice\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.redeemed",
+                    "description": "Admin User redeemed voucher WELCOME200.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 1,
+                    "context": "{\"code\": \"WELCOME200\", \"amount\": \"200\", \"invoice\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice.created",
+                    "description": "Admin User created invoice I2606000001 for \"Joany Klocko\" — total: 7787.49.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 603,
+                    "context": "{\"total\": \"7787.49\", \"channel\": \"sales\", \"customer\": \"Joany Klocko\", \"reference\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 85
+                    },
+                    "changes": {
+                        "quantity": [
+                            "184.0000",
+                            "182.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 120
+                    },
+                    "changes": {
+                        "quantity": [
+                            "87.0000",
+                            "84.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "invoice:2606",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "invoice_items": {
+            "inserted": [
+                {
+                    "id": 1832,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 85,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 85,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 8,
+                    "product_name": "Ball Valve 1/2in",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "2.0000",
+                    "unit_price": "3798.27",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "7596.54",
+                    "gross_total": "7596.54",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "5325.400000",
+                    "original_net_sales": "6929.200000"
+                },
+                {
+                    "id": 1833,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 120,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 120,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Cappuccino",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "3.0000",
+                    "unit_price": "313.65",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "940.95",
+                    "gross_total": "940.95",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "609.870000",
+                    "original_net_sales": "858.290000"
+                }
+            ]
+        },
+        "invoices": {
+            "inserted": [
+                {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "invoice_number": "I2606000001",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "sales",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 15,
+                    "subtotal": "8537.49",
+                    "vat_total": "0.00",
+                    "total": "8537.49",
+                    "discount": "750.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "7787.49",
+                    "invoice_payable": "7787.49",
+                    "paid_amount": "0.00",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "7787.49",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 85
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "184.0000",
+                            "182.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 120
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "87.0000",
+                            "84.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "stock_batch_id": 85,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2606000001",
+                    "quantity_before": "184.0000",
+                    "quantity_change": "-2.0000",
+                    "quantity_after": "182.0000",
+                    "unit_id": 8,
+                    "unit_cost": "2662.700000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 120,
+                    "stock_batch_id": 120,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2606000001",
+                    "quantity_before": "87.0000",
+                    "quantity_change": "-3.0000",
+                    "quantity_after": "84.0000",
+                    "unit_id": 1,
+                    "unit_cost": "203.290000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "voucher_redemptions": {
+            "inserted": [
+                {
+                    "id": 38,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "voucher_id": 3,
+                    "invoice_id": 603,
+                    "customer_id": 55,
+                    "redeemed_amount": "500.00",
+                    "balance_before": null,
+                    "balance_after": null,
+                    "redeemed_by": 1,
+                    "redeemed_at": "2026-06-15 10:00:00",
+                    "is_reversed": 0,
+                    "reversed_at": null,
+                    "reversed_by": null,
+                    "reverse_reason": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 39,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "voucher_id": 1,
+                    "invoice_id": 603,
+                    "customer_id": 55,
+                    "redeemed_amount": "200.00",
+                    "balance_before": null,
+                    "balance_after": null,
+                    "redeemed_by": 1,
+                    "redeemed_at": "2026-06-15 10:00:00",
+                    "is_reversed": 0,
+                    "reversed_at": null,
+                    "reversed_by": null,
+                    "reverse_reason": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "vouchers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "used_count": [
+                            2,
+                            3
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 3
+                    },
+                    "changes": {
+                        "used_count": [
+                            4,
+                            5
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

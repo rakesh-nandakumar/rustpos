@@ -1,0 +1,80 @@
+{
+    "id": "W3/grn-update/lines",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 10.0,
+                        "unit_cost": 100.5,
+                        "sale_price": 180
+                    },
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@updateDraft",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "note": "Changed",
+                    "reference": "NEW-1",
+                    "grn_date": "2026-06-01"
+                },
+                [
+                    {
+                        "product_id": 41,
+                        "quantity": 3.0,
+                        "unit_cost": 2500,
+                        "sale_price": 165,
+                        "source_item_id": {
+                            "$query": "SELECT id FROM grn_items WHERE grn_id = (SELECT MAX(id) FROM grns) ORDER BY id LIMIT 1 OFFSET 1"
+                        }
+                    },
+                    {
+                        "product_id": 121,
+                        "quantity": 5.0,
+                        "unit_cost": 60,
+                        "sale_price": 95
+                    }
+                ],
+                [
+                    {
+                        "label": "Transport",
+                        "amount": 40
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                1
+            ]
+        }
+    ]
+}

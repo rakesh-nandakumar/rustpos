@@ -2,7 +2,7 @@
 import type { AlpineLike } from '../globals';
 import type { Json } from '../types';
 import { sidebar } from './sidebar';
-import type { ScreenStore } from './store';
+import { type Commit, commitHooks, type ScreenStore } from './store';
 
 const screens = new WeakMap<Element, ScreenStore>();
 
@@ -86,7 +86,8 @@ function wire(element: Element): unknown {
             if (!uploader) return failed();
             uploader(file).then(
                 (name) => {
-                    store.set(path, `livewire-file:${name}`);
+                    // Livewire answers an upload with the page, so previews show the file at once.
+                    store.set(path, `livewire-file:${name}`, 'change');
                     done(name);
                 },
                 () => failed(),
@@ -106,6 +107,8 @@ function wire(element: Element): unknown {
     });
 }
 
+type SchemaMethod = (given: object) => Promise<unknown>;
+
 let booted: Promise<void> | null = null;
 
 const loadScript = (source: string) =>
@@ -123,17 +126,40 @@ export function bootAlpine(): Promise<void> {
         // `support.js` expects these of Livewire.
         window.Livewire = {
             interceptMessage: () => () => {},
-            hook: () => () => {},
+            hook: (name: string, callback: (commit: Commit) => void) => {
+                if (name !== 'commit') return () => {};
+                commitHooks.add(callback);
+                return () => commitHooks.delete(callback);
+            },
             on: () => () => {},
             dispatch: (name: string, detail?: unknown) => window.dispatchEvent(new CustomEvent(name, { detail })),
         };
         window.filamentData = window.filamentData ?? {};
         const source = '/vendor/admin/alpine.js';
-        const { Alpine } = (await import(/* @vite-ignore */ source)) as { Alpine: AlpineLike };
+        const { Alpine, plugins } = (await import(/* @vite-ignore */ source)) as {
+            Alpine: AlpineLike;
+            plugins: unknown[];
+        };
         window.Alpine = Alpine;
+        plugins.forEach((plugin) => Alpine.plugin(plugin));
         await loadScript('/js/filament/support/support.js');
         document.dispatchEvent(new CustomEvent('alpine:init'));
         Alpine.magic('wire', wire);
+        // What `filamentSchemaComponent()` gives a field's script in Filament.
+        const methods = (element: Element) => {
+            const root = element.closest('[data-schema-methods]');
+            const known = root?.getAttribute('data-schema-methods');
+            return known ? (Alpine.evaluate(root as Element, known) as Record<string, SchemaMethod>) : {};
+        };
+        Alpine.magic(
+            'callSchemaComponentMethod',
+            (element) =>
+                (name: string, given: object = {}) =>
+                    methods(element)[name]?.(given),
+        );
+        for (const name of ['deleteUploadedFile', 'removeUploadedFile', 'reorderUploadedFiles']) {
+            Alpine.magic(name, (element) => methods(element)[name]);
+        }
         Alpine.store('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
         window.addEventListener('theme-changed', () =>
             Alpine.store('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'),
@@ -154,4 +180,16 @@ export function bootAlpine(): Promise<void> {
         Alpine.start();
     })();
     return booted;
+}
+
+let scripted: Promise<void> | null = null;
+
+/** The panel's own scripts, once per page: after Alpine and the scripts in the page's HTML. */
+export function runPanelScripts(sources: string[]): Promise<void> {
+    scripted ??= (async () => {
+        await bootAlpine();
+        for (const source of sources) await loadScript(source);
+        document.dispatchEvent(new CustomEvent('livewire:init'));
+    })();
+    return scripted;
 }

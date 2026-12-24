@@ -69,6 +69,22 @@ pub async fn set_auto_increment(tables: impl Iterator<Item = (&String, u64)>) ->
     Ok(())
 }
 
+/// The next id of every table. A refused scenario leaves no rows, but it did use up ids.
+pub async fn next_ids() -> laravel::Result<BTreeMap<String, u64>> {
+    statement("SET SESSION information_schema_stats_expiry = 0".into()).await?;
+    let rows = text_rows(
+        "SELECT table_name, CAST(auto_increment AS CHAR) FROM information_schema.tables \
+         WHERE table_schema = DATABASE() AND auto_increment IS NOT NULL"
+            .into(),
+    )
+    .await?;
+
+    Ok(rows
+        .into_iter()
+        .filter_map(|row| Some((row[0].clone()?, row[1].as_ref()?.parse().ok()?)))
+        .collect())
+}
+
 impl Snapshot {
     pub async fn take() -> laravel::Result<Self> {
         let columns = text_rows(

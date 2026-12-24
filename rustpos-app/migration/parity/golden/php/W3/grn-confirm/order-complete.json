@@ -1,0 +1,643 @@
+{
+    "id": "W3/grn-confirm/order-complete",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "purchase_order_items": {
+                "deleted": [
+                    {
+                        "id": 9,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000003000001209",
+                        "purchase_order_id": 2,
+                        "product_id": 34,
+                        "unit_id": 1,
+                        "ordered_quantity": "56.0000",
+                        "received_quantity": "0.0000",
+                        "unit_cost": "25623.68",
+                        "ai_recommended_quantity": null,
+                        "ai_reason": null,
+                        "created_by": null,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": null
+                    },
+                    {
+                        "id": 10,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000003000001210",
+                        "purchase_order_id": 2,
+                        "product_id": 140,
+                        "unit_id": 1,
+                        "ordered_quantity": "31.0000",
+                        "received_quantity": "0.0000",
+                        "unit_cost": "1.20",
+                        "ai_recommended_quantity": null,
+                        "ai_reason": null,
+                        "created_by": null,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": null
+                    },
+                    {
+                        "id": 11,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000003000001211",
+                        "purchase_order_id": 2,
+                        "product_id": 61,
+                        "unit_id": 1,
+                        "ordered_quantity": "39.0000",
+                        "received_quantity": "0.0000",
+                        "unit_cost": "222.87",
+                        "ai_recommended_quantity": null,
+                        "ai_reason": null,
+                        "created_by": null,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": null
+                    },
+                    {
+                        "id": 12,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000003000001212",
+                        "purchase_order_id": 2,
+                        "product_id": 27,
+                        "unit_id": 1,
+                        "ordered_quantity": "11.0000",
+                        "received_quantity": "0.0000",
+                        "unit_cost": "27862.79",
+                        "ai_recommended_quantity": null,
+                        "ai_reason": null,
+                        "created_by": null,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": null
+                    },
+                    {
+                        "id": 13,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000003000001213",
+                        "purchase_order_id": 2,
+                        "product_id": 40,
+                        "unit_id": 5,
+                        "ordered_quantity": "51.0000",
+                        "received_quantity": "0.0000",
+                        "unit_cost": "1458.46",
+                        "ai_recommended_quantity": null,
+                        "ai_reason": null,
+                        "created_by": null,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": null
+                    }
+                ]
+            },
+            "suppliers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 16
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "1000000.00",
+                                "0.00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "purchase_order_items": 242,
+            "suppliers": 19
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Grn",
+                "attributes": {
+                    "id": 82,
+                    "tenant_id": 1,
+                    "grn_number": "DOC-00082",
+                    "branch_id": 1,
+                    "supplier_document_id": null,
+                    "supplier_id": 16,
+                    "purchase_order_id": 2,
+                    "grn_status_id": 2,
+                    "reference": "GRN-00054",
+                    "grn_date": "2026-06-15",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "discounts": "[]",
+                    "gross_total": 490.0,
+                    "free_discount_total": 0.0,
+                    "line_discount_total": 0.0,
+                    "bill_discount_total": 0.0,
+                    "expenses": "[]",
+                    "expense_total": 0.0,
+                    "net_total": 490.0,
+                    "total_cost": 490.0,
+                    "free_goods_allocation": "item",
+                    "payment_details": null,
+                    "prn_credit_details": "[]",
+                    "supplier_adjustment_reason": null,
+                    "supplier_adjustment_other_reason": null,
+                    "supplier_adjustment_amount": "0.00"
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Inventory\\GrnItem",
+                            "attributes": {
+                                "id": 1032,
+                                "tenant_id": 1,
+                                "grn_id": 82,
+                                "product_id": 106,
+                                "unit_id": 1,
+                                "expiry_date": null,
+                                "manufacture_date": null,
+                                "batch_cost": null,
+                                "stock_batch_id": 106,
+                                "serial_numbers": null,
+                                "quantity": 49.0,
+                                "unit_cost": 10.0,
+                                "sale_price": "20.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "free_quantity": 0.0,
+                                "discounts": "[]",
+                                "gross_total": 490.0,
+                                "free_discount_total": 0.0,
+                                "line_discount_total": 0.0,
+                                "bill_discount_total": 0.0,
+                                "expense_total": 0.0,
+                                "net_total": 490.0,
+                                "effective_unit_cost": 10.0,
+                                "cost_override": null,
+                                "calculated_unit_cost": 10.0,
+                                "cost_total": 490.0,
+                                "markup_percentage": null,
+                                "min_sale_price": null,
+                                "discount_limit_price": null,
+                                "min_sale_price_entered": false
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 106,
+                                        "name": "Women's Maxi Dress",
+                                        "sku": "FASH-WOMEN-002",
+                                        "base_unit_id": 1,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "markup_percentage": null
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "branch": {
+                        "$model": "App\\Models\\Branch",
+                        "attributes": {
+                            "id": 1,
+                            "name": "Colombo City Store"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Grn",
+                "attributes": {
+                    "id": 82,
+                    "tenant_id": 1,
+                    "grn_number": "DOC-00082",
+                    "branch_id": 1,
+                    "supplier_document_id": null,
+                    "supplier_id": 16,
+                    "purchase_order_id": 2,
+                    "grn_status_id": 2,
+                    "reference": "GRN-00054",
+                    "grn_date": "2026-06-15",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "discounts": "[]",
+                    "gross_total": 490.0,
+                    "free_discount_total": 0.0,
+                    "line_discount_total": 0.0,
+                    "bill_discount_total": 0.0,
+                    "expenses": "[]",
+                    "expense_total": 0.0,
+                    "net_total": 490.0,
+                    "total_cost": 490.0,
+                    "free_goods_allocation": "item",
+                    "payment_details": null,
+                    "prn_credit_details": "[]",
+                    "supplier_adjustment_reason": null,
+                    "supplier_adjustment_other_reason": null,
+                    "supplier_adjustment_amount": "0.00"
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Inventory\\GrnItem",
+                            "attributes": {
+                                "id": 1032,
+                                "tenant_id": 1,
+                                "grn_id": 82,
+                                "product_id": 106,
+                                "unit_id": 1,
+                                "expiry_date": null,
+                                "manufacture_date": null,
+                                "batch_cost": null,
+                                "stock_batch_id": 106,
+                                "serial_numbers": null,
+                                "quantity": 49.0,
+                                "unit_cost": 10.0,
+                                "sale_price": "20.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "free_quantity": 0.0,
+                                "discounts": "[]",
+                                "gross_total": 490.0,
+                                "free_discount_total": 0.0,
+                                "line_discount_total": 0.0,
+                                "bill_discount_total": 0.0,
+                                "expense_total": 0.0,
+                                "net_total": 490.0,
+                                "effective_unit_cost": 10.0,
+                                "cost_override": null,
+                                "calculated_unit_cost": 10.0,
+                                "cost_total": 490.0,
+                                "markup_percentage": null,
+                                "min_sale_price": null,
+                                "discount_limit_price": null,
+                                "min_sale_price_entered": false
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 106,
+                                        "name": "Women's Maxi Dress",
+                                        "sku": "FASH-WOMEN-002",
+                                        "base_unit_id": 1,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "markup_percentage": null
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "branch": {
+                        "$model": "App\\Models\\Branch",
+                        "attributes": {
+                            "id": 1,
+                            "name": "Colombo City Store"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "grn.created",
+                    "description": "Admin User created GRN DOC-00082 at branch \"Colombo City Store\" as a draft with 1 item(s). Reference: GRN-00054.",
+                    "subject_type": "App\\Models\\Inventory\\Grn",
+                    "subject_id": 82,
+                    "context": "{\"note\": null, \"branch\": \"Colombo City Store\", \"status\": \"draft\", \"reference\": \"GRN-00054\", \"grn_number\": \"DOC-00082\", \"items_count\": 1}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Women's Maxi Dress\" at \"Colombo City Store\" via Purchase (GRN): qty 185 → 234 (49 unit(s) in). Reference: DOC-00082.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Colombo City Store\", \"product\": \"Women's Maxi Dress\", \"movement_code\": \"purchase\", \"movement_type\": \"Purchase (GRN)\", \"quantity_after\": 234, \"quantity_before\": 185, \"quantity_change\": 49, \"reference_number\": \"DOC-00082\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.receipt_applied",
+                    "description": "Admin User applied a receipt to purchase order ? — status: received.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 2,
+                    "context": "{\"status\": \"received\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "grn.confirmed",
+                    "description": "Admin User confirmed GRN DOC-00082 at branch \"Colombo City Store\". Stock updated for 1 item(s).",
+                    "subject_type": "App\\Models\\Inventory\\Grn",
+                    "subject_id": 82,
+                    "context": "{\"items\": [{\"qty\": 49, \"batch\": \"BATCH-000106\", \"product\": \"Women's Maxi Dress\", \"discounts\": [], \"net_total\": \"490.00\", \"cost_price\": \"10.000000\", \"sale_price\": 20, \"free_quantity\": 0, \"min_sale_price\": null, \"cost_price_entered\": false, \"bill_discount_total\": \"0.00\", \"discount_limit_price\": null, \"min_sale_price_entered\": false}], \"branch\": \"Colombo City Store\", \"expenses\": [], \"discounts\": [], \"net_total\": \"490.00\", \"grn_number\": \"DOC-00082\", \"items_count\": 1, \"supplier_debit\": 490, \"supplier_payable\": 490, \"free_goods_allocation\": \"item\", \"supplier_adjustment_amount\": \"0.00\", \"supplier_adjustment_reason\": null, \"supplier_adjustment_other_reason\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 106
+                    },
+                    "changes": {
+                        "quantity": [
+                            "185.0000",
+                            "234.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 4
+                    },
+                    "changes": {
+                        "next_value": [
+                            54,
+                            55
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 5
+                    },
+                    "changes": {
+                        "next_value": [
+                            82,
+                            83
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "grn_items": {
+            "inserted": [
+                {
+                    "id": 1032,
+                    "tenant_id": 1,
+                    "grn_id": 82,
+                    "product_id": 106,
+                    "unit_id": 1,
+                    "expiry_date": null,
+                    "manufacture_date": null,
+                    "batch_cost": null,
+                    "stock_batch_id": 106,
+                    "serial_numbers": null,
+                    "quantity": "49.0000",
+                    "unit_cost": "10.00",
+                    "sale_price": "20.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "free_quantity": "0.0000",
+                    "discounts": "[]",
+                    "gross_total": "490.00",
+                    "free_discount_total": "0.00",
+                    "line_discount_total": "0.00",
+                    "bill_discount_total": "0.00",
+                    "expense_total": "0.00",
+                    "net_total": "490.00",
+                    "effective_unit_cost": "10.000000",
+                    "cost_override": null,
+                    "calculated_unit_cost": "10.000000",
+                    "cost_total": "490.000000",
+                    "markup_percentage": null,
+                    "min_sale_price": null,
+                    "discount_limit_price": null,
+                    "min_sale_price_entered": 0
+                }
+            ]
+        },
+        "grns": {
+            "inserted": [
+                {
+                    "id": 82,
+                    "tenant_id": 1,
+                    "grn_number": "DOC-00082",
+                    "branch_id": 1,
+                    "supplier_document_id": null,
+                    "supplier_id": 16,
+                    "purchase_order_id": 2,
+                    "grn_status_id": 2,
+                    "reference": "GRN-00054",
+                    "grn_date": "2026-06-15",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "discounts": "[]",
+                    "gross_total": "490.00",
+                    "free_discount_total": "0.00",
+                    "line_discount_total": "0.00",
+                    "bill_discount_total": "0.00",
+                    "expenses": "[]",
+                    "expense_total": "0.00",
+                    "net_total": "490.00",
+                    "total_cost": "490.00",
+                    "free_goods_allocation": "item",
+                    "payment_details": null,
+                    "prn_credit_details": "[]",
+                    "supplier_adjustment_reason": null,
+                    "supplier_adjustment_other_reason": null,
+                    "supplier_adjustment_amount": "0.00"
+                }
+            ]
+        },
+        "purchase_order_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 8
+                    },
+                    "changes": {
+                        "received_quantity": [
+                            "0.0000",
+                            "49.0000"
+                        ]
+                    }
+                }
+            ]
+        },
+        "purchase_orders": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "status_id": [
+                            58,
+                            60
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 106
+                    },
+                    "changes": {
+                        "received_quantity": [
+                            "193.0000",
+                            "242.0000"
+                        ],
+                        "available_quantity": [
+                            "185.0000",
+                            "234.0000"
+                        ],
+                        "batch_cost": [
+                            "1256.660000",
+                            "995.607265"
+                        ],
+                        "sale_price": [
+                            "1866.51",
+                            "20.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 106,
+                    "stock_batch_id": 106,
+                    "movement_type_id": 13,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 82,
+                    "reference_number": "DOC-00082",
+                    "quantity_before": "185.0000",
+                    "quantity_change": "49.0000",
+                    "quantity_after": "234.0000",
+                    "unit_id": 1,
+                    "unit_cost": "10.000000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "supplier_ledgers": {
+            "inserted": [
+                {
+                    "id": 76,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "supplier_id": 16,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 82,
+                    "reference_number": "DOC-00082",
+                    "ledger_entry_type_id": 1,
+                    "amount": "490.00",
+                    "balance_after": "4608984.84",
+                    "note": "GRN DOC-00082 received",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "suppliers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 16
+                    },
+                    "changes": {
+                        "outstanding_balance": [
+                            "4608494.84",
+                            "4608984.84"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

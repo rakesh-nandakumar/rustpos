@@ -1,0 +1,545 @@
+{
+    "id": "W4/sales-order-update/lines-and-header",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "attributes": {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 16,
+                        "order_date": "2026-06-15",
+                        "deadline_date": null,
+                        "subtotal": "8537.49",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "8537.49",
+                        "advance_paid": "1500.00",
+                        "balance": "7037.49",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "customer": {
+                            "$model": "App\\Models\\Customers\\Customer",
+                            "attributes": {
+                                "id": 55,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000000324",
+                                "business_name": "Joany Klocko",
+                                "phone": "0786164687",
+                                "nic": "976916159837",
+                                "email": "joany.klocko961@gmail.com",
+                                "street_line1": "No. 195, Orin Cliffs",
+                                "street_line2": null,
+                                "city_id": 53,
+                                "legacy_city": null,
+                                "assigned_rep_id": null,
+                                "assigned_user_id": null,
+                                "is_active": 1,
+                                "allow_credit": 1,
+                                "credit_limit": "0.00",
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        },
+                        "branch": {
+                            "$model": "App\\Models\\Branch",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "name": "Colombo City Store",
+                                "phone": "0112345678",
+                                "email": "colombo.city.store@vellix.lk",
+                                "address": "No. 149, Main Street",
+                                "city": "Colombo",
+                                "country": "Sri Lanka",
+                                "manager_user_id": 2,
+                                "is_active": 1,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "sales_order.created",
+                        "description": "Admin User created sales order SO-202600001 for \"Joany Klocko\" at \"Colombo City Store\" with 2 line(s) — total: 8537.49.",
+                        "subject_type": "App\\Models\\Sales\\SalesOrder",
+                        "subject_id": 1,
+                        "context": "{\"items\": 2, \"total\": \"8537.49\", \"branch\": \"Colombo City Store\", \"customer\": \"Joany Klocko\", \"deadline\": null, \"reference\": \"SO-202600001\", \"custom_items\": 0}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cash_movements": {
+                "inserted": [
+                    {
+                        "id": 111,
+                        "tenant_id": 1,
+                        "pos_session_id": 13,
+                        "type": "in",
+                        "source": "sale",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "1000.00",
+                        "note": "Order SO-202600001 advance",
+                        "created_by": 1,
+                        "created_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "document_sequences": {
+                "inserted": [
+                    {
+                        "id": 12,
+                        "tenant_id": 1,
+                        "sequence_key": "sales_order:2026",
+                        "next_value": 2,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "sales_order_items": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": 85,
+                        "unit_id": null,
+                        "stock_batch_id": 85,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Ball Valve 1/2in",
+                        "product_sku": "HW-PLUMB-003",
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "2.0000",
+                        "unit_price": "3798.27",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "gross_total": "7596.54",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "7596.54",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": 120,
+                        "unit_id": null,
+                        "stock_batch_id": 120,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Cappuccino",
+                        "product_sku": "CAFE-HOT-002",
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "3.0000",
+                        "unit_price": "313.65",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "gross_total": "940.95",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "940.95",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "sales_order_payments": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "method": "cash",
+                        "amount": "1000.00",
+                        "reference": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "custom_fields": null,
+                        "credit_note_id": null,
+                        "cash_movement_id": 111,
+                        "received_at": "2026-06-14",
+                        "created_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "method": "cheque",
+                        "amount": "500.00",
+                        "reference": null,
+                        "cheque_number": "000123",
+                        "cheque_bank": "BOC",
+                        "cheque_branch": "660",
+                        "cheque_date": "2026-07-01",
+                        "custom_fields": null,
+                        "credit_note_id": null,
+                        "cash_movement_id": null,
+                        "received_at": "2026-06-15",
+                        "created_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "sales_orders": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 16,
+                        "order_date": "2026-06-15",
+                        "deadline_date": null,
+                        "subtotal": "8537.49",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "8537.49",
+                        "advance_paid": "1500.00",
+                        "balance": "7037.49",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "cash_movements": 112,
+            "document_sequences": 13,
+            "sales_order_items": 3,
+            "sales_order_payments": 3,
+            "sales_orders": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\SalesOrder",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "order_number": "SO-202600001",
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "sales_rep_id": null,
+                    "status_id": 34,
+                    "payment_status_id": 16,
+                    "order_date": "2026-06-01",
+                    "deadline_date": "2026-06-30",
+                    "subtotal": "6561.03",
+                    "vat_total": "0.00",
+                    "discount_type": "fixed",
+                    "discount_value": "10.00",
+                    "discount": "10.00",
+                    "net_total": "6551.03",
+                    "advance_paid": "1000.00",
+                    "balance": "5551.03",
+                    "note": "New",
+                    "converted_invoice_id": null,
+                    "converted_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "status": {
+                        "$model": "App\\Models\\Lookups\\Status",
+                        "attributes": {
+                            "id": 34,
+                            "tenant_id": 1,
+                            "context": "sales_order",
+                            "code": "confirmed",
+                            "name": "Confirmed",
+                            "color": "blue",
+                            "sort_order": 20,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    },
+                    "invoice": null
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "sales_order.updated",
+                    "description": "Admin User updated sales order SO-202600001 — now 2 line(s), total: 6551.03.",
+                    "subject_type": "App\\Models\\Sales\\SalesOrder",
+                    "subject_id": 1,
+                    "context": "{\"items\": 2, \"total\": \"6551.03\", \"reference\": \"SO-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "sales_order_items": {
+            "inserted": [
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "sales_order_id": 1,
+                    "product_id": 85,
+                    "unit_id": null,
+                    "stock_batch_id": 85,
+                    "is_custom": 0,
+                    "is_unlisted": 0,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "product_name": "Ball Valve 1/2in",
+                    "product_sku": "HW-PLUMB-003",
+                    "custom_description": null,
+                    "custom_specification": null,
+                    "quantity": "1.0000",
+                    "unit_price": "3798.27",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "gross_total": "3798.27",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "line_total": "3798.27",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 4,
+                    "tenant_id": 1,
+                    "sales_order_id": 1,
+                    "product_id": 86,
+                    "unit_id": null,
+                    "stock_batch_id": 86,
+                    "is_custom": 0,
+                    "is_unlisted": 0,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "product_name": "Teflon Tape",
+                    "product_sku": "HW-PLUMB-004",
+                    "custom_description": null,
+                    "custom_specification": null,
+                    "quantity": "2.0000",
+                    "unit_price": "1381.38",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "gross_total": "2762.76",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "line_total": "2762.76",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ],
+            "deleted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "sales_order_id": 1,
+                    "product_id": 85,
+                    "unit_id": null,
+                    "stock_batch_id": 85,
+                    "is_custom": 0,
+                    "is_unlisted": 0,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "product_name": "Ball Valve 1/2in",
+                    "product_sku": "HW-PLUMB-003",
+                    "custom_description": null,
+                    "custom_specification": null,
+                    "quantity": "2.0000",
+                    "unit_price": "3798.27",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "gross_total": "7596.54",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "line_total": "7596.54",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "sales_order_id": 1,
+                    "product_id": 120,
+                    "unit_id": null,
+                    "stock_batch_id": 120,
+                    "is_custom": 0,
+                    "is_unlisted": 0,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "product_name": "Cappuccino",
+                    "product_sku": "CAFE-HOT-002",
+                    "custom_description": null,
+                    "custom_specification": null,
+                    "quantity": "3.0000",
+                    "unit_price": "313.65",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "gross_total": "940.95",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "line_total": "940.95",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "sales_order_payments": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "deleted_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "sales_orders": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "order_date": [
+                            "2026-06-15",
+                            "2026-06-01"
+                        ],
+                        "deadline_date": [
+                            null,
+                            "2026-06-30"
+                        ],
+                        "subtotal": [
+                            "8537.49",
+                            "6561.03"
+                        ],
+                        "discount_type": [
+                            null,
+                            "fixed"
+                        ],
+                        "discount_value": [
+                            "0.00",
+                            "10.00"
+                        ],
+                        "discount": [
+                            "0.00",
+                            "10.00"
+                        ],
+                        "net_total": [
+                            "8537.49",
+                            "6551.03"
+                        ],
+                        "advance_paid": [
+                            "1500.00",
+                            "1000.00"
+                        ],
+                        "balance": [
+                            "7037.49",
+                            "5551.03"
+                        ],
+                        "note": [
+                            null,
+                            "New"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

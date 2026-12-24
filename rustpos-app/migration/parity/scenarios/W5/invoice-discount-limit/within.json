@@ -1,0 +1,87 @@
+{
+    "id": "W5/invoice-discount-limit/within",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Container\\Container@make",
+            "args": [
+                "App\\Services\\DiscountLimits"
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@make",
+            "args": [
+                "App\\Services\\DiscountAuthorizationService"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE stock_batches SET discount_limit_price = 3500, min_sale_price = 3000 WHERE id = 85"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE stock_batches SET discount_limit_price = 1300, min_sale_price = 1200 WHERE id = 86"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "discount_check": {
+                        "$new": "App\\Services\\Pos\\DiscountLimitCheck",
+                        "args": [
+                            {
+                                "$ref": "setup.0.result"
+                            },
+                            {
+                                "$ref": "setup.1.result"
+                            },
+                            {
+                                "$model": "App\\Models\\User",
+                                "where": {
+                                    "id": 1
+                                }
+                            },
+                            1,
+                            null,
+                            null
+                        ]
+                    }
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18,
+                        "discount_type": "fixed",
+                        "discount_value": 298.27
+                    },
+                    {
+                        "product_id": 86,
+                        "product_name": "Teflon Tape",
+                        "quantity": 1.0,
+                        "unit_price": 1381.38,
+                        "vat_rate": 18,
+                        "discount_type": "percentage",
+                        "discount_value": 5.0
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

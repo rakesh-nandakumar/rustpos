@@ -65,6 +65,7 @@ impl Hooks for ReturnGrnItem {
     async fn creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
         stamps::tenant(draft, Self::tenant_id);
         crate::models::catalog::Product::default_unit_on_create(draft, Self::product_id, Self::unit_id).await?;
+        Self::on_creating(draft).await?;
         stamps::created_time(draft, Self::created_at);
         stamps::created_time(draft, Self::updated_at);
 
@@ -73,12 +74,38 @@ impl Hooks for ReturnGrnItem {
 
     async fn updating(&mut self, changes: &Changes<Self>) -> laravel::Result<()> {
         crate::models::catalog::Product::default_unit_on_update(self.product_id, &mut self.unit_id).await?;
+        self.on_updating(changes).await?;
         stamps::updated_time(&mut self.updated_at, changes, Self::updated_at);
 
         Ok(())
+    }
+
+    async fn deleting(&self) -> laravel::Result<()> {
+        self.on_deleting().await
     }
 }
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): setSerialNumbersAttribute() app/Models/Inventory/ReturnGrnItem.php:50-55
+use crate::models::inventory::GrnItem;
+
+impl ReturnGrnItem {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        let serials = draft.get(Self::serial_numbers).cloned().flatten();
+        draft.set(Self::serial_numbers, GrnItem::serial_list(serials));
+
+        Ok(())
+    }
+
+    async fn on_updating(&mut self, changes: &Changes<Self>) -> laravel::Result<()> {
+        if changes.has(Self::serial_numbers) {
+            self.serial_numbers = GrnItem::serial_list(self.serial_numbers.take());
+        }
+
+        Ok(())
+    }
+
+    async fn on_deleting(&self) -> laravel::Result<()> {
+        Ok(())
+    }
+}

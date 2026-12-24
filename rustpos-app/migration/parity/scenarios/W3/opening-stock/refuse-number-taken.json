@@ -1,0 +1,49 @@
+{
+    "id": "W3/opening-stock/refuse-number-taken",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Tracked goods",
+                    "sku": "PAR-TRACKED",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE grns SET reference = 'TAKEN' WHERE id = 2"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\OpeningStockService@create",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                {
+                    "branch_id": 1,
+                    "reference": "TAKEN",
+                    "note": "Opening",
+                    "items": [
+                        {
+                            "quantity": 2,
+                            "unit_cost": 10,
+                            "sale_price": 15
+                        }
+                    ]
+                },
+                1
+            ]
+        }
+    ]
+}

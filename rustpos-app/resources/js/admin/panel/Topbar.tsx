@@ -53,6 +53,7 @@ export const Topbar = memo(function Topbar({ shell }: { shell: Shell }) {
                 </div>
                 <div className="fi-topbar-end">
                     {shell.hooks?.globalSearchBefore && <Html html={shell.hooks.globalSearchBefore} />}
+                    {shell.hooks?.globalSearchAfter && <Html html={shell.hooks.globalSearchAfter} />}
                     {shell.hooks?.userMenuBefore && <Html html={shell.hooks.userMenuBefore} />}
                     {shell.notificationsUrl && <DatabaseNotifications url={shell.notificationsUrl} />}
                     {shell.user && <UserMenu user={shell.user} />}

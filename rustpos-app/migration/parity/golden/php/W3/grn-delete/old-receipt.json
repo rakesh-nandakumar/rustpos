@@ -1,0 +1,417 @@
+{
+    "id": "W3/grn-delete/old-receipt",
+    "steps": [
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Fresh Milk 1L\" at \"Colombo City Store\" via GRN Reversal (Admin Delete): qty 156 → 71 (85 unit(s) out). Reference: DOC-00040.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Admin deletion reversal of GRN DOC-00040\", \"branch\": \"Colombo City Store\", \"product\": \"Fresh Milk 1L\", \"movement_code\": \"grn_reversal\", \"movement_type\": \"GRN Reversal (Admin Delete)\", \"quantity_after\": 71, \"quantity_before\": 156, \"quantity_change\": -85, \"reference_number\": \"DOC-00040\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Greeting Card\" at \"Colombo City Store\" via GRN Reversal (Admin Delete): qty 164.26 → 123.26 (41 unit(s) out). Reference: DOC-00040.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Admin deletion reversal of GRN DOC-00040\", \"branch\": \"Colombo City Store\", \"product\": \"Greeting Card\", \"movement_code\": \"grn_reversal\", \"movement_type\": \"GRN Reversal (Admin Delete)\", \"quantity_after\": 123.26, \"quantity_before\": 164.26, \"quantity_change\": -41, \"reference_number\": \"DOC-00040\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Screwdriver Set 6pc\" at \"Colombo City Store\" via GRN Reversal (Admin Delete): qty 121 → 106 (15 unit(s) out). Reference: DOC-00040.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": \"Admin deletion reversal of GRN DOC-00040\", \"branch\": \"Colombo City Store\", \"product\": \"Screwdriver Set 6pc\", \"movement_code\": \"grn_reversal\", \"movement_type\": \"GRN Reversal (Admin Delete)\", \"quantity_after\": 106, \"quantity_before\": 121, \"quantity_change\": -15, \"reference_number\": \"DOC-00040\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Vantix Edge Smartphone\" at \"Colombo City Store\" via GRN Reversal (Admin Delete): qty 11 → 5 (6 unit(s) out). Reference: DOC-00040.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2976,
+                    "context": "{\"note\": \"Admin deletion reversal of GRN DOC-00040\", \"branch\": \"Colombo City Store\", \"product\": \"Vantix Edge Smartphone\", \"movement_code\": \"grn_reversal\", \"movement_type\": \"GRN Reversal (Admin Delete)\", \"quantity_after\": 5, \"quantity_before\": 11, \"quantity_change\": -6, \"reference_number\": \"DOC-00040\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Steam Iron\" at \"Colombo City Store\" via GRN Reversal (Admin Delete): qty 139 → 109 (30 unit(s) out). Reference: DOC-00040.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2977,
+                    "context": "{\"note\": \"Admin deletion reversal of GRN DOC-00040\", \"branch\": \"Colombo City Store\", \"product\": \"Steam Iron\", \"movement_code\": \"grn_reversal\", \"movement_type\": \"GRN Reversal (Admin Delete)\", \"quantity_after\": 109, \"quantity_before\": 139, \"quantity_change\": -30, \"reference_number\": \"DOC-00040\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "grn.deleted",
+                    "description": "Admin User permanently deleted GRN DOC-00040 (branch: \"Colombo City Store\"). Previous status: Confirmed, 5 item(s). All stock quantities from this GRN have been reversed.",
+                    "subject_type": "App\\Models\\Inventory\\Grn",
+                    "subject_id": 40,
+                    "context": "{\"branch\": \"Colombo City Store\", \"grn_number\": \"DOC-00040\", \"items_count\": 5, \"stock_reversed\": true, \"previous_status\": \"Confirmed\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 7
+                    },
+                    "changes": {
+                        "quantity": [
+                            "11.0000",
+                            "5.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 32
+                    },
+                    "changes": {
+                        "quantity": [
+                            "139.0000",
+                            "109.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 63
+                    },
+                    "changes": {
+                        "quantity": [
+                            "156.0000",
+                            "71.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 70
+                    },
+                    "changes": {
+                        "quantity": [
+                            "121.0000",
+                            "106.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 151
+                    },
+                    "changes": {
+                        "quantity": [
+                            "164.2600",
+                            "123.2600"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "grns": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 40
+                    },
+                    "changes": {
+                        "grn_status_id": [
+                            2,
+                            3
+                        ],
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-13 09:11:44",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 7
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "11.0000",
+                            "5.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 32
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "139.0000",
+                            "109.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 63
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "156.0000",
+                            "71.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 70
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "121.0000",
+                            "106.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 151
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "164.2600",
+                            "123.2600"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 63,
+                    "stock_batch_id": 63,
+                    "movement_type_id": 1,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 40,
+                    "reference_number": "DOC-00040",
+                    "quantity_before": "156.0000",
+                    "quantity_change": "-85.0000",
+                    "quantity_after": "71.0000",
+                    "unit_id": 1,
+                    "unit_cost": "104.470000",
+                    "note": "Admin deletion reversal of GRN DOC-00040",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 151,
+                    "stock_batch_id": 151,
+                    "movement_type_id": 1,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 40,
+                    "reference_number": "DOC-00040",
+                    "quantity_before": "164.2600",
+                    "quantity_change": "-41.0000",
+                    "quantity_after": "123.2600",
+                    "unit_id": 1,
+                    "unit_cost": "45.000000",
+                    "note": "Admin deletion reversal of GRN DOC-00040",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 70,
+                    "stock_batch_id": 70,
+                    "movement_type_id": 1,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 40,
+                    "reference_number": "DOC-00040",
+                    "quantity_before": "121.0000",
+                    "quantity_change": "-15.0000",
+                    "quantity_after": "106.0000",
+                    "unit_id": 1,
+                    "unit_cost": "2981.460000",
+                    "note": "Admin deletion reversal of GRN DOC-00040",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2976,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 7,
+                    "stock_batch_id": 7,
+                    "movement_type_id": 1,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 40,
+                    "reference_number": "DOC-00040",
+                    "quantity_before": "11.0000",
+                    "quantity_change": "-6.0000",
+                    "quantity_after": "5.0000",
+                    "unit_id": 1,
+                    "unit_cost": "115709.080000",
+                    "note": "Admin deletion reversal of GRN DOC-00040",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2977,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 32,
+                    "stock_batch_id": 32,
+                    "movement_type_id": 1,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 40,
+                    "reference_number": "DOC-00040",
+                    "quantity_before": "139.0000",
+                    "quantity_change": "-30.0000",
+                    "quantity_after": "109.0000",
+                    "unit_id": 1,
+                    "unit_cost": "15732.660000",
+                    "note": "Admin deletion reversal of GRN DOC-00040",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "supplier_ledgers": {
+            "inserted": [
+                {
+                    "id": 76,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "supplier_id": 13,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 40,
+                    "reference_number": null,
+                    "ledger_entry_type_id": 2,
+                    "amount": "1221681.13",
+                    "balance_after": "14530218.22",
+                    "note": "Reversal of GRN DOC-00040 deletion",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "suppliers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 13
+                    },
+                    "changes": {
+                        "outstanding_balance": [
+                            "15751899.35",
+                            "14530218.22"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

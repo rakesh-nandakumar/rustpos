@@ -1,0 +1,1565 @@
+{
+    "id": "W9/data-purge/restore/catalog_promotions",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": true
+            },
+            {
+                "result": 3
+            }
+        ],
+        "db": {
+            "barcode_labels": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000BL9001",
+                        "code": "BL0001",
+                        "product_id": 1,
+                        "branch_id": 1,
+                        "stock_batch_id": 1,
+                        "product_serial_id": null,
+                        "quantity": "1.0000",
+                        "unit_id": null,
+                        "base_quantity": "1.0000",
+                        "label_name": null,
+                        "note": null,
+                        "is_active": 1,
+                        "printed_count": 0,
+                        "last_printed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "card_machine_movements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "10.00",
+                        "transaction_id": null,
+                        "invoice_id": 1,
+                        "return_id": null,
+                        "settlement_id": 9001,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "out",
+                        "source": "adjustment",
+                        "amount": "1.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-13 08:00:00"
+                    }
+                ]
+            },
+            "card_machine_settlements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "settlement_number": "CMS-1",
+                        "card_machine_id": 9001,
+                        "branch_id": 1,
+                        "batch_number": null,
+                        "expected_amount": "10.00",
+                        "settled_amount": "10.00",
+                        "variance": "0.00",
+                        "carried_forward": "0.00",
+                        "fee_amount": "0.00",
+                        "net_amount": "10.00",
+                        "reason": null,
+                        "note": null,
+                        "bank_reference": null,
+                        "settled_at": "2026-06-11 10:00:00",
+                        "settled_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-1",
+                        "name": "Machine 1",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cart_discounts": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000CD9001",
+                        "name": "Cart",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "0.00",
+                        "discount_type_id": 1,
+                        "discount_value": "5.00",
+                        "max_discount_amount": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cheque_accounts": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0001",
+                        "account_name": null,
+                        "seal_text": null,
+                        "last_cheque_number": null,
+                        "century_printed": 0,
+                        "feed": "cheque",
+                        "offset_x": "0.0",
+                        "offset_y": "0.0",
+                        "field_offsets": null,
+                        "is_active": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "cheques": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "cheque_account_id": 9001,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0001",
+                        "cheque_number": "000001",
+                        "active_number": null,
+                        "cheque_date": "2026-06-11",
+                        "payee": "Payee",
+                        "amount": "1234.50",
+                        "amount_in_words": "One thousand",
+                        "details": null,
+                        "is_account_payee": 1,
+                        "is_crossed": 1,
+                        "has_company_seal": 0,
+                        "four_digit_year": 0,
+                        "status": "issued",
+                        "cancel_reason": null,
+                        "cancelled_at": null,
+                        "cancelled_by": null,
+                        "print_count": 0,
+                        "last_printed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "customers": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J0000000000000CUST009001",
+                        "business_name": "Purge & \"Sons\" <Ltd>",
+                        "phone": "0771234567",
+                        "nic": null,
+                        "email": null,
+                        "street_line1": null,
+                        "street_line2": null,
+                        "city_id": null,
+                        "legacy_city": null,
+                        "assigned_rep_id": null,
+                        "assigned_user_id": null,
+                        "is_active": 1,
+                        "allow_credit": 1,
+                        "credit_limit": "0.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "deal_groups": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "deal_id": 9001,
+                        "supplier_id": 1,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "deal_products": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "deal_id": 9001,
+                        "product_id": 1,
+                        "is_exempt": 0,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "deals": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000DE9001",
+                        "name": "Deal",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "discount_type_id": 1,
+                        "discount_value": "5.00",
+                        "applies_to_all": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "discount_authorization_uses": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "discount_authorization_id": 9001,
+                        "invoice_id": 1,
+                        "branch_id": 1,
+                        "used_by": null,
+                        "used_at": "2026-06-10 08:00:00",
+                        "below_limit_total": "0.00",
+                        "details": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "discount_authorizations": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000DA9001",
+                        "code": "x",
+                        "code_hash": "hash-9001",
+                        "code_hint": "••12",
+                        "branch_id": 1,
+                        "user_id": null,
+                        "product_id": null,
+                        "max_uses": 2,
+                        "used_count": 1,
+                        "expires_at": null,
+                        "reason": null,
+                        "last_used_at": null,
+                        "revoked_at": null,
+                        "revoked_by": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "name": "Rent (test)",
+                        "code": null,
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "expenses": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "category_id": 9001,
+                        "amount": "100.00",
+                        "expense_date": "2026-06-01",
+                        "reference": null,
+                        "description": null,
+                        "payment_status": "paid",
+                        "payment_method_id": null,
+                        "attachment_path": null,
+                        "is_template": 1,
+                        "is_active": 1,
+                        "recurrence": "monthly",
+                        "next_occurrence_date": null,
+                        "template_id": null,
+                        "occurrence_date": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "branch_id": 2,
+                        "category_id": 9001,
+                        "amount": "100.00",
+                        "expense_date": "2026-06-02",
+                        "reference": null,
+                        "description": null,
+                        "payment_status": "paid",
+                        "payment_method_id": null,
+                        "attachment_path": null,
+                        "is_template": 0,
+                        "is_active": 1,
+                        "recurrence": null,
+                        "next_occurrence_date": null,
+                        "template_id": null,
+                        "occurrence_date": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "held_sale_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "held_sale_id": 9001,
+                        "product_id": 2,
+                        "product_bundle_id": null,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "X2",
+                        "quantity": "1.0000",
+                        "unit_price": "10.00",
+                        "price_override": 0,
+                        "vat_rate": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "stock_batch_id": null,
+                        "selected_serial_ids": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "held_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "reference": "HOLD-0001",
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": 9001,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": "later",
+                        "exchange": null,
+                        "held_at": "2026-06-10 08:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "reference": "HOLD-0002",
+                        "branch_id": 2,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": null,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": null,
+                        "exchange": null,
+                        "held_at": "2026-06-12 09:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "loyalty_earn_rules": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000LR9001",
+                        "program_id": 1,
+                        "name": "Rule",
+                        "scope_type": "product",
+                        "scope_id": 1,
+                        "mode": "multiplier",
+                        "multiplier": "1.0000",
+                        "starts_at": null,
+                        "ends_at": null,
+                        "is_active": 1,
+                        "sort_order": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "main_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "department_id": null,
+                        "tenant_id": 1,
+                        "name": "System packaging (test)",
+                        "sort_code": "ZPK",
+                        "description": null,
+                        "is_active": 1,
+                        "is_system": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "other_income_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "name": "Interest (test)",
+                        "code": null,
+                        "classification": "other",
+                        "is_active": 1,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "other_incomes": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "category_id": 9001,
+                        "amount": "5.00",
+                        "income_date": "2026-06-01",
+                        "reference": null,
+                        "description": null,
+                        "payment_status": "paid",
+                        "payment_method_id": null,
+                        "attachment_path": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "pos_sessions": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 13
+                        },
+                        "changes": {
+                            "status_id": [
+                                31,
+                                32
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 26
+                        },
+                        "changes": {
+                            "status_id": [
+                                31,
+                                32
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 39
+                        },
+                        "changes": {
+                            "status_id": [
+                                31,
+                                32
+                            ]
+                        }
+                    }
+                ]
+            },
+            "product_attributes": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "product_id": 1,
+                        "key": "colour",
+                        "value": "red",
+                        "sort_order": 0,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "product_suppliers": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "product_id": 1,
+                        "supplier_id": 1,
+                        "supplier_price": null,
+                        "sale_price": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "max_discount": null,
+                        "max_discount_type": "fixed"
+                    }
+                ]
+            },
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "main_category_id": [
+                                2,
+                                9001
+                            ],
+                            "sub_category_id": [
+                                5,
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000QS9001",
+                        "reference": null,
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "user_id": null,
+                        "sold_at": "2026-06-10 08:00:00",
+                        "received_at": "2026-06-10 08:00:00",
+                        "payload": "{\"items\": []}",
+                        "snapshot": null,
+                        "expected_total": null,
+                        "status": "needs_review",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000QS9002",
+                        "reference": null,
+                        "branch_id": 2,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "user_id": null,
+                        "sold_at": "2026-06-14 08:00:00",
+                        "received_at": "2026-06-10 08:00:00",
+                        "payload": "{\"items\": []}",
+                        "snapshot": null,
+                        "expected_total": null,
+                        "status": "synced",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": 1,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "quotation_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "quotation_id": 9001,
+                        "product_id": 1,
+                        "is_unlisted": 0,
+                        "unit_id": null,
+                        "product_name": "Novaris's X1 <new> & co",
+                        "product_sku": null,
+                        "product_barcode": null,
+                        "quantity": "1.0000",
+                        "reference_price": "100.00",
+                        "unit_price": "100.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "100.00",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "quotation_id": 9001,
+                        "product_id": null,
+                        "is_unlisted": 1,
+                        "unit_id": null,
+                        "product_name": "Unlisted – 你好",
+                        "product_sku": null,
+                        "product_barcode": null,
+                        "quantity": "2.0000",
+                        "reference_price": "0.00",
+                        "unit_price": "0.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "0.00",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "quotations": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-2026000001",
+                        "branch_id": 1,
+                        "customer_id": 9001,
+                        "status": "draft",
+                        "revision": 1,
+                        "expires_at": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "net_total": "100.00",
+                        "note": null,
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-2026000002",
+                        "branch_id": 3,
+                        "customer_id": null,
+                        "status": "draft",
+                        "revision": 1,
+                        "expires_at": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "net_total": "50.00",
+                        "note": null,
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-20 20:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "repairs": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "repair_number": "RP-202600001",
+                        "invoice_id": 1,
+                        "invoice_item_id": null,
+                        "invoice_number": "I2612000001",
+                        "product_name": "Phone",
+                        "product_sku": null,
+                        "customer_id": 9001,
+                        "branch_id": 1,
+                        "status_id": 3,
+                        "repair_note": null,
+                        "received_at": "2026-06-10 08:00:00",
+                        "completed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "repair_number": "RP-202600002",
+                        "invoice_id": null,
+                        "invoice_item_id": null,
+                        "invoice_number": "OLD-1",
+                        "product_name": "Tablet",
+                        "product_sku": null,
+                        "customer_id": null,
+                        "branch_id": 2,
+                        "status_id": 4,
+                        "repair_note": null,
+                        "received_at": "2026-06-15 00:00:00",
+                        "completed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "return_grn_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "return_grn_id": 9001,
+                        "product_id": 1,
+                        "unit_id": null,
+                        "source_grn_item_id": 1,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "1.0000",
+                        "unit_cost": null,
+                        "total_cost": "0.00",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "return_grns": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "return_grn_number": "PRN-202600001",
+                        "branch_id": 1,
+                        "supplier_id": 1,
+                        "reference": null,
+                        "reason": null,
+                        "note": null,
+                        "total_cost": "0.00",
+                        "return_grn_status_id": 1,
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "deleted_by": null,
+                        "deleted_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "credit_eligible": 0
+                    }
+                ]
+            },
+            "sales_order_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "sales_order_id": 9001,
+                        "product_id": 1,
+                        "unit_id": null,
+                        "stock_batch_id": null,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Novaris X1 Smartphone",
+                        "product_sku": null,
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "1.5000",
+                        "unit_price": "333.33",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "gross_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "500.00",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "sales_order_payments": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "sales_order_id": 9001,
+                        "method": "cash",
+                        "amount": "200.00",
+                        "reference": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "custom_fields": "{\"note\": \"café \\\"x\\\" / y\"}",
+                        "credit_note_id": null,
+                        "cash_movement_id": null,
+                        "received_at": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "sales_orders": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000SO9001",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 9001,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 33,
+                        "payment_status_id": 15,
+                        "order_date": "2026-06-05",
+                        "deadline_date": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "500.00",
+                        "advance_paid": "200.00",
+                        "balance": "300.00",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000SO9002",
+                        "order_number": "SO-202600002",
+                        "branch_id": 2,
+                        "customer_id": null,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 15,
+                        "order_date": "2026-06-08",
+                        "deadline_date": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "90.00",
+                        "advance_paid": "0.00",
+                        "balance": "90.00",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "serial_repair_history": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "product_serial_id": 1,
+                        "branch_id": null,
+                        "description": "Fixed",
+                        "repair_cost": null,
+                        "repaired_by": null,
+                        "started_at": "2026-06-10",
+                        "completed_at": null,
+                        "outcome": null,
+                        "notes": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "stock_withdrawal_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "stock_withdrawal_id": 9001,
+                        "product_id": 1,
+                        "product_name": "X1",
+                        "stock_batch_id": null,
+                        "product_serial_id": null,
+                        "quantity": "1.0000",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "stock_withdrawals": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "recipient_user_id": null,
+                        "recipient_name": "Someone",
+                        "reason": "internal_use",
+                        "note": null,
+                        "created_by": null,
+                        "performed_by_name": "Admin",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "supplier_documents": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "supplier_id": 1,
+                        "document_number": "SD-1",
+                        "reference": "R",
+                        "document_name": "Doc",
+                        "file_path": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "supplier_payments": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "supplier_id": 1,
+                        "grn_id": 1,
+                        "payment_method_id": 1,
+                        "payment_number": "SP-202600001",
+                        "amount": "10.00",
+                        "payment_date": "2026-06-03",
+                        "status": "settled",
+                        "settled_date": null,
+                        "reference": null,
+                        "invoice_reference": null,
+                        "payee": null,
+                        "bank_name": null,
+                        "bank_account": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "active_cheque_key": null,
+                        "status_reason": null,
+                        "notes": null,
+                        "custom_fields": null,
+                        "attachment_path": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "branch_id": 2,
+                        "supplier_id": 1,
+                        "grn_id": null,
+                        "payment_method_id": 1,
+                        "payment_number": "SP-202600002",
+                        "amount": "20.00",
+                        "payment_date": "2026-06-09",
+                        "status": "pending",
+                        "settled_date": null,
+                        "reference": null,
+                        "invoice_reference": null,
+                        "payee": null,
+                        "bank_name": null,
+                        "bank_account": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "active_cheque_key": null,
+                        "status_reason": null,
+                        "notes": null,
+                        "custom_fields": null,
+                        "attachment_path": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "unlisted_item_codes": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "code": "U1",
+                        "name": "Loose",
+                        "department_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "default_price": null,
+                        "default_discount_type": null,
+                        "default_discount_value": null,
+                        "product_id": 1,
+                        "is_active": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "barcode_labels": 9002,
+            "card_machine_movements": 9003,
+            "card_machine_settlements": 9002,
+            "card_machines": 9002,
+            "cart_discounts": 9002,
+            "cheque_accounts": 9002,
+            "cheques": 9002,
+            "customers": 9002,
+            "deal_groups": 9002,
+            "deal_products": 9002,
+            "deals": 9002,
+            "discount_authorization_uses": 9002,
+            "discount_authorizations": 9002,
+            "expense_categories": 9002,
+            "expenses": 9003,
+            "held_sale_items": 9002,
+            "held_sales": 9003,
+            "loyalty_earn_rules": 9002,
+            "main_categories": 9002,
+            "other_income_categories": 9002,
+            "other_incomes": 9002,
+            "pos_sessions": 40,
+            "product_attributes": 9002,
+            "product_suppliers": 9002,
+            "products": 155,
+            "queued_sales": 9003,
+            "quotation_items": 9003,
+            "quotations": 9003,
+            "repairs": 9003,
+            "return_grn_items": 9002,
+            "return_grns": 9002,
+            "sales_order_items": 9002,
+            "sales_order_payments": 9002,
+            "sales_orders": 9003,
+            "serial_repair_history": 9002,
+            "stock_withdrawal_items": 9002,
+            "stock_withdrawals": 9002,
+            "supplier_documents": 9002,
+            "supplier_payments": 9003,
+            "unlisted_item_codes": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "key": "catalog_promotions",
+                    "filters": []
+                }
+            ]
+        },
+        {
+            "result": {
+                "$object": "App\\Services\\Tenancy\\DataPurge\\PurgePlan",
+                "props": {
+                    "tenantId": 1,
+                    "selections": [
+                        {
+                            "key": "catalog_promotions",
+                            "filters": []
+                        }
+                    ],
+                    "categories": {
+                        "catalog_promotions": {
+                            "label": "Deals & cart discounts",
+                            "module": "catalog",
+                            "master": true,
+                            "roots": {
+                                "deals": 1,
+                                "cart_discounts": 1
+                            },
+                            "total": 2
+                        }
+                    },
+                    "ids": {
+                        "cart_discounts": [
+                            9001
+                        ],
+                        "deal_groups": [
+                            9001
+                        ],
+                        "deal_products": [
+                            9001
+                        ],
+                        "deals": [
+                            9001
+                        ]
+                    },
+                    "seeded": {
+                        "deals": 1,
+                        "cart_discounts": 1
+                    },
+                    "reasons": {
+                        "deal_groups": [
+                            {
+                                "kind": "cascade",
+                                "table": "deals",
+                                "count": 1
+                            }
+                        ],
+                        "deal_products": [
+                            {
+                                "kind": "cascade",
+                                "table": "deals",
+                                "count": 1
+                            }
+                        ]
+                    },
+                    "nullify": [],
+                    "warnings": [],
+                    "zeroStock": null,
+                    "fingerprint": "34562fbeabc3f65dbf7f1a4e1568033ff2615c4c7dcfd20bdf77bb1c770026b4"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Central\\TenantDataPurge",
+                "attributes": {
+                    "status": "restored",
+                    "uuid": "00000000-0000-4000-8000-000000000002",
+                    "tenant_id": 1,
+                    "central_admin_id": 1,
+                    "selections": "[{\"key\":\"catalog_promotions\",\"filters\":[]}]",
+                    "summary": "{\"total_rows\":4,\"categories\":[{\"key\":\"catalog_promotions\",\"label\":\"Deals & cart discounts\",\"module\":\"catalog\",\"master\":true,\"count\":2,\"roots\":[{\"table\":\"deals\",\"label\":\"Deals\",\"count\":1},{\"table\":\"cart_discounts\",\"label\":\"Cart discounts\",\"count\":1}]}],\"also_deleted\":[{\"table\":\"deal_groups\",\"label\":\"Deal product groups\",\"count\":1,\"because\":[{\"kind\":\"cascade\",\"table\":\"deals\",\"count\":1,\"label\":\"Deals\"}]},{\"table\":\"deal_products\",\"label\":\"Deal products\",\"count\":1,\"because\":[{\"kind\":\"cascade\",\"table\":\"deals\",\"count\":1,\"label\":\"Deals\"}]}],\"unlinked\":[],\"warnings\":[],\"zero_stock\":null,\"tables\":[{\"table\":\"cart_discounts\",\"label\":\"Cart discounts\",\"count\":1,\"selected\":1},{\"table\":\"deal_groups\",\"label\":\"Deal product groups\",\"count\":1,\"selected\":0},{\"table\":\"deal_products\",\"label\":\"Deal products\",\"count\":1,\"selected\":0},{\"table\":\"deals\",\"label\":\"Deals\",\"count\":1,\"selected\":1}],\"fingerprint\":\"34562fbeabc3f65dbf7f1a4e1568033ff2615c4c7dcfd20bdf77bb1c770026b4\",\"reconciled\":0,\"numbering\":\"continue\"}",
+                    "fingerprint": "34562fbeabc3f65dbf7f1a4e1568033ff2615c4c7dcfd20bdf77bb1c770026b4",
+                    "note": null,
+                    "continue_numbering": true,
+                    "total_rows": 4,
+                    "backup_path": "tenant-data-backups/1/00000000-0000-4000-8000-000000000002.ndjson.gz",
+                    "backup_bytes": "<masked>",
+                    "backup_sha256": "<masked>",
+                    "expires_at": "2027-03-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 1,
+                    "restored_at": "2026-12-24 04:00:00",
+                    "restored_by": 1,
+                    "restore_summary": "{\"restored\":{\"cart_discounts\":1,\"deals\":1,\"deal_groups\":1,\"deal_products\":1},\"total_restored\":4,\"skipped\":{\"total\":0,\"by_table\":[],\"samples\":[]},\"renumbered\":{\"total\":0,\"samples\":[]},\"unlinked\":[],\"relinked\":0,\"state_repairs_reverted\":0,\"state_repairs_left_alone\":0,\"dropped_columns\":[]}"
+                }
+            }
+        },
+        {
+            "result": {
+                "dry_run": true,
+                "restored": {
+                    "cart_discounts": 1,
+                    "deals": 1,
+                    "deal_groups": 1,
+                    "deal_products": 1
+                },
+                "total_restored": 4,
+                "skipped": {
+                    "total": 0,
+                    "by_table": [],
+                    "samples": []
+                },
+                "renumbered": {
+                    "total": 0,
+                    "samples": []
+                },
+                "unlinked": [],
+                "relinked": 0,
+                "state_repairs_reverted": 0,
+                "state_repairs_left_alone": 0,
+                "dropped_columns": []
+            }
+        },
+        {
+            "result": {
+                "dry_run": false,
+                "restored": {
+                    "cart_discounts": 1,
+                    "deals": 1,
+                    "deal_groups": 1,
+                    "deal_products": 1
+                },
+                "total_restored": 4,
+                "skipped": {
+                    "total": 0,
+                    "by_table": [],
+                    "samples": []
+                },
+                "renumbered": {
+                    "total": 0,
+                    "samples": []
+                },
+                "unlinked": [],
+                "relinked": 0,
+                "state_repairs_reverted": 0,
+                "state_repairs_left_alone": 0,
+                "dropped_columns": []
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": null,
+                    "action": "tenant.data_purged",
+                    "description": "Central admin admin@vellix.com purged 4 record(s) (Deals & cart discounts) from this tenant. A backup is kept until 2027-03-24.",
+                    "subject_type": "App\\Models\\Central\\Tenant",
+                    "subject_id": 1,
+                    "context": "{\"purge\": \"00000000-0000-4000-8000-000000000002\", \"categories\": [\"catalog_promotions\"], \"total_rows\": 4, \"central_admin\": \"admin@vellix.com\", \"continue_numbering\": true}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": null,
+                    "action": "tenant.data_restored",
+                    "description": "Central admin admin@vellix.com restored 4 record(s) from purge 00000000-0000-4000-8000-000000000002 (0 skipped, 0 renumbered).",
+                    "subject_type": "App\\Models\\Central\\Tenant",
+                    "subject_id": 1,
+                    "context": "{\"purge\": \"00000000-0000-4000-8000-000000000002\", \"skipped\": 0, \"restored\": 4, \"central_admin\": \"admin@vellix.com\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "tenant_data_purges": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "uuid": "00000000-0000-4000-8000-000000000002",
+                    "tenant_id": 1,
+                    "central_admin_id": 1,
+                    "status": "restored",
+                    "selections": "[{\"key\": \"catalog_promotions\", \"filters\": []}]",
+                    "summary": "{\"tables\": [{\"count\": 1, \"label\": \"Cart discounts\", \"table\": \"cart_discounts\", \"selected\": 1}, {\"count\": 1, \"label\": \"Deal product groups\", \"table\": \"deal_groups\", \"selected\": 0}, {\"count\": 1, \"label\": \"Deal products\", \"table\": \"deal_products\", \"selected\": 0}, {\"count\": 1, \"label\": \"Deals\", \"table\": \"deals\", \"selected\": 1}], \"unlinked\": [], \"warnings\": [], \"numbering\": \"continue\", \"categories\": [{\"key\": \"catalog_promotions\", \"count\": 2, \"label\": \"Deals & cart discounts\", \"roots\": [{\"count\": 1, \"label\": \"Deals\", \"table\": \"deals\"}, {\"count\": 1, \"label\": \"Cart discounts\", \"table\": \"cart_discounts\"}], \"master\": true, \"module\": \"catalog\"}], \"reconciled\": 0, \"total_rows\": 4, \"zero_stock\": null, \"fingerprint\": \"34562fbeabc3f65dbf7f1a4e1568033ff2615c4c7dcfd20bdf77bb1c770026b4\", \"also_deleted\": [{\"count\": 1, \"label\": \"Deal product groups\", \"table\": \"deal_groups\", \"because\": [{\"kind\": \"cascade\", \"count\": 1, \"label\": \"Deals\", \"table\": \"deals\"}]}, {\"count\": 1, \"label\": \"Deal products\", \"table\": \"deal_products\", \"because\": [{\"kind\": \"cascade\", \"count\": 1, \"label\": \"Deals\", \"table\": \"deals\"}]}]}",
+                    "fingerprint": "34562fbeabc3f65dbf7f1a4e1568033ff2615c4c7dcfd20bdf77bb1c770026b4",
+                    "note": null,
+                    "continue_numbering": 1,
+                    "total_rows": 4,
+                    "backup_path": "tenant-data-backups/1/00000000-0000-4000-8000-000000000002.ndjson.gz",
+                    "backup_bytes": "<masked>",
+                    "backup_sha256": "<masked>",
+                    "expires_at": "2027-03-24 04:00:00",
+                    "restored_at": "2026-12-24 04:00:00",
+                    "restored_by": 1,
+                    "restore_summary": "{\"skipped\": {\"total\": 0, \"samples\": [], \"by_table\": []}, \"relinked\": 0, \"restored\": {\"deals\": 1, \"deal_groups\": 1, \"deal_products\": 1, \"cart_discounts\": 1}, \"unlinked\": [], \"renumbered\": {\"total\": 0, \"samples\": []}, \"total_restored\": 4, \"dropped_columns\": [], \"state_repairs_reverted\": 0, \"state_repairs_left_alone\": 0}",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": {
+        "local/tenant-data-backups/1/00000000-0000-4000-8000-000000000002.ndjson.gz": {
+            "bytes": "<masked>",
+            "sha1": "<masked>"
+        }
+    }
+}

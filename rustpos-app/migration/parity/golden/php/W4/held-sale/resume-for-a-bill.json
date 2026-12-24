@@ -1,0 +1,369 @@
+{
+    "id": "W4/held-sale/resume-for-a-bill",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\HeldSale",
+                    "attributes": {
+                        "reference": "H-000001",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "customer_id": 55,
+                        "discount_type": "percentage",
+                        "discount_value": 5.0,
+                        "note": "Back soon",
+                        "exchange": "{\"invoice_number\":\"I2612000201\",\"amount\":1234.5,\"items\":[{\"id\":5}]}",
+                        "held_at": "2026-06-15 10:00:00",
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    },
+                    "relations": {
+                        "items": [
+                            {
+                                "$model": "App\\Models\\Sales\\HeldSaleItem",
+                                "attributes": {
+                                    "id": 1,
+                                    "tenant_id": 1,
+                                    "held_sale_id": 1,
+                                    "product_id": 85,
+                                    "product_bundle_id": null,
+                                    "is_unlisted": 0,
+                                    "unlisted_item_code_id": null,
+                                    "main_category_id": null,
+                                    "sub_category_id": null,
+                                    "unit_id": null,
+                                    "product_name": "Ball Valve 1/2in",
+                                    "quantity": "2.0000",
+                                    "unit_price": "3000.00",
+                                    "price_override": 1,
+                                    "vat_rate": "18.00",
+                                    "discount_type": "fixed",
+                                    "discount_value": "5.00",
+                                    "stock_batch_id": 85,
+                                    "selected_serial_ids": "[1, 2]",
+                                    "created_at": "2026-06-15 10:00:00",
+                                    "updated_at": "2026-06-15 10:00:00"
+                                }
+                            },
+                            {
+                                "$model": "App\\Models\\Sales\\HeldSaleItem",
+                                "attributes": {
+                                    "id": 2,
+                                    "tenant_id": 1,
+                                    "held_sale_id": 1,
+                                    "product_id": null,
+                                    "product_bundle_id": null,
+                                    "is_unlisted": 1,
+                                    "unlisted_item_code_id": null,
+                                    "main_category_id": 1,
+                                    "sub_category_id": 2,
+                                    "unit_id": 3,
+                                    "product_name": "Soap",
+                                    "quantity": "1.5000",
+                                    "unit_price": "20.00",
+                                    "price_override": 0,
+                                    "vat_rate": "0.00",
+                                    "discount_type": null,
+                                    "discount_value": "0.00",
+                                    "stock_batch_id": null,
+                                    "selected_serial_ids": null,
+                                    "created_at": "2026-06-15 10:00:00",
+                                    "updated_at": "2026-06-15 10:00:00"
+                                }
+                            },
+                            {
+                                "$model": "App\\Models\\Sales\\HeldSaleItem",
+                                "attributes": {
+                                    "id": 3,
+                                    "tenant_id": 1,
+                                    "held_sale_id": 1,
+                                    "product_id": null,
+                                    "product_bundle_id": 1,
+                                    "is_unlisted": 0,
+                                    "unlisted_item_code_id": null,
+                                    "main_category_id": null,
+                                    "sub_category_id": null,
+                                    "unit_id": null,
+                                    "product_name": "Combo",
+                                    "quantity": "1.0000",
+                                    "unit_price": "477.94",
+                                    "price_override": 0,
+                                    "vat_rate": "0.00",
+                                    "discount_type": null,
+                                    "discount_value": "0.00",
+                                    "stock_batch_id": null,
+                                    "selected_serial_ids": null,
+                                    "created_at": "2026-06-15 10:00:00",
+                                    "updated_at": "2026-06-15 10:00:00"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "held_sale.created",
+                        "description": "Admin User held sale #H-000001 (3 item(s)).",
+                        "subject_type": "App\\Models\\Sales\\HeldSale",
+                        "subject_id": 1,
+                        "context": "{\"items\": 3, \"exchange\": \"I2612000201 · 1,234.50\", \"reference\": \"H-000001\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "inserted": [
+                    {
+                        "id": 12,
+                        "tenant_id": 1,
+                        "sequence_key": "held_sale",
+                        "next_value": 2,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "held_sale_items": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "held_sale_id": 1,
+                        "product_id": 85,
+                        "product_bundle_id": null,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": "2.0000",
+                        "unit_price": "3000.00",
+                        "price_override": 1,
+                        "vat_rate": "18.00",
+                        "discount_type": "fixed",
+                        "discount_value": "5.00",
+                        "stock_batch_id": 85,
+                        "selected_serial_ids": "[1, 2]",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "held_sale_id": 1,
+                        "product_id": null,
+                        "product_bundle_id": null,
+                        "is_unlisted": 1,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": 1,
+                        "sub_category_id": 2,
+                        "unit_id": 3,
+                        "product_name": "Soap",
+                        "quantity": "1.5000",
+                        "unit_price": "20.00",
+                        "price_override": 0,
+                        "vat_rate": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "stock_batch_id": null,
+                        "selected_serial_ids": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    },
+                    {
+                        "id": 3,
+                        "tenant_id": 1,
+                        "held_sale_id": 1,
+                        "product_id": null,
+                        "product_bundle_id": 1,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "Combo",
+                        "quantity": "1.0000",
+                        "unit_price": "477.94",
+                        "price_override": 0,
+                        "vat_rate": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "stock_batch_id": null,
+                        "selected_serial_ids": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "held_sales": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "reference": "H-000001",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "customer_id": 55,
+                        "discount_type": "percentage",
+                        "discount_value": "5.00",
+                        "note": "Back soon",
+                        "exchange": "{\"items\": [{\"id\": 5}], \"amount\": 1234.5, \"invoice_number\": \"I2612000201\"}",
+                        "held_at": "2026-06-15 10:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "document_sequences": 13,
+            "held_sale_items": 4,
+            "held_sales": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "header": {
+                    "customer_id": 55,
+                    "discount_type": "percentage",
+                    "discount_value": 5.0,
+                    "exchange": {
+                        "items": [
+                            {
+                                "id": 5
+                            }
+                        ],
+                        "amount": 1234.5,
+                        "invoice_number": "I2612000201"
+                    }
+                },
+                "items": [
+                    {
+                        "product_id": 85,
+                        "product_bundle_id": null,
+                        "is_unlisted": false,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3000.0,
+                        "price_override": true,
+                        "vat_rate": 18.0,
+                        "discount_type": "fixed",
+                        "discount_value": 5.0,
+                        "stock_batch_id": 85,
+                        "serial_ids": [
+                            1,
+                            2
+                        ]
+                    },
+                    {
+                        "product_id": null,
+                        "product_bundle_id": null,
+                        "is_unlisted": true,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": 1,
+                        "sub_category_id": 2,
+                        "unit_id": 3,
+                        "product_name": "Soap",
+                        "quantity": 1.5,
+                        "unit_price": 20.0,
+                        "price_override": false,
+                        "vat_rate": 0.0,
+                        "discount_type": null,
+                        "discount_value": 0.0,
+                        "stock_batch_id": null,
+                        "serial_ids": null
+                    },
+                    {
+                        "product_id": null,
+                        "product_bundle_id": 1,
+                        "is_unlisted": false,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "Combo",
+                        "quantity": 1.0,
+                        "unit_price": 477.94,
+                        "price_override": false,
+                        "vat_rate": 0.0,
+                        "discount_type": null,
+                        "discount_value": 0.0,
+                        "stock_batch_id": null,
+                        "serial_ids": null
+                    }
+                ]
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "held_sale.resumed",
+                    "description": "Admin User resumed held sale #H-000001.",
+                    "subject_type": "App\\Models\\Sales\\HeldSale",
+                    "subject_id": 1,
+                    "context": "{\"reference\": \"H-000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "held_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "status": [
+                            "held",
+                            "resumed"
+                        ],
+                        "invoice_id": [
+                            null,
+                            1
+                        ],
+                        "ended_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

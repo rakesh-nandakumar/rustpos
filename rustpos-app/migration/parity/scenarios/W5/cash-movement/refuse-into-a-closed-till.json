@@ -1,0 +1,23 @@
+{
+    "id": "W5/cash-movement/refuse-into-a-closed-till",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CashMovementService@cashIn",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 12
+                    }
+                },
+                1,
+                null
+            ]
+        }
+    ]
+}

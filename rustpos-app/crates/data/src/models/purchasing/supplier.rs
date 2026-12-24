@@ -157,23 +157,92 @@ impl Hooks for Supplier {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Purchasing/Supplier.php:51-70
-// TODO(port): assignCode() app/Models/Purchasing/Supplier.php:72-82
-// TODO(port): normalizeCode() app/Models/Purchasing/Supplier.php:85-94
-// TODO(port): isActive() app/Models/Purchasing/Supplier.php:170-173
-// TODO(port): chequeMaturityDateFor() app/Models/Purchasing/Supplier.php:175-193
-// TODO(port): addCustomMaturityPeriod() app/Models/Purchasing/Supplier.php:195-209
+use laravel::str;
+use laravel::time::ToSpan;
+use laravel::time::civil::Date;
+
+use crate::models::lookups::Status;
+use crate::services::document_number_service;
+use crate::support::{lazy, php};
+use crate::tenancy::context;
 
 impl Supplier {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if php::empty(draft.get(Self::uuid).map(String::as_str)) {
+            draft.set(Self::uuid, str::ulid().to_string());
+        }
+
+        // However a supplier is added, it gets the workspace's next code unless it brings one.
+        let given = draft.get(Self::code).and_then(|code| code.as_deref());
+        let tenant_id = draft.get(Self::tenant_id).copied().unwrap_or_default();
+        let code = Self::code_or_next(given, tenant_id).await?;
+        draft.set(Self::code, code);
+
         Ok(())
     }
 
-    async fn on_updating(&mut self, _changes: &Changes<Self>) -> laravel::Result<()> {
+    /// A code that the form cleared is replaced by the next free one.
+    async fn on_updating(&mut self, changes: &Changes<Self>) -> laravel::Result<()> {
+        if changes.has(Self::code) {
+            self.code = Self::code_or_next(self.code.as_deref(), self.tenant_id).await?;
+        }
+
         Ok(())
     }
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    async fn code_or_next(code: Option<&str>, tenant_id: u64) -> laravel::Result<Option<String>> {
+        let code = Self::normalize_code(code);
+        if code.is_some() || tenant_id == 0 {
+            return Ok(code);
+        }
+
+        context::current()
+            .run_for_tenant_id(tenant_id, document_number_service::next("supplier"))
+            .await
+            .map(Some)
+    }
+
+    /// A code is stored trimmed. Blank means none.
+    pub fn normalize_code(code: Option<&str>) -> Option<String> {
+        code.map(php::trim).filter(|code| !code.is_empty()).map(str::to_owned)
+    }
+
+    pub async fn is_active(&self) -> laravel::Result<bool> {
+        let status = lazy::one(self.status.try_loaded(), self.status_id).await?;
+
+        Ok(status.is_some_and(|status| status.code == Status::SUPPLIER_ACTIVE))
+    }
+
+    /// The date to put on a cheque for a payment of this day, by the supplier's credit period. A
+    /// month that is too short gives its last day.
+    pub fn cheque_maturity_date_for(&self, payment_date: Option<Date>) -> Option<Date> {
+        let date = payment_date?;
+        let span = match self.cheque_maturity_period.as_deref()? {
+            "one_week" => 1.week(),
+            "one_month" => 1.month(),
+            "two_months" => 2.months(),
+            "six_months" => 6.months(),
+            "one_year" => 1.year(),
+            "custom" => {
+                let count = i64::from(self.cheque_maturity_custom_value.unwrap_or_default());
+                if count < 1 {
+                    return None;
+                }
+                match self.cheque_maturity_custom_unit.as_deref()? {
+                    "days" => count.days(),
+                    "weeks" => count.weeks(),
+                    "months" => count.months(),
+                    "years" => count.years(),
+                    _ => return None,
+                }
+            }
+            _ => return None,
+        };
+
+        date.checked_add(span).ok()
     }
 }

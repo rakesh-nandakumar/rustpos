@@ -1,0 +1,212 @@
+{
+    "id": "W5/payment-settle/custom-fields",
+    "steps": [
+        {
+            "result": {
+                "transactions": [
+                    {
+                        "$model": "App\\Models\\Sales\\Transaction",
+                        "attributes": {
+                            "transaction_number": "TRN-000211",
+                            "customer_id": 55,
+                            "branch_id": 1,
+                            "payment_method_id": 6,
+                            "card_machine_id": null,
+                            "status_id": 20,
+                            "amount": 10.0,
+                            "used_amount": 10.0,
+                            "usable_amount": 0,
+                            "usable_pending": 0,
+                            "reference": null,
+                            "note": "x",
+                            "taken_on": "2026-06-15 10:00:00",
+                            "cheque_number": null,
+                            "cheque_bank": null,
+                            "cheque_branch_code": null,
+                            "cheque_date": null,
+                            "custom_fields": "{\"slip\":\"A1\",\"n\":5}",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "tenant_id": 1,
+                            "updated_at": "2026-06-15 10:00:00",
+                            "created_at": "2026-06-15 10:00:00",
+                            "id": 254
+                        },
+                        "relations": {
+                            "method": {
+                                "$model": "App\\Models\\Lookups\\PaymentMethod",
+                                "attributes": {
+                                    "id": 6,
+                                    "tenant_id": 1,
+                                    "code": "other",
+                                    "name": "Other",
+                                    "requires_reference": 0,
+                                    "requires_cheque_fields": 0,
+                                    "fields": null,
+                                    "auto_approve": 1,
+                                    "sort_order": 90,
+                                    "is_active": 1,
+                                    "created_at": "2026-12-23 09:00:00",
+                                    "updated_at": "2026-12-23 09:00:00"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "claims": [
+                    {
+                        "$model": "App\\Models\\Sales\\TransactionClaim",
+                        "attributes": {
+                            "claim_number": "CLM-000223",
+                            "transaction_id": 254,
+                            "invoice_id": 1,
+                            "amount": 10.0,
+                            "created_by": 1,
+                            "tenant_id": 1,
+                            "updated_at": "2026-06-15 10:00:00",
+                            "created_at": "2026-06-15 10:00:00",
+                            "id": 266
+                        }
+                    }
+                ],
+                "shortfall": 37677.25
+            }
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_value": [
+                            223,
+                            224
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoice_settlements": {
+            "inserted": [
+                {
+                    "id": 184,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "invoice_id": 1,
+                    "payment_method_id": 6,
+                    "pos_session_id": null,
+                    "amount": "10.00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "invoices": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "payment_status_id": [
+                            15,
+                            16
+                        ],
+                        "paid_amount": [
+                            "0.00",
+                            "10.00"
+                        ],
+                        "balance": [
+                            "37687.25",
+                            "37677.25"
+                        ],
+                        "updated_at": [
+                            "2026-07-14 18:19:44",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transaction_claims": {
+            "inserted": [
+                {
+                    "id": 266,
+                    "tenant_id": 1,
+                    "claim_number": "CLM-000223",
+                    "transaction_id": 254,
+                    "invoice_id": 1,
+                    "amount": "10.00",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 6,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "10.00",
+                    "used_amount": "10.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": "x",
+                    "taken_on": "2026-06-15 10:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": "{\"n\": 5, \"slip\": \"A1\"}",
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

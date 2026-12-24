@@ -1,0 +1,67 @@
+{
+    "id": "W3/supplier-payment/edit-of-a-grn-payment-amount",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "payment_details": {
+                        "payment_type": "cash"
+                    },
+                    "grn_date": "2026-06-14"
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 1.0,
+                        "unit_cost": 100,
+                        "sale_price": 180
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                1
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPaymentService@save",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\SupplierPayment",
+                    "where": {
+                        "grn_id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                },
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "amount": 90,
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14",
+                    "invoice_reference": {
+                        "$query": "SELECT grn_number FROM grns ORDER BY id DESC LIMIT 1"
+                    },
+                    "notes": "Checked"
+                }
+            ]
+        }
+    ]
+}

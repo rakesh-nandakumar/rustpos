@@ -1,0 +1,201 @@
+{# The configurable 80mm roll of `App\Models\Central\CustomInvoiceTemplate`, for a template that has no
+    drawn layout. Without a template it prints the model's defaults. #}
+{%- set template = template|coalesce({
+    "header_background": "#111",
+    "header_text_color": "#fff",
+    "font_family": "Courier New",
+    "font_size": 11,
+    "show_divider_lines": true,
+    "divider_style": "=",
+    "sections": [
+        {"id": "header", "visible": true, "order": 1},
+        {"id": "meta", "visible": true, "order": 2},
+        {"id": "customer", "visible": true, "order": 3},
+        {"id": "items", "visible": true, "order": 4},
+        {"id": "totals", "visible": true, "order": 5},
+        {"id": "payments", "visible": true, "order": 6},
+        {"id": "status", "visible": true, "order": 7},
+        {"id": "footer", "visible": true, "order": 8}
+    ],
+    "item_columns": {
+        "name": {"visible": true},
+        "sku": {"visible": false},
+        "quantity": {"visible": true},
+        "unit_price": {"visible": true},
+        "discount": {"visible": true},
+        "total": {"visible": true}
+    },
+    "header_fields": {
+        "logo": {"visible": true},
+        "business_name": {"visible": true},
+        "description": {"visible": false},
+        "address": {"visible": true},
+        "phone": {"visible": true},
+        "email": {"visible": true},
+        "website": {"visible": false},
+        "branches": {"visible": true},
+        "registration": {"visible": true}
+    },
+    "footer_fields": {
+        "note": {"visible": true},
+        "loyalty": {"visible": false},
+        "footer_note": {"visible": true}
+    }
+}) %}
+{%- set sym = doc.currencySymbol %}
+{%- set b = doc.business %}
+{%- set shown_sections = template.sections|where("visible", true)|pluck("id") %}
+{%- set shown_columns = template.item_columns|where("visible", true)|array_keys %}
+{%- set shown_header = template.header_fields|where("visible", true)|array_keys %}
+{%- set shown_footer = template.footer_fields|where("visible", true)|array_keys %}
+{%- macro rule(mark) %}{% if template.show_divider_lines is truthy %}<div style="overflow:hidden;white-space:nowrap;letter-spacing:0;color:#333;">{{ mark|str_repeat(60) }}</div>{% endif %}{% endmacro %}
+<div style="width:72mm;margin:0 auto;background:#fff;color:#000;font-family:{{ template.font_family }},monospace;font-size:{{ template.font_size }}px;line-height:1.4;box-sizing:border-box;padding:2mm 1mm;">
+
+    {# Render sections in order #}
+    {% for section_id in template.sections|sort(attribute="order")|pluck("id")|values %}
+        {% if section_id in shown_sections %}
+
+        {# Header Section #}
+        {% if section_id == "header" %}
+            <div style="text-align:center;">
+                {% if "logo" in shown_header and b.logo is truthy %}
+                    <img src="{{ b.logo }}" alt="logo" style="max-width:36mm;max-height:14mm;margin-bottom:1mm;"><br>
+                {% endif %}
+                {% if "business_name" in shown_header %}
+                    <div style="font-size:{{ template.font_size|num + 4 }}px;font-weight:bold;">[ {{ b.name|strtoupper }} ]</div>
+                {% endif %}
+                {% if "description" in shown_header and b.description is truthy %}
+                    <div>{{ b.description }}</div>
+                {% endif %}
+                {% if "address" in shown_header %}
+                    <div>{{ b.address }}</div>
+                {% endif %}
+                {% if "phone" in shown_header %}
+                    <div>Tel: {{ b.phone }}</div>
+                {% endif %}
+                {% if "email" in shown_header %}
+                    <div>{{ b.email }}</div>
+                {% endif %}
+                {% if "website" in shown_header and b.website is truthy %}
+                    <div>{{ b.website }}</div>
+                {% endif %}
+                {% if "branches" in shown_header and b.branches is truthy %}
+                    {% for br in b.branches|values %}
+                        <div>@ {{ br.label|coalesce("") }}: {{ br.address|coalesce("") }}{{ " / " ~ br.phone if br.phone is truthy else "" }}</div>
+                    {% endfor %}
+                {% endif %}
+                {% if "registration" in shown_header %}
+                    <div style="font-size:{{ template.font_size|num - 2 }}px;">
+                        {% if b.registrationNo is truthy %}REG:{{ b.registrationNo }} {% endif %}
+                        {% if b.tin is truthy %}TIN:{{ b.tin }} {% endif %}
+                        {% if b.vatEnabled is truthy and b.taxRegistrationNo is truthy %}VAT:{{ b.taxRegistrationNo }}{% endif %}
+                    </div>
+                {% endif %}
+            </div>
+            {{ rule("=") }}
+        {% endif %}
+
+        {# Meta Section #}
+        {% if section_id == "meta" %}
+            <div style="text-align:center;font-weight:bold;letter-spacing:3px;">INVOICE</div>
+            {% if doc.isSample is truthy %}<div style="text-align:center;letter-spacing:2px;">~ SAMPLE ~</div>{% endif %}
+            {{ rule("=") }}
+            <div>No      : {{ doc.number }}</div>
+            {% if doc.physicalReference is truthy %}<div>Ref     : {{ doc.physicalReference }}</div>{% endif %}
+            <div>Date    : {{ doc.issuedAt }}</div>
+            {% if doc.meta.branch is truthy %}<div>Branch  : {{ doc.meta.branch }}</div>{% endif %}
+            {% if doc.meta.rep is truthy %}<div>Rep     : {{ doc.meta.rep }}</div>{% endif %}
+            {% if doc.meta.offlineReference is truthy %}<div>Off Ref : {{ doc.meta.offlineReference }}</div>{% endif %}
+            {% if doc.meta.offlineSoldAt is truthy %}<div>Off Sold: {{ doc.meta.offlineSoldAt }}</div>{% endif %}
+            {% if doc.amendedFrom is truthy %}<div>Amended : {{ doc.amendedFrom }}</div>{% endif %}
+            {{ rule("-") }}
+        {% endif %}
+
+        {# Customer Section #}
+        {% if section_id == "customer" %}
+            <div>CUSTOMER: {{ doc.customer.name }}</div>
+            {% if doc.customer.address is truthy %}<div>{{ doc.customer.address }}</div>{% endif %}
+            {% if doc.customer.phone is truthy %}<div>Tel: {{ doc.customer.phone }}</div>{% endif %}
+            {% if doc.customer.email is truthy %}<div>{{ doc.customer.email }}</div>{% endif %}
+            {% if doc.customer.nic is truthy %}<div>NIC: {{ doc.customer.nic }}</div>{% endif %}
+            {% if doc.customer.deliveryAddress is truthy %}<div>DELIVER TO: {{ doc.customer.deliveryAddress }}</div>{% endif %}
+            {{ rule("=") }}
+        {% endif %}
+
+        {# Items Section #}
+        {% if section_id == "items" %}
+            {% for i, line in doc.lines|pairs %}
+                <div style="font-weight:bold;">{{ i|num + 1 }}. {{ line.name }}</div>
+                {% if "sku" in shown_columns and line.sku is truthy %}
+                    <div style="padding-left:4mm;font-size:{{ template.font_size|num - 2 }}px;">SKU {{ line.sku }}</div>
+                {% endif %}
+                <div style="display:flex;justify-content:space-between;padding-left:4mm;">
+                    {% if "quantity" in shown_columns %}
+                        <span>{{ line.quantity }}{{ " " ~ line.unit if line.unit is truthy else "" }} {% if "unit_price" in shown_columns %}{# PHP prints this as it stands: its last brace is missing. #}x {{ "{{ number_format((float) $line->unitPrice, 2) }"|safe }}{% endif %}</span>
+                    {% endif %}
+                    {% if "total" in shown_columns %}
+                        <span>{{ sym }} {{ line.grossTotal|float|number_format(2) }}</span>
+                    {% endif %}
+                </div>
+                {% if "discount" in shown_columns and line.discountAmount is gt(0) %}
+                    <div style="display:flex;justify-content:space-between;padding-left:4mm;">
+                        <span>Discount</span><span>-{{ sym }} {{ line.discountAmount|float|number_format(2) }}</span>
+                    </div>
+                {% endif %}
+                <div style="height:1.5mm;"></div>
+            {% endfor %}
+            {{ rule("-") }}
+        {% endif %}
+
+        {# Totals Section #}
+        {% if section_id == "totals" %}
+            <div style="display:flex;justify-content:space-between;"><span>SUBTOTAL</span><span>{{ sym }} {{ doc.grossSubtotal|float|number_format(2) }}</span></div>
+            {% if doc.lineDiscountTotal is gt(0) %}<div style="display:flex;justify-content:space-between;"><span>LINE DISC</span><span>-{{ sym }} {{ doc.lineDiscountTotal|float|number_format(2) }}</span></div>{% endif %}
+            {% if doc.invoiceDiscountTotal is gt(0) %}<div style="display:flex;justify-content:space-between;"><span>INV DISC</span><span>-{{ sym }} {{ doc.invoiceDiscountTotal|float|number_format(2) }}</span></div>{% endif %}
+            {% if b.vatEnabled is truthy or doc.vatTotal is gt(0) %}<div style="display:flex;justify-content:space-between;"><span>VAT</span><span>{{ sym }} {{ doc.vatTotal|float|number_format(2) }}</span></div>{% endif %}
+            {{ rule("=") }}
+            <div style="display:flex;justify-content:space-between;font-size:{{ template.font_size|num + 3 }}px;font-weight:bold;"><span>TOTAL</span><span>{{ sym }} {{ doc.netTotal|float|number_format(2) }}</span></div>
+            {{ rule("=") }}
+            {% include "invoices.print.partials.exchange" %}
+        {% endif %}
+
+        {# Payments Section #}
+        {% if section_id == "payments" %}
+            {% if doc.payments is truthy %}
+                <div>PAYMENTS</div>
+                {% for p in doc.payments|values %}
+                    <div style="display:flex;justify-content:space-between;padding-left:4mm;"><span>{{ p.method }}</span><span>{{ sym }} {{ p.amount|float|number_format(2) }}</span></div>
+                {% endfor %}
+            {% endif %}
+            <div style="display:flex;justify-content:space-between;"><span>PAID</span><span>{{ sym }} {{ doc.paidAmount|float|number_format(2) }}</span></div>
+            {% if doc.tenderedAmount is gt(0) %}<div style="display:flex;justify-content:space-between;"><span>TENDERED</span><span>{{ sym }} {{ doc.tenderedAmount|float|number_format(2) }}</span></div>{% endif %}
+            {% if doc.changeAmount is gt(0) %}<div style="display:flex;justify-content:space-between;"><span>CHANGE</span><span>{{ sym }} {{ doc.changeAmount|float|number_format(2) }}</span></div>{% endif %}
+            <div style="display:flex;justify-content:space-between;font-weight:bold;"><span>BALANCE</span><span>{{ sym }} {{ doc.balance|float|number_format(2) }}</span></div>
+        {% endif %}
+
+        {# Status Section #}
+        {% if section_id == "status" %}
+            <div style="text-align:center;margin:3mm 0;">
+                <span style="display:inline-block;border:2px solid #000;padding:1mm 5mm;font-weight:bold;letter-spacing:3px;transform:rotate(-3deg);">
+                    {{ doc.paymentStatus|strtoupper }}{{ " / " ~ doc.orderStatus|strtoupper if doc.orderStatus is truthy else "" }}
+                </span>
+            </div>
+            {{ rule("-") }}
+        {% endif %}
+
+        {# Footer Section #}
+        {% if section_id == "footer" %}
+            {% if "note" in shown_footer and doc.note is truthy %}
+                <div>NOTE: {{ doc.note }}</div>
+            {% endif %}
+            {% if "loyalty" in shown_footer and doc.loyalty is truthy %}
+                <div style="font-size:{{ template.font_size|num - 2 }}px;">LOYALTY: {{ doc.loyalty|json_encode if doc.loyalty is array else doc.loyalty }}</div>
+            {% endif %}
+            {% if "footer_note" in shown_footer %}
+                {{ rule("=") }}
+                <div style="text-align:center;">*** {{ b.footerNote|coalesce("THANK YOU, COME AGAIN") }} ***</div>
+            {% endif %}
+        {% endif %}
+        {% endif %}
+    {% endfor %}
+</div>

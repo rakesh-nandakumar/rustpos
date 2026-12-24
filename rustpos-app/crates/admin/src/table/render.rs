@@ -1,6 +1,7 @@
 //! The table node of `KIT.md`, and the filters' form.
 
 use data::support::exceptions::not_ported;
+use laravel::db::col;
 use serde_json::{Map, Value, json};
 
 use super::run::{Paging, option_key, relation_query, sort_state};
@@ -8,11 +9,12 @@ use super::{Column, ColumnKind, Filter, FilterKind, Table, cell};
 use crate::action::Action;
 use crate::cx::Cx;
 use crate::format as texts;
+use crate::query::Query;
 use crate::record::Record;
 use crate::registry;
 use crate::schema::relations;
 use crate::schema::{Checkbox, Component, Group, Kind, Schema, Select, Toggle};
-use crate::value::{State, html_text, pairs};
+use crate::value::{State, html_text, pairs, to_db};
 
 impl Table {
     pub async fn render(&self, cx: &Cx) -> laravel::Result<Value> {
@@ -21,9 +23,6 @@ impl Table {
         }
         if self.props.has("content") || self.props.has("contentGrid") {
             return not_ported("Table::content");
-        }
-        if self.columns.iter().any(|column| !column.summarizers.is_empty()) {
-            return not_ported("table summaries");
         }
 
         let toggled = cx.property("toggledTableColumns");
@@ -118,6 +117,11 @@ impl Table {
             node.insert("empty".to_owned(), self.empty_state(cx).await?);
         }
         node.insert("rows".to_owned(), rows.into());
+        put(
+            &mut node,
+            "summaries",
+            self.summaries(cx, &columns, &records, &paging).await?,
+        );
         if self.props.flag_or("paginated", true, cx).await? {
             node.insert("pagination".to_owned(), self.pagination(cx, paging).await?);
         }
@@ -172,6 +176,36 @@ impl Table {
         }
 
         Ok(row)
+    }
+
+    /// `<x-filament-tables::summary>`: the totals of the page, when there are others, and of all
+    /// rows that the filters leave.
+    async fn summaries(
+        &self,
+        cx: &Cx,
+        columns: &[&Column],
+        records: &[Record],
+        paging: &Paging,
+    ) -> laravel::Result<Value> {
+        if records.is_empty() || columns.iter().all(|column| column.summarizers.is_empty()) {
+            return Ok(Value::Null);
+        }
+        if self.records.is_some() {
+            return not_ported("summaries of a table without a query");
+        }
+        let query = self.filtered_query(cx).await?;
+        let plural = self.props.text("pluralModelLabel", cx).await?;
+        let mut summaries = json!({
+            "label": plural.unwrap_or_else(|| "records".to_owned()),
+            "all": totals(cx, columns, &query).await?,
+        });
+        if paging.last_page > 1 {
+            let keys: Vec<_> = records.iter().map(|record| to_db(&record.key())).collect();
+            let column = col(format!("{}.{}", query.table(), query.key()));
+            summaries["page"] = totals(cx, columns, &query.filter(column.is_in(keys))).await?;
+        }
+
+        Ok(summaries)
     }
 
     async fn pagination(&self, cx: &Cx, paging: Paging) -> laravel::Result<Value> {
@@ -377,6 +411,38 @@ impl Table {
             .map(|(_, label)| label)
             .collect())
     }
+}
+
+/// Each column's totals of the query's rows.
+async fn totals(cx: &Cx, columns: &[&Column], query: &Query) -> laravel::Result<Value> {
+    let mut all = Vec::with_capacity(columns.len());
+    for column in columns {
+        let mut own = Vec::with_capacity(column.summarizers.len());
+        for summarizer in &column.summarizers {
+            if !query.has_column(&column.name) {
+                return not_ported("a summary of a column that isn't the table's own");
+            }
+            let query = match &summarizer.query {
+                Some(modify) => modify(cx.clone(), query.clone()).await?,
+                None => query.clone(),
+            };
+            let total = json!(query.unordered().sum(&column.name).await?);
+            let cx = cx.with_state(total.clone());
+            let text = if let Some(format) = &summarizer.format {
+                format.get(&cx).await?.text()
+            } else if summarizer.props.has("money") {
+                let currency = summarizer.props.get("money", &cx).await?.text();
+                texts::money(total.float(), &currency)
+            } else {
+                texts::number(&total, None)
+            };
+            let label = summarizer.props.text("label", &cx).await?;
+            own.push(json!({ "label": label.unwrap_or_else(|| "Sum".to_owned()), "text": text }));
+        }
+        all.push(Value::Array(own));
+    }
+
+    Ok(all.into())
 }
 
 /// The nodes of the actions that show.

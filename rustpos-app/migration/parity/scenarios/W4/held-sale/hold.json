@@ -1,0 +1,66 @@
+{
+    "id": "W4/held-sale/hold",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\HeldSaleService@hold",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "customer_id": 55,
+                    "discount_type": "percentage",
+                    "discount_value": "5",
+                    "note": "Back soon",
+                    "exchange": {
+                        "invoice_number": "I2612000201",
+                        "amount": 1234.5,
+                        "items": [
+                            {
+                                "id": 5
+                            }
+                        ]
+                    }
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3000,
+                        "vat_rate": 18,
+                        "price_override": true,
+                        "stock_batch_id": 85,
+                        "discount_type": "fixed",
+                        "discount_value": 5,
+                        "serial_ids": [
+                            1,
+                            2
+                        ]
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "Soap",
+                        "quantity": 1.5,
+                        "unit_price": 20.0,
+                        "is_unlisted": true,
+                        "main_category_id": 1,
+                        "sub_category_id": 2,
+                        "unit_id": 3
+                    },
+                    {
+                        "product_bundle_id": 1,
+                        "product_name": "Combo",
+                        "quantity": 1,
+                        "unit_price": 477.94
+                    }
+                ]
+            ]
+        }
+    ]
+}

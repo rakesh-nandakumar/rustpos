@@ -1,0 +1,21 @@
+{
+    "id": "W3/purchase-order/refuse-cancel-received",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PurchaseOrderService@cancel",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "where": {
+                        "id": 12
+                    }
+                },
+                "Late"
+            ]
+        }
+    ]
+}

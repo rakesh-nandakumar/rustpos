@@ -1,0 +1,50 @@
+{
+    "id": "W5/invoice-create/refuse-price-changed",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "deals": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000007000009001",
+                        "name": "Deal 9001",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "discount_type_id": 1,
+                        "discount_value": "10.00",
+                        "applies_to_all": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "deals": 9002
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The system total 8,166.68 differs from the 8,000.00 quoted at the till."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

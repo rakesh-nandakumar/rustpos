@@ -1,0 +1,39 @@
+{
+    "id": "W4/device-till/open",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 1
+    },
+    "steps": [
+        {
+            "call": "App\\Services\\PosSessionService@activeSessionForDevice",
+            "args": []
+        },
+        {
+            "call": "App\\Services\\PosSessionService@connectedTillForDevice",
+            "args": []
+        },
+        {
+            "call": "App\\Services\\PosSessionService@deviceTillStatus",
+            "args": [
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\PosSessionService@deviceTillStatus",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\PosSessionService@deviceTillStatus",
+            "args": [
+                2
+            ]
+        }
+    ]
+}

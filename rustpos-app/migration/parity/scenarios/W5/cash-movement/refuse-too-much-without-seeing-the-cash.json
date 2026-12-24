@@ -1,0 +1,32 @@
+{
+    "id": "W5/cash-movement/refuse-too-much-without-seeing-the-cash",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "DELETE FROM tenant_permissions WHERE permission_id = (SELECT id FROM permissions WHERE name = 'pos.view_till_cash')"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CashMovementService@withdraw",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                },
+                99999999,
+                1,
+                null
+            ]
+        }
+    ]
+}

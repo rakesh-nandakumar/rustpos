@@ -1,0 +1,75 @@
+{
+    "id": "W3/opening-stock/refuse-serial-known",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Tracked goods",
+                    "sku": "PAR-TRACKED",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "is_batch_tracked": true,
+                    "is_serial_tracked": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12
+                },
+                [
+                    {
+                        "product_id": {
+                            "$ref": "setup.0.result.id"
+                        },
+                        "quantity": 1,
+                        "unit_cost": 5,
+                        "sale_price": 9,
+                        "serial_numbers": "S-1"
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "setup.1.result"
+                },
+                1
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\OpeningStockService@create",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                {
+                    "branch_id": 1,
+                    "reference": null,
+                    "note": "Opening",
+                    "items": [
+                        {
+                            "quantity": 1,
+                            "unit_cost": 10,
+                            "sale_price": 15,
+                            "serial_numbers": "S-1"
+                        }
+                    ]
+                },
+                1
+            ]
+        }
+    ]
+}

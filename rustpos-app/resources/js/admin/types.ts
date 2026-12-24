@@ -351,7 +351,8 @@ export interface TableNode {
     selectable?: boolean;
     columns: TableColumn[];
     rows: TableRow[];
-    summaries?: { page?: Summary[][]; all?: Summary[][] } | null;
+    /** The totals of each column; `label` is the plural name of the rows. */
+    summaries?: { label: string; page?: Summary[][]; all: Summary[][] } | null;
     pagination?: Pagination | null;
     empty?: { heading: string; description?: string | null; icon?: string; actions?: Action[] } | null;
     poll?: string | null;
@@ -424,7 +425,13 @@ export interface WidgetView {
     modals?: Modal[];
 }
 
-export type View = PageView | WidgetView;
+export interface RelationView {
+    type: 'relationManager';
+    content: ComponentNode[];
+    modals?: Modal[];
+}
+
+export type View = PageView | WidgetView | RelationView;
 
 export interface Notification {
     id?: string;
@@ -488,4 +495,6 @@ export interface Shell {
     notificationsUrl?: string | null;
     spa?: boolean;
     unsavedChangesAlerts?: boolean;
+    /** The panel's own scripts, run once after Alpine has started. */
+    scripts?: string[];
 }

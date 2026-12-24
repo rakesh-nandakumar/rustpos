@@ -1,0 +1,506 @@
+{
+    "id": "W7/order-recommendations/explain",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-12-20 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "rising",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "falling",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 0,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 0,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 0,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 0,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": -2.5,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": -2.5,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": -1,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 17.489,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 6.996,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 7,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": -0.004,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 0.004,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 1000,
+                    "incoming": 100.25,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": 1234.5,
+                    "reorder_quantity": null,
+                    "below_reorder_level": true,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": -3,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 0,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": 0,
+                    "reorder_quantity": null,
+                    "below_reorder_level": true,
+                    "target_quantity": 60,
+                    "recommended_quantity": 3,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 1.1,
+                    "committed": 0,
+                    "expiring": 4.005,
+                    "available": 12,
+                    "velocity_per_day": 2.5,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 0,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": null,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 0.0001,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": null,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 0.0002,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 0,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": true,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 0,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": true,
+                    "last_sold_at": {
+                        "$carbon": "2026-03-05 23:59:59"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 0,
+                    "velocity_window_days": 30,
+                    "trend": "rising",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 5,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 2,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 0,
+                    "velocity_window_days": 30,
+                    "trend": "rising",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 0,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\RecommendationExplainer@explain",
+            "args": [
+                {
+                    "on_hand": 12,
+                    "incoming": 0,
+                    "committed": 0,
+                    "expiring": 0,
+                    "available": 12,
+                    "velocity_per_day": 1234567.891,
+                    "velocity_window_days": 30,
+                    "trend": "steady",
+                    "days_of_cover": 20,
+                    "lead_time_days": 7,
+                    "order_cover_days": 14,
+                    "safety_stock_days": 3,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "below_reorder_level": false,
+                    "target_quantity": 60,
+                    "recommended_quantity": 48,
+                    "is_slow_moving": false,
+                    "last_sold_at": null
+                }
+            ]
+        }
+    ]
+}

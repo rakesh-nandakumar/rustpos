@@ -1,0 +1,218 @@
+{
+    "id": "W5/card-machine/shift",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "card_machine_movements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "100.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": 13,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "50.50",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": 13,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "out",
+                        "source": "reversal",
+                        "amount": "50.50",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": 13,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "card_machine_id": 9002,
+                        "type": "out",
+                        "source": "refund",
+                        "amount": "20.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": 13,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    },
+                    {
+                        "id": 9005,
+                        "tenant_id": 1,
+                        "card_machine_id": 9002,
+                        "type": "in",
+                        "source": "refund",
+                        "amount": "5.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": 13,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    },
+                    {
+                        "id": 9006,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "adjustment",
+                        "amount": "5.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": 13,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    }
+                ]
+            },
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Zebra",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "identifier": "CM-9002",
+                        "name": "Alpha",
+                        "branch_id": 1,
+                        "provider": "HNB",
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": "2026-06-01 00:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "card_machine_movements": 9007,
+            "card_machines": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "name": "Alpha (HNB)",
+                    "sales": -0.0,
+                    "refunds": 15.0,
+                    "net": -15.0,
+                    "count": 0
+                },
+                {
+                    "name": "Zebra",
+                    "sales": 150.5,
+                    "refunds": 50.5,
+                    "net": 100.0,
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "result": []
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

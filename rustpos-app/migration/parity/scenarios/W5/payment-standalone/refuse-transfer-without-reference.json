@@ -1,0 +1,20 @@
+{
+    "id": "W5/payment-standalone/refuse-transfer-without-reference",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@createStandalone",
+            "args": [
+                {
+                    "payment_method": "bank_transfer",
+                    "customer_id": 55,
+                    "amount": 1
+                }
+            ]
+        }
+    ]
+}

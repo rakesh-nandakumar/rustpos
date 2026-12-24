@@ -1,0 +1,43 @@
+{
+    "id": "W5/payment-settle/custom-fields",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@settleInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                [
+                    {
+                        "method": "other",
+                        "amount": 10.0,
+                        "custom_fields": {
+                            "slip": "A1",
+                            "n": 5
+                        },
+                        "note": "x"
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\PaymentService@recomputeInvoicePayment",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

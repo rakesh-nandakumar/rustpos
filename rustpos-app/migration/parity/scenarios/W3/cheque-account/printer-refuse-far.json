@@ -1,0 +1,61 @@
+{
+    "id": "W3/cheque-account/printer-refuse-far",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\ChequeService@saveAccount",
+            "args": [
+                {
+                    "$new": "App\\Models\\Cheques\\ChequeAccount",
+                    "args": {}
+                },
+                {
+                    "bank_key": "boc",
+                    "account_number": " 0012 ",
+                    "branch_name": "Fort",
+                    "account_name": "Main",
+                    "seal_text": "",
+                    "last_cheque_number": "000099"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@savePrinterSetup",
+            "args": [
+                {
+                    "$model": "App\\Models\\Cheques\\ChequeAccount",
+                    "where": {
+                        "account_number": "0012"
+                    }
+                },
+                {
+                    "feed": "cheque",
+                    "century_printed": true,
+                    "offset_x": 50.1,
+                    "offset_y": 50,
+                    "nudges": {
+                        "date": {
+                            "x": 0,
+                            "y": "1.5"
+                        },
+                        "payee": {
+                            "x": 0,
+                            "y": "1.5"
+                        },
+                        "words": {
+                            "x": 0,
+                            "y": "1.5"
+                        },
+                        "amount": {
+                            "x": -50,
+                            "y": 0.25
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

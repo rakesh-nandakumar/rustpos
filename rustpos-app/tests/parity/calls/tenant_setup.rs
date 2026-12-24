@@ -37,7 +37,9 @@ async fn provision(args: &Args) -> laravel::Result<Value> {
 }
 
 async fn tenant(args: &Args) -> laravel::Result<Tenant> {
-    let id = args.get(0, "tenant")["key"].as_u64().expect("the scenario names a tenant");
+    let id = args.get(0, "tenant")["key"]
+        .as_u64()
+        .expect("the scenario names a tenant");
 
     Tenant::unscoped().find_or_fail(id).await
 }

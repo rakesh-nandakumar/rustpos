@@ -1,0 +1,42 @@
+{
+    "id": "W5/invoice-create/refuse-bundle-off",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_bundles": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_bundles": 7
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Bundle \"Breakfast Combo\" is not currently available for sale."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

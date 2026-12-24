@@ -1,0 +1,629 @@
+{
+    "id": "W5/invoice-create/bundle-of-tracked-goods",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            },
+            "stock_batches": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000009000009001",
+                        "branch_id": 1,
+                        "product_id": 120,
+                        "internal_batch_number": "PAR-9001",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "2.0000",
+                        "available_quantity": "2.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "210.000000",
+                        "sale_price": "400.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 40,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-01-01 09:00:00",
+                        "updated_at": null,
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "stock_batches": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Invoice",
+                "attributes": {
+                    "uuid": "01J00000000000000000000002",
+                    "invoice_number": "I2606000001",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "sales",
+                    "order_status_id": 8,
+                    "payment_status_id": 15,
+                    "subtotal": 1913.22,
+                    "vat_total": 0.0,
+                    "total": 1913.22,
+                    "discount": 0.0,
+                    "cart_discount_amount": 0.0,
+                    "cart_discount_name": null,
+                    "net_total": 1913.22,
+                    "invoice_payable": 1913.22,
+                    "paid_amount": 0,
+                    "balance": 1913.22,
+                    "note": null,
+                    "is_ta_invoice": false,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 603
+                },
+                "relations": {
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 55,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000324",
+                            "business_name": "Joany Klocko",
+                            "phone": "0786164687",
+                            "nic": "976916159837",
+                            "email": "joany.klocko961@gmail.com",
+                            "street_line1": "No. 195, Orin Cliffs",
+                            "street_line2": null,
+                            "city_id": 53,
+                            "legacy_city": null,
+                            "assigned_rep_id": null,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    },
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1832,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 132,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 132,
+                                "product_serial_id": null,
+                                "product_bundle_id": 2,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": "01J00000000000000000000003",
+                                "unit_id": 1,
+                                "product_name": "Chocolate Brownie",
+                                "product_sku": "CAFE-BAKE-003",
+                                "product_barcode": null,
+                                "quantity": "3.0000",
+                                "unit_price": "331.97",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "995.92",
+                                "gross_total": "995.92",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": "859.860000",
+                                "original_net_sales": 995.92
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1833,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 120,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 9001,
+                                "product_serial_id": null,
+                                "product_bundle_id": 2,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": "01J00000000000000000000003",
+                                "unit_id": 1,
+                                "product_name": "Cappuccino",
+                                "product_sku": "CAFE-HOT-002",
+                                "product_barcode": null,
+                                "quantity": "2.0000",
+                                "unit_price": "305.77",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "611.53",
+                                "gross_total": "611.53",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": "420.000000",
+                                "original_net_sales": 611.53
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1834,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 120,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 120,
+                                "product_serial_id": null,
+                                "product_bundle_id": 2,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": "01J00000000000000000000003",
+                                "unit_id": 1,
+                                "product_name": "Cappuccino",
+                                "product_sku": "CAFE-HOT-002",
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "305.77",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "305.77",
+                                "gross_total": "305.77",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": "203.290000",
+                                "original_net_sales": 305.77
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#132\" at \"Branch#1\" via Sale: qty 141 → 138 (3 unit(s) out). Reference: I2606000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#132\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 138, \"quantity_before\": 141, \"quantity_change\": -3, \"reference_number\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#120\" at \"Branch#1\" via Sale: qty 87 → 85 (2 unit(s) out). Reference: I2606000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#120\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 85, \"quantity_before\": 87, \"quantity_change\": -2, \"reference_number\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#120\" at \"Branch#1\" via Sale: qty 85 → 84 (1 unit(s) out). Reference: I2606000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#120\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 84, \"quantity_before\": 85, \"quantity_change\": -1, \"reference_number\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice.created",
+                    "description": "Admin User created invoice I2606000001 for \"Joany Klocko\" — total: 1913.22.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 603,
+                    "context": "{\"total\": \"1913.22\", \"channel\": \"sales\", \"customer\": \"Joany Klocko\", \"reference\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 120
+                    },
+                    "changes": {
+                        "quantity": [
+                            "87.0000",
+                            "84.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 132
+                    },
+                    "changes": {
+                        "quantity": [
+                            "141.0000",
+                            "138.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "invoice:2606",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "invoice_items": {
+            "inserted": [
+                {
+                    "id": 1832,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 132,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 132,
+                    "product_serial_id": null,
+                    "product_bundle_id": 2,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": "01J00000000000000000000003",
+                    "unit_id": 1,
+                    "product_name": "Chocolate Brownie",
+                    "product_sku": "CAFE-BAKE-003",
+                    "product_barcode": null,
+                    "quantity": "3.0000",
+                    "unit_price": "331.97",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "995.92",
+                    "gross_total": "995.92",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "859.860000",
+                    "original_net_sales": "995.920000"
+                },
+                {
+                    "id": 1833,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 120,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 9001,
+                    "product_serial_id": null,
+                    "product_bundle_id": 2,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": "01J00000000000000000000003",
+                    "unit_id": 1,
+                    "product_name": "Cappuccino",
+                    "product_sku": "CAFE-HOT-002",
+                    "product_barcode": null,
+                    "quantity": "2.0000",
+                    "unit_price": "305.77",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "611.53",
+                    "gross_total": "611.53",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "420.000000",
+                    "original_net_sales": "611.530000"
+                },
+                {
+                    "id": 1834,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 120,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 120,
+                    "product_serial_id": null,
+                    "product_bundle_id": 2,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": "01J00000000000000000000003",
+                    "unit_id": 1,
+                    "product_name": "Cappuccino",
+                    "product_sku": "CAFE-HOT-002",
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "unit_price": "305.77",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "305.77",
+                    "gross_total": "305.77",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "203.290000",
+                    "original_net_sales": "305.770000"
+                }
+            ]
+        },
+        "invoices": {
+            "inserted": [
+                {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "invoice_number": "I2606000001",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "sales",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 15,
+                    "subtotal": "1913.22",
+                    "vat_total": "0.00",
+                    "total": "1913.22",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "1913.22",
+                    "invoice_payable": "1913.22",
+                    "paid_amount": "0.00",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "1913.22",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 120
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "87.0000",
+                            "86.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 132
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "141.0000",
+                            "138.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "2.0000",
+                            "0.0000"
+                        ],
+                        "updated_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 132,
+                    "stock_batch_id": 132,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2606000001",
+                    "quantity_before": "141.0000",
+                    "quantity_change": "-3.0000",
+                    "quantity_after": "138.0000",
+                    "unit_id": 1,
+                    "unit_cost": "286.620000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 120,
+                    "stock_batch_id": 9001,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2606000001",
+                    "quantity_before": "87.0000",
+                    "quantity_change": "-2.0000",
+                    "quantity_after": "85.0000",
+                    "unit_id": 1,
+                    "unit_cost": "210.000000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 120,
+                    "stock_batch_id": 120,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2606000001",
+                    "quantity_before": "85.0000",
+                    "quantity_change": "-1.0000",
+                    "quantity_after": "84.0000",
+                    "unit_id": 1,
+                    "unit_cost": "203.290000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -12,13 +12,13 @@
         first painted with — the bridge's baseline until the Locale-tab
         select has booted (and every repaint after, while it stays unread). #}<script>
     window.previewBridgeConfig = {
-        presets: {{ theme_presets_preview_sets|js }},
-        fontStacks: {{ theme_fonts_all.map_with_keys_all|js }},
-        radii: {{ {"none": {"label": "Sharp", "value": "0rem"}, "xs": {"label": "Subtle", "value": "0.25rem"}, "sm": {"label": "Small", "value": "0.375rem"}, "md": {"label": "Medium", "value": "0.5rem"}, "lg": {"label": "Large", "value": "0.75rem"}, "xl": {"label": "Extra large", "value": "1rem"}}.map_all|js }},
-        scales: {{ {"compact": {"label": "Compact", "value": "15px"}, "default": {"label": "Default", "value": "16px"}, "comfortable": {"label": "Comfortable", "value": "17px"}, "large": {"label": "Large", "value": "18px"}}.map_all|js }},
-        currencySymbols: {{ currency_query_pluck_symbol_code_all|js }},
-        defaultPreset: {{ "corporate-blue"|js }},
-        defaultFont: {{ "inter"|js }},
+        presets: {{ presets|js }},
+        fontStacks: {{ font_stacks|js }},
+        radii: {{ radii|js }},
+        scales: {{ scales|js }},
+        currencySymbols: {{ currency_symbols|js }},
+        defaultPreset: {{ default_preset|js }},
+        defaultFont: {{ default_font|js }},
         fallbackAppName: {{ app_name|js }},
         savedCurrency: {{ currency|coalesce(none)|js }},
     };

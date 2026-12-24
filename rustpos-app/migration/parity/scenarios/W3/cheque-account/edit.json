@@ -1,0 +1,58 @@
+{
+    "id": "W3/cheque-account/edit",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\ChequeService@saveAccount",
+            "args": [
+                {
+                    "$new": "App\\Models\\Cheques\\ChequeAccount",
+                    "args": {}
+                },
+                {
+                    "bank_key": "boc",
+                    "account_number": " 0012 ",
+                    "branch_name": "Fort",
+                    "account_name": "Main",
+                    "seal_text": "",
+                    "last_cheque_number": "000099"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@saveAccount",
+            "args": [
+                {
+                    "$model": "App\\Models\\Cheques\\ChequeAccount",
+                    "where": {
+                        "account_number": "0012"
+                    }
+                },
+                {
+                    "bank_name": "Renamed",
+                    "is_active": false,
+                    "last_cheque_number": "",
+                    "feed": "cheque"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@saveAccount",
+            "args": [
+                {
+                    "$model": "App\\Models\\Cheques\\ChequeAccount",
+                    "where": {
+                        "account_number": "0012"
+                    }
+                },
+                {
+                    "bank_key": "other",
+                    "bank_name": "My bank"
+                }
+            ]
+        }
+    ]
+}

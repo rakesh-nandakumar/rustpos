@@ -86,12 +86,33 @@ impl Hooks for TenantDataPurge {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Central/TenantDataPurge.php:47-52
-// TODO(port): isRestorable() app/Models/Central/TenantDataPurge.php:83-88
-// TODO(port): categoryLabels() app/Models/Central/TenantDataPurge.php:93-96
+use laravel::str;
+
+use crate::support::{clock, json};
 
 impl TenantDataPurge {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    pub fn is_restorable(&self) -> bool {
+        self.status == Self::STATUS_COMPLETED
+            && self.backup_path.is_some()
+            && self.expires_at.is_none_or(|at| clock::instant(at) > laravel::now().timestamp())
+    }
+
+    /// The categories that this purge covered, for the history table.
+    pub fn category_labels(&self) -> String {
+        let categories = self.summary.get("categories").and_then(json::values);
+        let labels = categories
+            .into_iter()
+            .flatten()
+            .map(|category| category["label"].as_str().unwrap_or_default());
+
+        labels.collect::<Vec<_>>().join(", ")
+    }
+
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if draft.get(Self::uuid).is_none() {
+            draft.set(Self::uuid, str::uuid().to_string());
+        }
+
         Ok(())
     }
 

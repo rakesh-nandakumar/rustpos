@@ -60,7 +60,11 @@ pub async fn seed_priced_batches(units_per_product: i64) -> laravel::Result<Seed
 }
 
 async fn priced() -> laravel::Result<Condition> {
-    Ok(StockBatch::active().await? & StockBatch::sale_price.is_not_null() & StockBatch::sale_price.gt(Decimal::from(0)))
+    Ok(
+        StockBatch::active().await?
+            & StockBatch::sale_price.is_not_null()
+            & StockBatch::sale_price.gt(Decimal::from(0)),
+    )
 }
 
 async fn seed_batch(product: &Product, batch: &mut StockBatch, units: i64) -> laravel::Result<()> {

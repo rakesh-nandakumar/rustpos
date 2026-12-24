@@ -1,0 +1,46 @@
+{
+    "id": "W9/data-purge/normalize/sorted",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "vouchers",
+                        "filters": {
+                            "status": [
+                                "65",
+                                62,
+                                62
+                            ],
+                            "date": {
+                                "from": "2026-01-01",
+                                "to": "2026-01-01"
+                            },
+                            "branch": {
+                                "a": 2,
+                                "b": "1"
+                            }
+                        }
+                    },
+                    {
+                        "key": "customers",
+                        "filters": {
+                            "date": {
+                                "to": "2026-02-01",
+                                "from": null
+                            }
+                        }
+                    },
+                    {
+                        "key": "sales_invoices"
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

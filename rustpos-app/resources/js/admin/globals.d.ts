@@ -1,6 +1,7 @@
 /** Alpine, which Filament's own JavaScript runs on. */
 export interface AlpineLike {
     plugin(plugin: unknown): void;
+    morph(from: Element, to: Element, options?: Record<string, unknown>): void;
     magic(name: string, callback: (element: HTMLElement) => unknown): void;
     store(name: string, value?: unknown): unknown;
     data(name: string, callback: (...args: unknown[]) => unknown): void;

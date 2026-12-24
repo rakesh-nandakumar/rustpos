@@ -1,0 +1,24 @@
+{
+    "id": "W3/grn-calculator/no-costs",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnDiscountCalculator@calculate",
+            "args": [
+                [
+                    {
+                        "quantity": 3.0,
+                        "unit_cost": null
+                    },
+                    {
+                        "quantity": 2.0,
+                        "unit_cost": ""
+                    }
+                ]
+            ]
+        }
+    ]
+}

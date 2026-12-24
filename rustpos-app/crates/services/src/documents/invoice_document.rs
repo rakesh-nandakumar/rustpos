@@ -762,6 +762,51 @@ fn spell(number: i64) -> String {
 }
 
 impl InvoiceDocument {
+    /// What the print views read: `doc` with the answers of its methods in it, `groups`,
+    /// `voucher_discounts` and `barcode`.
+    pub fn view_data(&self) -> Value {
+        let line = |line: &InvoiceDocumentLine| {
+            let mut shown = json!(line);
+            shown["discount_label"] = json!(line.discount_label());
+            shown["has_discount"] = json!(line.has_discount());
+            shown["quantity_label"] = json!(line.quantity_label());
+            shown["trace_lines"] = json!(line.trace_lines());
+            shown
+        };
+        let mut doc = json!(self);
+        doc["lines"] = self.lines.iter().map(line).collect();
+        doc["title"] = json!(self.title());
+        doc["amount_in_words"] = json!(self.amount_in_words());
+        doc["is_fully_paid"] = json!(self.is_fully_paid());
+        doc["has_vat_breakdown"] = json!(self.has_vat_breakdown());
+        doc["has_change_returned"] = json!(self.has_change_returned());
+        doc["has_pending_tender"] = json!(self.has_pending_tender());
+        doc["net_subtotal"] = json!(self.net_subtotal());
+        doc["printed_branches"] = json!(self.printed_branches());
+        doc["business"]["display_name"] = json!(self.business.display_name(None));
+        doc["business"]["monogram"] = json!(self.business.monogram(None));
+        for side in ["returned", "replacement"] {
+            let items = doc["exchange"].get_mut(side).and_then(Value::as_array_mut);
+            for item in items.into_iter().flatten() {
+                let quantity = item["quantity"].as_f64().unwrap_or_default();
+                item["invoice_document_quantity_text"] = json!(quantity_text(quantity));
+            }
+        }
+        let groups: Vec<Value> = self
+            .grouped_lines()
+            .iter()
+            .map(|group| json!({ "bundle": group.bundle, "lines": group.lines.iter().map(line).collect::<Vec<_>>() }))
+            .collect();
+
+        let vouchers: Vec<&DiscountRow> = self
+            .discount_breakdown
+            .iter()
+            .filter(|discount| discount.label.starts_with("Voucher "))
+            .collect();
+
+        json!({ "doc": doc, "groups": groups, "voucher_discounts": vouchers, "barcode": self.barcode_svg() })
+    }
+
     pub fn money(&self, amount: f64) -> String {
         format!("{} {}", self.currency_symbol, php::number_format(amount, 2))
     }

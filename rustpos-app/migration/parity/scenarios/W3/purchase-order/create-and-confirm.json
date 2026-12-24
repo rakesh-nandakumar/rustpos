@@ -1,0 +1,80 @@
+{
+    "id": "W3/purchase-order/create-and-confirm",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PurchaseOrderService@create",
+            "args": [
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "expected_date": "2026-07-01",
+                    "notes": "Call first"
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "unit_id": 1,
+                        "quantity": 12.5,
+                        "unit_cost": 99.995
+                    },
+                    {
+                        "product_id": 41,
+                        "unit_id": 5,
+                        "quantity": 3,
+                        "unit_cost": null
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\PurchaseOrderService@confirm",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\PurchaseOrderService@whatsappMessage",
+            "args": [
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\PurchaseOrderService@whatsappLink",
+            "args": [
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\PurchaseOrderService@send",
+            "args": [
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\PurchaseOrderService@send",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "0.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

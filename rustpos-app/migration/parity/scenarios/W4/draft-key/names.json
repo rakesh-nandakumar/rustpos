@@ -1,0 +1,34 @@
+{
+    "id": "W4/draft-key/names",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\DraftKey::for",
+            "args": [
+                "pos.cart",
+                1
+            ]
+        },
+        {
+            "call": "App\\Support\\DraftKey::for",
+            "args": [
+                "quotation"
+            ]
+        },
+        {
+            "call": "App\\Support\\DraftKey::for",
+            "args": [
+                "",
+                0
+            ]
+        },
+        {
+            "call": "App\\Support\\DraftKey::outbox",
+            "args": []
+        }
+    ]
+}

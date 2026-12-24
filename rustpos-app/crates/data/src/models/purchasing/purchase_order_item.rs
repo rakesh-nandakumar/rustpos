@@ -81,11 +81,16 @@ impl Hooks for PurchaseOrderItem {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Purchasing/PurchaseOrderItem.php:36-43
-// TODO(port): remainingQuantity() app/Models/Purchasing/PurchaseOrderItem.php:60-63
+use laravel::str;
+
+use crate::support::php;
 
 impl PurchaseOrderItem {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if php::empty(draft.get(Self::uuid).map(String::as_str)) {
+            draft.set(Self::uuid, str::ulid().to_string());
+        }
+
         Ok(())
     }
 
@@ -95,5 +100,10 @@ impl PurchaseOrderItem {
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    /// What is still to come of this line.
+    pub fn remaining_quantity(&self) -> f64 {
+        (php::float(self.ordered_quantity.clone()) - php::float(self.received_quantity.clone())).max(0.0)
     }
 }

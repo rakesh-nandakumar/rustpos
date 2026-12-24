@@ -1,0 +1,59 @@
+{
+    "id": "W3/cheque/write-defaults",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\ChequeService@saveAccount",
+            "args": [
+                {
+                    "$new": "App\\Models\\Cheques\\ChequeAccount",
+                    "args": {}
+                },
+                {
+                    "bank_key": "boc",
+                    "account_number": " 0012 ",
+                    "branch_name": "Fort",
+                    "account_name": "Main",
+                    "seal_text": "",
+                    "last_cheque_number": "000099"
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\ChequeService@write",
+            "args": [
+                {
+                    "cheque_account_id": {
+                        "$ref": "setup.0.result.id"
+                    },
+                    "cheque_date": "2026-07-01",
+                    "payee": "B",
+                    "amount": 5,
+                    "cheque_number": 12
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$model": "App\\Models\\Cheques\\Cheque",
+                        "where": {
+                            "id": {
+                                "$ref": "0.result.id"
+                            }
+                        }
+                    },
+                    "forBrowser"
+                ],
+                {}
+            ]
+        }
+    ]
+}

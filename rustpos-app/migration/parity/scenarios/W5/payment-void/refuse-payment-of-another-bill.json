@@ -1,0 +1,81 @@
+{
+    "id": "W5/payment-void/refuse-payment-of-another-bill",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active, is_ta_machine) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1, 0)"
+            ]
+        },
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 22
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                [
+                    {
+                        "method": "cash",
+                        "amount": 1000.0
+                    },
+                    {
+                        "method": "card",
+                        "amount": 2000.0,
+                        "card_machine_id": 9001
+                    },
+                    {
+                        "method": "credit",
+                        "amount": 100.0
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@voidInvoicePayment",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\TransactionClaim",
+                    "where": {
+                        "invoice_id": {
+                            "$ref": "setup.1.result.id"
+                        },
+                        "transaction_id": {
+                            "$query": "SELECT t.id FROM transactions t JOIN payment_methods p ON p.id = t.payment_method_id JOIN transaction_claims c ON c.transaction_id = t.id WHERE p.code = 'cash' ORDER BY t.id DESC LIMIT 1"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

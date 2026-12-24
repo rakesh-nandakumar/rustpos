@@ -1,0 +1,366 @@
+{
+    "id": "W5/payment-replace/demo-bill",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Invoice",
+                "attributes": {
+                    "id": 16,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000003000001808",
+                    "invoice_number": "I2612000012",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 38,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "sales",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 16,
+                    "subtotal": "190935.34",
+                    "vat_total": "0.00",
+                    "total": "190935.34",
+                    "discount": "500.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "190435.34",
+                    "invoice_payable": "190435.34",
+                    "paid_amount": "30000.00",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "160435.34",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-10-21 14:43:41",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 56,
+                                "tenant_id": 1,
+                                "invoice_id": 16,
+                                "product_id": 124,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 124,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 1,
+                                "product_name": "Hot Chocolate",
+                                "product_sku": "CAFE-HOT-006",
+                                "product_barcode": null,
+                                "quantity": "4.0000",
+                                "unit_price": "584.69",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "2338.76",
+                                "gross_total": "2338.76",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "cogs_total": "1306.960000",
+                                "original_net_sales": "2332.640000"
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 57,
+                                "tenant_id": 1,
+                                "invoice_id": 16,
+                                "product_id": 3,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 3,
+                                "product_serial_id": 21,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 1,
+                                "product_name": "Zentek Spark Smartphone",
+                                "product_sku": "ELEC-PHN-003",
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "92825.78",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "92825.78",
+                                "gross_total": "92825.78",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "cogs_total": "56623.730000",
+                                "original_net_sales": "92582.700000"
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 58,
+                                "tenant_id": 1,
+                                "invoice_id": 16,
+                                "product_id": 3,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 3,
+                                "product_serial_id": 431,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 1,
+                                "product_name": "Zentek Spark Smartphone",
+                                "product_sku": "ELEC-PHN-003",
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "92825.78",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "92825.78",
+                                "gross_total": "92825.78",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "cogs_total": "56623.730000",
+                                "original_net_sales": "92582.700000"
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 59,
+                                "tenant_id": 1,
+                                "invoice_id": 16,
+                                "product_id": 37,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 37,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 5,
+                                "product_name": "Basmati Rice 5kg",
+                                "product_sku": "GRO-RICE-001",
+                                "product_barcode": null,
+                                "quantity": "2.0000",
+                                "unit_price": "1472.51",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "2945.02",
+                                "gross_total": "2945.02",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "cogs_total": "1570.680000",
+                                "original_net_sales": "2937.300000"
+                            }
+                        }
+                    ],
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 38,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000307",
+                            "business_name": "Marc Kuphal",
+                            "phone": "0704483565",
+                            "nic": "189506668726",
+                            "email": "marc.kuphal566@gmail.com",
+                            "street_line1": "No. 30, Brooks Circles",
+                            "street_line2": null,
+                            "city_id": 66,
+                            "legacy_city": null,
+                            "assigned_rep_id": null,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_value": [
+                            223,
+                            224
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoice_settlements": {
+            "inserted": [
+                {
+                    "id": 184,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "invoice_id": 16,
+                    "payment_method_id": 1,
+                    "pos_session_id": null,
+                    "amount": "30000.00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "invoices": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 16
+                    },
+                    "changes": {
+                        "paid_amount": [
+                            "159965.69",
+                            "30000.00"
+                        ],
+                        "balance": [
+                            "30469.65",
+                            "160435.34"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transaction_claims": {
+            "inserted": [
+                {
+                    "id": 266,
+                    "tenant_id": 1,
+                    "claim_number": "CLM-000223",
+                    "transaction_id": 254,
+                    "invoice_id": 16,
+                    "amount": "30000.00",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 38,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "30000.00",
+                    "used_amount": "30000.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 10:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

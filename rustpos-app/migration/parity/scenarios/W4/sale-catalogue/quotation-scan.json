@@ -1,0 +1,96 @@
+{
+    "id": "W4/sale-catalogue/quotation-scan",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE product_units SET barcode = 'PACK-41' WHERE product_id = 41"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET barcode = '4790001' WHERE id = 85"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET is_active = 0 WHERE id = 86"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET deleted_at = '2026-01-01' WHERE id = 122"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9001, 1, '01J00000000000009000009001', 1, 85, 'PAR-9001', 5, 5, 2800, 4000, 40, '2026-12-24 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET invoice_vat_enabled = 1 WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@scan",
+            "args": [
+                "4790001"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@scan",
+            "args": [
+                " PACK-41 "
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@scan",
+            "args": [
+                "HW-PLUMB-004"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@scan",
+            "args": [
+                "CAFE-HOT-004"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@scan",
+            "args": [
+                "cafe-hot-002"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@scan",
+            "args": [
+                "nothing"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@scan",
+            "args": [
+                "  "
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@scan",
+            "args": [
+                "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+            ]
+        }
+    ]
+}

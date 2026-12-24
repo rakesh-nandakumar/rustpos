@@ -1,0 +1,30 @@
+{
+    "id": "W5/payment-allocated/refuse-switched-off-method",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE payment_methods SET is_active = 0 WHERE id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@createAllocatedTransaction",
+            "args": [
+                {
+                    "customer_id": 55,
+                    "payment_method_id": 1,
+                    "amount": 5000,
+                    "branch_id": 1
+                },
+                []
+            ]
+        }
+    ]
+}

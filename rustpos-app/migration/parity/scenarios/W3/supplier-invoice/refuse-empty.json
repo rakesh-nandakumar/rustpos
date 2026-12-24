@@ -1,0 +1,21 @@
+{
+    "id": "W3/supplier-invoice/refuse-empty",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierInvoiceService@record",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\Supplier",
+                    "where": {
+                        "id": 12
+                    }
+                },
+                []
+            ]
+        }
+    ]
+}

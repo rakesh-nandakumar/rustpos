@@ -1,0 +1,20 @@
+{
+    "id": "W3/supplier-invoice/refuse-future",
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "The invoice date field must be a date before or equal to today.",
+                "errors": {
+                    "invoice_date": [
+                        "The invoice date field must be a date before or equal to today."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

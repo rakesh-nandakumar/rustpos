@@ -1,0 +1,42 @@
+{
+    "id": "W4/quotation-save/unlisted-in-words",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET pos_unlisted_items_enabled = 1 WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@save",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": null,
+                    "items": [
+                        {
+                            "is_unlisted": "yes",
+                            "product_name": "Soap",
+                            "quantity": 1,
+                            "unit_price": 1
+                        },
+                        {
+                            "product_id": 85,
+                            "quantity": 1,
+                            "unit_price": 1,
+                            "is_unlisted": "off",
+                            "product_name": "x"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "id": "W5/invoice-create/no-lines",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [],
+                []
+            ]
+        }
+    ]
+}

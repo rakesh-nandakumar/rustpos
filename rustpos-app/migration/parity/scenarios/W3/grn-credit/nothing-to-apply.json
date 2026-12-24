@@ -1,0 +1,31 @@
+{
+    "id": "W3/grn-credit/nothing-to-apply",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnPrnCreditService@apply",
+            "args": [
+                {
+                    "$model": "App\\Models\\Inventory\\Grn",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPrnCreditService@displayDetails",
+            "args": [
+                {
+                    "$model": "App\\Models\\Inventory\\Grn",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,300 @@
+{
+    "id": "W5/cash-movement/of-an-order",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "attributes": {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 15,
+                        "order_date": "2026-06-15",
+                        "deadline_date": null,
+                        "subtotal": "313.65",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "313.65",
+                        "advance_paid": "0.00",
+                        "balance": "313.65",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "customer": {
+                            "$model": "App\\Models\\Customers\\Customer",
+                            "attributes": {
+                                "id": 55,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000000324",
+                                "business_name": "Joany Klocko",
+                                "phone": "0786164687",
+                                "nic": "976916159837",
+                                "email": "joany.klocko961@gmail.com",
+                                "street_line1": "No. 195, Orin Cliffs",
+                                "street_line2": null,
+                                "city_id": 53,
+                                "legacy_city": null,
+                                "assigned_rep_id": null,
+                                "assigned_user_id": null,
+                                "is_active": 1,
+                                "allow_credit": 1,
+                                "credit_limit": "0.00",
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        },
+                        "branch": {
+                            "$model": "App\\Models\\Branch",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "name": "Colombo City Store",
+                                "phone": "0112345678",
+                                "email": "colombo.city.store@vellix.lk",
+                                "address": "No. 149, Main Street",
+                                "city": "Colombo",
+                                "country": "Sri Lanka",
+                                "manager_user_id": 2,
+                                "is_active": 1,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "sales_order.created",
+                        "description": "Admin User created sales order SO-202600001 for \"Joany Klocko\" at \"Colombo City Store\" with 1 line(s) — total: 313.65.",
+                        "subject_type": "App\\Models\\Sales\\SalesOrder",
+                        "subject_id": 1,
+                        "context": "{\"items\": 1, \"total\": \"313.65\", \"branch\": \"Colombo City Store\", \"customer\": \"Joany Klocko\", \"deadline\": null, \"reference\": \"SO-202600001\", \"custom_items\": 0}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "inserted": [
+                    {
+                        "id": 12,
+                        "tenant_id": 1,
+                        "sequence_key": "sales_order:2026",
+                        "next_value": 2,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "sales_order_items": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": 120,
+                        "unit_id": null,
+                        "stock_batch_id": 120,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Cappuccino",
+                        "product_sku": "CAFE-HOT-002",
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "1.0000",
+                        "unit_price": "313.65",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "gross_total": "313.65",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "313.65",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "sales_orders": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 15,
+                        "order_date": "2026-06-15",
+                        "deadline_date": null,
+                        "subtotal": "313.65",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "313.65",
+                        "advance_paid": "0.00",
+                        "balance": "313.65",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "document_sequences": 13,
+            "sales_order_items": 2,
+            "sales_orders": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\CashMovement",
+                "attributes": {
+                    "pos_session_id": 13,
+                    "type": "in",
+                    "source": "sale",
+                    "amount": 10.56,
+                    "note": "Order SO-202600001 advance",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 111
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\CashMovement",
+                "attributes": {
+                    "pos_session_id": 13,
+                    "type": "in",
+                    "source": "sale",
+                    "amount": 5.0,
+                    "note": "Extra",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 112
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\CashMovement",
+                "attributes": {
+                    "pos_session_id": 13,
+                    "type": "cash_refund",
+                    "source": "refund",
+                    "amount": 3.34,
+                    "note": "Order SO-202600001 advance returned",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 113
+                }
+            }
+        },
+        {
+            "result": 430320.67
+        }
+    ],
+    "db": {
+        "cash_movements": {
+            "inserted": [
+                {
+                    "id": 111,
+                    "tenant_id": 1,
+                    "pos_session_id": 13,
+                    "type": "in",
+                    "source": "sale",
+                    "invoice_id": null,
+                    "return_id": null,
+                    "reason_id": null,
+                    "amount": "10.56",
+                    "note": "Order SO-202600001 advance",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 112,
+                    "tenant_id": 1,
+                    "pos_session_id": 13,
+                    "type": "in",
+                    "source": "sale",
+                    "invoice_id": null,
+                    "return_id": null,
+                    "reason_id": null,
+                    "amount": "5.00",
+                    "note": "Extra",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 113,
+                    "tenant_id": 1,
+                    "pos_session_id": 13,
+                    "type": "cash_refund",
+                    "source": "refund",
+                    "invoice_id": null,
+                    "return_id": null,
+                    "reason_id": null,
+                    "amount": "3.34",
+                    "note": "Order SO-202600001 advance returned",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

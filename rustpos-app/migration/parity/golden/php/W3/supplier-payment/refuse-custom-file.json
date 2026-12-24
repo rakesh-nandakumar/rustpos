@@ -1,0 +1,66 @@
+{
+    "id": "W3/supplier-payment/refuse-custom-file",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Lookups\\PaymentMethod",
+                    "attributes": {
+                        "code": "wallet",
+                        "name": "Wallet",
+                        "is_active": true,
+                        "requires_reference": false,
+                        "requires_cheque_fields": false,
+                        "auto_approve": true,
+                        "sort_order": 9,
+                        "fields": "[{\"key\":\"wallet\",\"label\":\"Wallet no\",\"type\":\"text\",\"required\":true},{\"key\":\"pin\",\"label\":\"Pin\",\"type\":\"number\"},{\"key\":\"net\",\"label\":\"Network\",\"type\":\"dropdown\",\"options\":[\"Dialog\",\"Hutch\"]},{\"key\":\"proof\",\"label\":\"Proof\",\"type\":\"file\"}]",
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 7
+                    }
+                }
+            }
+        ],
+        "db": {
+            "payment_methods": {
+                "inserted": [
+                    {
+                        "id": 7,
+                        "tenant_id": 1,
+                        "code": "wallet",
+                        "name": "Wallet",
+                        "requires_reference": 0,
+                        "requires_cheque_fields": 0,
+                        "fields": "[{\"key\": \"wallet\", \"type\": \"text\", \"label\": \"Wallet no\", \"required\": true}, {\"key\": \"pin\", \"type\": \"number\", \"label\": \"Pin\"}, {\"key\": \"net\", \"type\": \"dropdown\", \"label\": \"Network\", \"options\": [\"Dialog\", \"Hutch\"]}, {\"key\": \"proof\", \"type\": \"file\", \"label\": \"Proof\"}]",
+                        "auto_approve": 1,
+                        "sort_order": 9,
+                        "is_active": 1,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "payment_methods": 8
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "The upload field must be a file.",
+                "errors": {
+                    "custom_uploads.proof": [
+                        "The upload field must be a file."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

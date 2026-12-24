@@ -1,0 +1,50 @@
+{
+    "id": "W5/card-machine-settle/refuse-nothing-to-settle",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Machine 9001",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "card_machines": 9002
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Card machine Machine 9001 has nothing to settle."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

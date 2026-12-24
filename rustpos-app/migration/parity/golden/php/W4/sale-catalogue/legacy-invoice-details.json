@@ -1,0 +1,237 @@
+{
+    "id": "W4/sale-catalogue/legacy-invoice-details",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_units": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "barcode": [
+                                null,
+                                "PACK-41"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "barcode": [
+                                null,
+                                "4790001"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 86
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 122
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-01-01 00:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "stock_batches": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000009000009001",
+                        "branch_id": 1,
+                        "product_id": 85,
+                        "internal_batch_number": "PAR-9001",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "5.0000",
+                        "available_quantity": "5.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "2800.000000",
+                        "sale_price": "4000.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 40,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-12-24 09:00:00",
+                        "updated_at": null,
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "invoice_vat_enabled": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_units": 21,
+            "products": 155,
+            "stock_batches": 9002,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "id": 41,
+                    "name": "Red Lentils (Dhal) 1kg",
+                    "sku": "GRO-RICE-005",
+                    "barcode": null,
+                    "unit_label": "KG",
+                    "is_active": true,
+                    "is_serial_tracked": false,
+                    "price": 1492.93,
+                    "stock": 25.0,
+                    "vat_rate": 0.0
+                },
+                {
+                    "id": 85,
+                    "name": "Ball Valve 1/2in",
+                    "sku": "HW-PLUMB-003",
+                    "barcode": "4790001",
+                    "unit_label": "MTR",
+                    "is_active": true,
+                    "is_serial_tracked": false,
+                    "price": 4000.0,
+                    "stock": 184.0,
+                    "vat_rate": 18.0
+                },
+                {
+                    "id": 86,
+                    "name": "Teflon Tape",
+                    "sku": "HW-PLUMB-004",
+                    "barcode": null,
+                    "unit_label": "MTR",
+                    "is_active": false,
+                    "is_serial_tracked": false,
+                    "price": 1381.38,
+                    "stock": 164.0,
+                    "vat_rate": 18.0
+                },
+                {
+                    "id": 122,
+                    "name": "Black Tea",
+                    "sku": "CAFE-HOT-004",
+                    "barcode": null,
+                    "unit_label": "EACH",
+                    "is_active": false,
+                    "is_serial_tracked": false,
+                    "price": 447.38,
+                    "stock": 101.0,
+                    "vat_rate": 0.0
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "id": 85,
+                    "name": "Ball Valve 1/2in",
+                    "sku": "HW-PLUMB-003",
+                    "barcode": "4790001",
+                    "unit_label": "MTR",
+                    "is_active": true,
+                    "is_serial_tracked": false,
+                    "price": null,
+                    "stock": 0.0,
+                    "vat_rate": 18.0
+                },
+                {
+                    "id": 120,
+                    "name": "Cappuccino",
+                    "sku": "CAFE-HOT-002",
+                    "barcode": null,
+                    "unit_label": "EACH",
+                    "is_active": true,
+                    "is_serial_tracked": false,
+                    "price": null,
+                    "stock": 0.0,
+                    "vat_rate": 0.0
+                }
+            ]
+        },
+        {
+            "result": []
+        },
+        {
+            "result": [
+                {
+                    "id": 85,
+                    "name": "Ball Valve 1/2in",
+                    "sku": "HW-PLUMB-003",
+                    "barcode": "4790001",
+                    "unit_label": "MTR",
+                    "is_active": true,
+                    "is_serial_tracked": false,
+                    "price": 3994.05,
+                    "stock": 108.0,
+                    "vat_rate": 18.0
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

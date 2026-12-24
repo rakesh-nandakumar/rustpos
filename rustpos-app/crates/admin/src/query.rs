@@ -3,9 +3,11 @@
 use std::any::Any;
 use std::sync::Arc;
 
+use data::support::php;
 use data::tenancy::Scoped;
 use laravel::db::{Builder, Condition, Order};
 use laravel::model::Model;
+use laravel::numeric::Decimal;
 use serde_json::Value;
 
 use crate::cx::Cx;
@@ -179,9 +181,9 @@ impl<M: Scoped + Clone + Sync> AnyQuery for Typed<M> {
     }
 
     fn sum(&self, column: &str) -> Boxed<f64> {
-        let sum = self.0.clone().unordered().sum::<f64>(column);
+        let sum = self.0.clone().unordered().sum::<Decimal>(column);
 
-        Box::pin(async move { Ok(sum.await?.unwrap_or_default()) })
+        Box::pin(async move { Ok(sum.await?.map(php::float).unwrap_or_default()) })
     }
 
     fn pluck(&self, column: &str) -> Boxed<Vec<Value>> {

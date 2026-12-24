@@ -1,0 +1,29 @@
+{
+    "id": "W3/grn/refuse-level-minimum-text",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@assertPriceLevels",
+            "args": [
+                [
+                    {
+                        "product_id": 1,
+                        "quantity": 1.0,
+                        "unit_cost": 1,
+                        "sale_price": 1
+                    },
+                    {
+                        "product_id": 120,
+                        "quantity": 2.0,
+                        "unit_cost": 100,
+                        "sale_price": 180,
+                        "min_sale_price": "x"
+                    }
+                ]
+            ]
+        }
+    ]
+}

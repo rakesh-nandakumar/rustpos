@@ -1,0 +1,24 @@
+{
+    "id": "W9/data-purge/normalize/date-is-a-number",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "customers",
+                        "filters": {
+                            "date": {
+                                "to": 20260101
+                            }
+                        }
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

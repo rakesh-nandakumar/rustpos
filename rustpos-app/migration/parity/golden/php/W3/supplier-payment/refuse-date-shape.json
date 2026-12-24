@@ -1,0 +1,24 @@
+{
+    "id": "W3/supplier-payment/refuse-date-shape",
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "The payment date field must match the format Y-m-d. (and 2 more errors)",
+                "errors": {
+                    "payment_date": [
+                        "The payment date field must match the format Y-m-d.",
+                        "The payment date field must be a date before or equal to today."
+                    ],
+                    "settled_date": [
+                        "The settled date field must be a date after or equal to payment date."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

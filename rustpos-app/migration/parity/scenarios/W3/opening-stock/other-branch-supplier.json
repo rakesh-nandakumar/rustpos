@@ -1,0 +1,45 @@
+{
+    "id": "W3/opening-stock/other-branch-supplier",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "branch": 1,
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Tracked goods",
+                    "sku": "PAR-TRACKED",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\OpeningStockService@create",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                {
+                    "branch_id": 2,
+                    "reference": "OPEN-1",
+                    "note": "Opening",
+                    "items": {
+                        "k": {
+                            "quantity": 2,
+                            "unit_cost": "",
+                            "sale_price": 15
+                        }
+                    },
+                    "supplier_id": 12
+                },
+                1
+            ]
+        }
+    ]
+}

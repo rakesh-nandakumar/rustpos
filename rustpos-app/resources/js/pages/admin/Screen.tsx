@@ -4,7 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { createHost } from '../../admin/host';
 import { Layout } from '../../admin/panel/Layout';
 import { LOGO_STYLE } from '../../admin/panel/Logo';
-import { bootAlpine } from '../../admin/runtime/alpine';
+import { runPanelScripts } from '../../admin/runtime/alpine';
 import { HostContext } from '../../admin/runtime/host';
 import { ScreenView } from '../../admin/Screen';
 import { PanelStyles } from '../../admin/styles';
@@ -25,8 +25,8 @@ export default function AdminScreen({ panel, screen }: Props) {
     const heading = view?.type === 'page' ? view.heading : null;
 
     useEffect(() => {
-        void bootAlpine();
-    }, []);
+        void runPanelScripts(panel.scripts ?? []);
+    }, [panel.scripts]);
     useEffect(() => {
         setNavigator(panel.spa ? (url) => router.visit(url) : null, panel.url);
     }, [panel.spa, panel.url]);

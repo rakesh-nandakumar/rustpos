@@ -1,0 +1,97 @@
+{
+    "id": "W3/cheque/refuse-amount-zero",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Cheques\\ChequeAccount",
+                    "attributes": {
+                        "feed": "cheque",
+                        "offset_x": 0,
+                        "offset_y": 0,
+                        "is_active": true,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": "Fort",
+                        "account_number": "0012",
+                        "account_name": "Main",
+                        "seal_text": null,
+                        "last_cheque_number": "000099",
+                        "century_printed": true,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "cheque_account.created",
+                        "description": "Cheque Account - Created on ChequeAccount#1.",
+                        "subject_type": "App\\Models\\Cheques\\ChequeAccount",
+                        "subject_id": 1,
+                        "context": "{\"account\": \"0012 · BOC · Fort\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cheque_accounts": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": "Fort",
+                        "account_number": "0012",
+                        "account_name": "Main",
+                        "seal_text": null,
+                        "last_cheque_number": "000099",
+                        "century_printed": 1,
+                        "feed": "cheque",
+                        "offset_x": "0.0",
+                        "offset_y": "0.0",
+                        "field_offsets": null,
+                        "is_active": 1,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "cheque_accounts": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Enter an amount above zero, with up to two decimals.",
+                "errors": {
+                    "amount": [
+                        "Enter an amount above zero, with up to two decimals."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

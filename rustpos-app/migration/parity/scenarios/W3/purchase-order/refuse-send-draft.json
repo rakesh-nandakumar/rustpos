@@ -1,0 +1,20 @@
+{
+    "id": "W3/purchase-order/refuse-send-draft",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PurchaseOrderService@send",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,96 @@
+{
+    "id": "W5/invoice-delete/serials",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET is_batch_tracked = 1, is_serial_tracked = 1 WHERE id = 120"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9001, 1, '01J00000000000008000009001', 120, 120, 1, 'SN-9001', 45, 100)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9002, 1, '01J00000000000008000009002', 120, 120, 1, 'SN-9002', 45, 100)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9003, 1, '01J00000000000008000009003', 120, 120, 1, 'SN-9003', 45, 100)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9004, 1, '01J00000000000008000009004', 120, 120, 1, 'SN-9004', 47, 100)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9005, 1, '01J00000000000008000009005', 120, NULL, 1, 'SN-9005', 45, 100)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9006, 1, '01J00000000000008000009006', 85, 85, 1, 'SN-9006', 45, 100)"
+            ]
+        },
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 2.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0,
+                        "serial_ids": [
+                            9001,
+                            9002
+                        ]
+                    }
+                ],
+                [
+                    {
+                        "method": "cash",
+                        "amount": 100.0
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@delete",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.7.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

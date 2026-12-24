@@ -1,0 +1,255 @@
+{
+    "id": "W3/grn-payment/shown-cash",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Inventory\\Grn",
+                    "attributes": {
+                        "grn_number": "DOC-00082",
+                        "branch_id": 1,
+                        "supplier_document_id": null,
+                        "supplier_id": 12,
+                        "purchase_order_id": null,
+                        "reference": "GRN-00054",
+                        "grn_date": "2026-06-15 00:00:00",
+                        "note": null,
+                        "grn_status_id": 1,
+                        "expenses": "[]",
+                        "payment_details": "{\"payment_type\":\"cash\"}",
+                        "prn_credit_details": "[]",
+                        "supplier_adjustment_reason": null,
+                        "supplier_adjustment_other_reason": null,
+                        "supplier_adjustment_amount": 0.0,
+                        "discounts": "[]",
+                        "gross_total": 100.0,
+                        "free_discount_total": 0.0,
+                        "line_discount_total": 0.0,
+                        "bill_discount_total": 0.0,
+                        "expense_total": 0.0,
+                        "net_total": 100.0,
+                        "total_cost": 100.0,
+                        "free_goods_allocation": "item",
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 82
+                    },
+                    "relations": {
+                        "branch": {
+                            "$model": "App\\Models\\Branch",
+                            "attributes": {
+                                "id": 1,
+                                "name": "Colombo City Store"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "grn.created",
+                        "description": "Admin User created GRN DOC-00082 at branch \"Colombo City Store\" as a draft with 1 item(s). Reference: GRN-00054.",
+                        "subject_type": "App\\Models\\Inventory\\Grn",
+                        "subject_id": 82,
+                        "context": "{\"note\": null, \"branch\": \"Colombo City Store\", \"status\": \"draft\", \"reference\": \"GRN-00054\", \"grn_number\": \"DOC-00082\", \"items_count\": 1}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 4
+                        },
+                        "changes": {
+                            "next_value": [
+                                54,
+                                55
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-06-15 10:00:00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 5
+                        },
+                        "changes": {
+                            "next_value": [
+                                82,
+                                83
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-06-15 10:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "grn_items": {
+                "inserted": [
+                    {
+                        "id": 1032,
+                        "tenant_id": 1,
+                        "grn_id": 82,
+                        "product_id": 120,
+                        "unit_id": 1,
+                        "expiry_date": null,
+                        "manufacture_date": null,
+                        "batch_cost": null,
+                        "stock_batch_id": 120,
+                        "serial_numbers": null,
+                        "quantity": "1.0000",
+                        "unit_cost": "100.00",
+                        "sale_price": "180.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "free_quantity": "0.0000",
+                        "discounts": "[]",
+                        "gross_total": "100.00",
+                        "free_discount_total": "0.00",
+                        "line_discount_total": "0.00",
+                        "bill_discount_total": "0.00",
+                        "expense_total": "0.00",
+                        "net_total": "100.00",
+                        "effective_unit_cost": "100.000000",
+                        "cost_override": null,
+                        "calculated_unit_cost": "100.000000",
+                        "cost_total": "100.000000",
+                        "markup_percentage": null,
+                        "min_sale_price": null,
+                        "discount_limit_price": null,
+                        "min_sale_price_entered": 0
+                    }
+                ]
+            },
+            "grns": {
+                "inserted": [
+                    {
+                        "id": 82,
+                        "tenant_id": 1,
+                        "grn_number": "DOC-00082",
+                        "branch_id": 1,
+                        "supplier_document_id": null,
+                        "supplier_id": 12,
+                        "purchase_order_id": null,
+                        "grn_status_id": 1,
+                        "reference": "GRN-00054",
+                        "grn_date": "2026-06-15",
+                        "note": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "discounts": "[]",
+                        "gross_total": "100.00",
+                        "free_discount_total": "0.00",
+                        "line_discount_total": "0.00",
+                        "bill_discount_total": "0.00",
+                        "expenses": "[]",
+                        "expense_total": "0.00",
+                        "net_total": "100.00",
+                        "total_cost": "100.00",
+                        "free_goods_allocation": "item",
+                        "payment_details": "{\"payment_type\": \"cash\"}",
+                        "prn_credit_details": "[]",
+                        "supplier_adjustment_reason": null,
+                        "supplier_adjustment_other_reason": null,
+                        "supplier_adjustment_amount": "0.00"
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "sale_price": [
+                                "313.65",
+                                "180.00"
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-06-15 10:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "document_sequences": 12,
+            "grn_items": 1033,
+            "grns": 83,
+            "stock_batches": 463
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "method": "Cash",
+                    "amount": 100.0,
+                    "reference": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_date": null,
+                    "payment_number": null,
+                    "status": "Not posted"
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "method": "cash",
+                    "method_id": 1,
+                    "amount": "100.00",
+                    "reference": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_date": null
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "method": "cash",
+                    "method_id": 1,
+                    "amount": "100.00",
+                    "reference": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_date": null
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

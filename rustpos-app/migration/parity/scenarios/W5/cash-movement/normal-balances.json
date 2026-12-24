@@ -1,0 +1,318 @@
+{
+    "id": "W5/cash-movement/normal-balances",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CashMovementService@taCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalOpeningBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalClosingBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalExpectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@taCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 7
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalOpeningBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 7
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalClosingBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 7
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalExpectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 7
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@taCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 9
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalOpeningBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 9
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalClosingBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 9
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalExpectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 9
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@taCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 10
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalOpeningBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 10
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalClosingBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 10
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalExpectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 10
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@taCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 11
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalOpeningBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 11
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalClosingBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 11
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalExpectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 11
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@taCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 12
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalOpeningBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 12
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalClosingBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 12
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalExpectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 12
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@taCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalOpeningBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalClosingBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@normalExpectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                }
+            ]
+        }
+    ]
+}

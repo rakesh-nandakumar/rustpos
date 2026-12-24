@@ -1,0 +1,15 @@
+{
+    "id": "W9/data-purge/token/garbage",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeToken::read",
+            "args": [
+                "garbage",
+                "purge"
+            ]
+        }
+    ]
+}

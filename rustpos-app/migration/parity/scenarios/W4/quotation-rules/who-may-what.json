@@ -1,0 +1,70 @@
+{
+    "id": "W4/quotation-rules/who-may-what",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@authorize",
+            "args": [
+                "access"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@authorize",
+            "args": [
+                "create"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@authorize",
+            "args": [
+                "edit"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@authorize",
+            "args": [
+                "confirm"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@authorize",
+            "args": [
+                "invoice"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@authorize",
+            "args": [
+                "print"
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@unlistedEnabled",
+            "args": []
+        },
+        {
+            "call": "App\\Services\\QuotationService@latestPrice",
+            "args": [
+                85,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@latestPrice",
+            "args": [
+                85,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@accessibleBranch",
+            "args": [
+                1
+            ]
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "id": "W4/device-till/refuse-needed-gone",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 99
+    },
+    "steps": [
+        {
+            "call": "App\\Services\\PosSessionService@requireDeviceSession",
+            "args": [
+                1
+            ]
+        }
+    ]
+}

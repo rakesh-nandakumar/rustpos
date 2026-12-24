@@ -1,0 +1,25 @@
+{
+    "id": "W3/grn/create-without-supplier",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 2
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 1.5,
+                        "unit_cost": null,
+                        "sale_price": null
+                    }
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,58 @@
+{
+    "id": "W4/quotation-send/refuse-customer-off",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\QuotationService@save",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "items": [
+                        {
+                            "product_id": 85,
+                            "quantity": 2,
+                            "unit_price": 3500
+                        },
+                        {
+                            "product_id": 120,
+                            "quantity": "3",
+                            "unit_price": "313.65"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@confirm",
+            "args": [
+                {
+                    "$ref": "setup.0.result.id"
+                },
+                true,
+                1
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE customers SET is_active = 0 WHERE id = 55"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@sendToPos",
+            "args": [
+                {
+                    "$ref": "setup.0.result.id"
+                },
+                2
+            ]
+        }
+    ]
+}

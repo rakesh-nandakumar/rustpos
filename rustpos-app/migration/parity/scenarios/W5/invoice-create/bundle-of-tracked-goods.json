@@ -1,0 +1,44 @@
+{
+    "id": "W5/invoice-create/bundle-of-tracked-goods",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET is_batch_tracked = 1 WHERE id = 120"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9001, 1, '01J00000000000009000009001', 1, 120, 'PAR-9001', 2, 2, 210, 400, 40, '2026-01-01 09:00:00')"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": null,
+                        "product_bundle_id": 2,
+                        "product_name": "Bundle",
+                        "quantity": 3.0,
+                        "unit_price": 1
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

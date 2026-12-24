@@ -1,0 +1,1523 @@
+{
+    "id": "W9/data-purge/loyalty-changed-since",
+    "steps": [
+        {
+            "result": [
+                {
+                    "key": "sales_invoices",
+                    "filters": {
+                        "branch": [
+                            1
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "result": {
+                "$object": "App\\Services\\Tenancy\\DataPurge\\PurgePlan",
+                "props": {
+                    "tenantId": 1,
+                    "selections": [
+                        {
+                            "key": "sales_invoices",
+                            "filters": {
+                                "branch": [
+                                    1
+                                ]
+                            }
+                        }
+                    ],
+                    "categories": {
+                        "sales_invoices": {
+                            "label": "Invoices & POS sales",
+                            "module": "sales",
+                            "master": false,
+                            "roots": {
+                                "invoices": 70
+                            },
+                            "total": 70
+                        }
+                    },
+                    "ids": {
+                        "invoice_items": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            54,
+                            55,
+                            56,
+                            57,
+                            58,
+                            59,
+                            73,
+                            74,
+                            75,
+                            76,
+                            82,
+                            83,
+                            84,
+                            85,
+                            86,
+                            87,
+                            88,
+                            89,
+                            113,
+                            114,
+                            115,
+                            116,
+                            117,
+                            118,
+                            120,
+                            121,
+                            122,
+                            123,
+                            124,
+                            157,
+                            202,
+                            203,
+                            326,
+                            327,
+                            328,
+                            329,
+                            330,
+                            376,
+                            515,
+                            517,
+                            533,
+                            545,
+                            546,
+                            655,
+                            656,
+                            674,
+                            675,
+                            676,
+                            700,
+                            701,
+                            702,
+                            703,
+                            704,
+                            705,
+                            740,
+                            741,
+                            742,
+                            743,
+                            744,
+                            748,
+                            829,
+                            830,
+                            916,
+                            930,
+                            934,
+                            935,
+                            936,
+                            946,
+                            970,
+                            971,
+                            972,
+                            973,
+                            974,
+                            1005,
+                            1006,
+                            1007,
+                            1008,
+                            1031,
+                            1032,
+                            1035,
+                            1036,
+                            1037,
+                            1038,
+                            1039,
+                            1076,
+                            1077,
+                            1078,
+                            1095,
+                            1096,
+                            1195,
+                            1201,
+                            1202,
+                            1203,
+                            1204,
+                            1205,
+                            1206,
+                            1207,
+                            1208,
+                            1273,
+                            1274,
+                            1275,
+                            1276,
+                            1308,
+                            1396,
+                            1397,
+                            1398,
+                            1465,
+                            1467,
+                            1468,
+                            1499,
+                            1500,
+                            1511,
+                            1512,
+                            1515,
+                            1516,
+                            1517,
+                            1526,
+                            1527,
+                            1528,
+                            1529,
+                            1530,
+                            1579,
+                            1587,
+                            1588,
+                            1589,
+                            1590,
+                            1627,
+                            1628,
+                            1629,
+                            1633,
+                            1634,
+                            1635,
+                            1636,
+                            1637,
+                            1638,
+                            1639,
+                            1640,
+                            1647,
+                            1648,
+                            1649,
+                            1650,
+                            1651,
+                            1667,
+                            1668,
+                            1669,
+                            1670,
+                            1671,
+                            1703,
+                            1731,
+                            1732,
+                            1733,
+                            1734,
+                            1735,
+                            1739,
+                            1769,
+                            1770,
+                            1771,
+                            1774,
+                            1775,
+                            1782,
+                            1783,
+                            1784,
+                            1785,
+                            1794,
+                            1795,
+                            1796,
+                            1809,
+                            1810,
+                            1811,
+                            1816,
+                            1817,
+                            1822,
+                            1823,
+                            1824,
+                            1825,
+                            1826,
+                            1827,
+                            1830,
+                            1831
+                        ],
+                        "invoice_settlements": [
+                            6,
+                            14,
+                            25,
+                            26,
+                            28,
+                            35,
+                            36,
+                            43,
+                            44,
+                            49,
+                            50,
+                            59,
+                            60,
+                            63,
+                            66,
+                            68,
+                            70,
+                            72,
+                            85,
+                            87,
+                            88,
+                            98,
+                            103,
+                            119,
+                            121,
+                            129,
+                            135,
+                            139,
+                            141,
+                            144,
+                            145,
+                            148,
+                            151,
+                            156,
+                            157,
+                            158,
+                            159,
+                            163,
+                            164,
+                            169,
+                            172,
+                            173,
+                            176,
+                            177,
+                            178,
+                            179,
+                            180,
+                            182,
+                            183
+                        ],
+                        "invoices": [
+                            1,
+                            15,
+                            16,
+                            23,
+                            25,
+                            26,
+                            33,
+                            35,
+                            36,
+                            50,
+                            65,
+                            103,
+                            117,
+                            157,
+                            159,
+                            165,
+                            169,
+                            209,
+                            216,
+                            223,
+                            224,
+                            236,
+                            238,
+                            265,
+                            293,
+                            298,
+                            300,
+                            305,
+                            312,
+                            322,
+                            330,
+                            332,
+                            346,
+                            353,
+                            383,
+                            386,
+                            387,
+                            388,
+                            410,
+                            411,
+                            424,
+                            450,
+                            471,
+                            473,
+                            483,
+                            488,
+                            490,
+                            494,
+                            509,
+                            514,
+                            528,
+                            530,
+                            531,
+                            534,
+                            539,
+                            549,
+                            560,
+                            562,
+                            574,
+                            576,
+                            580,
+                            581,
+                            585,
+                            591,
+                            594,
+                            597,
+                            598,
+                            599,
+                            601,
+                            602
+                        ],
+                        "loyalty_point_transactions": [
+                            3,
+                            7,
+                            9,
+                            15,
+                            18,
+                            23,
+                            29,
+                            30,
+                            34,
+                            42,
+                            46,
+                            48,
+                            49,
+                            55,
+                            58,
+                            59,
+                            69,
+                            70,
+                            73,
+                            75,
+                            78,
+                            80,
+                            87,
+                            88,
+                            89,
+                            91,
+                            92,
+                            93
+                        ],
+                        "transaction_claims": [
+                            6,
+                            14,
+                            25,
+                            26,
+                            28,
+                            35,
+                            36,
+                            43,
+                            44,
+                            49,
+                            50,
+                            59,
+                            60,
+                            63,
+                            66,
+                            68,
+                            70,
+                            72,
+                            85,
+                            87,
+                            88,
+                            98,
+                            103,
+                            119,
+                            121,
+                            129,
+                            135,
+                            139,
+                            141,
+                            144,
+                            145,
+                            148,
+                            151,
+                            156,
+                            157,
+                            158,
+                            159,
+                            163,
+                            164,
+                            169,
+                            172,
+                            173,
+                            176,
+                            177,
+                            178,
+                            179,
+                            180,
+                            186,
+                            187,
+                            188,
+                            189,
+                            194,
+                            195,
+                            196,
+                            197,
+                            203,
+                            206,
+                            207,
+                            208,
+                            210,
+                            211,
+                            214,
+                            215,
+                            220,
+                            221,
+                            222,
+                            223,
+                            225,
+                            226,
+                            234,
+                            235,
+                            236,
+                            240,
+                            241,
+                            242,
+                            244,
+                            248,
+                            249,
+                            250,
+                            251,
+                            255,
+                            256,
+                            257,
+                            259,
+                            264,
+                            265
+                        ],
+                        "transactions": [
+                            6,
+                            14,
+                            25,
+                            26,
+                            28,
+                            35,
+                            36,
+                            43,
+                            44,
+                            49,
+                            50,
+                            59,
+                            60,
+                            63,
+                            66,
+                            68,
+                            70,
+                            72,
+                            85,
+                            87,
+                            88,
+                            98,
+                            103,
+                            119,
+                            121,
+                            129,
+                            135,
+                            139,
+                            141,
+                            144,
+                            145,
+                            148,
+                            151,
+                            156,
+                            157,
+                            158,
+                            159,
+                            163,
+                            164,
+                            169,
+                            172,
+                            173,
+                            176,
+                            177,
+                            178,
+                            179,
+                            180,
+                            184,
+                            185,
+                            186,
+                            190,
+                            191,
+                            196,
+                            199,
+                            201,
+                            203,
+                            208,
+                            209,
+                            211,
+                            216,
+                            217,
+                            220,
+                            222,
+                            225,
+                            226,
+                            227,
+                            230,
+                            231,
+                            233,
+                            252,
+                            253
+                        ],
+                        "voucher_redemptions": [
+                            1,
+                            13,
+                            14,
+                            21,
+                            23,
+                            24,
+                            31,
+                            33,
+                            34
+                        ]
+                    },
+                    "seeded": {
+                        "invoices": 70
+                    },
+                    "reasons": {
+                        "invoice_items": [
+                            {
+                                "kind": "cascade",
+                                "table": "invoices",
+                                "count": 183
+                            }
+                        ],
+                        "invoice_settlements": [
+                            {
+                                "kind": "cascade",
+                                "table": "invoices",
+                                "count": 49
+                            }
+                        ],
+                        "loyalty_point_transactions": [
+                            {
+                                "kind": "cascade",
+                                "table": "invoices",
+                                "count": 28
+                            }
+                        ],
+                        "transaction_claims": [
+                            {
+                                "kind": "cascade",
+                                "table": "invoices",
+                                "count": 73
+                            },
+                            {
+                                "kind": "cascade",
+                                "table": "transactions",
+                                "count": 13
+                            }
+                        ],
+                        "voucher_redemptions": [
+                            {
+                                "kind": "cascade",
+                                "table": "invoices",
+                                "count": 9
+                            }
+                        ],
+                        "transactions": [
+                            {
+                                "kind": "owner",
+                                "table": "transaction_claims",
+                                "count": 71
+                            }
+                        ]
+                    },
+                    "nullify": [
+                        {
+                            "table": "return_items",
+                            "column": "invoice_id",
+                            "loose": false,
+                            "rows": {
+                                "12": 25,
+                                "17": 36,
+                                "15": 65,
+                                "35": 159,
+                                "46": 165,
+                                "29": 169,
+                                "8": 265,
+                                "21": 346,
+                                "52": 383,
+                                "33": 411,
+                                "42": 483,
+                                "41": 560,
+                                "37": 585,
+                                "1": 594,
+                                "44": 597,
+                                "56": 602
+                            }
+                        },
+                        {
+                            "table": "return_items",
+                            "column": "invoice_item_id",
+                            "loose": false,
+                            "rows": {
+                                "12": 82,
+                                "17": 124,
+                                "15": 203,
+                                "35": 517,
+                                "46": 533,
+                                "29": 545,
+                                "8": 830,
+                                "21": 1078,
+                                "52": 1195,
+                                "33": 1276,
+                                "42": 1500,
+                                "41": 1734,
+                                "37": 1796,
+                                "1": 1817,
+                                "44": 1822,
+                                "56": 1831
+                            }
+                        },
+                        {
+                            "table": "serial_ownership_history",
+                            "column": "invoice_id",
+                            "loose": false,
+                            "rows": {
+                                "603": 16,
+                                "604": 16,
+                                "608": 23,
+                                "611": 26,
+                                "615": 33,
+                                "616": 33,
+                                "643": 103,
+                                "644": 103,
+                                "697": 216,
+                                "705": 236,
+                                "730": 312,
+                                "734": 322,
+                                "747": 353,
+                                "775": 386,
+                                "780": 410,
+                                "803": 473,
+                                "804": 473,
+                                "812": 494,
+                                "813": 494,
+                                "819": 514,
+                                "826": 531,
+                                "829": 539
+                            }
+                        }
+                    ],
+                    "warnings": [
+                        "13 payment claim(s) will be removed from 13 invoice(s) that are kept. Their paid amount and balance are not recalculated."
+                    ],
+                    "zeroStock": null,
+                    "fingerprint": "13ebfce881d528ee5f923388b832bbd9fb28746bb15ea02614a238497a7f2d53"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Central\\TenantDataPurge",
+                "attributes": {
+                    "status": "restored",
+                    "uuid": "00000000-0000-4000-8000-000000000002",
+                    "tenant_id": 1,
+                    "central_admin_id": 1,
+                    "selections": "[{\"key\":\"sales_invoices\",\"filters\":{\"branch\":[1]}}]",
+                    "summary": "{\"total_rows\":496,\"categories\":[{\"key\":\"sales_invoices\",\"label\":\"Invoices & POS sales\",\"module\":\"sales\",\"master\":false,\"count\":70,\"roots\":[{\"table\":\"invoices\",\"label\":\"Invoices\",\"count\":70}]}],\"also_deleted\":[{\"table\":\"invoice_items\",\"label\":\"Invoice lines\",\"count\":183,\"because\":[{\"kind\":\"cascade\",\"table\":\"invoices\",\"count\":183,\"label\":\"Invoices\"}]},{\"table\":\"invoice_settlements\",\"label\":\"Invoice settlements\",\"count\":49,\"because\":[{\"kind\":\"cascade\",\"table\":\"invoices\",\"count\":49,\"label\":\"Invoices\"}]},{\"table\":\"loyalty_point_transactions\",\"label\":\"Loyalty points history\",\"count\":28,\"because\":[{\"kind\":\"cascade\",\"table\":\"invoices\",\"count\":28,\"label\":\"Invoices\"}]},{\"table\":\"transaction_claims\",\"label\":\"Payment claims\",\"count\":86,\"because\":[{\"kind\":\"cascade\",\"table\":\"invoices\",\"count\":73,\"label\":\"Invoices\"},{\"kind\":\"cascade\",\"table\":\"transactions\",\"count\":13,\"label\":\"Payments & receipts\"}]},{\"table\":\"transactions\",\"label\":\"Payments & receipts\",\"count\":71,\"because\":[{\"kind\":\"owner\",\"table\":\"transaction_claims\",\"count\":71,\"label\":\"Payment claims\"}]},{\"table\":\"voucher_redemptions\",\"label\":\"Voucher redemptions\",\"count\":9,\"because\":[{\"kind\":\"cascade\",\"table\":\"invoices\",\"count\":9,\"label\":\"Invoices\"}]}],\"unlinked\":[{\"table\":\"return_items\",\"label\":\"Return lines\",\"column\":\"invoice_id\",\"count\":16},{\"table\":\"return_items\",\"label\":\"Return lines\",\"column\":\"invoice_item_id\",\"count\":16},{\"table\":\"serial_ownership_history\",\"label\":\"Serial ownership history\",\"column\":\"invoice_id\",\"count\":22}],\"warnings\":[\"13 payment claim(s) will be removed from 13 invoice(s) that are kept. Their paid amount and balance are not recalculated.\"],\"zero_stock\":null,\"tables\":[{\"table\":\"invoice_items\",\"label\":\"Invoice lines\",\"count\":183,\"selected\":0},{\"table\":\"invoice_settlements\",\"label\":\"Invoice settlements\",\"count\":49,\"selected\":0},{\"table\":\"invoices\",\"label\":\"Invoices\",\"count\":70,\"selected\":70},{\"table\":\"loyalty_point_transactions\",\"label\":\"Loyalty points history\",\"count\":28,\"selected\":0},{\"table\":\"transaction_claims\",\"label\":\"Payment claims\",\"count\":86,\"selected\":0},{\"table\":\"transactions\",\"label\":\"Payments & receipts\",\"count\":71,\"selected\":0},{\"table\":\"voucher_redemptions\",\"label\":\"Voucher redemptions\",\"count\":9,\"selected\":0}],\"fingerprint\":\"13ebfce881d528ee5f923388b832bbd9fb28746bb15ea02614a238497a7f2d53\",\"reconciled\":43,\"numbering\":\"restart\"}",
+                    "fingerprint": "13ebfce881d528ee5f923388b832bbd9fb28746bb15ea02614a238497a7f2d53",
+                    "note": null,
+                    "continue_numbering": false,
+                    "total_rows": 496,
+                    "backup_path": "tenant-data-backups/1/00000000-0000-4000-8000-000000000002.ndjson.gz",
+                    "backup_bytes": "<masked>",
+                    "backup_sha256": "<masked>",
+                    "expires_at": "2027-03-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 1,
+                    "restored_at": "2026-12-24 04:00:00",
+                    "restored_by": 1,
+                    "restore_summary": "{\"restored\":{\"invoices\":70,\"transactions\":71,\"invoice_items\":183,\"invoice_settlements\":49,\"loyalty_point_transactions\":28,\"transaction_claims\":86,\"voucher_redemptions\":9},\"total_restored\":496,\"skipped\":{\"total\":0,\"by_table\":[],\"samples\":[]},\"renumbered\":{\"total\":0,\"samples\":[]},\"unlinked\":[],\"relinked\":54,\"state_repairs_reverted\":38,\"state_repairs_left_alone\":5,\"dropped_columns\":[]}"
+                }
+            }
+        },
+        {
+            "result": 59
+        },
+        {
+            "result": 5
+        },
+        {
+            "result": {
+                "dry_run": false,
+                "restored": {
+                    "invoices": 70,
+                    "transactions": 71,
+                    "invoice_items": 183,
+                    "invoice_settlements": 49,
+                    "loyalty_point_transactions": 28,
+                    "transaction_claims": 86,
+                    "voucher_redemptions": 9
+                },
+                "total_restored": 496,
+                "skipped": {
+                    "total": 0,
+                    "by_table": [],
+                    "samples": []
+                },
+                "renumbered": {
+                    "total": 0,
+                    "samples": []
+                },
+                "unlinked": [],
+                "relinked": 54,
+                "state_repairs_reverted": 38,
+                "state_repairs_left_alone": 5,
+                "dropped_columns": []
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": null,
+                    "action": "tenant.data_purged",
+                    "description": "Central admin admin@vellix.com purged 496 record(s) (Invoices & POS sales) from this tenant. A backup is kept until 2027-03-24.",
+                    "subject_type": "App\\Models\\Central\\Tenant",
+                    "subject_id": 1,
+                    "context": "{\"purge\": \"00000000-0000-4000-8000-000000000002\", \"categories\": [\"sales_invoices\"], \"total_rows\": 496, \"central_admin\": \"admin@vellix.com\", \"continue_numbering\": false}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": null,
+                    "action": "tenant.data_restored",
+                    "description": "Central admin admin@vellix.com restored 496 record(s) from purge 00000000-0000-4000-8000-000000000002 (0 skipped, 0 renumbered).",
+                    "subject_type": "App\\Models\\Central\\Tenant",
+                    "subject_id": 1,
+                    "context": "{\"purge\": \"00000000-0000-4000-8000-000000000002\", \"skipped\": 0, \"restored\": 496, \"central_admin\": \"admin@vellix.com\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "customer_loyalty_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 6
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "-357.50",
+                            "-350.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 7
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "10195.27",
+                            "10202.52"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 8
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "227132.96",
+                            "227140.21"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "-4190.42",
+                            "-4183.17"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 10
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 11
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "7407.00",
+                            "7414.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 12
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "5596.56",
+                            "5603.81"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 13
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "39844.41",
+                            "39851.66"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 14
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "2882.03",
+                            "2889.28"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 15
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "300.00",
+                            "307.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 16
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "1907.00",
+                            "1914.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 17
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "1707.64",
+                            "1714.89"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 18
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "11769.20",
+                            "11776.45"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 19
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "594355.74",
+                            "594362.99"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 20
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "2423.12",
+                            "2430.37"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 21
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "6909.34",
+                            "6916.59"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 22
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "3339.47",
+                            "3346.72"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 23
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "130135.47",
+                            "130142.72"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 24
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "2168.21",
+                            "2175.46"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 25
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "8033.44",
+                            "8040.69"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 26
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "3665.09",
+                            "3672.34"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 27
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 28
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "6804.63",
+                            "6811.88"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 29
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "2804.78",
+                            "2812.03"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 30
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "23630.76",
+                            "23638.01"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 31
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "25231.33",
+                            "25238.58"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 32
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "192728.43",
+                            "192735.68"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 33
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 34
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 35
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "7570.41",
+                            "7577.66"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 36
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 37
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 38
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 39
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "6983.69",
+                            "6990.94"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 40
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 41
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "97208.88",
+                            "97216.13"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 42
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "994.62",
+                            "1001.87"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 43
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "25084.94",
+                            "25092.19"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 44
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "114794.46",
+                            "114801.71"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 45
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "94405.16",
+                            "94412.41"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 46
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "38346.55",
+                            "38353.80"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 47
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "21477.78",
+                            "21485.03"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 48
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "1057.10",
+                            "1064.35"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 49
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "169138.10",
+                            "169145.35"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 50
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 51
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "198519.92",
+                            "198527.17"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 52
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "102133.68",
+                            "102140.93"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 53
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "222522.57",
+                            "222529.82"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 54
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 55
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 56
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 57
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 58
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "0.00",
+                            "7.25"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 59
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "2124.85",
+                            "2132.10"
+                        ]
+                    }
+                }
+            ],
+            "deleted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000003000001864",
+                    "customer_id": 40,
+                    "program_id": 1,
+                    "tier_id": 1,
+                    "points_balance": "2752.47",
+                    "lifetime_points": "2752.47",
+                    "tier_evaluated_at": "2026-12-23 09:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000003000001919",
+                    "customer_id": 59,
+                    "program_id": 1,
+                    "tier_id": 2,
+                    "points_balance": "10403.35",
+                    "lifetime_points": "10403.35",
+                    "tier_evaluated_at": "2026-12-23 09:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                },
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000003000001938",
+                    "customer_id": 7,
+                    "program_id": 1,
+                    "tier_id": 2,
+                    "points_balance": "8580.13",
+                    "lifetime_points": "8580.13",
+                    "tier_evaluated_at": "2026-12-23 09:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                },
+                {
+                    "id": 4,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000003000001948",
+                    "customer_id": 43,
+                    "program_id": 1,
+                    "tier_id": 1,
+                    "points_balance": "0.00",
+                    "lifetime_points": "706.77",
+                    "tier_evaluated_at": "2026-12-23 09:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                },
+                {
+                    "id": 5,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000003000001955",
+                    "customer_id": 38,
+                    "program_id": 1,
+                    "tier_id": 1,
+                    "points_balance": "4742.31",
+                    "lifetime_points": "4742.31",
+                    "tier_evaluated_at": "2026-12-23 09:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "deleted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "sequence_key": "claim",
+                    "next_value": 223,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "sequence_key": "transaction",
+                    "next_value": 211,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                },
+                {
+                    "id": 8,
+                    "tenant_id": 1,
+                    "sequence_key": "invoice:2612",
+                    "next_value": 206,
+                    "created_at": "2026-12-23 09:00:00",
+                    "updated_at": "2026-12-23 09:00:00"
+                }
+            ]
+        },
+        "tenant_data_purges": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "uuid": "00000000-0000-4000-8000-000000000002",
+                    "tenant_id": 1,
+                    "central_admin_id": 1,
+                    "status": "restored",
+                    "selections": "[{\"key\": \"sales_invoices\", \"filters\": {\"branch\": [1]}}]",
+                    "summary": "{\"tables\": [{\"count\": 183, \"label\": \"Invoice lines\", \"table\": \"invoice_items\", \"selected\": 0}, {\"count\": 49, \"label\": \"Invoice settlements\", \"table\": \"invoice_settlements\", \"selected\": 0}, {\"count\": 70, \"label\": \"Invoices\", \"table\": \"invoices\", \"selected\": 70}, {\"count\": 28, \"label\": \"Loyalty points history\", \"table\": \"loyalty_point_transactions\", \"selected\": 0}, {\"count\": 86, \"label\": \"Payment claims\", \"table\": \"transaction_claims\", \"selected\": 0}, {\"count\": 71, \"label\": \"Payments & receipts\", \"table\": \"transactions\", \"selected\": 0}, {\"count\": 9, \"label\": \"Voucher redemptions\", \"table\": \"voucher_redemptions\", \"selected\": 0}], \"unlinked\": [{\"count\": 16, \"label\": \"Return lines\", \"table\": \"return_items\", \"column\": \"invoice_id\"}, {\"count\": 16, \"label\": \"Return lines\", \"table\": \"return_items\", \"column\": \"invoice_item_id\"}, {\"count\": 22, \"label\": \"Serial ownership history\", \"table\": \"serial_ownership_history\", \"column\": \"invoice_id\"}], \"warnings\": [\"13 payment claim(s) will be removed from 13 invoice(s) that are kept. Their paid amount and balance are not recalculated.\"], \"numbering\": \"restart\", \"categories\": [{\"key\": \"sales_invoices\", \"count\": 70, \"label\": \"Invoices & POS sales\", \"roots\": [{\"count\": 70, \"label\": \"Invoices\", \"table\": \"invoices\"}], \"master\": false, \"module\": \"sales\"}], \"reconciled\": 43, \"total_rows\": 496, \"zero_stock\": null, \"fingerprint\": \"13ebfce881d528ee5f923388b832bbd9fb28746bb15ea02614a238497a7f2d53\", \"also_deleted\": [{\"count\": 183, \"label\": \"Invoice lines\", \"table\": \"invoice_items\", \"because\": [{\"kind\": \"cascade\", \"count\": 183, \"label\": \"Invoices\", \"table\": \"invoices\"}]}, {\"count\": 49, \"label\": \"Invoice settlements\", \"table\": \"invoice_settlements\", \"because\": [{\"kind\": \"cascade\", \"count\": 49, \"label\": \"Invoices\", \"table\": \"invoices\"}]}, {\"count\": 28, \"label\": \"Loyalty points history\", \"table\": \"loyalty_point_transactions\", \"because\": [{\"kind\": \"cascade\", \"count\": 28, \"label\": \"Invoices\", \"table\": \"invoices\"}]}, {\"count\": 86, \"label\": \"Payment claims\", \"table\": \"transaction_claims\", \"because\": [{\"kind\": \"cascade\", \"count\": 73, \"label\": \"Invoices\", \"table\": \"invoices\"}, {\"kind\": \"cascade\", \"count\": 13, \"label\": \"Payments & receipts\", \"table\": \"transactions\"}]}, {\"count\": 71, \"label\": \"Payments & receipts\", \"table\": \"transactions\", \"because\": [{\"kind\": \"owner\", \"count\": 71, \"label\": \"Payment claims\", \"table\": \"transaction_claims\"}]}, {\"count\": 9, \"label\": \"Voucher redemptions\", \"table\": \"voucher_redemptions\", \"because\": [{\"kind\": \"cascade\", \"count\": 9, \"label\": \"Invoices\", \"table\": \"invoices\"}]}]}",
+                    "fingerprint": "13ebfce881d528ee5f923388b832bbd9fb28746bb15ea02614a238497a7f2d53",
+                    "note": null,
+                    "continue_numbering": 0,
+                    "total_rows": 496,
+                    "backup_path": "tenant-data-backups/1/00000000-0000-4000-8000-000000000002.ndjson.gz",
+                    "backup_bytes": "<masked>",
+                    "backup_sha256": "<masked>",
+                    "expires_at": "2027-03-24 04:00:00",
+                    "restored_at": "2026-12-24 04:00:00",
+                    "restored_by": 1,
+                    "restore_summary": "{\"skipped\": {\"total\": 0, \"samples\": [], \"by_table\": []}, \"relinked\": 54, \"restored\": {\"invoices\": 70, \"transactions\": 71, \"invoice_items\": 183, \"transaction_claims\": 86, \"invoice_settlements\": 49, \"voucher_redemptions\": 9, \"loyalty_point_transactions\": 28}, \"unlinked\": [], \"renumbered\": {\"total\": 0, \"samples\": []}, \"total_restored\": 496, \"dropped_columns\": [], \"state_repairs_reverted\": 38, \"state_repairs_left_alone\": 5}",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": {
+        "local/tenant-data-backups/1/00000000-0000-4000-8000-000000000002.ndjson.gz": {
+            "bytes": "<masked>",
+            "sha1": "<masked>"
+        }
+    }
+}

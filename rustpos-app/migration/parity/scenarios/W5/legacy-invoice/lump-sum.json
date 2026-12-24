@@ -1,0 +1,25 @@
+{
+    "id": "W5/legacy-invoice/lump-sum",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@createLegacy",
+            "args": [
+                {
+                    "total": 1234.567,
+                    "invoice_number": " OLD-1 ",
+                    "note": "From the book",
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "invoice_date": "2024-02-29"
+                },
+                [],
+                0.0
+            ]
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "id": "W4/quotation-save/refuse-half-a-serial",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET is_batch_tracked = 1, is_serial_tracked = 1 WHERE id = 85"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@save",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "items": [
+                        {
+                            "product_id": 85,
+                            "quantity": 1.5,
+                            "unit_price": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

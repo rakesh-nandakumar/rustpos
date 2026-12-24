@@ -7,6 +7,16 @@
     "now": "2026-06-15 10:00:00",
     "setup": [
         {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE tenant_settings SET inventory_cost_price_mode = ?, cost_tracking_mode = ? WHERE tenant_id = 1",
+                [
+                    "calculated",
+                    "disabled"
+                ]
+            ]
+        },
+        {
             "call": "App\\Models\\Catalog\\Product::create",
             "args": [
                 {
@@ -83,7 +93,7 @@
             "call": "App\\Services\\SupplierPricing@sync",
             "args": [
                 {
-                    "$ref": "setup.1.result"
+                    "$ref": "setup.2.result"
                 },
                 {
                     "supplier_price": 41,
@@ -98,7 +108,7 @@
             "call": "App\\Services\\SupplierPricing@sync",
             "args": [
                 {
-                    "$ref": "setup.3.result"
+                    "$ref": "setup.4.result"
                 },
                 {
                     "supplier_price": 42,
@@ -119,7 +129,7 @@
                     "min_sale_price": 80,
                     "branch_id": 1,
                     "product_id": {
-                        "$ref": "setup.0.result.id"
+                        "$ref": "setup.1.result.id"
                     },
                     "internal_batch_number": "PAR-L1",
                     "received_quantity": 10,
@@ -142,7 +152,7 @@
                     "batch_cost": 40,
                     "branch_id": 1,
                     "product_id": {
-                        "$ref": "setup.1.result.id"
+                        "$ref": "setup.2.result.id"
                     },
                     "internal_batch_number": "PAR-L2",
                     "received_quantity": 10,
@@ -164,7 +174,7 @@
                     "batch_cost": 30,
                     "branch_id": 1,
                     "product_id": {
-                        "$ref": "setup.2.result.id"
+                        "$ref": "setup.3.result.id"
                     },
                     "internal_batch_number": "PAR-L3",
                     "received_quantity": 10,
@@ -186,7 +196,7 @@
                     "batch_cost": 31,
                     "branch_id": 2,
                     "product_id": {
-                        "$ref": "setup.2.result.id"
+                        "$ref": "setup.3.result.id"
                     },
                     "internal_batch_number": "PAR-L4",
                     "received_quantity": 10,
@@ -206,7 +216,7 @@
                     "status_id": 1,
                     "branch_id": 1,
                     "product_id": {
-                        "$ref": "setup.2.result.id"
+                        "$ref": "setup.3.result.id"
                     },
                     "internal_batch_number": "PAR-L5",
                     "received_quantity": 10,
@@ -228,7 +238,7 @@
                     "batch_cost": 33,
                     "branch_id": 1,
                     "product_id": {
-                        "$ref": "setup.3.result.id"
+                        "$ref": "setup.4.result.id"
                     },
                     "internal_batch_number": "PAR-L6",
                     "received_quantity": 10,
@@ -249,7 +259,7 @@
                     "min_sale_price": 50,
                     "branch_id": 1,
                     "product_id": {
-                        "$ref": "setup.4.result.id"
+                        "$ref": "setup.5.result.id"
                     },
                     "internal_batch_number": "PAR-L7",
                     "received_quantity": 10,
@@ -271,7 +281,7 @@
                     "min_sale_price": 50,
                     "branch_id": 1,
                     "product_id": {
-                        "$ref": "setup.5.result.id"
+                        "$ref": "setup.6.result.id"
                     },
                     "internal_batch_number": "PAR-L8",
                     "received_quantity": 10,
@@ -299,16 +309,6 @@
             "call": "Illuminate\\Support\\Facades\\DB::update",
             "args": [
                 "UPDATE grn_items SET batch_cost = NULL, unit_cost = NULL WHERE id = 775"
-            ]
-        },
-        {
-            "call": "Illuminate\\Support\\Facades\\DB::update",
-            "args": [
-                "UPDATE tenant_settings SET inventory_cost_price_mode = ?, cost_tracking_mode = ? WHERE tenant_id = 1",
-                [
-                    "calculated",
-                    "disabled"
-                ]
             ]
         }
     ],

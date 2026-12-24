@@ -3,7 +3,10 @@
 
 pub mod app;
 pub mod central;
+pub mod device_sessions;
 mod look;
+pub mod permission_picker;
+pub mod report_date_range;
 
 use admin::runtime::Look;
 use laravel::session::Session;

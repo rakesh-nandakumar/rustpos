@@ -1,0 +1,35 @@
+{
+    "id": "W3/grn-delete/receipt-without-totals",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE grns SET total_cost = NULL, net_total = NULL WHERE id = 3"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE grn_items SET cost_total = NULL, net_total = NULL, bill_discount_total = NULL WHERE grn_id = 3"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@delete",
+            "args": [
+                {
+                    "$model": "App\\Models\\Inventory\\Grn",
+                    "where": {
+                        "id": 3
+                    }
+                },
+                2
+            ]
+        }
+    ]
+}

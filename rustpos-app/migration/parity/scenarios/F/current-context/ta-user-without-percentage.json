@@ -19,6 +19,17 @@
             ]
         },
         {
+            "call": "Illuminate\\Support\\Facades\\Auth::setUser",
+            "args": [
+                {
+                    "$model": "App\\Models\\User",
+                    "where": {
+                        "email": "colombo.city.store.manager@vellix.lk"
+                    }
+                }
+            ]
+        },
+        {
             "call": "App\\Services\\CurrentContext@setTenant",
             "args": [
                 {

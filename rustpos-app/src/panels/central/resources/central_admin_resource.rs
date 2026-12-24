@@ -8,8 +8,7 @@ use admin::prelude::*;
 
 use crate::models::central::CentralAdmin;
 use crate::panels::central::operator;
-use crate::services::device_sessions;
-use crate::tenancy::context;
+use crate::panels::device_sessions::device_sessions_action;
 
 pub struct CentralAdminResource;
 
@@ -113,25 +112,9 @@ async fn keep_own_account(cx: Cx) -> laravel::Result<()> {
     Ok(())
 }
 
-/// `DeviceSessionsAction::make('central')`: where the operator is signed in.
+/// Where the operator is signed in.
 fn sessions_action() -> Action {
-    Action::make("sessions")
-        .label("Sessions")
-        .icon("heroicon-o-computer-desktop")
-        .authorize(|_: Cx| operator().is_some_and(|admin| admin.is_active))
-        .modal_heading(|cx: Cx| format!("Sessions: {}", cx.record::<CentralAdmin>().name))
-        .modal_content("filament.users.device-sessions")
-        .modal_content_data(|cx: Cx| async move {
-            let current = context::current().session_id();
-            let admin = cx.record::<CentralAdmin>();
-
-            Ok(json!({
-                "sessions": device_sessions::for_user(admin.id, "central", current.as_deref()).await?,
-                "available": device_sessions::are_available(),
-            }))
-        })
-        .modal_submit_action_when(false)
-        .modal_cancel_action_label("Close")
+    device_sessions_action("central").authorize(|_: Cx| operator().is_some_and(|admin| admin.is_active))
 }
 
 pub struct ListCentralAdmins;

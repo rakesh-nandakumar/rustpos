@@ -1,0 +1,146 @@
+{
+    "id": "W4/held-sale/resume-little",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\HeldSale",
+                    "attributes": {
+                        "reference": "H-000001",
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": null,
+                        "discount_type": null,
+                        "discount_value": 0.0,
+                        "note": null,
+                        "exchange": "[]",
+                        "held_at": "2026-06-15 10:00:00",
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    },
+                    "relations": {
+                        "items": []
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "held_sale.created",
+                        "description": "Admin User held sale #H-000001.",
+                        "subject_type": "App\\Models\\Sales\\HeldSale",
+                        "subject_id": 1,
+                        "context": "{\"items\": 0, \"reference\": \"H-000001\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "inserted": [
+                    {
+                        "id": 12,
+                        "tenant_id": 1,
+                        "sequence_key": "held_sale",
+                        "next_value": 2,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "held_sales": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "reference": "H-000001",
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": null,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": null,
+                        "exchange": "[]",
+                        "held_at": "2026-06-15 10:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "document_sequences": 13,
+            "held_sales": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "header": {
+                    "customer_id": null,
+                    "discount_type": null,
+                    "discount_value": 0.0,
+                    "exchange": null
+                },
+                "items": []
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "held_sale.resumed",
+                    "description": "Admin User resumed held sale #H-000001.",
+                    "subject_type": "App\\Models\\Sales\\HeldSale",
+                    "subject_id": 1,
+                    "context": "{\"reference\": \"H-000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "held_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "status": [
+                            "held",
+                            "resumed"
+                        ],
+                        "ended_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

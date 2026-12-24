@@ -1,0 +1,879 @@
+{
+    "id": "W9/data-purge/purge/sales_pending",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `customers` (`id`, `uuid`, `business_name`, `phone`, `is_active`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "01J0000000000000CUST009001",
+                    "Purge & \"Sons\" <Ltd>",
+                    "0771234567",
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `sales_orders` (`id`, `uuid`, `order_number`, `branch_id`, `customer_id`, `status_id`, `payment_status_id`, `order_date`, `net_total`, `balance`, `advance_paid`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "01J00000000000000000SO9001",
+                    "SO-202600001",
+                    1,
+                    9001,
+                    33,
+                    15,
+                    "2026-06-05",
+                    500,
+                    300,
+                    200,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `sales_orders` (`id`, `uuid`, `order_number`, `branch_id`, `status_id`, `payment_status_id`, `order_date`, `net_total`, `balance`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    "01J00000000000000000SO9002",
+                    "SO-202600002",
+                    2,
+                    34,
+                    15,
+                    "2026-06-08",
+                    90,
+                    90,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `sales_order_items` (`id`, `sales_order_id`, `product_id`, `product_name`, `quantity`, `unit_price`, `line_total`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    1,
+                    "Novaris X1 Smartphone",
+                    1.5,
+                    333.33,
+                    500,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `sales_order_payments` (`id`, `sales_order_id`, `method`, `amount`, `custom_fields`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    "cash",
+                    200,
+                    "{\"note\":\"café \\\"x\\\" / y\"}",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `quotations` (`id`, `quotation_number`, `branch_id`, `customer_id`, `status`, `net_total`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "QT-2026000001",
+                    1,
+                    9001,
+                    "draft",
+                    100,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `quotations` (`id`, `quotation_number`, `branch_id`, `status`, `net_total`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    "QT-2026000002",
+                    3,
+                    "draft",
+                    50,
+                    1,
+                    "2026-06-20 20:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `quotation_items` (`id`, `quotation_id`, `product_id`, `product_name`, `quantity`, `reference_price`, `unit_price`, `line_total`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    1,
+                    "Novaris's X1 <new> & co",
+                    1,
+                    100,
+                    100,
+                    100,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `quotation_items` (`id`, `quotation_id`, `product_id`, `is_unlisted`, `product_name`, `quantity`, `reference_price`, `unit_price`, `line_total`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    9001,
+                    null,
+                    1,
+                    "Unlisted – 你好",
+                    2,
+                    0,
+                    0,
+                    0,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `repairs` (`id`, `repair_number`, `invoice_id`, `invoice_number`, `product_name`, `customer_id`, `branch_id`, `status_id`, `received_at`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "RP-202600001",
+                    1,
+                    "I2612000001",
+                    "Phone",
+                    9001,
+                    1,
+                    3,
+                    "2026-06-10 08:00:00",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `repairs` (`id`, `repair_number`, `invoice_number`, `product_name`, `branch_id`, `status_id`, `received_at`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    "RP-202600002",
+                    "OLD-1",
+                    "Tablet",
+                    2,
+                    4,
+                    "2026-06-15 00:00:00",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `held_sales` (`id`, `reference`, `branch_id`, `customer_id`, `note`, `held_at`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "HOLD-0001",
+                    1,
+                    9001,
+                    "later",
+                    "2026-06-10 08:00:00",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `held_sales` (`id`, `reference`, `branch_id`, `held_at`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    "HOLD-0002",
+                    2,
+                    "2026-06-12 09:00:00",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `held_sale_items` (`id`, `held_sale_id`, `product_id`, `product_name`, `quantity`, `unit_price`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    2,
+                    "X2",
+                    1,
+                    10,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `queued_sales` (`id`, `uuid`, `branch_id`, `sold_at`, `received_at`, `payload`, `status`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "01J00000000000000000QS9001",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00",
+                    "{\"items\":[]}",
+                    "needs_review",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `queued_sales` (`id`, `uuid`, `branch_id`, `sold_at`, `received_at`, `payload`, `status`, `invoice_id`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    "01J00000000000000000QS9002",
+                    2,
+                    "2026-06-14 08:00:00",
+                    "2026-06-10 08:00:00",
+                    "{\"items\":[]}",
+                    "synced",
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `discount_authorizations` (`id`, `uuid`, `code`, `code_hash`, `code_hint`, `branch_id`, `max_uses`, `used_count`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "01J00000000000000000DA9001",
+                    "x",
+                    "hash-9001",
+                    "••12",
+                    1,
+                    2,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `discount_authorization_uses` (`id`, `discount_authorization_id`, `invoice_id`, `branch_id`, `used_at`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `supplier_payments` (`id`, `branch_id`, `supplier_id`, `grn_id`, `payment_method_id`, `payment_number`, `amount`, `payment_date`, `status`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    1,
+                    1,
+                    1,
+                    "SP-202600001",
+                    10,
+                    "2026-06-03",
+                    "settled",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `supplier_payments` (`id`, `branch_id`, `supplier_id`, `payment_method_id`, `payment_number`, `amount`, `payment_date`, `status`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    2,
+                    1,
+                    1,
+                    "SP-202600002",
+                    20,
+                    "2026-06-09",
+                    "pending",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `cheque_accounts` (`id`, `bank_key`, `bank_name`, `account_number`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "boc",
+                    "Bank of Ceylon",
+                    "0001",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `cheques` (`id`, `cheque_account_id`, `bank_key`, `bank_name`, `account_number`, `cheque_number`, `cheque_date`, `payee`, `amount`, `amount_in_words`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    "boc",
+                    "Bank of Ceylon",
+                    "0001",
+                    "000001",
+                    "2026-06-11",
+                    "Payee",
+                    1234.5,
+                    "One thousand",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `expense_categories` (`id`, `name`, `classification`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "Rent (test)",
+                    "operating",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `other_income_categories` (`id`, `name`, `classification`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "Interest (test)",
+                    "other",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `expenses` (`id`, `branch_id`, `category_id`, `amount`, `expense_date`, `payment_status`, `is_template`, `recurrence`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    9001,
+                    100,
+                    "2026-06-01",
+                    "paid",
+                    1,
+                    "monthly",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `expenses` (`id`, `branch_id`, `category_id`, `amount`, `expense_date`, `payment_status`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    2,
+                    9001,
+                    100,
+                    "2026-06-02",
+                    "paid",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `other_incomes` (`id`, `branch_id`, `category_id`, `amount`, `income_date`, `payment_status`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    9001,
+                    5,
+                    "2026-06-01",
+                    "paid",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `card_machines` (`id`, `identifier`, `name`, `branch_id`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "CM-1",
+                    "Machine 1",
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `card_machine_settlements` (`id`, `settlement_number`, `card_machine_id`, `branch_id`, `expected_amount`, `settled_amount`, `net_amount`, `settled_at`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "CMS-1",
+                    9001,
+                    1,
+                    10,
+                    10,
+                    10,
+                    "2026-06-11 10:00:00",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `card_machine_movements` (`id`, `tenant_id`, `card_machine_id`, `type`, `source`, `amount`, `invoice_id`, `settlement_id`, `created_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    9001,
+                    "in",
+                    "sale",
+                    10,
+                    1,
+                    9001,
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `card_machine_movements` (`id`, `tenant_id`, `card_machine_id`, `type`, `source`, `amount`, `created_at`) values (?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    1,
+                    9001,
+                    "out",
+                    "adjustment",
+                    1,
+                    "2026-06-13 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `stock_withdrawals` (`id`, `branch_id`, `recipient_name`, `reason`, `performed_by_name`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    "Someone",
+                    "internal_use",
+                    "Admin",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `stock_withdrawal_items` (`id`, `stock_withdrawal_id`, `product_id`, `product_name`, `quantity`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    1,
+                    "X1",
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `return_grns` (`id`, `return_grn_number`, `branch_id`, `supplier_id`, `return_grn_status_id`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "PRN-202600001",
+                    1,
+                    1,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `return_grn_items` (`id`, `return_grn_id`, `product_id`, `source_grn_item_id`, `quantity`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    1,
+                    1,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `supplier_documents` (`id`, `supplier_id`, `document_number`, `reference`, `document_name`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    "SD-1",
+                    "R",
+                    "Doc",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `product_suppliers` (`id`, `product_id`, `supplier_id`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `product_attributes` (`id`, `product_id`, `key`, `value`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    "colour",
+                    "red",
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `barcode_labels` (`id`, `uuid`, `code`, `product_id`, `branch_id`, `stock_batch_id`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "01J00000000000000000BL9001",
+                    "BL0001",
+                    1,
+                    1,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `unlisted_item_codes` (`id`, `code`, `name`, `product_id`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "U1",
+                    "Loose",
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `deals` (`id`, `uuid`, `name`, `discount_type_id`, `discount_value`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "01J00000000000000000DE9001",
+                    "Deal",
+                    1,
+                    5,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `deal_products` (`id`, `deal_id`, `product_id`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `deal_groups` (`id`, `deal_id`, `supplier_id`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    9001,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `cart_discounts` (`id`, `uuid`, `name`, `discount_type_id`, `discount_value`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "01J00000000000000000CD9001",
+                    "Cart",
+                    1,
+                    5,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `loyalty_earn_rules` (`id`, `uuid`, `program_id`, `name`, `scope_type`, `scope_id`, `mode`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "01J00000000000000000LR9001",
+                    1,
+                    "Rule",
+                    "product",
+                    1,
+                    "multiplier",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `main_categories` (`id`, `name`, `sort_code`, `is_system`, `is_active`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "System packaging (test)",
+                    "ZPK",
+                    1,
+                    1,
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update products set main_category_id = 9001, sub_category_id = null where id = 3",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `serial_repair_history` (`id`, `product_serial_id`, `description`, `started_at`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    1,
+                    "Fixed",
+                    "2026-06-10 08:00:00",
+                    1,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update pos_sessions set status_id = 32 where status_id = 31",
+                []
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "sales_pending"
+                    }
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgePlanner@plan",
+            "args": [
+                1,
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\TenantStateReconciler@preview",
+            "args": [
+                {
+                    "$ref": "1.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataPurgeService@execute",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$ref": "0.result"
+                },
+                {
+                    "$ref": "1.result.fingerprint"
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                false,
+                "Clearing sales_pending"
+            ]
+        }
+    ],
+    "mask": [
+        "files.*.bytes",
+        "files.*.sha1",
+        "db.tenant_data_purges.inserted.*.backup_bytes",
+        "db.tenant_data_purges.inserted.*.backup_sha256",
+        "steps.*.result.attributes.backup_bytes",
+        "steps.*.result.attributes.backup_sha256"
+    ]
+}

@@ -86,8 +86,13 @@ pub trait Scoped: Model {
     /// The scopes as one condition, for an eager load, a join or a subquery on this model. PHP
     /// applies a related model's scopes there by itself.
     fn visible() -> impl Future<Output = laravel::Result<Condition>> + Send {
-        async {
-            Ok(conditions::<Self>(Without::default())
+        Self::visible_without(Without::default())
+    }
+
+    /// The same condition without some of the scopes: `whereHas(.., fn ($q) => $q->withoutGlobalScope(..))`.
+    fn visible_without(without: Without) -> impl Future<Output = laravel::Result<Condition>> + Send {
+        async move {
+            Ok(conditions::<Self>(without)
                 .await?
                 .into_iter()
                 .reduce(|all, condition| all & condition)

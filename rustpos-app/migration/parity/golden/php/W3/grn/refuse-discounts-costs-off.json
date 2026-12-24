@@ -1,0 +1,47 @@
+{
+    "id": "W3/grn/refuse-discounts-costs-off",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "cost_tracking_mode": [
+                                "optional",
+                                "disabled"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Supplier discounts require purchase cost tracking to be enabled.",
+                "errors": {
+                    "discounts": [
+                        "Supplier discounts require purchase cost tracking to be enabled."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

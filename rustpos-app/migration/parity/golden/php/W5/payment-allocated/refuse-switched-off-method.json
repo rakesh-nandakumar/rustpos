@@ -1,0 +1,42 @@
+{
+    "id": "W5/payment-allocated/refuse-switched-off-method",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "payment_methods": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "payment_methods": 7
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "InvalidArgumentException",
+                "message": "Cash is not currently accepted."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

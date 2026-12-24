@@ -1,0 +1,57 @@
+{
+    "id": "W3/supplier-invoice/record",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierInvoiceService@record",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\Supplier",
+                    "where": {
+                        "id": 12
+                    }
+                },
+                {
+                    "invoice_date": "2026-06-14",
+                    "invoice_number": " B-1 ",
+                    "total_value": "1500.5"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierInvoiceService@record",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\Supplier",
+                    "where": {
+                        "id": 11
+                    }
+                },
+                {
+                    "invoice_date": "2026-06-14",
+                    "invoice_number": " B-1 ",
+                    "total_value": "1500.5"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierInvoiceService@record",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\Supplier",
+                    "where": {
+                        "id": 12
+                    }
+                },
+                {
+                    "invoice_date": "2026-06-14",
+                    "invoice_number": " B-1 ",
+                    "total_value": "1500.5"
+                }
+            ]
+        }
+    ]
+}

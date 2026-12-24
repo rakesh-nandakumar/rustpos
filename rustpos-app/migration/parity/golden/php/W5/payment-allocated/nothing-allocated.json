@@ -1,0 +1,205 @@
+{
+    "id": "W5/payment-allocated/nothing-allocated",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Transaction",
+                "attributes": {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "5000.00",
+                    "used_amount": "0.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 10:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.issued_overpayment",
+                    "description": "Admin User issued a credit note of 5000 due to overpayment (transaction #254).",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 87,
+                    "context": "{\"amount\": \"5000\", \"transaction_id\": \"254\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.allocated",
+                    "description": "Admin User allocated 0 from a transaction of 5000. Remaining credit: 5000.",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 254,
+                    "context": "{\"amount\": \"5000\", \"allocated\": \"0\", \"leftover_credit\": \"5000\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "credit_notes": {
+            "inserted": [
+                {
+                    "id": 87,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600087",
+                    "customer_id": 55,
+                    "return_id": null,
+                    "claimed_invoice_id": null,
+                    "status_id": 23,
+                    "amount": "5000.00",
+                    "applied_amount": null,
+                    "note": "Auto-generated from overpayment on transaction #254",
+                    "issued_at": "2026-06-15 10:00:00",
+                    "claimed_at": null,
+                    "voided_at": null,
+                    "void_reason": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 12
+                    },
+                    "changes": {
+                        "balance": [
+                            "601.39",
+                            "5601.39"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 55,
+                    "type": "credit_in",
+                    "amount": "5000.00",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 87,
+                    "balance_after": "5601.39",
+                    "note": "Credit note CN-202600087 issued from overpayment.",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9
+                    },
+                    "changes": {
+                        "next_value": [
+                            87,
+                            88
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "5000.00",
+                    "used_amount": "0.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 10:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

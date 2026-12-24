@@ -1,0 +1,99 @@
+{
+    "id": "W3/cheque/banks",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::keys",
+            "args": []
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::groupedOptions",
+            "args": []
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::forBrowser",
+            "args": []
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::exists",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::exists",
+            "args": [
+                "boc"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::exists",
+            "args": [
+                "other"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::exists",
+            "args": [
+                "x"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::name",
+            "args": [
+                "boc"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::name",
+            "args": [
+                "x"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::shortName",
+            "args": [
+                "hnb"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::code",
+            "args": [
+                "boc"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::code",
+            "args": [
+                "slsb"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::code",
+            "args": [
+                "other"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::isMeasured",
+            "args": [
+                "boc"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::isMeasured",
+            "args": [
+                "other"
+            ]
+        },
+        {
+            "call": "App\\Support\\Cheque\\SriLankanBanks::layout",
+            "args": [
+                "other"
+            ]
+        }
+    ]
+}

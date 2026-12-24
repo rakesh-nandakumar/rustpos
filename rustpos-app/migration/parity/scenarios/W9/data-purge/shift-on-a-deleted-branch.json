@@ -1,0 +1,54 @@
+{
+    "id": "W9/data-purge/shift-on-a-deleted-branch",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update warehouses set deleted_at = ? where id = 1",
+                [
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update pos_sessions set status_id = 32 where branch_id <> 1",
+                []
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "till_sessions"
+                    }
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgePlanner@plan",
+            "args": [
+                1,
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        }
+    ],
+    "mask": [
+        "files.*.bytes",
+        "files.*.sha1",
+        "db.tenant_data_purges.inserted.*.backup_bytes",
+        "db.tenant_data_purges.inserted.*.backup_sha256",
+        "steps.*.result.attributes.backup_bytes",
+        "steps.*.result.attributes.backup_sha256"
+    ]
+}

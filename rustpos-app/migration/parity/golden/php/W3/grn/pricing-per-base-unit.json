@@ -1,0 +1,50 @@
+{
+    "id": "W3/grn/pricing-per-base-unit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Line 1: the selling price of 99.00 is below the minimum selling price of 100.00 (the Cost Price: the product has no markup). Raise the selling price, or enter a lower minimum selling price.",
+                "errors": {
+                    "items.0.sale_price": [
+                        "Line 1: the selling price of 99.00 is below the minimum selling price of 100.00 (the Cost Price: the product has no markup). Raise the selling price, or enter a lower minimum selling price."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

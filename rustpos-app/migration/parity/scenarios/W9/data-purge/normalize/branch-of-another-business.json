@@ -1,0 +1,54 @@
+{
+    "id": "W9/data-purge/normalize/branch-of-another-business",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `tenants` (`id`, `name`, `slug`, `status`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "Bystander",
+                    "bystander",
+                    "active",
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `warehouses` (`id`, `name`, `is_active`, `tenant_id`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?)",
+                [
+                    9003,
+                    "Theirs",
+                    1,
+                    9001,
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "sales_invoices",
+                        "filters": {
+                            "branch": [
+                                9003
+                            ]
+                        }
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

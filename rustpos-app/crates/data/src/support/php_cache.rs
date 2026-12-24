@@ -17,6 +17,16 @@ pub async fn forget(key: &str) -> laravel::Result<()> {
     Ok(())
 }
 
+/// Deletes every key that contains `text`, whatever comes before it.
+pub async fn forget_containing(text: &str) -> laravel::Result<()> {
+    shared::table("cache")
+        .filter(col("key").contains(text))
+        .delete()
+        .await?;
+
+    Ok(())
+}
+
 /// `Cache::has($key)`, for what only PHP knows, such as a database transfer that it runs.
 pub async fn has(key: &str) -> laravel::Result<bool> {
     shared::table("cache")

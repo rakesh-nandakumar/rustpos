@@ -1,0 +1,24 @@
+{
+    "id": "W9/data-purge/normalize/date-that-does-not-exist",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "customers",
+                        "filters": {
+                            "date": {
+                                "to": "2026-02-30"
+                            }
+                        }
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

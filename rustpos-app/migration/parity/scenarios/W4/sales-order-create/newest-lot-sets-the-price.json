@@ -1,0 +1,53 @@
+{
+    "id": "W4/sales-order-create/newest-lot-sets-the-price",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 1
+    },
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9001, 1, '01J00000000000009000009001', 1, 85, 'PAR-9001', 5, 5, 2800, 4000, 40, '2026-12-24 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9002, 1, '01J00000000000009000009002', 1, 120, 'PAR-9002', 5, 5, 90, 100, 40, '2026-01-01 00:00:00')"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SalesOrderService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 1.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 1.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

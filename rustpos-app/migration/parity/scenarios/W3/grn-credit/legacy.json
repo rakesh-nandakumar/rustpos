@@ -1,0 +1,162 @@
+{
+    "id": "W3/grn-credit/legacy",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 20.0,
+                        "unit_cost": 33.33,
+                        "sale_price": 60
+                    },
+                    {
+                        "product_id": 121,
+                        "quantity": 9.0,
+                        "unit_cost": 10.005,
+                        "sale_price": 20
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\ReturnGrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "reference": "R-1",
+                    "reason": "Defective Batch",
+                    "note": "Wet"
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "unit_id": 1,
+                        "quantity": 3.0,
+                        "unit_cost": 33.33,
+                        "stock_batch_id": {
+                            "$query": "SELECT id FROM stock_batches WHERE product_id = 120 AND branch_id = 1 ORDER BY id DESC LIMIT 1"
+                        }
+                    },
+                    {
+                        "product_id": 121,
+                        "unit_id": 1,
+                        "quantity": 2.5,
+                        "unit_cost": 10.005,
+                        "stock_batch_id": {
+                            "$query": "SELECT id FROM stock_batches WHERE product_id = 121 AND branch_id = 1 ORDER BY id DESC LIMIT 1"
+                        }
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\ReturnGrnService@confirm",
+            "args": [
+                {
+                    "$ref": "setup.2.result"
+                },
+                1
+            ]
+        },
+        {
+            "call": "App\\Models\\Inventory\\GrnPrnCredit::create",
+            "args": [
+                {
+                    "grn_id": 1,
+                    "return_grn_id": {
+                        "$ref": "setup.2.result.id"
+                    },
+                    "amount": 5
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\GrnPrnCreditService@available",
+            "args": [
+                12,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPrnCreditService@hasLegacyCredit",
+            "args": [
+                12,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPrnCreditService@displayDetails",
+            "args": [
+                {
+                    "$model": "App\\Models\\Inventory\\Grn",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "prn_credit_details": [
+                        {
+                            "return_grn_id": {
+                                "$ref": "setup.2.result.id"
+                            },
+                            "items": [
+                                {
+                                    "return_grn_item_id": {
+                                        "$query": "SELECT id FROM return_grn_items WHERE return_grn_id = (SELECT MAX(id) FROM return_grns) ORDER BY id LIMIT 1 OFFSET 0"
+                                    },
+                                    "quantity": 1
+                                }
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "product_id": 122,
+                        "quantity": 10.0,
+                        "unit_cost": 50,
+                        "sale_price": 90
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "3.result"
+                },
+                1
+            ]
+        }
+    ]
+}

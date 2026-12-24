@@ -1,0 +1,40 @@
+{
+    "id": "W3/grn-calculator/bill-discounts",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnDiscountCalculator@calculate",
+            "args": [
+                [
+                    {
+                        "quantity": 7.0,
+                        "unit_cost": 19.99
+                    },
+                    {
+                        "quantity": 3.0,
+                        "unit_cost": 5.55
+                    },
+                    {
+                        "quantity": 11.0,
+                        "unit_cost": 0.07
+                    }
+                ],
+                [
+                    {
+                        "type": "percentage",
+                        "value": 7.5,
+                        "label": " Bill "
+                    },
+                    {
+                        "type": "fixed",
+                        "value": 10.01,
+                        "label": " Bill "
+                    }
+                ]
+            ]
+        }
+    ]
+}

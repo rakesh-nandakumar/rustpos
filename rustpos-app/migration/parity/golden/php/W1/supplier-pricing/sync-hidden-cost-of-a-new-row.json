@@ -3,6 +3,9 @@
     "setup": {
         "results": [
             {
+                "result": 1
+            },
+            {
                 "result": {
                     "$model": "App\\Models\\Catalog\\Product",
                     "attributes": {
@@ -11,6 +14,7 @@
                         "base_unit_id": 1,
                         "is_active": true,
                         "supplier_id": 1,
+                        "default_supplier_price": null,
                         "max_discount_type": "fixed",
                         "barcode": null,
                         "is_serial_tracked": false,
@@ -23,9 +27,6 @@
                         "id": 155
                     }
                 }
-            },
-            {
-                "result": 1
             }
         ],
         "db": {
@@ -107,7 +108,7 @@
                     "description": "Admin User updated the supplier prices of product \"Parity PAR-A\" (Stamm Distributors).",
                     "subject_type": "App\\Models\\Catalog\\Product",
                     "subject_id": 155,
-                    "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": 120, \"max_discount\": 10, \"supplier_price\": 99, \"max_discount_type\": \"fixed\"}, \"supplier\": \"Stamm Distributors\"}]}",
+                    "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": 120, \"max_discount\": 10, \"supplier_price\": null, \"max_discount_type\": \"fixed\"}, \"supplier\": \"Stamm Distributors\"}]}",
                     "ip": "127.0.0.1",
                     "created_at": "2026-06-15 10:00:00",
                     "deleted_at": null
@@ -120,43 +121,10 @@
                     "description": "Admin User updated the supplier prices of product \"Parity PAR-A\" (Stamm Distributors).",
                     "subject_type": "App\\Models\\Catalog\\Product",
                     "subject_id": 155,
-                    "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": null, \"max_discount\": null, \"supplier_price\": 99, \"max_discount_type\": \"fixed\"}, \"supplier\": \"Stamm Distributors\"}]}",
+                    "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": null, \"supplier\": \"Stamm Distributors\"}]}",
                     "ip": "127.0.0.1",
                     "created_at": "2026-06-15 10:00:00",
                     "deleted_at": null
-                }
-            ]
-        },
-        "product_suppliers": {
-            "inserted": [
-                {
-                    "id": 1,
-                    "tenant_id": 1,
-                    "product_id": 155,
-                    "supplier_id": 1,
-                    "supplier_price": "99.00",
-                    "sale_price": null,
-                    "created_by": 1,
-                    "updated_by": 1,
-                    "created_at": "2026-06-15 10:00:00",
-                    "updated_at": "2026-06-15 10:00:00",
-                    "max_discount": null,
-                    "max_discount_type": "fixed"
-                }
-            ]
-        },
-        "products": {
-            "updated": [
-                {
-                    "key": {
-                        "id": 155
-                    },
-                    "changes": {
-                        "default_supplier_price": [
-                            null,
-                            "99.00"
-                        ]
-                    }
                 }
             ]
         }

@@ -97,24 +97,79 @@ impl Hooks for ChequeAccount {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Cheques/ChequeAccount.php:58-67
-// TODO(port): label() app/Models/Cheques/ChequeAccount.php:75-80
-// TODO(port): sealText() app/Models/Cheques/ChequeAccount.php:83-86
-// TODO(port): defaultSeal() app/Models/Cheques/ChequeAccount.php:88-93
-// TODO(port): nextChequeNumber() app/Models/Cheques/ChequeAccount.php:96-101
-// TODO(port): nudges() app/Models/Cheques/ChequeAccount.php:104-115
-// TODO(port): forBrowser() app/Models/Cheques/ChequeAccount.php:122-140
+use serde_json::{Value, json};
+
+use crate::support::cheque::sri_lankan_banks;
+use crate::support::{json, mixed, php};
+
+// `sealText()`, `defaultSeal()` and `forBrowser()` are in `services::cheque_leaf`.
 
 impl ChequeAccount {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        let number = draft.get(Self::account_number).map_or("", String::as_str);
+        let number = php::trim(number).to_owned();
+        draft.set(Self::account_number, number);
+        // A listed bank is always called what the list calls it.
+        let key = draft.get(Self::bank_key).cloned().unwrap_or_default();
+        if key != sri_lankan_banks::OTHER {
+            draft.set(Self::bank_name, sri_lankan_banks::name(&key).to_owned());
+        }
+
         Ok(())
     }
 
     async fn on_updating(&mut self, _changes: &Changes<Self>) -> laravel::Result<()> {
+        self.account_number = php::trim(&self.account_number).to_owned();
+        if self.bank_key != sri_lankan_banks::OTHER {
+            self.bank_name = sri_lankan_banks::name(&self.bank_key).to_owned();
+        }
+
         Ok(())
     }
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    /// `1520025153 · Commercial Bank · Badulla`.
+    pub fn label(&self) -> String {
+        let bank = if self.bank_key == sri_lankan_banks::OTHER {
+            self.bank_name.as_str()
+        } else {
+            sri_lankan_banks::short_name(&self.bank_key)
+        };
+
+        [Some(self.account_number.as_str()), Some(bank), self.branch_name.as_deref()]
+            .into_iter()
+            .flatten()
+            .filter(|part| !php::empty(Some(part)))
+            .collect::<Vec<_>>()
+            .join(" · ")
+    }
+
+    /// The number after the last one printed, with its leading zeros. Empty when there is none.
+    pub fn next_cheque_number(&self) -> String {
+        let last = self.last_cheque_number.as_deref().unwrap_or("");
+        if last.is_empty() || !last.bytes().all(|byte| byte.is_ascii_digit()) {
+            return String::new();
+        }
+
+        format!("{:0>width$}", php::int(last) + 1, width = last.len())
+    }
+
+    /// How far each part of the cheque is moved, in millimetres.
+    pub fn nudges(&self) -> Value {
+        let offset = |field: &str, axis: &str| {
+            let offsets = self.field_offsets.as_ref();
+            let value = offsets.and_then(|offsets| json::get(offsets, &format!("{field}.{axis}")));
+
+            value.map_or(0.0, mixed::float)
+        };
+
+        Self::FIELDS
+            .iter()
+            .map(|(field, _)| ((*field).to_owned(), json!({ "x": offset(field, "x"), "y": offset(field, "y") })))
+            .collect::<serde_json::Map<_, _>>()
+            .into()
     }
 }

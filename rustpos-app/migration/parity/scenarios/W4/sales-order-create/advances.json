@@ -1,0 +1,70 @@
+{
+    "id": "W4/sales-order-create/advances",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 1
+    },
+    "steps": [
+        {
+            "call": "App\\Services\\SalesOrderService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                [
+                    {
+                        "method": "cash",
+                        "amount": 1000.0,
+                        "received_at": "2026-06-14"
+                    },
+                    {
+                        "method": "cheque",
+                        "amount": 500.0,
+                        "cheque_number": "000123",
+                        "cheque_bank": "BOC",
+                        "cheque_branch": "660",
+                        "cheque_date": "2026-07-01"
+                    },
+                    {
+                        "method": "bank_transfer",
+                        "amount": 100.005,
+                        "reference": "T-1"
+                    },
+                    {
+                        "method": "cash",
+                        "amount": 0.0
+                    },
+                    {
+                        "method": "card",
+                        "amount": 200.0,
+                        "reference": "S1",
+                        "custom_fields": {
+                            "slip": "A"
+                        }
+                    }
+                ]
+            ]
+        }
+    ]
+}

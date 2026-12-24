@@ -1,0 +1,61 @@
+{
+    "id": "W9/data-purge/by-hand/no-footer",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_data_purges": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "uuid": "9b2f0a52-0000-4000-8000-000000000001",
+                        "tenant_id": 1,
+                        "central_admin_id": null,
+                        "status": "completed",
+                        "selections": "[]",
+                        "summary": "{}",
+                        "fingerprint": "x",
+                        "note": null,
+                        "continue_numbering": 0,
+                        "total_rows": 0,
+                        "backup_path": "tenant-data-backups/1/by-hand.ndjson.gz",
+                        "backup_bytes": 0,
+                        "backup_sha256": "43e57adca04df852becee89ce9ab014635c4708a30fe683a2213a3c134ae0fc4",
+                        "expires_at": null,
+                        "restored_at": null,
+                        "restored_by": null,
+                        "restore_summary": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_data_purges": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": true
+        },
+        {
+            "exception": {
+                "class": "App\\Services\\Tenancy\\DataPurge\\PurgeAbortedException",
+                "message": "The backup file is incomplete and cannot be restored."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": {
+        "local/tenant-data-backups/1/by-hand.ndjson.gz": {
+            "bytes": 638,
+            "sha1": "e3c0ce6f83d22e9b2e0011417a47bd1ab11ef3e0"
+        }
+    }
+}

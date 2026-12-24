@@ -1,0 +1,100 @@
+{
+    "id": "W4/sales-order-update/returned-goods-in-two-lots",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 1
+    },
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9001, 1, '01J00000000000009000009001', 1, 85, 'PAR-9001', 5, 5, 2800, 4000, 40, '2026-12-24 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE branch_stock SET quantity = 189 WHERE product_id = 85 AND branch_id = 1"
+            ]
+        },
+        {
+            "call": "App\\Services\\SalesOrderService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 186.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    }
+                ],
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\SalesOrderService@convertToInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.2.result.id"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO returns (id, tenant_id, return_number, customer_id, branch_id, status_id, total, created_at) SELECT 9001, 1, 'RTN-P', 55, 1, status_id, 1, '2026-06-15 10:00:00' FROM returns WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO return_items (id, tenant_id, return_id, invoice_id, invoice_item_id, product_id, return_reason_id, quantity, unit_price, line_total, grand_total, created_at) SELECT 9001, 1, 9001, invoice_id, id, product_id, (SELECT MIN(id) FROM return_reasons), 1, unit_price, line_total, line_total, '2026-06-15 10:00:00' FROM invoice_items WHERE invoice_id = (SELECT MAX(id) FROM invoices) LIMIT 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SalesOrderService@update",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.2.result.id"
+                        }
+                    }
+                },
+                {
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 186.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18,
+                        "discount_type": "percentage",
+                        "discount_value": 3.33
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

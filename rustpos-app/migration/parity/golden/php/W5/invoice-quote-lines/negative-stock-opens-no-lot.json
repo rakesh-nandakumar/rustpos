@@ -1,0 +1,137 @@
+{
+    "id": "W5/invoice-quote-lines/negative-stock-opens-no-lot",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "default_selling_price": [
+                                null,
+                                "3800.00"
+                            ],
+                            "max_discount": [
+                                null,
+                                "5.00"
+                            ],
+                            "max_discount_type": [
+                                "fixed",
+                                "percentage"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-01-01 00:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_allow_negative_stock": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "stock_batches": 463,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "lines": [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3800.0,
+                        "vat_rate": 18,
+                        "batch_id": null,
+                        "_unopened_lot": {
+                            "$model": "App\\Models\\Inventory\\StockBatch",
+                            "attributes": {
+                                "branch_id": 1,
+                                "product_id": 85,
+                                "received_quantity": 0,
+                                "available_quantity": 0,
+                                "reserved_quantity": 0,
+                                "damaged_quantity": 0,
+                                "sale_price": 3800.0,
+                                "discount_limit_price": 3610.0,
+                                "status_id": 40,
+                                "notes": "Opened by a sale with no stock on file (negative stock), priced from the item master."
+                            },
+                            "relations": {
+                                "status": {
+                                    "$model": "App\\Models\\Lookups\\Status",
+                                    "attributes": {
+                                        "id": 40,
+                                        "tenant_id": 1,
+                                        "context": "stock_batch",
+                                        "code": "active",
+                                        "name": "Active",
+                                        "color": "green",
+                                        "sort_order": 10,
+                                        "is_active": 1,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ],
+                "totals": [
+                    {
+                        "line_total": 7600.0,
+                        "gross_total": 7600.0,
+                        "discount_amount": 0.0,
+                        "deal_discount_amount": 0.0,
+                        "vat_amount": 0.0
+                    }
+                ]
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

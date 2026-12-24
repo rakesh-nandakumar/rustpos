@@ -67,8 +67,14 @@ impl Visitor<'_> {
     }
 }
 
-/// Another workspace, `other`, with a copy of the administrator.
+/// Another workspace, `other`, with a copy of the administrator. Tests that make it wait for each
+/// other: their transactions would lock the same keys. The connection's end frees the lock.
 pub async fn other_tenant() -> laravel::Result<()> {
+    let locked: Option<i64> = shared::connection()?
+        .query("SELECT GET_LOCK('panels.other_tenant', 60)")
+        .scalar()
+        .await?;
+    assert_eq!(locked, Some(1), "another test keeps the workspace [other]");
     for sql in [
         "INSERT INTO tenants (name, slug, status, created_at, updated_at) VALUES ('Other', 'other', 'active', NOW(), NOW())",
         "INSERT INTO departments (tenant_id, name, is_active) SELECT id, 'Theirs', 1 FROM tenants WHERE slug = 'other'",
@@ -166,5 +172,23 @@ impl<'a> Page<'a> {
             .expect("a snapshot is JSON");
 
         snapshot["state"].clone()
+    }
+}
+
+/// The arguments of `mountAction` for a row of the page's table.
+pub fn in_row(name: &str, key: u64) -> Value {
+    json!([name, {}, { "recordKey": key.to_string(), "table": true }])
+}
+
+impl Page<'_> {
+    /// Opens an action that asks first, and confirms it.
+    pub async fn confirm(&mut self, action: Value) -> &Value {
+        self.call("mountAction", action).await;
+        self.call("callMountedAction", json!([])).await
+    }
+
+    /// The first notification of the last answer.
+    pub fn notification(&self) -> &Value {
+        &self.screen["effects"]["notifications"][0]
     }
 }

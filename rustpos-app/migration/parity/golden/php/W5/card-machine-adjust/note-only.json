@@ -1,0 +1,193 @@
+{
+    "id": "W5/card-machine-adjust/note-only",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "card_machine_movements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "1000.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "500.55",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "out",
+                        "source": "reversal",
+                        "amount": "100.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "out",
+                        "source": "refund",
+                        "amount": "50.50",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-15 08:00:00"
+                    }
+                ]
+            },
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Machine 9001",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "card_machine_movements": 9005,
+            "card_machines": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\CardMachineMovement",
+                "attributes": {
+                    "card_machine_id": 9001,
+                    "type": "in",
+                    "source": "adjustment",
+                    "amount": 1.0,
+                    "reason": null,
+                    "note": "Just a note",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "tenant_id": 1,
+                    "id": 9005
+                }
+            }
+        },
+        {
+            "result": 1351.05
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "card_machine.adjusted",
+                    "description": "Card Machine - Adjusted on CardMachine#9001.",
+                    "subject_type": "App\\Models\\Sales\\CardMachine",
+                    "subject_id": 9001,
+                    "context": "{\"amount\": \"1\", \"reason\": \"Just a note\", \"direction\": \"in\", \"balance_after\": \"1351.05\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "card_machine_movements": {
+            "inserted": [
+                {
+                    "id": 9005,
+                    "tenant_id": 1,
+                    "card_machine_id": 9001,
+                    "type": "in",
+                    "source": "adjustment",
+                    "amount": "1.00",
+                    "transaction_id": null,
+                    "invoice_id": null,
+                    "return_id": null,
+                    "settlement_id": null,
+                    "pos_session_id": null,
+                    "reason": null,
+                    "reference": null,
+                    "note": "Just a note",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,309 @@
+{
+    "id": "W3/cheque/write",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Cheques\\ChequeAccount",
+                    "attributes": {
+                        "feed": "cheque",
+                        "offset_x": 0,
+                        "offset_y": 0,
+                        "is_active": true,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": "Fort",
+                        "account_number": "0012",
+                        "account_name": "Main",
+                        "seal_text": null,
+                        "last_cheque_number": "000099",
+                        "century_printed": true,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "cheque_account.created",
+                        "description": "Cheque Account - Created on ChequeAccount#1.",
+                        "subject_type": "App\\Models\\Cheques\\ChequeAccount",
+                        "subject_id": 1,
+                        "context": "{\"account\": \"0012 · BOC · Fort\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cheque_accounts": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": "Fort",
+                        "account_number": "0012",
+                        "account_name": "Main",
+                        "seal_text": null,
+                        "last_cheque_number": "000099",
+                        "century_printed": 1,
+                        "feed": "cheque",
+                        "offset_x": "0.0",
+                        "offset_y": "0.0",
+                        "field_offsets": null,
+                        "is_active": 1,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "cheque_accounts": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Cheques\\Cheque",
+                "attributes": {
+                    "cheque_account_id": 1,
+                    "cheque_date": "2026-07-01 00:00:00",
+                    "payee": "A. Perera",
+                    "amount": "1250.5",
+                    "cheque_number": "000100",
+                    "details": null,
+                    "is_account_payee": true,
+                    "is_crossed": false,
+                    "has_company_seal": true,
+                    "four_digit_year": true,
+                    "bank_key": "boc",
+                    "bank_name": "Bank of Ceylon",
+                    "branch_name": "Fort",
+                    "account_number": "0012",
+                    "active_number": "000100",
+                    "amount_in_words": "One Thousand Two Hundred Fifty and Cents Fifty Only",
+                    "status": "issued",
+                    "print_count": 0,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 1
+                }
+            }
+        },
+        {
+            "result": {
+                "date": "2026-07-01",
+                "payee": "A. Perera",
+                "amount": "1250.50",
+                "words": "One Thousand Two Hundred Fifty and Cents Fifty Only",
+                "account_payee": true,
+                "crossed": false,
+                "seal": "For VELLIX GLOBAL",
+                "four_digit_year": true
+            }
+        },
+        {
+            "result": true
+        },
+        {
+            "result": null
+        },
+        {
+            "result": true
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Cheques\\Cheque",
+                "attributes": {
+                    "cheque_account_id": 1,
+                    "cheque_date": "2020-01-01 00:00:00",
+                    "payee": "A. Perera",
+                    "amount": "1000000",
+                    "cheque_number": "7",
+                    "details": null,
+                    "is_account_payee": true,
+                    "is_crossed": false,
+                    "has_company_seal": true,
+                    "four_digit_year": true,
+                    "bank_key": "boc",
+                    "bank_name": "Bank of Ceylon",
+                    "branch_name": "Fort",
+                    "account_number": "0012",
+                    "active_number": "7",
+                    "amount_in_words": "One Million Only",
+                    "status": "issued",
+                    "print_count": 0,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 2
+                }
+            }
+        },
+        {
+            "result": "8"
+        },
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Cheque 000100 was already written on this account. Check the number on the leaf, or cancel the earlier one first.",
+                "errors": {
+                    "cheque_number": [
+                        "Cheque 000100 was already written on this account. Check the number on the leaf, or cancel the earlier one first."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cheque.written",
+                    "description": "Cheque - Written on Cheque#1.",
+                    "subject_type": "App\\Models\\Cheques\\Cheque",
+                    "subject_id": 1,
+                    "context": "{\"payee\": \"A. Perera\", \"amount\": \"1250.50\", \"account\": \"0012 · BOC · Fort\", \"cheque_number\": \"000100\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cheque.reprinted",
+                    "description": "Cheque - Reprinted on Cheque#1.",
+                    "subject_type": "App\\Models\\Cheques\\Cheque",
+                    "subject_id": 1,
+                    "context": "{\"times\": 2, \"cheque_number\": \"000100\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cheque.written",
+                    "description": "Cheque - Written on Cheque#2.",
+                    "subject_type": "App\\Models\\Cheques\\Cheque",
+                    "subject_id": 2,
+                    "context": "{\"payee\": \"A. Perera\", \"amount\": \"1000000.00\", \"account\": \"0012 · BOC · Fort\", \"cheque_number\": \"7\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "cheque_accounts": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "last_cheque_number": [
+                            "000099",
+                            "7"
+                        ]
+                    }
+                }
+            ]
+        },
+        "cheques": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "cheque_account_id": 1,
+                    "bank_key": "boc",
+                    "bank_name": "Bank of Ceylon",
+                    "branch_name": "Fort",
+                    "account_number": "0012",
+                    "cheque_number": "000100",
+                    "active_number": "000100",
+                    "cheque_date": "2026-07-01",
+                    "payee": "A. Perera",
+                    "amount": "1250.50",
+                    "amount_in_words": "One Thousand Two Hundred Fifty and Cents Fifty Only",
+                    "details": null,
+                    "is_account_payee": 1,
+                    "is_crossed": 0,
+                    "has_company_seal": 1,
+                    "four_digit_year": 1,
+                    "status": "issued",
+                    "cancel_reason": null,
+                    "cancelled_at": null,
+                    "cancelled_by": null,
+                    "print_count": 2,
+                    "last_printed_at": "2026-06-15 10:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "cheque_account_id": 1,
+                    "bank_key": "boc",
+                    "bank_name": "Bank of Ceylon",
+                    "branch_name": "Fort",
+                    "account_number": "0012",
+                    "cheque_number": "7",
+                    "active_number": "7",
+                    "cheque_date": "2020-01-01",
+                    "payee": "A. Perera",
+                    "amount": "1000000.00",
+                    "amount_in_words": "One Million Only",
+                    "details": null,
+                    "is_account_payee": 1,
+                    "is_crossed": 0,
+                    "has_company_seal": 1,
+                    "four_digit_year": 1,
+                    "status": "issued",
+                    "cancel_reason": null,
+                    "cancelled_at": null,
+                    "cancelled_by": null,
+                    "print_count": 0,
+                    "last_printed_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

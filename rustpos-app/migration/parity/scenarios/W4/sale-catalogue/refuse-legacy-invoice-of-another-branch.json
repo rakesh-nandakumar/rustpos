@@ -1,0 +1,19 @@
+{
+    "id": "W4/sale-catalogue/refuse-legacy-invoice-of-another-branch",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\LegacyInvoiceCatalogue@productDetails",
+            "args": [
+                [
+                    85
+                ],
+                99
+            ]
+        }
+    ]
+}

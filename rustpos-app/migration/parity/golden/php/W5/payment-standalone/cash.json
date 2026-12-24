@@ -1,0 +1,111 @@
+{
+    "id": "W5/payment-standalone/cash",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Transaction",
+                "attributes": {
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "pos_session_id": 13,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 19,
+                    "amount": 1500.255,
+                    "used_amount": 0,
+                    "usable_amount": 1500.255,
+                    "usable_pending": 0,
+                    "reference": null,
+                    "note": "Deposit",
+                    "taken_on": "2026-06-14 08:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 254
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.created",
+                    "description": "Admin User recorded a payment transaction of 1500.255 via CASH (status: approved).",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 254,
+                    "context": "{\"amount\": \"1500.255\", \"method\": \"cash\", \"status\": \"approved\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 19,
+                    "amount": "1500.26",
+                    "used_amount": "0.00",
+                    "usable_amount": "1500.26",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": "Deposit",
+                    "taken_on": "2026-06-14 08:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": 13
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

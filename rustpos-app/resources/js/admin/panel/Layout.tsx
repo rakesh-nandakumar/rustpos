@@ -31,7 +31,9 @@ export function Layout({ shell, children }: { shell: Shell; children: ReactNode 
     return (
         <>
             {shell.hooks?.bodyStart && <Html html={shell.hooks.bodyStart} />}
+            {shell.hooks?.topbarBefore && <Html html={shell.hooks.topbarBefore} />}
             <Topbar shell={shell} />
+            {shell.hooks?.topbarAfter && <Html html={shell.hooks.topbarAfter} />}
             <div className="fi-layout">
                 <div
                     aria-hidden="true"

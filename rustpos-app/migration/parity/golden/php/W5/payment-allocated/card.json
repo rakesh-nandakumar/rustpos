@@ -1,0 +1,253 @@
+{
+    "id": "W5/payment-allocated/card",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Machine 9001",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "card_machines": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Transaction",
+                "attributes": {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 2,
+                    "card_machine_id": 9001,
+                    "status_id": 20,
+                    "amount": "5000.00",
+                    "used_amount": "5000.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 10:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                },
+                "relations": {
+                    "method": {
+                        "$model": "App\\Models\\Lookups\\PaymentMethod",
+                        "attributes": {
+                            "id": 2,
+                            "tenant_id": 1,
+                            "code": "card",
+                            "name": "Card",
+                            "requires_reference": 0,
+                            "requires_cheque_fields": 0,
+                            "fields": null,
+                            "auto_approve": 1,
+                            "sort_order": 20,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.allocated",
+                    "description": "Admin User allocated 5000 from a transaction of 5000.",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 254,
+                    "context": "{\"amount\": \"5000\", \"allocated\": \"5000\", \"leftover_credit\": \"0\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "card_machine_movements": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "card_machine_id": 9001,
+                    "type": "in",
+                    "source": "sale",
+                    "amount": "5000.00",
+                    "transaction_id": 254,
+                    "invoice_id": null,
+                    "return_id": null,
+                    "settlement_id": null,
+                    "pos_session_id": null,
+                    "reason": null,
+                    "reference": null,
+                    "note": "Payment TRN-000211",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_value": [
+                            223,
+                            224
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoices": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "payment_status_id": [
+                            15,
+                            16
+                        ],
+                        "paid_amount": [
+                            "0.00",
+                            "5000.00"
+                        ],
+                        "balance": [
+                            "37687.25",
+                            "32687.25"
+                        ],
+                        "updated_at": [
+                            "2026-07-14 18:19:44",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "is_ta_invoice": [
+                            0,
+                            1
+                        ]
+                    }
+                }
+            ]
+        },
+        "transaction_claims": {
+            "inserted": [
+                {
+                    "id": 266,
+                    "tenant_id": 1,
+                    "claim_number": "CLM-000223",
+                    "transaction_id": 254,
+                    "invoice_id": 1,
+                    "amount": "5000.00",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 2,
+                    "card_machine_id": 9001,
+                    "status_id": 20,
+                    "amount": "5000.00",
+                    "used_amount": "5000.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 10:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

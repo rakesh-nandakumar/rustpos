@@ -1,0 +1,53 @@
+{
+    "id": "W9/data-purge/by-hand/same-number-twice",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `tenant_data_purges` (`id`, `uuid`, `tenant_id`, `status`, `selections`, `summary`, `fingerprint`, `backup_path`, `backup_sha256`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "9b2f0a52-0000-4000-8000-000000000001",
+                    1,
+                    "completed",
+                    "[]",
+                    "{}",
+                    "x",
+                    "tenant-data-backups/1/by-hand.ndjson.gz",
+                    "593f2d22c78a69019502abf4924deca9bc0ed01413fdbad4341a57473fcb333e",
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "Illuminate\\Support\\Facades\\Storage::put",
+            "args": [
+                "tenant-data-backups/1/by-hand.ndjson.gz",
+                "{\"type\":\"header\",\"version\":1,\"tenant_id\":1,\"created_at\":\"2026-06-10 08:00:00\",\"order\":[\"quotations\",\"quotation_items\"],\"columns\":{\"quotations\":[\"id\",\"tenant_id\",\"quotation_number\",\"branch_id\",\"customer_id\",\"status\",\"created_at\",\"updated_at\",\"gone_column\"],\"quotation_items\":[\"id\",\"tenant_id\",\"quotation_id\",\"product_id\",\"product_name\",\"quantity\",\"reference_price\",\"unit_price\",\"line_total\"]}}\n{\"type\":\"rows\",\"table\":\"quotations\",\"rows\":[{\"id\":9001,\"tenant_id\":1,\"quotation_number\":\"QT-2026009001\",\"branch_id\":1,\"customer_id\":null,\"status\":\"draft\",\"created_at\":\"2026-06-10 08:00:00\",\"updated_at\":\"2026-06-10 08:00:00\",\"gone_column\":\"x\"},{\"id\":9002,\"tenant_id\":1,\"quotation_number\":\"QT-2026009001\",\"branch_id\":1,\"customer_id\":null,\"status\":\"draft\",\"created_at\":\"2026-06-10 08:00:00\",\"updated_at\":\"2026-06-10 08:00:00\",\"gone_column\":\"x\"}]}\n{\"type\":\"footer\",\"counts\":{}}\n"
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataRestoreService@restore",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\TenantDataPurge",
+                    "where": {
+                        "id": 9001
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

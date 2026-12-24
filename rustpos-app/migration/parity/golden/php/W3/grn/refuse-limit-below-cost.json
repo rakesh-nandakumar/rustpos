@@ -1,0 +1,47 @@
+{
+    "id": "W3/grn/refuse-limit-below-cost",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Line 1: the cashier discount limit of 99.00 is below the minimum selling price of 100.00 (the Cost Price: the product has no markup).",
+                "errors": {
+                    "items.0.discount_limit_price": [
+                        "Line 1: the cashier discount limit of 99.00 is below the minimum selling price of 100.00 (the Cost Price: the product has no markup)."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

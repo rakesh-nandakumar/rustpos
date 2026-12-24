@@ -1,0 +1,129 @@
+{
+    "id": "W5/invoice-discount-limit/refuse-unopened-lot",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$object": "App\\Services\\DiscountLimits",
+                    "props": []
+                }
+            },
+            {
+                "result": {
+                    "$object": "App\\Services\\DiscountAuthorizationService",
+                    "props": []
+                }
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "default_selling_price": [
+                                null,
+                                "3800.00"
+                            ],
+                            "max_discount": [
+                                null,
+                                "5.00"
+                            ],
+                            "max_discount_type": [
+                                "fixed",
+                                "percentage"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-01-01 00:00:00"
+                            ],
+                            "discount_limit_price": [
+                                null,
+                                "3500.00"
+                            ],
+                            "min_sale_price": [
+                                null,
+                                "3000.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 86
+                        },
+                        "changes": {
+                            "discount_limit_price": [
+                                null,
+                                "1300.00"
+                            ],
+                            "min_sale_price": [
+                                null,
+                                "1200.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_allow_negative_stock": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "stock_batches": 463,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "“Ball Valve 1/2in” at 10.00 is below the cashier discount limit of 3,610.00. Enter an approval password or an authorization code."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -74,10 +74,16 @@ impl Hooks for SupplierAddress {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Purchasing/SupplierAddress.php:30-37
+use laravel::str;
+
+use crate::support::php;
 
 impl SupplierAddress {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if php::empty(draft.get(Self::uuid).map(String::as_str)) {
+            draft.set(Self::uuid, str::ulid().to_string());
+        }
+
         Ok(())
     }
 

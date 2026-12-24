@@ -1,0 +1,53 @@
+{
+    "id": "W3/opening-stock/refuse-expiry-before",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Tracked goods",
+                    "sku": "PAR-TRACKED",
+                    "base_unit_id": 1,
+                    "is_active": true,
+                    "is_batch_tracked": true,
+                    "is_expiry_tracked": true
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\OpeningStockService@create",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                {
+                    "branch_id": 1,
+                    "reference": null,
+                    "note": "Opening",
+                    "items": [
+                        {
+                            "quantity": 2,
+                            "unit_cost": 10,
+                            "sale_price": 15,
+                            "manufacture_date": "2026-05-01",
+                            "expiry_date": "2026-04-01"
+                        },
+                        {
+                            "quantity": 1.23456,
+                            "unit_cost": "x",
+                            "sale_price": 15,
+                            "expiry_date": "soon"
+                        }
+                    ]
+                },
+                1
+            ]
+        }
+    ]
+}

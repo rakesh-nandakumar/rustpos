@@ -49,6 +49,11 @@ async fn the_dashboard_and_the_menu() -> laravel::Result<()> {
             [
                 (&json!("Dashboard"), &json!("heroicon-o-home"), &json!("/admin")),
                 (
+                    &json!("Tenants"),
+                    &json!("heroicon-o-building-office-2"),
+                    &json!("/admin/tenants")
+                ),
+                (
                     &json!("Admins"),
                     &json!("heroicon-o-users"),
                     &json!("/admin/central-admins")
@@ -161,7 +166,10 @@ async fn nobody_deactivates_or_deletes_their_own_account() -> laravel::Result<()
 #[laravel::test]
 async fn the_list_shows_where_an_operator_is_signed_in() -> laravel::Result<()> {
     on_demo_data(async |app| {
+        let _http = client::fake();
         let operator = operator().await?;
+        // Someone who has never signed in, whatever the database already holds.
+        second_operator(app).await?;
         let mut page = Page::open(app, &operator, "/admin/central-admins").await;
         let columns = page.screen["view"].to_string();
         assert!(columns.contains("New central admin") && columns.contains("Never"));

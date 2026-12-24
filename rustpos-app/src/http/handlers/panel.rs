@@ -1,12 +1,15 @@
-//! A panel's two requests: opening a page, and `POST _screen`. See `crates/admin/KIT.md`.
+//! A panel's requests: opening a page, `POST _screen`, and the files on their way into a form.
+//! See `crates/admin/KIT.md`.
 
+use laravel::http::UploadedFile;
 use laravel::inertia::{self, props};
 use laravel::prelude::*;
 use laravel::session::Session;
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 
 use admin::panel;
 use admin::runtime::{self, Message};
+use admin::upload::{self, Upload};
 use admin::value::{self, State};
 
 use crate::panels;
@@ -56,4 +59,33 @@ pub async fn update(request: Request) -> laravel::Result<Json<Value>> {
     let message: Message = serde_json::from_slice(body).ok().or_abort(400)?;
 
     Ok(Json(runtime::answer(message).await?))
+}
+
+/// A file that a form's field got. Livewire's own limit is 12 MB.
+#[laravel::input]
+#[validate(anyone)]
+pub struct Uploading {
+    #[validate(required, max_kilobytes(12288))]
+    file: UploadedFile,
+}
+
+/// Livewire's `upload-file`: keeps the file until its form is saved.
+pub async fn upload(Valid(form): Valid<Uploading>) -> laravel::Result<Json<Value>> {
+    Ok(Json(json!({ "name": upload::receive(&form.file).await? })))
+}
+
+/// Livewire's `preview-file`: an image that a form got and hasn't kept yet. Its name can't be
+/// guessed.
+pub async fn preview(request: Request) -> laravel::Result<Response> {
+    let id = request.route("upload").unwrap_or_default();
+    let upload = Upload::find(id).await?.or_abort(404)?;
+    let content_type = upload.preview_type().or_abort(404)?.to_owned();
+
+    Ok(upload
+        .bytes()
+        .await?
+        .into_response()
+        .with_header("content-type", content_type)
+        .with_header("x-content-type-options", "nosniff")
+        .with_header("cache-control", "private, max-age=1800"))
 }

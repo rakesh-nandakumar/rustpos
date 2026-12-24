@@ -1,0 +1,138 @@
+{
+    "id": "W4/sales-order-update/discounts-kept-without-permission",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 1
+    },
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "DELETE FROM tenant_permissions WHERE permission_id = (SELECT id FROM permissions WHERE name = 'isms_sales_orders.discount')"
+            ]
+        },
+        {
+            "call": "App\\Services\\SalesOrderService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "Soap",
+                        "quantity": 1.0,
+                        "unit_price": 50.0,
+                        "is_unlisted": true
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "Desk",
+                        "quantity": 1.0,
+                        "unit_price": 500.0,
+                        "is_custom": true
+                    }
+                ],
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE sales_orders SET discount_type = 'percentage', discount_value = 5"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE sales_order_items SET discount_type = 'fixed', discount_value = 10, discount_amount = 20 WHERE product_id = 85"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE sales_order_items SET discount_type = 'percentage', discount_value = 10 WHERE is_unlisted = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE sales_order_items SET discount_type = 'fixed', discount_value = 1 WHERE is_custom = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SalesOrderService@update",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.1.result.id"
+                        }
+                    }
+                },
+                {
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18,
+                        "discount_type": null,
+                        "discount_value": 0
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": " SOAP ",
+                        "quantity": 1.0,
+                        "unit_price": 50.0,
+                        "is_unlisted": true,
+                        "discount_type": null
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "Desk 2",
+                        "quantity": 1.0,
+                        "unit_price": 500.0,
+                        "is_custom": true,
+                        "discount_value": null
+                    },
+                    {
+                        "product_id": 86,
+                        "product_name": "Teflon Tape",
+                        "quantity": 1.0,
+                        "unit_price": 1381.38,
+                        "vat_rate": 18,
+                        "discount_type": null
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 1.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

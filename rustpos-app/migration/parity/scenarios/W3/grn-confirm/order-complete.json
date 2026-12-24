@@ -1,0 +1,50 @@
+{
+    "id": "W3/grn-confirm/order-complete",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE suppliers SET credit_limit = 0 WHERE id = 16"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "DELETE FROM purchase_order_items WHERE purchase_order_id = 2 AND product_id <> 106"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 16,
+                    "purchase_order_id": 2
+                },
+                [
+                    {
+                        "product_id": 106,
+                        "quantity": 49.0,
+                        "unit_cost": 10,
+                        "sale_price": 20
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                1
+            ]
+        }
+    ]
+}

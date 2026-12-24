@@ -1,0 +1,384 @@
+{
+    "id": "W5/invoice-delete/demo-unpaid",
+    "steps": [
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Potato Chips 150g\" at \"Colombo City Store\" via Invoice Reversal (Admin Delete): qty 215 → 220 (5 unit(s) in). Reference: I2612000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Invoice deletion reversal of I2612000001\", \"branch\": \"Colombo City Store\", \"product\": \"Potato Chips 150g\", \"movement_code\": \"invoice_reversal\", \"movement_type\": \"Invoice Reversal (Admin Delete)\", \"quantity_after\": 220, \"quantity_before\": 215, \"quantity_change\": 5, \"reference_number\": \"I2612000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Men's Formal Shirt\" at \"Colombo City Store\" via Invoice Reversal (Admin Delete): qty 126 → 128 (2 unit(s) in). Reference: I2612000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Invoice deletion reversal of I2612000001\", \"branch\": \"Colombo City Store\", \"product\": \"Men's Formal Shirt\", \"movement_code\": \"invoice_reversal\", \"movement_type\": \"Invoice Reversal (Admin Delete)\", \"quantity_after\": 128, \"quantity_before\": 126, \"quantity_change\": 2, \"reference_number\": \"I2612000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Butter Croissant\" at \"Colombo City Store\" via Invoice Reversal (Admin Delete): qty 126 → 130 (4 unit(s) in). Reference: I2612000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": \"Invoice deletion reversal of I2612000001\", \"branch\": \"Colombo City Store\", \"product\": \"Butter Croissant\", \"movement_code\": \"invoice_reversal\", \"movement_type\": \"Invoice Reversal (Admin Delete)\", \"quantity_after\": 130, \"quantity_before\": 126, \"quantity_change\": 4, \"reference_number\": \"I2612000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Cordless Drill 18V\" at \"Colombo City Store\" via Invoice Reversal (Admin Delete): qty 100 → 101 (1 unit(s) in). Reference: I2612000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2976,
+                    "context": "{\"note\": \"Invoice deletion reversal of I2612000001\", \"branch\": \"Colombo City Store\", \"product\": \"Cordless Drill 18V\", \"movement_code\": \"invoice_reversal\", \"movement_type\": \"Invoice Reversal (Admin Delete)\", \"quantity_after\": 101, \"quantity_before\": 100, \"quantity_change\": 1, \"reference_number\": \"I2612000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.redemption_reversed",
+                    "description": "Admin User reversed the redemption of voucher ? — reason: Invoice I2612000001 deleted.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 8,
+                    "context": "{\"reason\": \"Invoice I2612000001 deleted.\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice.deleted",
+                    "description": "Admin User deleted invoice Invoice#1.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 1,
+                    "context": "{\"customer\": \"Joany Klocko\", \"net_total\": \"37687.25\", \"invoice_number\": \"I2612000001\", \"claims_reversed\": 0}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 62
+                    },
+                    "changes": {
+                        "quantity": [
+                            "215.0000",
+                            "220.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 77
+                    },
+                    "changes": {
+                        "quantity": [
+                            "100.0000",
+                            "101.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 101
+                    },
+                    "changes": {
+                        "quantity": [
+                            "126.0000",
+                            "128.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 130
+                    },
+                    "changes": {
+                        "quantity": [
+                            "126.0000",
+                            "130.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoices": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-07-14 18:19:44",
+                            "2026-06-15 10:00:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 62
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "215.0000",
+                            "220.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 77
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "100.0000",
+                            "101.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 101
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "126.0000",
+                            "128.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 130
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "126.0000",
+                            "130.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 62,
+                    "stock_batch_id": 62,
+                    "movement_type_id": 2,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 1,
+                    "reference_number": "I2612000001",
+                    "quantity_before": "215.0000",
+                    "quantity_change": "5.0000",
+                    "quantity_after": "220.0000",
+                    "unit_id": 1,
+                    "unit_cost": "491.430000",
+                    "note": "Invoice deletion reversal of I2612000001",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 101,
+                    "stock_batch_id": 101,
+                    "movement_type_id": 2,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 1,
+                    "reference_number": "I2612000001",
+                    "quantity_before": "126.0000",
+                    "quantity_change": "2.0000",
+                    "quantity_after": "128.0000",
+                    "unit_id": 1,
+                    "unit_cost": "2280.270000",
+                    "note": "Invoice deletion reversal of I2612000001",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 130,
+                    "stock_batch_id": 130,
+                    "movement_type_id": 2,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 1,
+                    "reference_number": "I2612000001",
+                    "quantity_before": "126.0000",
+                    "quantity_change": "4.0000",
+                    "quantity_after": "130.0000",
+                    "unit_id": 1,
+                    "unit_cost": "172.410000",
+                    "note": "Invoice deletion reversal of I2612000001",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2976,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 77,
+                    "stock_batch_id": 77,
+                    "movement_type_id": 2,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 1,
+                    "reference_number": "I2612000001",
+                    "quantity_before": "100.0000",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "101.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19496.280000",
+                    "note": "Invoice deletion reversal of I2612000001",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "voucher_redemptions": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "is_reversed": [
+                            0,
+                            1
+                        ],
+                        "reversed_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ],
+                        "reversed_by": [
+                            null,
+                            1
+                        ],
+                        "reverse_reason": [
+                            null,
+                            "Invoice I2612000001 deleted."
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "vouchers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 8
+                    },
+                    "changes": {
+                        "remaining_balance": [
+                            "0.00",
+                            "500.00"
+                        ],
+                        "used_count": [
+                            1,
+                            0
+                        ],
+                        "status_id": [
+                            6,
+                            62
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

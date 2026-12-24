@@ -1,0 +1,31 @@
+{
+    "id": "W3/purchase-order/receive-two-lines-of-a-product",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE purchase_order_items SET product_id = 106 WHERE purchase_order_id = 2"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PurchaseOrderService@applyGrnReceipt",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "where": {
+                        "id": 2
+                    }
+                },
+                {
+                    "106": 49
+                }
+            ]
+        }
+    ]
+}

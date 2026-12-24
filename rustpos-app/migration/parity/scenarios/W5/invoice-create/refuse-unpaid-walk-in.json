@@ -1,0 +1,39 @@
+{
+    "id": "W5/invoice-create/refuse-unpaid-walk-in",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "till",
+                    "branch_id": 1,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "customer_id": null
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

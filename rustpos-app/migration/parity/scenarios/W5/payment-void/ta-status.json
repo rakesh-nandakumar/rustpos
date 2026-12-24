@@ -1,0 +1,90 @@
+{
+    "id": "W5/payment-void/ta-status",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active, is_ta_machine) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1, 1)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active, is_ta_machine) VALUES (9002, 1, 'CM-9002', 'Machine 9002', 1, 1, 0)"
+            ]
+        },
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    }
+                ],
+                [
+                    {
+                        "method": "card",
+                        "amount": 5.0,
+                        "card_machine_id": 9002
+                    },
+                    {
+                        "method": "card",
+                        "amount": 6.0,
+                        "card_machine_id": 9001
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@cardMachineTaStatus",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.2.result.id"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\PaymentService@cardMachineTaStatus",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\PaymentService@cardMachineTaStatus",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 580
+                    }
+                }
+            ]
+        }
+    ]
+}

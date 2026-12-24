@@ -1,0 +1,55 @@
+{
+    "id": "W9/data-purge/refused/nothing-selected-by-the-filters",
+    "steps": [
+        {
+            "result": [
+                {
+                    "key": "quotations",
+                    "filters": []
+                }
+            ]
+        },
+        {
+            "result": {
+                "$object": "App\\Services\\Tenancy\\DataPurge\\PurgePlan",
+                "props": {
+                    "tenantId": 1,
+                    "selections": [
+                        {
+                            "key": "quotations",
+                            "filters": []
+                        }
+                    ],
+                    "categories": {
+                        "quotations": {
+                            "label": "Quotations",
+                            "module": "sales",
+                            "master": false,
+                            "roots": {
+                                "quotations": 0
+                            },
+                            "total": 0
+                        }
+                    },
+                    "ids": [],
+                    "seeded": [],
+                    "reasons": [],
+                    "nullify": [],
+                    "warnings": [],
+                    "zeroStock": null,
+                    "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+            }
+        },
+        {
+            "exception": {
+                "class": "App\\Services\\Tenancy\\DataPurge\\PurgeAbortedException",
+                "message": "There is nothing to delete for this selection."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

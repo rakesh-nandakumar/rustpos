@@ -1,0 +1,639 @@
+{
+    "id": "W4/quotation-send/warnings-accepted",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\Quotation",
+                    "attributes": {
+                        "quotation_number": "QT-2026000001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "expires_at": null,
+                        "note": null,
+                        "status": "draft",
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "revision": 1,
+                        "subtotal": 7940.95,
+                        "vat_total": 0.0,
+                        "net_total": 7940.95,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    },
+                    "relations": {
+                        "items": [
+                            {
+                                "$model": "App\\Models\\Sales\\QuotationItem",
+                                "attributes": {
+                                    "id": 1,
+                                    "tenant_id": 1,
+                                    "quotation_id": 1,
+                                    "product_id": 85,
+                                    "is_unlisted": 0,
+                                    "unit_id": null,
+                                    "product_name": "Ball Valve 1/2in",
+                                    "product_sku": "HW-PLUMB-003",
+                                    "product_barcode": null,
+                                    "quantity": "2.0000",
+                                    "reference_price": "3798.27",
+                                    "unit_price": "3500.00",
+                                    "vat_rate": "0.00",
+                                    "vat_amount": "0.00",
+                                    "line_total": "7000.00",
+                                    "created_at": "2026-06-15 10:00:00",
+                                    "updated_at": "2026-06-15 10:00:00"
+                                }
+                            },
+                            {
+                                "$model": "App\\Models\\Sales\\QuotationItem",
+                                "attributes": {
+                                    "id": 2,
+                                    "tenant_id": 1,
+                                    "quotation_id": 1,
+                                    "product_id": 120,
+                                    "is_unlisted": 0,
+                                    "unit_id": null,
+                                    "product_name": "Cappuccino",
+                                    "product_sku": "CAFE-HOT-002",
+                                    "product_barcode": null,
+                                    "quantity": "3.0000",
+                                    "reference_price": "313.65",
+                                    "unit_price": "313.65",
+                                    "vat_rate": "0.00",
+                                    "vat_amount": "0.00",
+                                    "line_total": "940.95",
+                                    "created_at": "2026-06-15 10:00:00",
+                                    "updated_at": "2026-06-15 10:00:00"
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\Quotation",
+                    "attributes": {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-2026000001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "status": "confirmed",
+                        "revision": 2,
+                        "expires_at": null,
+                        "subtotal": "7940.95",
+                        "vat_total": "0.00",
+                        "net_total": "7940.95",
+                        "note": null,
+                        "confirmed_by": 1,
+                        "confirmed_at": "2026-06-15 10:00:00",
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                }
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "quotation.created",
+                        "description": "Quotation - Created on Quotation#1.",
+                        "subject_type": "App\\Models\\Sales\\Quotation",
+                        "subject_id": 1,
+                        "context": "{\"number\": \"QT-2026000001\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 4034,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "quotation.confirmed",
+                        "description": "Quotation - Confirmed on Quotation#1.",
+                        "subject_type": "App\\Models\\Sales\\Quotation",
+                        "subject_id": 1,
+                        "context": "[]",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "inserted": [
+                    {
+                        "id": 12,
+                        "tenant_id": 1,
+                        "sequence_key": "quotation:2026",
+                        "next_value": 2,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "quotation_items": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "quotation_id": 1,
+                        "product_id": 85,
+                        "is_unlisted": 0,
+                        "unit_id": null,
+                        "product_name": "Ball Valve 1/2in",
+                        "product_sku": "HW-PLUMB-003",
+                        "product_barcode": null,
+                        "quantity": "2.0000",
+                        "reference_price": "3798.27",
+                        "unit_price": "3500.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "7000.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "quotation_id": 1,
+                        "product_id": 120,
+                        "is_unlisted": 0,
+                        "unit_id": null,
+                        "product_name": "Cappuccino",
+                        "product_sku": "CAFE-HOT-002",
+                        "product_barcode": null,
+                        "quantity": "3.0000",
+                        "reference_price": "313.65",
+                        "unit_price": "313.65",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "940.95",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "quotations": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-2026000001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "status": "confirmed",
+                        "revision": 2,
+                        "expires_at": null,
+                        "subtotal": "7940.95",
+                        "vat_total": "0.00",
+                        "net_total": "7940.95",
+                        "note": null,
+                        "confirmed_by": 1,
+                        "confirmed_at": "2026-06-15 10:00:00",
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "available_quantity": [
+                                "184.0000",
+                                "1.5000"
+                            ],
+                            "batch_cost": [
+                                "2662.700000",
+                                "5000.000000"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4035,
+            "document_sequences": 13,
+            "quotation_items": 3,
+            "quotations": 2,
+            "stock_batches": 463
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Quotation",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "quotation_number": "QT-2026000001",
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "status": "sent_to_pos",
+                    "revision": 3,
+                    "expires_at": null,
+                    "subtotal": "7940.95",
+                    "vat_total": "0.00",
+                    "net_total": "7940.95",
+                    "note": null,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "converted_invoice_id": null,
+                    "held_sale_id": 1,
+                    "sent_to_pos_at": "2026-06-15 10:00:00",
+                    "invoiced_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Sales\\QuotationItem",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "quotation_id": 1,
+                                "product_id": 85,
+                                "is_unlisted": 0,
+                                "unit_id": null,
+                                "product_name": "Ball Valve 1/2in",
+                                "product_sku": "HW-PLUMB-003",
+                                "product_barcode": null,
+                                "quantity": "2.0000",
+                                "reference_price": "3798.27",
+                                "unit_price": "3500.00",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "7000.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00"
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 85,
+                                        "tenant_id": 1,
+                                        "uuid": "01J00000000000003000000160",
+                                        "name": "Ball Valve 1/2in",
+                                        "description": null,
+                                        "sku": "HW-PLUMB-003",
+                                        "barcode": null,
+                                        "image_url": null,
+                                        "vat_rate": "18.00",
+                                        "markup_percentage": null,
+                                        "default_supplier_price": null,
+                                        "default_selling_price": null,
+                                        "label_price": null,
+                                        "max_discount": null,
+                                        "max_discount_type": "fixed",
+                                        "main_category_id": 4,
+                                        "sub_category_id": 16,
+                                        "supplier_id": null,
+                                        "base_unit_id": 8,
+                                        "is_active": 1,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "reorder_level": null,
+                                        "reorder_quantity": null,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "department_id": null
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\QuotationItem",
+                            "attributes": {
+                                "id": 2,
+                                "tenant_id": 1,
+                                "quotation_id": 1,
+                                "product_id": 120,
+                                "is_unlisted": 0,
+                                "unit_id": null,
+                                "product_name": "Cappuccino",
+                                "product_sku": "CAFE-HOT-002",
+                                "product_barcode": null,
+                                "quantity": "3.0000",
+                                "reference_price": "313.65",
+                                "unit_price": "313.65",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "940.95",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00"
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 120,
+                                        "tenant_id": 1,
+                                        "uuid": "01J00000000000003000000195",
+                                        "name": "Cappuccino",
+                                        "description": null,
+                                        "sku": "CAFE-HOT-002",
+                                        "barcode": null,
+                                        "image_url": null,
+                                        "vat_rate": "0.00",
+                                        "markup_percentage": null,
+                                        "default_supplier_price": null,
+                                        "default_selling_price": null,
+                                        "label_price": null,
+                                        "max_discount": null,
+                                        "max_discount_type": "fixed",
+                                        "main_category_id": 6,
+                                        "sub_category_id": 23,
+                                        "supplier_id": null,
+                                        "base_unit_id": 1,
+                                        "is_active": 1,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "reorder_level": null,
+                                        "reorder_quantity": null,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "department_id": null
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "heldSale": {
+                        "$model": "App\\Models\\Sales\\HeldSale",
+                        "attributes": {
+                            "reference": "H-000001",
+                            "branch_id": 1,
+                            "till_id": null,
+                            "pos_session_id": null,
+                            "customer_id": 55,
+                            "discount_type": null,
+                            "discount_value": 0.0,
+                            "note": "Quotation QT-2026000001",
+                            "exchange": null,
+                            "held_at": "2026-06-15 10:00:00",
+                            "tenant_id": 1,
+                            "updated_at": "2026-06-15 10:00:00",
+                            "created_at": "2026-06-15 10:00:00",
+                            "id": 1
+                        },
+                        "relations": {
+                            "items": [
+                                {
+                                    "$model": "App\\Models\\Sales\\HeldSaleItem",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "held_sale_id": 1,
+                                        "product_id": 85,
+                                        "product_bundle_id": null,
+                                        "is_unlisted": 0,
+                                        "unlisted_item_code_id": null,
+                                        "main_category_id": null,
+                                        "sub_category_id": null,
+                                        "unit_id": null,
+                                        "product_name": "Ball Valve 1/2in",
+                                        "quantity": "2.0000",
+                                        "unit_price": "3500.00",
+                                        "price_override": 0,
+                                        "vat_rate": "0.00",
+                                        "discount_type": null,
+                                        "discount_value": "0.00",
+                                        "stock_batch_id": null,
+                                        "selected_serial_ids": null,
+                                        "created_at": "2026-06-15 10:00:00",
+                                        "updated_at": "2026-06-15 10:00:00"
+                                    }
+                                },
+                                {
+                                    "$model": "App\\Models\\Sales\\HeldSaleItem",
+                                    "attributes": {
+                                        "id": 2,
+                                        "tenant_id": 1,
+                                        "held_sale_id": 1,
+                                        "product_id": 120,
+                                        "product_bundle_id": null,
+                                        "is_unlisted": 0,
+                                        "unlisted_item_code_id": null,
+                                        "main_category_id": null,
+                                        "sub_category_id": null,
+                                        "unit_id": null,
+                                        "product_name": "Cappuccino",
+                                        "quantity": "3.0000",
+                                        "unit_price": "313.65",
+                                        "price_override": 0,
+                                        "vat_rate": "0.00",
+                                        "discount_type": null,
+                                        "discount_value": "0.00",
+                                        "stock_batch_id": null,
+                                        "selected_serial_ids": null,
+                                        "created_at": "2026-06-15 10:00:00",
+                                        "updated_at": "2026-06-15 10:00:00"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "held_sale.created",
+                    "description": "Admin User held sale #H-000001 (2 item(s)).",
+                    "subject_type": "App\\Models\\Sales\\HeldSale",
+                    "subject_id": 1,
+                    "context": "{\"items\": 2, \"reference\": \"H-000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "quotation.sent_to_pos",
+                    "description": "Quotation - Sent To Pos on Quotation#1.",
+                    "subject_type": "App\\Models\\Sales\\Quotation",
+                    "subject_id": 1,
+                    "context": "{\"held_sale\": \"H-000001\", \"cost_warnings\": [\"Ball Valve 1/2in: only 1.5 in stock; the sale will take its stock negative.\", \"Ball Valve 1/2in: quoted price 3,500.00 is below current average cost (5,000.00). Selling may make a loss.\"], \"cost_warnings_approved\": true}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 13,
+                    "tenant_id": 1,
+                    "sequence_key": "held_sale",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "held_sale_items": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "held_sale_id": 1,
+                    "product_id": 85,
+                    "product_bundle_id": null,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "unit_id": null,
+                    "product_name": "Ball Valve 1/2in",
+                    "quantity": "2.0000",
+                    "unit_price": "3500.00",
+                    "price_override": 0,
+                    "vat_rate": "0.00",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "stock_batch_id": null,
+                    "selected_serial_ids": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "held_sale_id": 1,
+                    "product_id": 120,
+                    "product_bundle_id": null,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "unit_id": null,
+                    "product_name": "Cappuccino",
+                    "quantity": "3.0000",
+                    "unit_price": "313.65",
+                    "price_override": 0,
+                    "vat_rate": "0.00",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "stock_batch_id": null,
+                    "selected_serial_ids": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "held_sales": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "reference": "H-000001",
+                    "branch_id": 1,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "customer_id": 55,
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "note": "Quotation QT-2026000001",
+                    "exchange": null,
+                    "held_at": "2026-06-15 10:00:00",
+                    "status": "held",
+                    "invoice_id": null,
+                    "ended_at": null,
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "quotations": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "status": [
+                            "confirmed",
+                            "sent_to_pos"
+                        ],
+                        "revision": [
+                            2,
+                            3
+                        ],
+                        "held_sale_id": [
+                            null,
+                            1
+                        ],
+                        "sent_to_pos_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

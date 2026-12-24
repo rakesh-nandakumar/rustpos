@@ -1,0 +1,62 @@
+{
+    "id": "W3/grn-update/refuse-future",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 10.0,
+                        "unit_cost": 100.5,
+                        "sale_price": 180
+                    },
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@updateDraft",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "grn_date": "2027-01-01"
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 10.0,
+                        "unit_cost": 100.5,
+                        "sale_price": 180
+                    },
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

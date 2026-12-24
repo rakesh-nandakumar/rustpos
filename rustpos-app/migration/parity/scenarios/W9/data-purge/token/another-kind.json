@@ -1,0 +1,39 @@
+{
+    "id": "W9/data-purge/token/another-kind",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeToken::issue",
+            "args": [
+                "purge",
+                {
+                    "tenant": 1,
+                    "admin": 2,
+                    "fingerprint": "é/\"x\"",
+                    "selections": [
+                        {
+                            "key": "customers",
+                            "filters": []
+                        }
+                    ]
+                }
+            ],
+            "now": "2026-12-24 04:00:00"
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeToken::read",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                "restore"
+            ],
+            "now": "2026-12-24 04:01:00"
+        }
+    ],
+    "mask": [
+        "steps.0.result"
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "id": "W5/payment-allocated/refuse-same-invoice-twice",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@createAllocatedTransaction",
+            "args": [
+                {
+                    "customer_id": 55,
+                    "payment_method_id": 1,
+                    "amount": 5000,
+                    "branch_id": 1
+                },
+                [
+                    {
+                        "invoice_id": 1,
+                        "amount": 1
+                    },
+                    {
+                        "invoice_id": 1,
+                        "amount": 2
+                    }
+                ]
+            ]
+        }
+    ]
+}

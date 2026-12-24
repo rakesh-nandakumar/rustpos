@@ -1,6 +1,6 @@
 /** Form fields: `filament/forms`' views. */
 import { str } from '../runtime/state';
-import { type ChangeEvent, type InputHTMLAttributes, type KeyboardEvent, useState } from 'react';
+import { type ChangeEvent, type InputHTMLAttributes, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { actionList } from '../actions';
 import type { ComponentNode, Json, Kind, Option } from '../types';
 import { IconButton, Link } from '../ui/Button';
@@ -61,11 +61,42 @@ function affixes(node: ComponentNode) {
     };
 }
 
+/** `$applyStateBindingModifiers('wire:model')`: how the field's path shows in the page. */
+const wireModel = (live: 'change' | 'blur' | number | undefined): string =>
+    live === undefined
+        ? 'wire:model'
+        : live === 'change'
+          ? 'wire:model.live'
+          : live === 'blur'
+            ? 'wire:model.blur'
+            : `wire:model.live.debounce.${live}ms`;
+
 function TextInput({ node }: FieldProps) {
     const props = node.props ?? {};
     const field = useField(node);
     const [revealed, setRevealed] = useState(false);
-    const id = fieldId(node);
+    // As Filament's attribute bag has it, an extra id wins; the label keeps pointing at the field's own.
+    const {
+        'x-on:input': onInput,
+        id: extraId,
+        ...extra
+    } = (props.extraInputAttributes ?? {}) as Record<string, string>;
+    const id = extraId ?? fieldId(node);
+    const input = useRef<HTMLInputElement>(null);
+    const { set } = field;
+    useEffect(() => {
+        const element = input.current;
+        if (!element) return;
+        // A script that fills the field sends an `input` event of its own, which React doesn't hear.
+        const heard = (event: Event) => {
+            if (!event.bubbles) set(element.value);
+            // The panel's own `x-on:input`, written in the PHP code.
+            // eslint-disable-next-line typescript/no-implied-eval
+            if (onInput) (new Function('$event', onInput) as (event: Event) => void)(event);
+        };
+        element.addEventListener('input', heard);
+        return () => element.removeEventListener('input', heard);
+    }, [set, onInput]);
     const type = props.password
         ? revealed
             ? 'text'
@@ -104,7 +135,9 @@ function TextInput({ node }: FieldProps) {
     return (
         <InputWrapper {...affix} invalid={field.invalid} className="fi-fo-text-input">
             <input
-                {...(props.extraInputAttributes as InputHTMLAttributes<HTMLInputElement>)}
+                {...(extra as InputHTMLAttributes<HTMLInputElement>)}
+                {...{ [wireModel(props.live)]: field.path }}
+                ref={input}
                 className={cn('fi-input', props.password && props.revealable && 'fi-revealable')}
                 id={id}
                 type={type}

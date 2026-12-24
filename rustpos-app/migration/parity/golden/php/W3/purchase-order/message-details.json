@@ -1,0 +1,85 @@
+{
+    "id": "W3/purchase-order/message-details",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 127
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-01-01 00:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "purchase_order_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "ordered_quantity": [
+                                "57.0000",
+                                "1234.5000"
+                            ],
+                            "unit_cost": [
+                                "326.74",
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "purchase_orders": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "expected_date": [
+                                "2026-11-17",
+                                "2026-07-03"
+                            ],
+                            "notes": [
+                                null,
+                                "Gate 2"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "purchase_order_items": 242,
+            "purchase_orders": 47
+        }
+    },
+    "steps": [
+        {
+            "result": "*PURCHASE ORDER PO-202600001*\nBranch: Colombo City Store\nExpected date: 2026-07-03\nNotes: Gate 2\n\nItems:\n1. Hot Chocolate — 1234.5 EACH × Rs.0.00 = Rs.0.00\n2. Fresh Lime Soda — 30 EACH × Rs.313.35 = Rs.9,400.50\n3. Tomato Sauce 400g — 77 EACH × Rs.535.67 = Rs.41,246.59\n4. Blender 600W — 41 EACH × Rs.54,807.91 = Rs.2,247,124.31\n5. Circular Saw 1200W — 21 EACH × Rs.27,589.47 = Rs.579,378.87\n6. Enamel Paint 1L — 17 EACH × Rs.5,416.29 = Rs.92,076.93\n7. Kids School Shoes — 53 PAIR × Rs.4,722.08 = Rs.250,270.24\n\nTotal: Rs.3,219,497.44\n\nPlease confirm this order. Thank you!"
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

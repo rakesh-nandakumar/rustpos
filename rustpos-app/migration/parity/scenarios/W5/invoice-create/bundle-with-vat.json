@@ -1,0 +1,52 @@
+{
+    "id": "W5/invoice-create/bundle-with-vat",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET invoice_vat_enabled = 1 WHERE tenant_id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET vat_rate = 18 WHERE id IN (120, 132)"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": null,
+                        "product_bundle_id": 2,
+                        "product_name": "Bundle",
+                        "quantity": 1.0,
+                        "unit_price": 1,
+                        "vat_amount": 12.5
+                    },
+                    {
+                        "product_id": null,
+                        "product_bundle_id": 1,
+                        "product_name": "Bundle",
+                        "quantity": 1.5,
+                        "unit_price": 1
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

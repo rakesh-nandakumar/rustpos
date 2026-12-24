@@ -122,4 +122,24 @@ impl Hooks for SupplierPayment {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): isCheque() app/Models/Purchasing/SupplierPayment.php:55-58
+use crate::models::lookups::PaymentMethod;
+use crate::support::lazy;
+use crate::tenancy::scope::Without;
+
+impl SupplierPayment {
+    /// `query()->withoutGlobalScope(BranchScope::class)`, for a query that names its branch itself, or
+    /// that looks at every branch.
+    pub async fn everywhere() -> laravel::Result<Builder<Self>> {
+        Self::scoped_without(Without {
+            branch: true,
+            ..Without::default()
+        })
+        .await
+    }
+
+    pub async fn is_cheque(&self) -> laravel::Result<bool> {
+        let method = lazy::one(self.payment_method.try_loaded(), self.payment_method_id).await?;
+
+        Ok(method.is_some_and(|method| method.code == PaymentMethod::CHEQUE || method.requires_cheque_fields))
+    }
+}

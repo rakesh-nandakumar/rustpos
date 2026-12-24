@@ -1,0 +1,213 @@
+{
+    "id": "W4/customer-credit-limit/what-the-till-shows",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "customers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 14
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "157514.14"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 15
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "1000.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 28
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "20000.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 36
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "-5.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 56
+                        },
+                        "changes": {
+                            "allow_credit": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            },
+            "sales_orders": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000005000000001",
+                        "order_number": "SO-PARITY-1",
+                        "branch_id": 1,
+                        "customer_id": 14,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 15,
+                        "order_date": "2026-12-23",
+                        "deadline_date": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "100.50",
+                        "advance_paid": "0.00",
+                        "balance": "100.50",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_credit_sales_enabled": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "customers": 76,
+            "sales_orders": 2,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "enabled": true,
+                "allowed": false,
+                "limit": null,
+                "outstanding": null,
+                "available": null
+            }
+        },
+        {
+            "result": {
+                "enabled": true,
+                "allowed": true,
+                "limit": null,
+                "outstanding": null,
+                "available": null
+            }
+        },
+        {
+            "result": {
+                "enabled": true,
+                "allowed": false,
+                "limit": null,
+                "outstanding": null,
+                "available": null
+            }
+        },
+        {
+            "result": {
+                "enabled": true,
+                "allowed": true,
+                "limit": 20000.0,
+                "outstanding": 16096.27,
+                "available": 3903.73
+            }
+        },
+        {
+            "result": {
+                "enabled": true,
+                "allowed": true,
+                "limit": 1000.0,
+                "outstanding": 15594.28,
+                "available": 0.0
+            }
+        },
+        {
+            "result": {
+                "enabled": true,
+                "allowed": true,
+                "limit": 157514.14,
+                "outstanding": 157614.64,
+                "available": 0.0
+            }
+        },
+        {
+            "result": {
+                "enabled": true,
+                "allowed": true,
+                "limit": null,
+                "outstanding": null,
+                "available": null
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

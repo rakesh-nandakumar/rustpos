@@ -1,0 +1,155 @@
+{
+    "id": "W5/invoice-quote-lines/what-the-cart-shows",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO deals (id, tenant_id, uuid, name, is_active, discount_type_id, discount_value, applies_to_all) VALUES (9001, 1, '01J00000000000007000009001', 'Deal 9001', 1, 1, 10, 1)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET invoice_vat_enabled = 1 WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@quoteLines",
+            "args": [
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\InvoiceService@quoteLines",
+            "args": [
+                [],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\InvoiceService@quoteLines",
+            "args": [
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                2,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\InvoiceService@quoteLines",
+            "args": [
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                1,
+                false,
+                [
+                    10,
+                    20.555
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\InvoiceService@quoteLines",
+            "args": [
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 12.345,
+                        "vat_rate": 18,
+                        "_pos_price_override": true
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "Soap",
+                        "quantity": 2.0,
+                        "unit_price": 3.0
+                    },
+                    {
+                        "product_id": null,
+                        "product_bundle_id": 1,
+                        "product_name": "Bundle",
+                        "quantity": 2.0,
+                        "unit_price": 1
+                    },
+                    {
+                        "product_id": 41,
+                        "product_name": "Red Lentils (Dhal) 1kg",
+                        "quantity": 1.0,
+                        "unit_price": 1492.93,
+                        "vat_rate": 0,
+                        "unit_id": 2
+                    }
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\InvoiceService@quoteLines",
+            "args": [
+                [
+                    {
+                        "product_id": 1,
+                        "product_name": "Novaris X1 Smartphone",
+                        "quantity": 100.0,
+                        "unit_price": 156435.53,
+                        "vat_rate": 18
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

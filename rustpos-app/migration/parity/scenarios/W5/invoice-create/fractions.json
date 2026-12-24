@@ -1,0 +1,44 @@
+{
+    "id": "W5/invoice-create/fractions",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 121,
+                        "product_name": "Cafe Latte",
+                        "quantity": 0.06,
+                        "unit_price": 303.65,
+                        "vat_rate": 0
+                    },
+                    {
+                        "product_id": 121,
+                        "product_name": "Cafe Latte",
+                        "quantity": 1.3333,
+                        "unit_price": 303.65,
+                        "vat_rate": 0
+                    },
+                    {
+                        "product_id": 41,
+                        "product_name": "Red Lentils (Dhal) 1kg",
+                        "quantity": 0.25,
+                        "unit_price": 1492.93,
+                        "vat_rate": 0
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

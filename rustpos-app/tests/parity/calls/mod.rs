@@ -1,6 +1,7 @@
 //! Connects a scenario's PHP call to the Rust function that replaces it. A ported service adds a
 //! module here and a line below.
 
+mod ai;
 mod approvals;
 mod audit_log;
 mod barcodes;
@@ -9,9 +10,11 @@ mod branch_stock;
 mod cart_discount_service;
 mod catalogue;
 mod catalogue_models;
+mod cheques;
 mod costs;
 mod customer_credit;
 mod customer_models;
+mod data_purge;
 mod deals;
 mod document_number_service;
 mod documents;
@@ -22,6 +25,7 @@ mod menu;
 mod model_methods;
 mod negative_stock_lots;
 mod permission_catalog;
+mod purchasing;
 mod pwa;
 mod serial_service;
 mod settings;
@@ -47,6 +51,9 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         if let Some(result) = catalogue_models::call_method(args).await {
             return Some(result);
         }
+        if let Some(result) = cheques::call_method(args).await {
+            return Some(result);
+        }
         return model_methods::call(args).await;
     }
     let (class, method) = call.split_once('@').or_else(|| call.split_once("::"))?;
@@ -56,10 +63,24 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
     if class == "Database\\Seeders\\PermissionsAndRolesSeeder" {
         return tenant_setup::roles(method).await;
     }
+    match (class, method) {
+        ("Illuminate\\Support\\Facades\\DB", _) => return data_purge::database(method, args).await,
+        ("Illuminate\\Support\\Facades\\Artisan", "call") => return data_purge::command(args).await,
+        ("Illuminate\\Support\\Facades\\Storage", "put") => return data_purge::put_file(args).await,
+        ("Illuminate\\Support\\Collection", "make") => return Some(Ok(args.get(0, "items").clone())),
+        ("Illuminate\\Support\\Js", "encode") => return Some(data_purge::encoded(args.get(0, "data"))),
+        _ => {}
+    }
     let class = class.strip_prefix("App\\")?;
+    if let Some(class) = class.strip_prefix("Services\\Tenancy\\DataPurge\\") {
+        return Box::pin(data_purge::call(class, method, args)).await;
+    }
 
     match class {
         "Models\\BranchStock" => branch_stock::call(method, args).await,
+        "Services\\Ai\\OrderRecommendationEngine" => ai::recommend(method, args).await,
+        "Services\\Ai\\RecommendationExplainer" => ai::explain(method, args).await,
+        "Services\\Ai\\RuleBasedDemandForecaster" => ai::forecast(method, args).await,
         "Services\\ApprovalPasswords" => approvals::passwords(method, args).await,
         "Services\\AuditLog" => audit_log::call(method, args).await,
         "Services\\BatchService" => batch_service::call(method, args).await,
@@ -82,6 +103,7 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         "Services\\PermissionCatalog" => permission_catalog::call(method, args).await,
         "Services\\SerialService" => serial_service::call(method, args).await,
         "Services\\StockSeederService" => tenant_setup::stock(method, args).await,
+        "Services\\Tenancy\\TableTopology" => data_purge::topology(method, args),
         "Services\\Tenancy\\TenantProvisioner" => tenant_setup::provisioner(method, args).await,
         "Services\\StockMovementService" => stock_movement_service::call(method, args).await,
         "Services\\StockWithdrawalService" => stock_changes::withdrawal(method, args).await,
@@ -144,6 +166,17 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         "Services\\BundleService" => catalogue::bundle_service(method, args).await,
         "Services\\CategorySkuService" => catalogue::category_sku_service(method, args).await,
         "Services\\InHouseBarcodes" => barcodes::in_house(method, args).await,
+        "Services\\ChequeService" => cheques::service(method, args).await,
+        "Services\\GrnDiscountCalculator" => purchasing::discounts(method, args).await,
+        "Services\\GrnPaymentService" => purchasing::grn_payments(method, args).await,
+        "Services\\GrnPrnCreditService" => purchasing::grn_credits(method, args).await,
+        "Services\\GrnService" => purchasing::grns(method, args).await,
+        "Services\\PurchaseOrderService" => purchasing::orders(method, args).await,
+        "Services\\ReturnGrnService" => purchasing::returns(method, args).await,
+        "Services\\SupplierInvoiceService" => purchasing::supplier_invoices(method, args).await,
+        "Services\\SupplierPaymentService" => purchasing::supplier_payments(method, args).await,
+        "Support\\Cheque\\AmountInWords" => cheques::words(method, args).await,
+        "Support\\Cheque\\SriLankanBanks" => cheques::banks(method, args).await,
         "Services\\LotPricingService" => catalogue::lot_pricing_service(method, args).await,
         "Services\\OpeningStockService" => barcodes::opening_stock(method, args).await,
         "Services\\ProductBarcodes" => supplier_pricing::product_barcodes(method, args).await,

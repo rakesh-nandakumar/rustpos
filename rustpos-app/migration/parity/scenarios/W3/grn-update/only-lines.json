@@ -1,0 +1,76 @@
+{
+    "id": "W3/grn-update/only-lines",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "discounts": [
+                        {
+                            "type": "percentage",
+                            "value": 5,
+                            "label": " Bill "
+                        }
+                    ]
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 10.0,
+                        "unit_cost": 100.5,
+                        "sale_price": 180
+                    },
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@updateDraft",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                {
+                    "branch_id": 1
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 10.0,
+                        "unit_cost": 100.5,
+                        "sale_price": 180,
+                        "source_item_id": {
+                            "$query": "SELECT id FROM grn_items WHERE grn_id = (SELECT MAX(id) FROM grns) ORDER BY id LIMIT 1 OFFSET 0"
+                        }
+                    },
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2,
+                        "source_item_id": {
+                            "$query": "SELECT id FROM grn_items WHERE grn_id = (SELECT MAX(id) FROM grns) ORDER BY id LIMIT 1 OFFSET 1"
+                        },
+                        "batch_cost": 2300,
+                        "expiry_date": "",
+                        "discount_limit_price": ""
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

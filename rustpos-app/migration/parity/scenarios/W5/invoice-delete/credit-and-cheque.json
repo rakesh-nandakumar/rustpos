@@ -1,0 +1,64 @@
+{
+    "id": "W5/invoice-delete/credit-and-cheque",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 22
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                [
+                    {
+                        "method": "credit",
+                        "amount": 5000.0
+                    },
+                    {
+                        "method": "cheque",
+                        "amount": 100.0,
+                        "cheque_number": "1",
+                        "cheque_bank": "BOC",
+                        "cheque_date": "2026-07-01"
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@delete",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

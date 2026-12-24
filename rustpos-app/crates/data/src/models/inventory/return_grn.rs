@@ -95,7 +95,61 @@ impl Hooks for ReturnGrn {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): creditUsageStatus() app/Models/Inventory/ReturnGrn.php:73-85
-// TODO(port): isDraft() app/Models/Inventory/ReturnGrn.php:102-105
-// TODO(port): isConfirmed() app/Models/Inventory/ReturnGrn.php:107-110
-// TODO(port): isDeleted() app/Models/Inventory/ReturnGrn.php:112-115
+use crate::models::inventory::GrnPrnCredit;
+use crate::models::lookups::ReturnGrnStatus;
+use crate::support::php;
+use crate::tenancy::scope::Without;
+
+impl ReturnGrn {
+    /// `query()->withoutGlobalScope(BranchScope::class)`, for a query that names its branch itself, or
+    /// that looks at every branch.
+    pub async fn everywhere() -> laravel::Result<Builder<Self>> {
+        Self::scoped_without(Without {
+            branch: true,
+            ..Without::default()
+        })
+        .await
+    }
+
+    /// `used_credit` is the sum that PHP's queries add to the row. Without it, it's read here.
+    pub async fn credit_usage_status(&self, used_credit: Option<f64>) -> laravel::Result<&'static str> {
+        if !self.is_confirmed() || !self.credit_eligible {
+            return Ok("Not available");
+        }
+
+        let used = match used_credit {
+            Some(used) => used,
+            None => {
+                let used = GrnPrnCredit::scoped()
+                    .await?
+                    .filter(GrnPrnCredit::return_grn_id.eq(self.id))
+                    .filter(GrnPrnCredit::released_at.is_null())
+                    .sum(GrnPrnCredit::amount)
+                    .await?;
+
+                used.map_or(0.0, php::float)
+            }
+        };
+        if used <= 0.0 {
+            return Ok("Available");
+        }
+
+        Ok(if used >= php::float(self.total_cost.clone()) {
+            "Used"
+        } else {
+            "Partially used"
+        })
+    }
+
+    pub fn is_draft(&self) -> bool {
+        i64::from(self.return_grn_status_id) == ReturnGrnStatus::DRAFT
+    }
+
+    pub fn is_confirmed(&self) -> bool {
+        i64::from(self.return_grn_status_id) == ReturnGrnStatus::CONFIRMED
+    }
+
+    pub fn is_deleted(&self) -> bool {
+        i64::from(self.return_grn_status_id) == ReturnGrnStatus::DELETED
+    }
+}

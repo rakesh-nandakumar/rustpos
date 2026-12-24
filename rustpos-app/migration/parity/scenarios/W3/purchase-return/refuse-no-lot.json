@@ -1,0 +1,73 @@
+{
+    "id": "W3/purchase-return/refuse-no-lot",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 20.0,
+                        "unit_cost": 33.33,
+                        "sale_price": 60
+                    },
+                    {
+                        "product_id": 121,
+                        "quantity": 9.0,
+                        "unit_cost": 10.005,
+                        "sale_price": 20
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                1
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\ReturnGrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "reference": "R-1",
+                    "reason": "Defective Batch",
+                    "note": "Wet"
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "unit_id": 1,
+                        "quantity": 3.0,
+                        "unit_cost": 5,
+                        "stock_batch_id": ""
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\ReturnGrnService@confirm",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                1
+            ]
+        }
+    ]
+}

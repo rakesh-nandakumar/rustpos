@@ -1,0 +1,41 @@
+{
+    "id": "W3/grn-calculator/line-discounts",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnDiscountCalculator@calculate",
+            "args": [
+                [
+                    {
+                        "quantity": 7.0,
+                        "unit_cost": 19.99,
+                        "free_quantity": 1,
+                        "discounts": [
+                            {
+                                "type": "percentage",
+                                "value": 12.3456,
+                                "scope": "line",
+                                "label": "Deal"
+                            },
+                            {
+                                "type": "fixed",
+                                "value": 1.05,
+                                "scope": "unit",
+                                "label": "Deal"
+                            },
+                            {
+                                "type": "fixed",
+                                "value": 3.333,
+                                "scope": "line",
+                                "label": "Deal"
+                            }
+                        ]
+                    }
+                ]
+            ]
+        }
+    ]
+}

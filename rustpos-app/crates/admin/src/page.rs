@@ -56,6 +56,8 @@ pub trait Page: Send + Sync + 'static {
         ""
     }
 
+    /// Its item in the menu, or among the record's own pages: `$navigationLabel` and
+    /// `$navigationIcon`. An edit or view page has Filament's for what's left empty.
     fn navigation(&self) -> Option<Navigation> {
         None
     }

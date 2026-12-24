@@ -3,6 +3,9 @@
     "setup": {
         "results": [
             {
+                "result": 1
+            },
+            {
                 "result": {
                     "$model": "App\\Models\\Catalog\\Product",
                     "attributes": {
@@ -11,7 +14,7 @@
                         "base_unit_id": 1,
                         "is_active": true,
                         "supplier_id": 1,
-                        "default_supplier_price": 60,
+                        "default_supplier_price": null,
                         "default_selling_price": 100,
                         "max_discount": 7.5,
                         "max_discount_type": "percentage",
@@ -36,6 +39,7 @@
                         "base_unit_id": 1,
                         "is_active": true,
                         "supplier_id": 1,
+                        "default_supplier_price": null,
                         "max_discount_type": "fixed",
                         "barcode": null,
                         "is_serial_tracked": false,
@@ -57,6 +61,7 @@
                         "sku": "PAR-C",
                         "base_unit_id": 1,
                         "is_active": true,
+                        "default_supplier_price": null,
                         "max_discount_type": "fixed",
                         "barcode": null,
                         "is_serial_tracked": false,
@@ -69,9 +74,6 @@
                         "id": 157
                     }
                 }
-            },
-            {
-                "result": 1
             }
         ],
         "db": {
@@ -85,7 +87,7 @@
                         "description": "Admin User updated the supplier prices of product \"Parity PAR-A\" (Stamm Distributors).",
                         "subject_type": "App\\Models\\Catalog\\Product",
                         "subject_id": 155,
-                        "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": 100, \"max_discount\": 7.5, \"supplier_price\": 60, \"max_discount_type\": \"percentage\"}, \"supplier\": \"Stamm Distributors\"}]}",
+                        "context": "{\"code\": \"PAR-A\", \"name\": \"Parity PAR-A\", \"suppliers\": [{\"prices\": {\"sale_price\": 100, \"max_discount\": 7.5, \"supplier_price\": null, \"max_discount_type\": \"percentage\"}, \"supplier\": \"Stamm Distributors\"}]}",
                         "ip": "127.0.0.1",
                         "created_at": "2026-06-15 10:00:00",
                         "deleted_at": null
@@ -99,7 +101,7 @@
                         "tenant_id": 1,
                         "product_id": 155,
                         "supplier_id": 1,
-                        "supplier_price": "60.00",
+                        "supplier_price": null,
                         "sale_price": "100.00",
                         "created_by": 1,
                         "updated_by": 1,
@@ -123,7 +125,7 @@
                         "image_url": null,
                         "vat_rate": "0.00",
                         "markup_percentage": null,
-                        "default_supplier_price": "60.00",
+                        "default_supplier_price": null,
                         "default_selling_price": "100.00",
                         "label_price": null,
                         "max_discount": "7.50",
@@ -250,7 +252,7 @@
         },
         {
             "result": {
-                "supplier_price": 60.0,
+                "supplier_price": null,
                 "sale_price": 100.0,
                 "max_discount": 7.5,
                 "max_discount_type": "percentage"
@@ -282,7 +284,7 @@
         },
         {
             "result": {
-                "default_supplier_price": 60.0,
+                "default_supplier_price": null,
                 "default_selling_price": 100.0,
                 "max_discount": 7.5,
                 "max_discount_type": "percentage"
@@ -313,7 +315,7 @@
                         "tenant_id": 1,
                         "product_id": 155,
                         "supplier_id": 1,
-                        "supplier_price": "60.00",
+                        "supplier_price": null,
                         "sale_price": "100.00",
                         "created_by": 1,
                         "updated_by": 1,

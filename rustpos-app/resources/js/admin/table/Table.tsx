@@ -151,56 +151,65 @@ function BulkActions({ actions, selected }: { actions: Action[]; selected: numbe
 
 function SummaryRows({ table, lead, trail }: { table: TableNode; lead: number; trail: number }) {
     const { summaries, columns } = table;
-    if (!summaries?.page && !summaries?.all) return null;
+    if (!summaries) return null;
+    const { page, all, label } = summaries;
     const blank = (count: number) => Array.from({ length: count }, (_, index) => <td key={index} />);
+    const align = (column: TableColumn) => `fi-align-${column.alignment ?? 'start'}`;
+    const summed = columns.map((_, index) => all[index].length > 0);
+    // The heading reaches up to the first column with a total.
+    const first = summed.indexOf(true, 1);
+    const span = first === -1 ? columns.length : first;
     const row = (heading: string, values: Summary[][], striped: boolean) => (
         <tr className={cn('fi-ta-row fi-ta-summary-row', striped && 'fi-striped')}>
             {blank(lead)}
-            {columns.map((column, index) =>
-                index === 0 ? (
-                    <th
-                        key={column.name}
-                        scope="row"
-                        className="fi-ta-cell fi-ta-summary-row-heading-cell fi-align-start"
-                    >
-                        {heading}
-                    </th>
-                ) : (
-                    <td key={column.name} className={cn('fi-ta-cell', `fi-align-${column.alignment ?? 'start'}`)}>
-                        {values[index]?.map((summary, at) => (
-                            <div key={at} className="fi-ta-text-summary">
-                                {summary.label && <span className="fi-ta-text-summary-label">{summary.label}:</span>}
-                                <span>{summary.text}</span>
-                            </div>
-                        ))}
-                    </td>
-                ),
-            )}
+            <th
+                scope="row"
+                colSpan={span > 1 ? span : undefined}
+                className={cn('fi-ta-cell', align(columns[0]), 'fi-ta-summary-row-heading-cell')}
+            >
+                {heading}
+            </th>
+            {columns.slice(span).map((column, index) => (
+                <td key={column.name} className={cn('fi-ta-cell', align(column))}>
+                    {values[span + index].map((summary, at) => (
+                        <div key={at} className="fi-ta-text-summary">
+                            {summary.label && <span className="fi-ta-text-summary-label">{summary.label}</span>}
+                            <span>{summary.text}</span>
+                        </div>
+                    ))}
+                </td>
+            ))}
             {blank(trail)}
         </tr>
     );
 
     return (
-        <tfoot>
-            <tr className="fi-ta-row fi-ta-summary-header-row fi-striped">
-                {blank(lead)}
-                {columns.map((column, index) => (
-                    <th
-                        key={column.name}
-                        scope="col"
-                        className={cn(
-                            'fi-ta-cell fi-ta-summary-header-cell',
-                            `fi-align-${column.alignment ?? 'start'}`,
-                        )}
-                    >
-                        {index === 0 ? 'Summary' : column.label}
-                    </th>
-                ))}
-                {blank(trail)}
-            </tr>
-            {summaries.page && row('This page', summaries.page, false)}
-            {summaries.all && row(summaries.page ? 'All records' : 'Summary', summaries.all, !summaries.page)}
-        </tfoot>
+        <>
+            {page && (
+                <tr className="fi-ta-row fi-ta-summary-header-row fi-striped">
+                    {blank(lead)}
+                    {columns.map((column, index) =>
+                        index === 0 || summed[index] ? (
+                            <th
+                                key={column.name}
+                                scope="col"
+                                className={cn(
+                                    'fi-ta-cell fi-ta-summary-header-cell',
+                                    index === 0 ? 'fi-align-start' : align(column),
+                                )}
+                            >
+                                {index === 0 ? 'Summary' : column.label}
+                            </th>
+                        ) : (
+                            <td key={column.name} className="fi-ta-cell fi-ta-summary-header-cell" />
+                        ),
+                    )}
+                    {blank(trail)}
+                </tr>
+            )}
+            {page && row('This page', page, false)}
+            {row(page ? `All ${label}` : 'Summary', all, !page)}
+        </>
     );
 }
 
@@ -332,9 +341,9 @@ function Records({
                             />
                         </Fragment>
                     ))}
+                    <SummaryRows table={table} lead={Number(selectable)} trail={Number(hasActions)} />
                 </tbody>
             )}
-            <SummaryRows table={table} lead={Number(selectable)} trail={Number(hasActions)} />
         </table>
     );
 }

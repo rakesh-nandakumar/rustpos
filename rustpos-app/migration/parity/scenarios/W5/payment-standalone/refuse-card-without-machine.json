@@ -1,0 +1,29 @@
+{
+    "id": "W5/payment-standalone/refuse-card-without-machine",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active, is_ta_machine) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1, 0)"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@createStandalone",
+            "args": [
+                {
+                    "payment_method": "card",
+                    "customer_id": 55,
+                    "amount": 1500,
+                    "branch_id": 1
+                }
+            ]
+        }
+    ]
+}

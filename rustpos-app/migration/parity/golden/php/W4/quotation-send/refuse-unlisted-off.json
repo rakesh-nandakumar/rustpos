@@ -1,0 +1,89 @@
+{
+    "id": "W4/quotation-send/refuse-unlisted-off",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "quotation_items": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "quotation_id": 1,
+                        "product_id": null,
+                        "is_unlisted": 1,
+                        "unit_id": null,
+                        "product_name": "Soap",
+                        "product_sku": null,
+                        "product_barcode": null,
+                        "quantity": "1.0000",
+                        "reference_price": "1.00",
+                        "unit_price": "1.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "1.00",
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            },
+            "quotations": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "quotation_number": "Q-1",
+                        "branch_id": 1,
+                        "customer_id": null,
+                        "status": "confirmed",
+                        "revision": 1,
+                        "expires_at": null,
+                        "subtotal": "1.00",
+                        "vat_total": "0.00",
+                        "net_total": "1.00",
+                        "note": null,
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "quotation_items": 2,
+            "quotations": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "This quotation has unlisted items, and unlisted items are disabled for this workspace. Edit the quotation first.",
+                "errors": {
+                    "quotation": [
+                        "This quotation has unlisted items, and unlisted items are disabled for this workspace. Edit the quotation first."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -146,9 +146,20 @@ impl Hooks for SalesOrder {
 // TODO(port): isEditable() app/Models/Sales/SalesOrder.php:152-155
 // TODO(port): isOpen() app/Models/Sales/SalesOrder.php:162-165
 // TODO(port): daysToDeadline() app/Models/Sales/SalesOrder.php:172-179
-// TODO(port): scopeOpen() app/Models/Sales/SalesOrder.php:188-193
+
+use laravel::db::Condition;
+use laravel::model::Relation;
+
+use crate::models::lookups::Status;
 
 impl SalesOrder {
+    /// `open()`: orders still being worked on, so neither converted to an invoice nor cancelled.
+    pub async fn open() -> laravel::Result<Condition> {
+        let not_cancelled = Status::code.ne(Status::SO_CANCELLED) & Status::visible().await?;
+
+        Ok(Self::converted_invoice_id.is_null() & Self::status.exists_where(not_cancelled))
+    }
+
     async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
         Ok(())
     }

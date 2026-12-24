@@ -1,0 +1,57 @@
+{
+    "id": "W3/grn-confirm/tracked-since-the-draft",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Catalog\\Product::create",
+            "args": [
+                {
+                    "name": "Tracked goods",
+                    "sku": "PAR-TRACKED",
+                    "base_unit_id": 1,
+                    "is_active": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12
+                },
+                [
+                    {
+                        "product_id": {
+                            "$ref": "setup.0.result.id"
+                        },
+                        "quantity": 4,
+                        "unit_cost": 55,
+                        "sale_price": 90,
+                        "expiry_date": "2027-01-01"
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET is_batch_tracked = 1 WHERE sku = 'PAR-TRACKED'"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "setup.1.result"
+                },
+                1
+            ]
+        }
+    ]
+}

@@ -21,6 +21,43 @@ impl PhpApp {
     pub const TIMEZONE: &'static str = "UTC";
 }
 
+/// `config('filesystems.disks.r2')`: the bucket for what the storage settings leave open.
+#[derive(Clone, Debug, Section)]
+pub struct R2 {
+    #[env("CLOUDFLARE_R2_ACCESS_KEY_ID")]
+    pub key: Option<String>,
+
+    #[env("CLOUDFLARE_R2_SECRET_ACCESS_KEY")]
+    pub secret: Option<String>,
+
+    /// R2 has no regions. Without one, it's `auto`.
+    #[env("CLOUDFLARE_R2_REGION")]
+    pub region: Option<String>,
+
+    #[env("CLOUDFLARE_R2_BUCKET")]
+    pub bucket: Option<String>,
+
+    /// The bucket's public host.
+    #[env("CLOUDFLARE_R2_URL")]
+    pub url: Option<String>,
+
+    #[env("CLOUDFLARE_R2_ENDPOINT")]
+    pub endpoint: Option<String>,
+}
+
+/// What the environment decides of `config/tenancy-purge.php`.
+#[derive(Clone, Debug, Section)]
+pub struct TenancyPurge {
+    /// The days that a purged tenant's backup is kept.
+    #[env("TENANT_PURGE_RETENTION_DAYS", default = 90)]
+    pub retention_days: i64,
+
+    /// The folder of point-filament's private files (`storage/app/private`). While both apps run,
+    /// each must find the backups that the other one wrote. Without it, they go to the `local` disk.
+    #[env("TENANT_PURGE_BACKUP_ROOT")]
+    pub backup_root: Option<String>,
+}
+
 /// `config/tenancy.php`.
 #[derive(Clone, Debug, Section)]
 pub struct Tenancy {

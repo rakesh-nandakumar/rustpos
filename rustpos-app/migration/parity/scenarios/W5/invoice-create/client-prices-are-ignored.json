@@ -1,0 +1,37 @@
+{
+    "id": "W5/invoice-create/client-prices-are-ignored",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 1,
+                        "vat_rate": 18,
+                        "line_total": 2,
+                        "vat_amount": 5,
+                        "gross_total": 2,
+                        "_quoted_unit_price": 3,
+                        "deal_id": 9,
+                        "deal_name": "Mine",
+                        "deal_discount_amount": 50
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

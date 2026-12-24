@@ -1,0 +1,46 @@
+{
+    "id": "W5/invoice-create/unlisted-code",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO unlisted_item_codes (id, tenant_id, code, name, main_category_id, sub_category_id, is_active) VALUES (9001, 1, 'U1', 'Coded', 1, 2, 1)"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": null,
+                        "product_name": "Coded",
+                        "quantity": 1.0,
+                        "unit_price": 99.0,
+                        "is_unlisted": true,
+                        "unlisted_item_code_id": 9001
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "Coded, not unlisted",
+                        "quantity": 1.0,
+                        "unit_price": 99.0,
+                        "unlisted_item_code_id": 9001
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

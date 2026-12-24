@@ -1,0 +1,2612 @@
+{
+    "id": "W9/data-purge/describe",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": 1
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "barcode_labels": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000BL9001",
+                        "code": "BL0001",
+                        "product_id": 1,
+                        "branch_id": 1,
+                        "stock_batch_id": 1,
+                        "product_serial_id": null,
+                        "quantity": "1.0000",
+                        "unit_id": null,
+                        "base_quantity": "1.0000",
+                        "label_name": null,
+                        "note": null,
+                        "is_active": 1,
+                        "printed_count": 0,
+                        "last_printed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "card_machine_movements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "10.00",
+                        "transaction_id": null,
+                        "invoice_id": 1,
+                        "return_id": null,
+                        "settlement_id": 9001,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "out",
+                        "source": "adjustment",
+                        "amount": "1.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-06-13 08:00:00"
+                    }
+                ]
+            },
+            "card_machine_settlements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "settlement_number": "CMS-1",
+                        "card_machine_id": 9001,
+                        "branch_id": 1,
+                        "batch_number": null,
+                        "expected_amount": "10.00",
+                        "settled_amount": "10.00",
+                        "variance": "0.00",
+                        "carried_forward": "0.00",
+                        "fee_amount": "0.00",
+                        "net_amount": "10.00",
+                        "reason": null,
+                        "note": null,
+                        "bank_reference": null,
+                        "settled_at": "2026-06-11 10:00:00",
+                        "settled_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-1",
+                        "name": "Machine 1",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cart_discounts": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000CD9001",
+                        "name": "Cart",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "min_cart_value": "0.00",
+                        "discount_type_id": 1,
+                        "discount_value": "5.00",
+                        "max_discount_amount": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cheque_accounts": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0001",
+                        "account_name": null,
+                        "seal_text": null,
+                        "last_cheque_number": null,
+                        "century_printed": 0,
+                        "feed": "cheque",
+                        "offset_x": "0.0",
+                        "offset_y": "0.0",
+                        "field_offsets": null,
+                        "is_active": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "cheques": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "cheque_account_id": 9001,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0001",
+                        "cheque_number": "000001",
+                        "active_number": null,
+                        "cheque_date": "2026-06-11",
+                        "payee": "Payee",
+                        "amount": "1234.50",
+                        "amount_in_words": "One thousand",
+                        "details": null,
+                        "is_account_payee": 1,
+                        "is_crossed": 1,
+                        "has_company_seal": 0,
+                        "four_digit_year": 0,
+                        "status": "issued",
+                        "cancel_reason": null,
+                        "cancelled_at": null,
+                        "cancelled_by": null,
+                        "print_count": 0,
+                        "last_printed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "customers": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J0000000000000CUST009001",
+                        "business_name": "Purge & \"Sons\" <Ltd>",
+                        "phone": "0771234567",
+                        "nic": null,
+                        "email": null,
+                        "street_line1": null,
+                        "street_line2": null,
+                        "city_id": null,
+                        "legacy_city": null,
+                        "assigned_rep_id": null,
+                        "assigned_user_id": null,
+                        "is_active": 1,
+                        "allow_credit": 1,
+                        "credit_limit": "0.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "deal_groups": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "deal_id": 9001,
+                        "supplier_id": 1,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "deal_products": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "deal_id": 9001,
+                        "product_id": 1,
+                        "is_exempt": 0,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "deals": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000DE9001",
+                        "name": "Deal",
+                        "description": null,
+                        "is_active": 1,
+                        "starts_at": null,
+                        "ends_at": null,
+                        "discount_type_id": 1,
+                        "discount_value": "5.00",
+                        "applies_to_all": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "discount_authorization_uses": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "discount_authorization_id": 9001,
+                        "invoice_id": 1,
+                        "branch_id": 1,
+                        "used_by": null,
+                        "used_at": "2026-06-10 08:00:00",
+                        "below_limit_total": "0.00",
+                        "details": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "discount_authorizations": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000DA9001",
+                        "code": "x",
+                        "code_hash": "hash-9001",
+                        "code_hint": "••12",
+                        "branch_id": 1,
+                        "user_id": null,
+                        "product_id": null,
+                        "max_uses": 2,
+                        "used_count": 1,
+                        "expires_at": null,
+                        "reason": null,
+                        "last_used_at": null,
+                        "revoked_at": null,
+                        "revoked_by": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "name": "Rent (test)",
+                        "code": null,
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "expenses": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "category_id": 9001,
+                        "amount": "100.00",
+                        "expense_date": "2026-06-01",
+                        "reference": null,
+                        "description": null,
+                        "payment_status": "paid",
+                        "payment_method_id": null,
+                        "attachment_path": null,
+                        "is_template": 1,
+                        "is_active": 1,
+                        "recurrence": "monthly",
+                        "next_occurrence_date": null,
+                        "template_id": null,
+                        "occurrence_date": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "branch_id": 2,
+                        "category_id": 9001,
+                        "amount": "100.00",
+                        "expense_date": "2026-06-02",
+                        "reference": null,
+                        "description": null,
+                        "payment_status": "paid",
+                        "payment_method_id": null,
+                        "attachment_path": null,
+                        "is_template": 0,
+                        "is_active": 1,
+                        "recurrence": null,
+                        "next_occurrence_date": null,
+                        "template_id": null,
+                        "occurrence_date": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "held_sale_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "held_sale_id": 9001,
+                        "product_id": 2,
+                        "product_bundle_id": null,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "X2",
+                        "quantity": "1.0000",
+                        "unit_price": "10.00",
+                        "price_override": 0,
+                        "vat_rate": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "stock_batch_id": null,
+                        "selected_serial_ids": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "held_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "reference": "HOLD-0001",
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": 9001,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": "later",
+                        "exchange": null,
+                        "held_at": "2026-06-10 08:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "reference": "HOLD-0002",
+                        "branch_id": 2,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": null,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": null,
+                        "exchange": null,
+                        "held_at": "2026-06-12 09:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "loyalty_earn_rules": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000LR9001",
+                        "program_id": 1,
+                        "name": "Rule",
+                        "scope_type": "product",
+                        "scope_id": 1,
+                        "mode": "multiplier",
+                        "multiplier": "1.0000",
+                        "starts_at": null,
+                        "ends_at": null,
+                        "is_active": 1,
+                        "sort_order": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "main_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "department_id": null,
+                        "tenant_id": 1,
+                        "name": "System packaging (test)",
+                        "sort_code": "ZPK",
+                        "description": null,
+                        "is_active": 1,
+                        "is_system": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "other_income_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "name": "Interest (test)",
+                        "code": null,
+                        "classification": "other",
+                        "is_active": 1,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "other_incomes": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "category_id": 9001,
+                        "amount": "5.00",
+                        "income_date": "2026-06-01",
+                        "reference": null,
+                        "description": null,
+                        "payment_status": "paid",
+                        "payment_method_id": null,
+                        "attachment_path": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "product_attributes": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "product_id": 1,
+                        "key": "colour",
+                        "value": "red",
+                        "sort_order": 0,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "product_suppliers": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "product_id": 1,
+                        "supplier_id": 1,
+                        "supplier_price": null,
+                        "sale_price": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "max_discount": null,
+                        "max_discount_type": "fixed"
+                    }
+                ]
+            },
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "main_category_id": [
+                                2,
+                                9001
+                            ],
+                            "sub_category_id": [
+                                5,
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000QS9001",
+                        "reference": null,
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "user_id": null,
+                        "sold_at": "2026-06-10 08:00:00",
+                        "received_at": "2026-06-10 08:00:00",
+                        "payload": "{\"items\": []}",
+                        "snapshot": null,
+                        "expected_total": null,
+                        "status": "needs_review",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000QS9002",
+                        "reference": null,
+                        "branch_id": 2,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "user_id": null,
+                        "sold_at": "2026-06-14 08:00:00",
+                        "received_at": "2026-06-10 08:00:00",
+                        "payload": "{\"items\": []}",
+                        "snapshot": null,
+                        "expected_total": null,
+                        "status": "synced",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": 1,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "quotation_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "quotation_id": 9001,
+                        "product_id": 1,
+                        "is_unlisted": 0,
+                        "unit_id": null,
+                        "product_name": "Novaris's X1 <new> & co",
+                        "product_sku": null,
+                        "product_barcode": null,
+                        "quantity": "1.0000",
+                        "reference_price": "100.00",
+                        "unit_price": "100.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "100.00",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "quotation_id": 9001,
+                        "product_id": null,
+                        "is_unlisted": 1,
+                        "unit_id": null,
+                        "product_name": "Unlisted – 你好",
+                        "product_sku": null,
+                        "product_barcode": null,
+                        "quantity": "2.0000",
+                        "reference_price": "0.00",
+                        "unit_price": "0.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "0.00",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "quotations": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-2026000001",
+                        "branch_id": 1,
+                        "customer_id": 9001,
+                        "status": "draft",
+                        "revision": 1,
+                        "expires_at": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "net_total": "100.00",
+                        "note": null,
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-2026000002",
+                        "branch_id": 3,
+                        "customer_id": null,
+                        "status": "draft",
+                        "revision": 1,
+                        "expires_at": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "net_total": "50.00",
+                        "note": null,
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-20 20:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "repairs": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "repair_number": "RP-202600001",
+                        "invoice_id": 1,
+                        "invoice_item_id": null,
+                        "invoice_number": "I2612000001",
+                        "product_name": "Phone",
+                        "product_sku": null,
+                        "customer_id": 9001,
+                        "branch_id": 1,
+                        "status_id": 3,
+                        "repair_note": null,
+                        "received_at": "2026-06-10 08:00:00",
+                        "completed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "repair_number": "RP-202600002",
+                        "invoice_id": null,
+                        "invoice_item_id": null,
+                        "invoice_number": "OLD-1",
+                        "product_name": "Tablet",
+                        "product_sku": null,
+                        "customer_id": null,
+                        "branch_id": 2,
+                        "status_id": 4,
+                        "repair_note": null,
+                        "received_at": "2026-06-15 00:00:00",
+                        "completed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "return_grn_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "return_grn_id": 9001,
+                        "product_id": 1,
+                        "unit_id": null,
+                        "source_grn_item_id": 1,
+                        "stock_batch_id": null,
+                        "serial_numbers": null,
+                        "quantity": "1.0000",
+                        "unit_cost": null,
+                        "total_cost": "0.00",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "return_grns": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "return_grn_number": "PRN-202600001",
+                        "branch_id": 1,
+                        "supplier_id": 1,
+                        "reference": null,
+                        "reason": null,
+                        "note": null,
+                        "total_cost": "0.00",
+                        "return_grn_status_id": 1,
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "deleted_by": null,
+                        "deleted_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "credit_eligible": 0
+                    }
+                ]
+            },
+            "sales_order_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "sales_order_id": 9001,
+                        "product_id": 1,
+                        "unit_id": null,
+                        "stock_batch_id": null,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Novaris X1 Smartphone",
+                        "product_sku": null,
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "1.5000",
+                        "unit_price": "333.33",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "gross_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "500.00",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "sales_order_payments": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "sales_order_id": 9001,
+                        "method": "cash",
+                        "amount": "200.00",
+                        "reference": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "custom_fields": "{\"note\": \"café \\\"x\\\" / y\"}",
+                        "credit_note_id": null,
+                        "cash_movement_id": null,
+                        "received_at": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "sales_orders": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000SO9001",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 9001,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 33,
+                        "payment_status_id": 15,
+                        "order_date": "2026-06-05",
+                        "deadline_date": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "500.00",
+                        "advance_paid": "200.00",
+                        "balance": "300.00",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000SO9002",
+                        "order_number": "SO-202600002",
+                        "branch_id": 2,
+                        "customer_id": null,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 15,
+                        "order_date": "2026-06-08",
+                        "deadline_date": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "90.00",
+                        "advance_paid": "0.00",
+                        "balance": "90.00",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "serial_repair_history": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "product_serial_id": 1,
+                        "branch_id": null,
+                        "description": "Fixed",
+                        "repair_cost": null,
+                        "repaired_by": null,
+                        "started_at": "2026-06-10",
+                        "completed_at": null,
+                        "outcome": null,
+                        "notes": null,
+                        "created_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "stock_withdrawal_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "stock_withdrawal_id": 9001,
+                        "product_id": 1,
+                        "product_name": "X1",
+                        "stock_batch_id": null,
+                        "product_serial_id": null,
+                        "quantity": "1.0000",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "stock_withdrawals": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "recipient_user_id": null,
+                        "recipient_name": "Someone",
+                        "reason": "internal_use",
+                        "note": null,
+                        "created_by": null,
+                        "performed_by_name": "Admin",
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "supplier_documents": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "supplier_id": 1,
+                        "document_number": "SD-1",
+                        "reference": "R",
+                        "document_name": "Doc",
+                        "file_path": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "supplier_payments": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "supplier_id": 1,
+                        "grn_id": 1,
+                        "payment_method_id": 1,
+                        "payment_number": "SP-202600001",
+                        "amount": "10.00",
+                        "payment_date": "2026-06-03",
+                        "status": "settled",
+                        "settled_date": null,
+                        "reference": null,
+                        "invoice_reference": null,
+                        "payee": null,
+                        "bank_name": null,
+                        "bank_account": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "active_cheque_key": null,
+                        "status_reason": null,
+                        "notes": null,
+                        "custom_fields": null,
+                        "attachment_path": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "branch_id": 2,
+                        "supplier_id": 1,
+                        "grn_id": null,
+                        "payment_method_id": 1,
+                        "payment_number": "SP-202600002",
+                        "amount": "20.00",
+                        "payment_date": "2026-06-09",
+                        "status": "pending",
+                        "settled_date": null,
+                        "reference": null,
+                        "invoice_reference": null,
+                        "payee": null,
+                        "bank_name": null,
+                        "bank_account": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "active_cheque_key": null,
+                        "status_reason": null,
+                        "notes": null,
+                        "custom_fields": null,
+                        "attachment_path": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "unlisted_item_codes": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "code": "U1",
+                        "name": "Loose",
+                        "department_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "default_price": null,
+                        "default_discount_type": null,
+                        "default_discount_value": null,
+                        "product_id": 1,
+                        "is_active": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            },
+            "warehouses": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "name": "Closed <shop>",
+                        "phone": null,
+                        "email": null,
+                        "address": null,
+                        "city": null,
+                        "country": null,
+                        "manager_user_id": null,
+                        "is_active": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "name": "Gone",
+                        "phone": null,
+                        "email": null,
+                        "address": null,
+                        "city": null,
+                        "country": null,
+                        "manager_user_id": null,
+                        "is_active": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00",
+                        "deleted_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "barcode_labels": 9002,
+            "card_machine_movements": 9003,
+            "card_machine_settlements": 9002,
+            "card_machines": 9002,
+            "cart_discounts": 9002,
+            "cheque_accounts": 9002,
+            "cheques": 9002,
+            "customers": 9002,
+            "deal_groups": 9002,
+            "deal_products": 9002,
+            "deals": 9002,
+            "discount_authorization_uses": 9002,
+            "discount_authorizations": 9002,
+            "expense_categories": 9002,
+            "expenses": 9003,
+            "held_sale_items": 9002,
+            "held_sales": 9003,
+            "loyalty_earn_rules": 9002,
+            "main_categories": 9002,
+            "other_income_categories": 9002,
+            "other_incomes": 9002,
+            "product_attributes": 9002,
+            "product_suppliers": 9002,
+            "products": 155,
+            "queued_sales": 9003,
+            "quotation_items": 9003,
+            "quotations": 9003,
+            "repairs": 9003,
+            "return_grn_items": 9002,
+            "return_grns": 9002,
+            "sales_order_items": 9002,
+            "sales_order_payments": 9002,
+            "sales_orders": 9003,
+            "serial_repair_history": 9002,
+            "stock_withdrawal_items": 9002,
+            "stock_withdrawals": 9002,
+            "supplier_documents": 9002,
+            "supplier_payments": 9003,
+            "unlisted_item_codes": 9002,
+            "warehouses": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "key": "sales",
+                    "label": "Sales & POS",
+                    "categories": [
+                        {
+                            "key": "sales_invoices",
+                            "label": "Invoices & POS sales",
+                            "description": "Invoices with their lines, the payments taken for them, voucher redemptions, the loyalty points they earned and the gift vouchers they sold. Stock already sold is not put back.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 205,
+                            "roots": [
+                                {
+                                    "table": "invoices",
+                                    "label": "Invoices",
+                                    "count": 205
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Invoice date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "key": "payment_status",
+                                    "label": "Payment status",
+                                    "type": "status",
+                                    "options": [
+                                        {
+                                            "id": 15,
+                                            "name": "Unpaid"
+                                        },
+                                        {
+                                            "id": 16,
+                                            "name": "Partial"
+                                        },
+                                        {
+                                            "id": 17,
+                                            "name": "Paid"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "sales_payments",
+                            "label": "Customer payments & receipts",
+                            "description": "Payments received (cash, card, cheque, bank) with the claims that settle invoices. Invoices that are kept lose those claims; their paid amount is not recalculated.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 210,
+                            "roots": [
+                                {
+                                    "table": "transactions",
+                                    "label": "Payments & receipts",
+                                    "count": 210
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Received date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "key": "status",
+                                    "label": "Status",
+                                    "type": "status",
+                                    "options": [
+                                        {
+                                            "id": 18,
+                                            "name": "Pending"
+                                        },
+                                        {
+                                            "id": 19,
+                                            "name": "Approved"
+                                        },
+                                        {
+                                            "id": 20,
+                                            "name": "Utilized"
+                                        },
+                                        {
+                                            "id": 21,
+                                            "name": "Rejected"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "sales_pending",
+                            "label": "Held sales & sale sync queue",
+                            "description": "Carts parked on the POS, and till sales waiting in Sale Sync Issues that were never turned into invoices.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 4,
+                            "roots": [
+                                {
+                                    "table": "held_sales",
+                                    "label": "Held sales",
+                                    "count": 2
+                                },
+                                {
+                                    "table": "queued_sales",
+                                    "label": "Queued till sales",
+                                    "count": 2
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "discount_codes",
+                            "label": "Discount authorization codes",
+                            "description": "Generated discount codes with the record of where each was used. The sales they were used on are kept.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 1,
+                            "roots": [
+                                {
+                                    "table": "discount_authorizations",
+                                    "label": "Discount authorization codes",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Issued date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "sales_orders",
+                            "label": "Sales orders",
+                            "description": "Sales orders with their lines and advances. An invoice an order was converted into is kept.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 2,
+                            "roots": [
+                                {
+                                    "table": "sales_orders",
+                                    "label": "Sales orders",
+                                    "count": 2
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Order date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "key": "status",
+                                    "label": "Status",
+                                    "type": "status",
+                                    "options": [
+                                        {
+                                            "id": 33,
+                                            "name": "Draft"
+                                        },
+                                        {
+                                            "id": 34,
+                                            "name": "Confirmed"
+                                        },
+                                        {
+                                            "id": 35,
+                                            "name": "In Progress"
+                                        },
+                                        {
+                                            "id": 36,
+                                            "name": "Ready"
+                                        },
+                                        {
+                                            "id": 37,
+                                            "name": "Delivered"
+                                        },
+                                        {
+                                            "id": 38,
+                                            "name": "Invoiced"
+                                        },
+                                        {
+                                            "id": 39,
+                                            "name": "Cancelled"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "quotations",
+                            "label": "Quotations",
+                            "description": "Quotations and their product lines. Any converted invoice is kept.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 2,
+                            "roots": [
+                                {
+                                    "table": "quotations",
+                                    "label": "Quotations",
+                                    "count": 2
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Created date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "sales_returns",
+                            "label": "Returns & credit notes",
+                            "description": "Customer returns with their lines, and credit notes (including those raised from the returns).",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 127,
+                            "roots": [
+                                {
+                                    "table": "returns",
+                                    "label": "Returns",
+                                    "count": 41
+                                },
+                                {
+                                    "table": "credit_notes",
+                                    "label": "Credit notes",
+                                    "count": 86
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "sales_repairs",
+                            "label": "Repair notes",
+                            "description": "Customer repair notes, their invoice and product snapshots, and completion status.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 2,
+                            "roots": [
+                                {
+                                    "table": "repairs",
+                                    "label": "Repairs",
+                                    "count": 2
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Received date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "key": "status",
+                                    "label": "Status",
+                                    "type": "status",
+                                    "options": [
+                                        {
+                                            "id": 3,
+                                            "name": "Pending"
+                                        },
+                                        {
+                                            "id": 4,
+                                            "name": "Completed"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "till",
+                    "label": "Till & cash",
+                    "categories": [
+                        {
+                            "key": "till_sessions",
+                            "label": "Till shifts & cash movements",
+                            "description": "POS shifts with every cash in/out. The tills themselves are kept. Refused while a shift in scope is still open.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 39,
+                            "roots": [
+                                {
+                                    "table": "pos_sessions",
+                                    "label": "Till shifts",
+                                    "count": 39
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Opened date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "card_machine_ledger",
+                            "label": "Card machine ledgers & settlements",
+                            "description": "Every card sale, refund, adjustment and settlement recorded against the card machines. The machines themselves are kept; their expected balance restarts from what is left.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 3,
+                            "roots": [
+                                {
+                                    "table": "card_machine_movements",
+                                    "label": "Card machine movements",
+                                    "count": 2
+                                },
+                                {
+                                    "table": "card_machine_settlements",
+                                    "label": "Card machine settlements",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "inventory",
+                    "label": "Inventory & stock",
+                    "categories": [
+                        {
+                            "key": "stock_history",
+                            "label": "Stock movements, adjustments, withdrawals & transfers",
+                            "description": "The Bin Card movement log and the adjustments and transfers behind it. On-hand quantities are not changed.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 1724,
+                            "roots": [
+                                {
+                                    "table": "stock_movements",
+                                    "label": "Bin Card movements",
+                                    "count": 1666
+                                },
+                                {
+                                    "table": "stock_adjustments",
+                                    "label": "Stock adjustments",
+                                    "count": 31
+                                },
+                                {
+                                    "table": "stock_withdrawals",
+                                    "label": "Stock withdrawals",
+                                    "count": 1
+                                },
+                                {
+                                    "table": "stock_transfers",
+                                    "label": "Stock transfers",
+                                    "count": 26
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "stock_damages",
+                            "label": "Damage records",
+                            "description": "Recorded damages and write-offs. On-hand quantities are not changed.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 16,
+                            "roots": [
+                                {
+                                    "table": "damages",
+                                    "label": "Damage records",
+                                    "count": 16
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "stock_zero",
+                            "label": "Zero on-hand stock (keep lots & prices)",
+                            "description": "Sets every lot's available, reserved and damaged quantity and every branch stock figure to zero. Lots, costs and selling prices are kept — the way to reset counts without losing a non-batch-tracked product's price.",
+                            "master": false,
+                            "quick_select": false,
+                            "count": 924,
+                            "roots": [],
+                            "filters": [
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "stock_lots",
+                            "label": "Stock lots & serial numbers",
+                            "description": "Deletes stock lots, serial numbers and branch stock figures outright, with the labels printed for them. A product that is not batch-tracked loses its selling price until its next goods receipt.",
+                            "master": false,
+                            "quick_select": false,
+                            "count": 1519,
+                            "roots": [
+                                {
+                                    "table": "stock_batches",
+                                    "label": "Stock lots",
+                                    "count": 462
+                                },
+                                {
+                                    "table": "product_serials",
+                                    "label": "Serial numbers",
+                                    "count": 595
+                                },
+                                {
+                                    "table": "branch_stock",
+                                    "label": "Branch stock figures",
+                                    "count": 462
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "purchasing",
+                    "label": "Purchasing & suppliers",
+                    "categories": [
+                        {
+                            "key": "supplier_payments",
+                            "label": "Supply payments",
+                            "description": "Supplier payment reference records, including cheque tracking. Supplier ledger balances are kept.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 2,
+                            "roots": [
+                                {
+                                    "table": "supplier_payments",
+                                    "label": "Supplier payments",
+                                    "count": 2
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Payment date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "cheques",
+                            "label": "Cheque Writer: cheques",
+                            "description": "The register of cheques printed from the Cheque Writer. The bank accounts they were drawn on are kept.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 1,
+                            "roots": [
+                                {
+                                    "table": "cheques",
+                                    "label": "Cheques",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Cheque date",
+                                    "type": "date"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "cheque_accounts",
+                            "label": "Cheque Writer: bank accounts",
+                            "description": "The bank accounts cheques are drawn on, with their printer setup — and every cheque written on them.",
+                            "master": true,
+                            "quick_select": false,
+                            "count": 1,
+                            "roots": [
+                                {
+                                    "table": "cheque_accounts",
+                                    "label": "Cheque accounts",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": []
+                        },
+                        {
+                            "key": "profit_entries",
+                            "label": "Expenses & other income",
+                            "description": "Recorded expenses, recurring expense templates and other earned income.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 3,
+                            "roots": [
+                                {
+                                    "table": "expenses",
+                                    "label": "Expenses",
+                                    "count": 2
+                                },
+                                {
+                                    "table": "other_incomes",
+                                    "label": "Other incomes",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "profit_categories",
+                            "label": "Expense & other income categories",
+                            "description": "Categories used to classify recorded expenses and other income.",
+                            "master": true,
+                            "quick_select": false,
+                            "count": 2,
+                            "roots": [
+                                {
+                                    "table": "expense_categories",
+                                    "label": "Expense categories",
+                                    "count": 1
+                                },
+                                {
+                                    "table": "other_income_categories",
+                                    "label": "Other income categories",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": []
+                        },
+                        {
+                            "key": "purchasing_documents",
+                            "label": "Goods received, purchase orders & supplier returns",
+                            "description": "GRNs with their lines, purchase orders, return-to-supplier notes and uploaded supplier documents. Stock already received is kept; supplier balances are not recalculated.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 129,
+                            "roots": [
+                                {
+                                    "table": "grns",
+                                    "label": "Goods received notes",
+                                    "count": 81
+                                },
+                                {
+                                    "table": "purchase_orders",
+                                    "label": "Purchase orders",
+                                    "count": 46
+                                },
+                                {
+                                    "table": "return_grns",
+                                    "label": "Supplier returns",
+                                    "count": 1
+                                },
+                                {
+                                    "table": "supplier_documents",
+                                    "label": "Supplier documents",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "key": "suppliers",
+                            "label": "Suppliers",
+                            "description": "Supplier records with contacts, addresses, bank accounts and ledger, and the supplier prices of their products. Their purchase orders are deleted too; products, GRNs and supplier returns are kept, unlinked.",
+                            "master": true,
+                            "quick_select": false,
+                            "count": 18,
+                            "roots": [
+                                {
+                                    "table": "suppliers",
+                                    "label": "Suppliers",
+                                    "count": 18
+                                }
+                            ],
+                            "filters": []
+                        }
+                    ]
+                },
+                {
+                    "key": "customers",
+                    "label": "Customers & vouchers",
+                    "categories": [
+                        {
+                            "key": "customers",
+                            "label": "Customers",
+                            "description": "Customer records with contacts, delivery addresses, credit balance and ledger, and loyalty balances and history. Their invoices, orders and returns are kept as walk-in sales.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 76,
+                            "roots": [
+                                {
+                                    "table": "customers",
+                                    "label": "Customers",
+                                    "count": 76
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Created date",
+                                    "type": "date"
+                                }
+                            ]
+                        },
+                        {
+                            "key": "vouchers",
+                            "label": "Vouchers",
+                            "description": "Issued vouchers with their redemption and cash-out history. Redemptions are removed from invoices that are kept; the cash paid out for a voucher stays in its till's cash movements.",
+                            "master": false,
+                            "quick_select": true,
+                            "count": 14,
+                            "roots": [
+                                {
+                                    "table": "vouchers",
+                                    "label": "Vouchers",
+                                    "count": 14
+                                }
+                            ],
+                            "filters": [
+                                {
+                                    "key": "date",
+                                    "label": "Created date",
+                                    "type": "date"
+                                },
+                                {
+                                    "key": "branch",
+                                    "label": "Branch",
+                                    "type": "branch",
+                                    "options": [
+                                        {
+                                            "id": 9001,
+                                            "name": "Closed <shop> (inactive)"
+                                        },
+                                        {
+                                            "id": 1,
+                                            "name": "Colombo City Store"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Galle Branch"
+                                        },
+                                        {
+                                            "id": 9002,
+                                            "name": "Gone (deleted)"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kandy Branch"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "key": "status",
+                                    "label": "Status",
+                                    "type": "status",
+                                    "options": [
+                                        {
+                                            "id": 5,
+                                            "name": "Not issued"
+                                        },
+                                        {
+                                            "id": 62,
+                                            "name": "Active"
+                                        },
+                                        {
+                                            "id": 63,
+                                            "name": "Expired"
+                                        },
+                                        {
+                                            "id": 64,
+                                            "name": "Void"
+                                        },
+                                        {
+                                            "id": 65,
+                                            "name": "Exhausted"
+                                        },
+                                        {
+                                            "id": 6,
+                                            "name": "Redeemed"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "catalog",
+                    "label": "Products & promotions",
+                    "categories": [
+                        {
+                            "key": "catalog_products",
+                            "label": "Products, categories & bundles",
+                            "description": "The product catalogue with units, barcodes, attributes, labels, stock lots, serials and Bin Card, and the unlisted item codes. Purchase orders containing a deleted product are deleted whole; invoice, GRN and return lines keep their printed name. The system \"Packaging & Add-ons\" category and its products are kept.",
+                            "master": true,
+                            "quick_select": false,
+                            "count": 172,
+                            "roots": [
+                                {
+                                    "table": "products",
+                                    "label": "Products",
+                                    "count": 138
+                                },
+                                {
+                                    "table": "main_categories",
+                                    "label": "Main categories",
+                                    "count": 5
+                                },
+                                {
+                                    "table": "sub_categories",
+                                    "label": "Sub categories",
+                                    "count": 22
+                                },
+                                {
+                                    "table": "product_bundles",
+                                    "label": "Bundles",
+                                    "count": 6
+                                },
+                                {
+                                    "table": "unlisted_item_codes",
+                                    "label": "Unlisted item codes",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": []
+                        },
+                        {
+                            "key": "catalog_promotions",
+                            "label": "Deals & cart discounts",
+                            "description": "Product deals with their product lists, and cart-wide discounts. Invoice lines sold under a deal keep their price.",
+                            "master": true,
+                            "quick_select": false,
+                            "count": 2,
+                            "roots": [
+                                {
+                                    "table": "deals",
+                                    "label": "Deals",
+                                    "count": 1
+                                },
+                                {
+                                    "table": "cart_discounts",
+                                    "label": "Cart discounts",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": []
+                        },
+                        {
+                            "key": "catalog_loyalty",
+                            "label": "Loyalty programs",
+                            "description": "Programs with their tiers and earn rules — and every customer's points balance and points history under them.",
+                            "master": true,
+                            "quick_select": false,
+                            "count": 1,
+                            "roots": [
+                                {
+                                    "table": "loyalty_programs",
+                                    "label": "Loyalty programs",
+                                    "count": 1
+                                }
+                            ],
+                            "filters": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

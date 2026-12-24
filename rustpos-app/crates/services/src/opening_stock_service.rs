@@ -6,16 +6,18 @@ use std::collections::HashSet;
 use laravel::db;
 use laravel::time::civil::{Date, DateTime};
 use laravel::validation::InvalidInput;
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 
-use crate::cost_tracking;
+use crate::customer_credit_limit_service::CREDIT_LIMIT_EXCEEDED;
 use crate::models::Branch;
 use crate::models::catalog::Product;
 use crate::models::inventory::{Grn, ProductSerial};
 use crate::models::purchasing::Supplier;
-use crate::support::{exceptions, json, lazy, php};
+use crate::stock_exceptions::StockReferenceException;
+use crate::support::{exceptions, json, lazy, mixed, php, serial_input, shared};
 use crate::tenancy::scope::Without;
 use crate::tenancy::{Scoped, context};
+use crate::{cost_tracking, grn_service};
 
 const PREFIX: &str = "data.opening_stock";
 const MAX_QUANTITY: (f64, &str) = (99_999_999.9999, "99999999.9999");
@@ -28,13 +30,54 @@ const WHOLE: f64 = 0.000_01;
 /// `data` is what the form sent: `branch_id`, `supplier_id`, `reference`, `note`, and `items` with
 /// their quantities, prices, dates and serials. The product and its unit come from the saved product.
 /// Call it in the transaction that creates the product, so that a refused receipt leaves neither.
-pub async fn create(product: &Product, data: &Value, _confirmed_by_user_id: u64) -> laravel::Result<Grn> {
-    validate(product, data).await?;
+pub async fn create(product: &Product, data: &Value, confirmed_by_user_id: u64) -> laravel::Result<Grn> {
+    let data = Value::Object(validate(product, data).await?);
+    let branch_id = mixed::id(&data["branch_id"]).unwrap_or_default();
+    let header = json!({
+        "branch_id": branch_id,
+        "supplier_id": mixed::id(&data["supplier_id"]),
+        "reference": data["reference"],
+        "note": data["note"],
+    });
+    let amount = |value: &Value| (!value.is_null()).then(|| mixed::float(value));
+    let lines: Vec<Value> = keyed(&data["items"])
+        .iter()
+        .map(|(_, item)| {
+            json!({
+                "product_id": product.id,
+                "unit_id": product.base_unit_id,
+                "quantity": mixed::float(&item["quantity"]),
+                "unit_cost": amount(&item["unit_cost"]),
+                "sale_price": mixed::float(&item["sale_price"]),
+                "batch_cost": amount(&item["batch_cost"]),
+                "manufacture_date": item["manufacture_date"],
+                "expiry_date": item["expiry_date"],
+                "serial_numbers": item["serial_numbers"],
+            })
+        })
+        .collect();
 
-    // PHP creates and confirms the receipt with GrnService, for the branch of the form. It reports a
-    // StockReferenceException on `data.opening_stock.items`, and a CreditLimitExceededException on
-    // `data.supplier_id`.
-    exceptions::not_ported("App\\Services\\GrnService@create")
+    let received = context::current()
+        .run_for_branch(
+            branch_id,
+            shared::transaction(async |_| {
+                let mut grn = Box::pin(grn_service::create(&header, &lines)).await?;
+                Box::pin(grn_service::confirm(&mut grn, confirmed_by_user_id)).await?;
+
+                Ok(grn)
+            }),
+        )
+        .await;
+
+    received.map_err(|error| {
+        if let Some(refused) = error.downcast_ref::<StockReferenceException>() {
+            exceptions::invalid(format!("{PREFIX}.items"), &refused.message)
+        } else if exceptions::is(&error, CREDIT_LIMIT_EXCEEDED) {
+            exceptions::invalid("data.supplier_id", error.to_string())
+        } else {
+            error
+        }
+    })
 }
 
 /// How the saved product is tracked. Tenant settings can force it, so the form doesn't decide.
@@ -60,7 +103,7 @@ async fn validate(product: &Product, data: &Value) -> laravel::Result<Map<String
     let has_costs = cost_tracking::enabled().await?;
     for (_, item) in &mut items {
         if let Some(item) = item.as_object_mut() {
-            clean(item, tracking, has_costs)?;
+            clean(item, tracking, has_costs);
         }
     }
     if let Some(cleaned) = data.get_mut("items") {
@@ -83,7 +126,7 @@ async fn validate(product: &Product, data: &Value) -> laravel::Result<Map<String
     }
 }
 
-fn clean(item: &mut Map<String, Value>, tracking: Tracking, has_costs: bool) -> laravel::Result<()> {
+fn clean(item: &mut Map<String, Value>, tracking: Tracking, has_costs: bool) {
     for field in [
         "unit_cost",
         "sale_price",
@@ -109,13 +152,11 @@ fn clean(item: &mut Map<String, Value>, tracking: Tracking, has_costs: bool) -> 
         clear(&["expiry_date"]);
     }
     if tracking.serials {
-        let serials = serial_numbers(item.get("serial_numbers").unwrap_or(&Value::Null))?;
+        let serials = serial_numbers(item.get("serial_numbers").unwrap_or(&Value::Null));
         item.insert("serial_numbers".to_owned(), serials);
     } else {
         clear(&["serial_numbers"]);
     }
-
-    Ok(())
 }
 
 fn clear_blank(data: &mut Map<String, Value>, field: &str) {
@@ -127,18 +168,17 @@ fn clear_blank(data: &mut Map<String, Value>, field: &str) {
 }
 
 /// `SerialInput::numbers`, for text or a list of texts. Anything else is left for the rules to refuse.
-fn serial_numbers(raw: &Value) -> laravel::Result<Value> {
+fn serial_numbers(raw: &Value) -> Value {
     let is_plain = match raw {
-        Value::Null => return Ok(Value::Array(Vec::new())),
-        Value::String(_) => true,
+        Value::Null | Value::String(_) => true,
         Value::Array(items) => !items.iter().any(|item| item.is_array() || item.is_object()),
         _ => false,
     };
 
     if is_plain {
-        exceptions::not_ported("App\\Support\\SerialInput@numbers")
+        serial_input::numbers(raw).into()
     } else {
-        Ok(raw.clone())
+        raw.clone()
     }
 }
 
@@ -152,6 +192,15 @@ fn keyed(items: &Value) -> Vec<(String, Value)> {
             .collect(),
         Value::Object(items) => items.iter().map(|(key, item)| (key.clone(), item.clone())).collect(),
         _ => Vec::new(),
+    }
+}
+
+/// How Laravel's messages name a field: it words the fields of a list's items as they are.
+fn label(path: &str) -> String {
+    if path.starts_with(&format!("{PREFIX}.items.")) {
+        path.to_owned()
+    } else {
+        path.replace('_', " ")
     }
 }
 
@@ -172,7 +221,7 @@ impl Form {
 
     /// Adds `The $name field $problem.`
     fn field(&mut self, path: &str, problem: &str) {
-        self.add(path, format!("The {} field {problem}.", path.replace('_', " ")));
+        self.add(path, format!("The {} field {problem}.", label(path)));
     }
 
     /// `required`. Laravel checks nothing else of a field without a value.
@@ -296,7 +345,7 @@ async fn check_rules(
                 (None, _) => true,
             };
             if !is_after {
-                let made = path("manufacture_date").replace('_', " ");
+                let made = path("manufacture_date");
                 form.field(
                     &path("expiry_date"),
                     &format!("must be a date after or equal to {made}"),

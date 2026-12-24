@@ -1,0 +1,40 @@
+{
+    "id": "W3/grn-credit/preview",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnPrnCreditService@previewAmount",
+            "args": [
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPrnCreditService@previewAmount",
+            "args": [
+                [
+                    {
+                        "quantity": 1,
+                        "used": 1,
+                        "used_cents": 3333,
+                        "line_cents": 10000,
+                        "returned_quantity": 3,
+                        "unit_cost": 33.33,
+                        "available": 2
+                    },
+                    {
+                        "quantity": 2,
+                        "used": 0,
+                        "used_cents": 0,
+                        "line_cents": 101,
+                        "returned_quantity": 2.5,
+                        "unit_cost": 0.4,
+                        "available": 2
+                    }
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,61 @@
+{
+    "id": "W3/grn/refuse-other-supplier",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 41
+                        },
+                        "changes": {
+                            "supplier_id": [
+                                null,
+                                12
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "supplier_id": [
+                                null,
+                                3
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "\"Cappuccino\" is bought from Ebert Stores, not Hintz (Pvt) Ltd. Choose Ebert Stores for this GRN, or add the goods from Hintz (Pvt) Ltd as a separate product.",
+                "errors": {
+                    "items.1.product_id": [
+                        "\"Cappuccino\" is bought from Ebert Stores, not Hintz (Pvt) Ltd. Choose Ebert Stores for this GRN, or add the goods from Hintz (Pvt) Ltd as a separate product."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

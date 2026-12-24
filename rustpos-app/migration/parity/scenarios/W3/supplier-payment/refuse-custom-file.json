@@ -1,0 +1,78 @@
+{
+    "id": "W3/supplier-payment/refuse-custom-file",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Models\\Lookups\\PaymentMethod::create",
+            "args": [
+                {
+                    "code": "wallet",
+                    "name": "Wallet",
+                    "is_active": true,
+                    "requires_reference": false,
+                    "requires_cheque_fields": false,
+                    "auto_approve": true,
+                    "sort_order": 9,
+                    "fields": [
+                        {
+                            "key": "wallet",
+                            "label": "Wallet no",
+                            "type": "text",
+                            "required": true
+                        },
+                        {
+                            "key": "pin",
+                            "label": "Pin",
+                            "type": "number"
+                        },
+                        {
+                            "key": "net",
+                            "label": "Network",
+                            "type": "dropdown",
+                            "options": [
+                                "Dialog",
+                                "Hutch"
+                            ]
+                        },
+                        {
+                            "key": "proof",
+                            "label": "Proof",
+                            "type": "file"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPaymentService@save",
+            "args": [
+                {
+                    "$new": "App\\Models\\Purchasing\\SupplierPayment",
+                    "args": {}
+                },
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "payment_method_id": {
+                        "$ref": "setup.0.result.id"
+                    },
+                    "amount": "250.50",
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14",
+                    "custom_fields": {
+                        "wallet": "a"
+                    },
+                    "custom_uploads": {
+                        "proof": "x"
+                    }
+                }
+            ]
+        }
+    ]
+}

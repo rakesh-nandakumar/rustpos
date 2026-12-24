@@ -1,0 +1,27 @@
+{
+    "id": "W5/payment-replace/demo-bill",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@replaceInvoicePayments",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 16
+                    }
+                },
+                [
+                    {
+                        "method": "cash",
+                        "amount": 30000.0
+                    }
+                ]
+            ]
+        }
+    ]
+}

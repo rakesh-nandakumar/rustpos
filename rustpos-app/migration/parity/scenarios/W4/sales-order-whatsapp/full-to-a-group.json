@@ -1,0 +1,97 @@
+{
+    "id": "W4/sales-order-whatsapp/full-to-a-group",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 1
+    },
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET invoice_vat_enabled = 1, sales_order_whatsapp_target = 'https://chat.whatsapp.com/AbCdEf12345' WHERE tenant_id = 1"
+            ]
+        },
+        {
+            "call": "App\\Services\\SalesOrderService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "sales_rep_id": 1,
+                    "deadline_date": "2026-06-20",
+                    "discount_type": "fixed",
+                    "discount_value": 10,
+                    "note": "Ring & run\n100%"
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.5,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18,
+                        "unit_id": 1
+                    },
+                    {
+                        "product_id": 41,
+                        "product_name": "Red Lentils (Dhal) 1kg",
+                        "quantity": 1.0,
+                        "unit_price": 1492.93,
+                        "vat_rate": 0,
+                        "unit_id": 2
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "Shelf",
+                        "quantity": 1.25,
+                        "unit_price": 1000.55,
+                        "is_custom": true,
+                        "custom_description": "Oak",
+                        "custom_specification": "2m",
+                        "unit_id": 8,
+                        "vat_rate": 18
+                    }
+                ],
+                [
+                    {
+                        "method": "cash",
+                        "amount": 1000.0,
+                        "received_at": "2026-06-14"
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SalesOrderService@whatsappMessage",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.1.result.id"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SalesOrderService@whatsappLink",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.1.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

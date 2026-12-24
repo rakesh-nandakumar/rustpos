@@ -1,0 +1,34 @@
+{
+    "id": "W9/data-purge/normalize/empty-filters",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "vouchers",
+                        "filters": {
+                            "branch": [],
+                            "date": {
+                                "from": "",
+                                "to": null
+                            },
+                            "status": [
+                                "x",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": "customers",
+                        "filters": "none"
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+{
+    "id": "W3/grn/create-costs-off-calculated",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET cost_tracking_mode = 'disabled', inventory_cost_price_mode = 'calculated' WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 10.0,
+                        "unit_cost": 100.5,
+                        "sale_price": 180
+                    },
+                    {
+                        "product_id": 41,
+                        "quantity": 2.0,
+                        "unit_cost": 2400.75,
+                        "sale_price": 160,
+                        "unit_id": 2
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnService@confirm",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                1
+            ]
+        }
+    ]
+}

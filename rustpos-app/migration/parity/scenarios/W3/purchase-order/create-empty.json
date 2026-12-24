@@ -1,0 +1,28 @@
+{
+    "id": "W3/purchase-order/create-empty",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PurchaseOrderService@create",
+            "args": [
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1
+                },
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\PurchaseOrderService@confirm",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                1
+            ]
+        }
+    ]
+}

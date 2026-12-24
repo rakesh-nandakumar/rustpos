@@ -1,0 +1,73 @@
+{
+    "id": "W5/cash-movement/out-and-in",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\CashMovementService@expectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@withdraw",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                },
+                100.555,
+                1,
+                "Tea"
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@cashIn",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                },
+                50,
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@cashIn",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                },
+                0.01,
+                "Float",
+                6
+            ]
+        },
+        {
+            "call": "App\\Services\\CashMovementService@expectedBalance",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 13
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "id": "W9/data-purge/normalize/filter-is-not-a-list",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "customers",
+                        "filters": {
+                            "date": "2026-01-01"
+                        }
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

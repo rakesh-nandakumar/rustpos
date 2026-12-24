@@ -1,0 +1,71 @@
+{
+    "id": "W4/sales-order-payment/after-invoicing-in-full",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 1
+    },
+    "setup": [
+        {
+            "call": "App\\Services\\SalesOrderService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ],
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\SalesOrderService@convertToInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SalesOrderService@recordPayment",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                },
+                {
+                    "method": "cash",
+                    "amount": 8537.49
+                }
+            ]
+        }
+    ]
+}

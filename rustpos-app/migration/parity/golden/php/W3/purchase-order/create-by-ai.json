@@ -1,0 +1,202 @@
+{
+    "id": "W3/purchase-order/create-by-ai",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Purchasing\\PurchaseOrder",
+                "attributes": {
+                    "po_number": "PO-202600047",
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "status_id": 2,
+                    "expected_date": null,
+                    "notes": null,
+                    "ai_generated": true,
+                    "ai_summary": "{\"mode\":\"restock\",\"text\":\"Low\"}",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 47,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00"
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Purchasing\\PurchaseOrderItem",
+                            "attributes": {
+                                "id": 242,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000000000000003",
+                                "purchase_order_id": 47,
+                                "product_id": 120,
+                                "unit_id": 1,
+                                "ordered_quantity": "5.0000",
+                                "received_quantity": "0.0000",
+                                "unit_cost": "10.00",
+                                "ai_recommended_quantity": "6.0000",
+                                "ai_reason": "[\"Low stock\"]",
+                                "created_by": null,
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": null
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Purchasing\\PurchaseOrderItem",
+                            "attributes": {
+                                "id": 243,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000000000000004",
+                                "purchase_order_id": 47,
+                                "product_id": 121,
+                                "unit_id": 1,
+                                "ordered_quantity": "1.0000",
+                                "received_quantity": "0.0000",
+                                "unit_cost": null,
+                                "ai_recommended_quantity": null,
+                                "ai_reason": null,
+                                "created_by": null,
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": null
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.created",
+                    "description": "Admin User created purchase order PO-202600047.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"po_number\": \"PO-202600047\", \"items_count\": 2, \"supplier_id\": 12}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.ai_recommended",
+                    "description": "Purchase Order - Ai Recommended on PurchaseOrder#47.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"mode\": \"restock\", \"po_number\": \"PO-202600047\", \"ai_lines_count\": 1, \"total_lines_count\": 2}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.confirmed",
+                    "description": "Purchase Order - Confirmed on PurchaseOrder#47.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"po_number\": \"PO-202600047\", \"ai_generated\": true}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 7
+                    },
+                    "changes": {
+                        "next_value": [
+                            47,
+                            48
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "purchase_order_items": {
+            "inserted": [
+                {
+                    "id": 242,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "purchase_order_id": 47,
+                    "product_id": 120,
+                    "unit_id": 1,
+                    "ordered_quantity": "5.0000",
+                    "received_quantity": "0.0000",
+                    "unit_cost": "10.00",
+                    "ai_recommended_quantity": "6.0000",
+                    "ai_reason": "[\"Low stock\"]",
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": null
+                },
+                {
+                    "id": 243,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "purchase_order_id": 47,
+                    "product_id": 121,
+                    "unit_id": 1,
+                    "ordered_quantity": "1.0000",
+                    "received_quantity": "0.0000",
+                    "unit_cost": null,
+                    "ai_recommended_quantity": null,
+                    "ai_reason": null,
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": null
+                }
+            ]
+        },
+        "purchase_orders": {
+            "inserted": [
+                {
+                    "id": 47,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "po_number": "PO-202600047",
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "status_id": 2,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "expected_date": null,
+                    "notes": null,
+                    "ai_generated": 1,
+                    "ai_summary": "{\"mode\": \"restock\", \"text\": \"Low\"}",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

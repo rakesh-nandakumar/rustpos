@@ -103,5 +103,10 @@ impl Hooks for Cheque {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): isCancelled() app/Models/Cheques/Cheque.php:54-57
-// TODO(port): forBrowser() app/Models/Cheques/Cheque.php:64-76
+// `forBrowser()` is `services::cheque_leaf::cheque_for_browser()`.
+
+impl Cheque {
+    pub fn is_cancelled(&self) -> bool {
+        self.status == Self::CANCELLED
+    }
+}

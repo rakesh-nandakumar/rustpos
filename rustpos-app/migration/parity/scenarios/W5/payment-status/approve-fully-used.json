@@ -1,0 +1,46 @@
+{
+    "id": "W5/payment-status/approve-fully-used",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\PaymentService@createAllocatedTransaction",
+            "args": [
+                {
+                    "customer_id": 55,
+                    "payment_method_id": 4,
+                    "amount": 5000,
+                    "branch_id": 1,
+                    "cheque_number": "000123",
+                    "cheque_bank": "BOC",
+                    "cheque_branch_code": "660",
+                    "cheque_date": "2026-07-01"
+                },
+                [
+                    {
+                        "invoice_id": 1,
+                        "amount": 5000
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@approveTransaction",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Transaction",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

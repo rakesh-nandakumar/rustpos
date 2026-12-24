@@ -6,7 +6,7 @@ use laravel::db::{col, values};
 
 use crate::support::{clock, shared};
 
-pub(super) struct Pivot {
+pub(crate) struct Pivot {
     pub table: &'static str,
     pub owner: &'static str,
     pub related: &'static str,

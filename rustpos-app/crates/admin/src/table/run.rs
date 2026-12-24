@@ -2,15 +2,18 @@
 //! `InteractsWithTable` and its concerns, with the app's `LiveTableFilters` defaults.
 
 use data::support::exceptions::{self, not_ported};
+use data::support::shared;
 use data::tenancy::scope::Without;
 use laravel::db::{self, Condition, Direction, col};
 use serde_json::{Map, Value, json};
 
-use super::{Column, DefaultSort, Filter, FilterKind, Lookup, Table};
+use super::{Column, ColumnKind, DefaultSort, Filter, FilterKind, Lookup, Table};
 use crate::cx::Cx;
+use crate::format;
 use crate::query::Query;
 use crate::record::{Record, Related};
 use crate::registry::{self, ModelEntry, Relation, RelationKind};
+use crate::schema::validation::lcfirst;
 use crate::value::{self, State};
 
 /// Filament's choices of rows per page.
@@ -122,12 +125,61 @@ impl Table {
 
                 return Ok(Some(json!(keys)));
             }
-            "updateTableColumnState" => return not_ported("Table::updateTableColumnState"),
+            "updateTableColumnState" => {
+                let Some(name) = text(0) else {
+                    return Ok(Some(Value::Null));
+                };
+                let key = arguments.get(1).cloned().unwrap_or_default();
+                let input = arguments.get(2).cloned().unwrap_or_default();
+
+                return self.update_column_state(cx, &name, &key, input).await.map(Some);
+            }
             "reorderTable" => return not_ported("Table::reorderTable"),
             _ => return Ok(None),
         }
 
         Ok(Some(Value::Null))
+    }
+
+    /// `updateTableColumnState($column, $record, $input)`: what a toggle or a select column saves.
+    /// Nothing happens for a row that the table doesn't show, or a column that's hidden or
+    /// disabled. A value that the column refuses comes back as `{"error": message}`.
+    async fn update_column_state(&self, cx: &Cx, name: &str, key: &Value, input: Value) -> laravel::Result<Value> {
+        let editable = |column: &&Column| matches!(column.kind, ColumnKind::ToggleColumn | ColumnKind::SelectColumn);
+        let Some(column) = self.column(name).filter(editable) else {
+            return Ok(Value::Null);
+        };
+        if self.column_hidden(cx, column).await? {
+            return Ok(Value::Null);
+        }
+        let Some(record) = self.record(cx, key).await? else {
+            return Ok(Value::Null);
+        };
+        let row = cx.with_record(record.clone()).with_state(record.get(name));
+        if column.props.flag("disabled", &row).await? {
+            return Ok(Value::Null);
+        }
+        if let Some(error) = refusal(column, &row, &input).await? {
+            return Ok(json!({ "error": error }));
+        }
+        let state = if input.blank() { Value::Null } else { input };
+        let record = match &column.update {
+            Some(update) => {
+                update(row.with_state(state.clone())).await?;
+                record
+            }
+            None if name.contains('.') => return not_ported("an editable column of a related record"),
+            None => {
+                let mut values = Map::new();
+                values.insert(name.to_owned(), state.clone());
+                (registry::model(record.class())?.force_update)(record, values.into()).await?
+            }
+        };
+        if let Some(after) = &column.after_updated {
+            after(row.with_record(record).with_state(state.clone())).await?;
+        }
+
+        Ok(state)
     }
 
     /// `$livewire->getFilteredSortedTableQuery()`.
@@ -631,6 +683,29 @@ fn filtered_changed(cx: &Cx) {
     cx.set_property("selectedTableRecords", json!([]));
 }
 
+/// Why an editable column doesn't take a value: a toggle's is boolean, a select's one of its
+/// options.
+async fn refusal(column: &Column, cx: &Cx, input: &Value) -> laravel::Result<Option<String>> {
+    if input.blank() && !input.is_boolean() {
+        return Ok(None);
+    }
+    let label = column.props.text("label", cx).await?;
+    let label = lcfirst(&label.unwrap_or_else(|| format::column_label(&column.name)));
+    if column.kind == ColumnKind::ToggleColumn {
+        let boolean = input.is_boolean() || matches!(input.text().as_str(), "0" | "1");
+
+        return Ok((!boolean).then(|| format!("The {label} field must be true or false.")));
+    }
+    let options = column.props.get("options", cx).await?;
+    let offered = options.as_array().is_none_or(|pairs| {
+        pairs
+            .iter()
+            .any(|pair| pair.get(0).map(State::text) == Some(input.text()))
+    });
+
+    Ok((!offered).then(|| format!("The selected {label} is invalid.")))
+}
+
 /// The column and direction of `tableSort`, `"name:desc"`.
 pub(super) fn sort_state(cx: &Cx) -> (Option<String>, Option<Direction>) {
     let state = cx.property("tableSort").text();
@@ -726,6 +801,14 @@ fn correlation(relation: &Relation, related: &ModelEntry, owner: &ModelEntry) ->
         RelationKind::HasOne { foreign_key, local_key } | RelationKind::HasMany { foreign_key, local_key } => {
             of_related(foreign_key).eq(of_owner(local_key))
         }
+        RelationKind::BelongsToMany {
+            pivot,
+            foreign_key,
+            related_key,
+        } => {
+            let links = shared::table(pivot).filter(col(format!("{pivot}.{foreign_key}")).eq(of_owner(owner.key)));
+            of_related(related.key).is_in(links.select([col(format!("{pivot}.{related_key}"))]))
+        }
         _ => return not_ported("a table query through this kind of relationship"),
     })
 }
@@ -742,14 +825,24 @@ fn correlated_rows(relation: &Relation, related: &ModelEntry, owner: &ModelEntry
 
 /// The related rows of one record.
 async fn owned_rows(relation: &Relation, related: &ModelEntry, record: &Record) -> laravel::Result<Query> {
-    let (own, theirs) = match relation.kind {
-        RelationKind::BelongsTo { foreign_key, owner_key } => (foreign_key, owner_key),
+    let of_related = |name: &str| col(format!("{}.{name}", related.table));
+    let condition = match relation.kind {
+        RelationKind::BelongsTo { foreign_key, owner_key } => {
+            of_related(owner_key).eq(value::to_db(&record.get(foreign_key)))
+        }
         RelationKind::HasOne { foreign_key, local_key } | RelationKind::HasMany { foreign_key, local_key } => {
-            (local_key, foreign_key)
+            of_related(foreign_key).eq(value::to_db(&record.get(local_key)))
+        }
+        RelationKind::BelongsToMany {
+            pivot,
+            foreign_key,
+            related_key,
+        } => {
+            let links = shared::table(pivot).filter(col(foreign_key).eq(value::to_db(&record.key())));
+            of_related(related.key).is_in(links.select([related_key]))
         }
         _ => return not_ported("a table column through this kind of relationship"),
     };
-    let condition = col(format!("{}.{theirs}", related.table)).eq(value::to_db(&record.get(own)));
 
     Ok(relation_query(relation, related).await?.filter(condition))
 }
@@ -762,6 +855,7 @@ async fn load_relation(records: &mut [Record], relation: &Relation) -> laravel::
         RelationKind::HasOne { foreign_key, local_key } | RelationKind::HasMany { foreign_key, local_key } => {
             (local_key, foreign_key)
         }
+        RelationKind::BelongsToMany { .. } => return load_many_to_many(records, relation, related).await,
         _ => return not_ported("a table column through this kind of relationship"),
     };
     let keys: Vec<_> = records
@@ -793,6 +887,37 @@ async fn load_relation(records: &mut [Record], relation: &Relation) -> laravel::
             false => Related::Many(matching.collect()),
         };
         *record = record.clone().with_related(relation.name, loaded);
+    }
+
+    Ok(())
+}
+
+async fn load_many_to_many(records: &mut [Record], relation: &Relation, related: &ModelEntry) -> laravel::Result<()> {
+    let RelationKind::BelongsToMany {
+        pivot,
+        foreign_key,
+        related_key,
+    } = relation.kind
+    else {
+        return Ok(());
+    };
+    let owners: Vec<_> = records.iter().map(|record| value::to_db(&record.key())).collect();
+    let links = shared::table(pivot).filter(col(foreign_key).is_in(owners));
+    let key = col(format!("{}.{}", related.table, related.key));
+    let rows = relation_query(relation, related)
+        .await?
+        .filter(key.is_in(links.clone().select([related_key])))
+        .all()
+        .await?;
+    let links: Vec<(u64, u64)> = links.select([foreign_key, related_key]).get().await?;
+    for record in records.iter_mut() {
+        let owner = record.key();
+        let matching = links
+            .iter()
+            .filter(|(id, _)| owner == Value::from(*id))
+            .filter_map(|(_, id)| rows.iter().find(|row| row.key() == Value::from(*id)).cloned())
+            .collect();
+        *record = record.clone().with_related(relation.name, Related::Many(matching));
     }
 
     Ok(())

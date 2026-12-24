@@ -40,7 +40,21 @@ copy(join(php, 'public/js/filament'), join(app, 'public/js/filament'));
 copy(join(php, 'public/fonts/filament'), join(app, 'public/fonts/filament'));
 copy(join(php, 'public/images'), join(app, 'public/images'));
 // Alpine as the PHP app runs it: the copy inside Livewire, with the same plugins. Livewire is never started.
-copy(join(php, 'vendor/livewire/livewire/dist/livewire.esm.js'), join(app, 'public/vendor/admin/alpine.js'));
+const livewire = readFileSync(join(php, 'vendor/livewire/livewire/dist/livewire.esm.js'), 'utf8');
+// What `Livewire.start()` hands to `Alpine.plugin()`, in its order, without the two that belong to its own
+// page changes.
+const plugins = [...livewire.matchAll(/^ {2}import_alpinejs\d+\.default\.plugin\(([\w.]+)\);$/gm)]
+    .map((match) => match[1])
+    .filter((name) => !['history', 'navigate_default'].includes(name));
+if (!plugins.includes('import_morph.default')) throw new Error("Livewire's list of Alpine plugins has moved");
+write(
+    join(app, 'public/vendor/admin/alpine.js'),
+    `${livewire}\nexport const plugins = [${plugins.join(', ')}];\n`,
+    'vendor/livewire/livewire/dist/livewire.esm.js and the list of its plugins',
+);
+// The live previews on Master Control's business form.
+copy(join(php, 'resources/js/preview-bridge.js'), join(app, 'public/js/app/preview-bridge.js'));
+copy(join(php, 'resources/css/filament/central/tenant-preview.css'), join(app, 'public/css/app/tenant-preview.css'));
 
 // The heroicons that the PHP app and Filament name.
 const vendor = join(php, 'vendor/filament');
@@ -50,6 +64,13 @@ const cases = new Map(
     ),
 );
 const names = new Set();
+// The menu's icons are bare names, drawn through `Heroicon::tryFrom()` by the permission picker.
+const known = new Set(cases.values());
+for (const file of files(join(php, 'database/seeders/Menu'), '.php')) {
+    for (const match of readFileSync(file, 'utf8').matchAll(/'icon' => '([a-z0-9-]+)'/g)) {
+        if (known.has(match[1])) for (const size of ['s', 'm', 'c']) names.add(`${size}-${match[1]}`);
+    }
+}
 const sources = [join(php, 'app'), join(php, 'resources/views'), join(php, 'config')];
 for (const folder of readdirSync(vendor)) sources.push(join(vendor, folder, 'src'), join(vendor, folder, 'resources/views'));
 for (const source of sources) {

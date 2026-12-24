@@ -1,0 +1,418 @@
+{
+    "id": "W3/purchase-order/create-and-confirm",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Purchasing\\PurchaseOrder",
+                "attributes": {
+                    "po_number": "PO-202600047",
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "status_id": 58,
+                    "expected_date": "2026-07-01 00:00:00",
+                    "notes": "Call first",
+                    "ai_generated": false,
+                    "ai_summary": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "id": 47,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00"
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Purchasing\\PurchaseOrderItem",
+                            "attributes": {
+                                "id": 242,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000000000000003",
+                                "purchase_order_id": 47,
+                                "product_id": 120,
+                                "unit_id": 1,
+                                "ordered_quantity": "12.5000",
+                                "received_quantity": "0.0000",
+                                "unit_cost": "100.00",
+                                "ai_recommended_quantity": null,
+                                "ai_reason": null,
+                                "created_by": null,
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": null
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 120,
+                                        "tenant_id": 1,
+                                        "uuid": "01J00000000000003000000195",
+                                        "name": "Cappuccino",
+                                        "description": null,
+                                        "sku": "CAFE-HOT-002",
+                                        "barcode": null,
+                                        "image_url": null,
+                                        "vat_rate": "0.00",
+                                        "markup_percentage": null,
+                                        "default_supplier_price": null,
+                                        "default_selling_price": null,
+                                        "label_price": null,
+                                        "max_discount": null,
+                                        "max_discount_type": "fixed",
+                                        "main_category_id": 6,
+                                        "sub_category_id": 23,
+                                        "supplier_id": null,
+                                        "base_unit_id": 1,
+                                        "is_active": 1,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "reorder_level": null,
+                                        "reorder_quantity": null,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "department_id": null
+                                    }
+                                },
+                                "unit": {
+                                    "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "uuid": "01J00000000000001000000001",
+                                        "code": "EACH",
+                                        "name": "Each",
+                                        "is_fractional": 0,
+                                        "default_is_batch_tracked": 1,
+                                        "default_is_serial_tracked": 0,
+                                        "default_is_expiry_tracked": 0,
+                                        "sort_order": 0,
+                                        "is_active": 1,
+                                        "created_by": null,
+                                        "updated_by": null,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Purchasing\\PurchaseOrderItem",
+                            "attributes": {
+                                "id": 243,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000000000000004",
+                                "purchase_order_id": 47,
+                                "product_id": 41,
+                                "unit_id": 5,
+                                "ordered_quantity": "3.0000",
+                                "received_quantity": "0.0000",
+                                "unit_cost": null,
+                                "ai_recommended_quantity": null,
+                                "ai_reason": null,
+                                "created_by": null,
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": null
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 41,
+                                        "tenant_id": 1,
+                                        "uuid": "01J00000000000003000000116",
+                                        "name": "Red Lentils (Dhal) 1kg",
+                                        "description": null,
+                                        "sku": "GRO-RICE-005",
+                                        "barcode": null,
+                                        "image_url": null,
+                                        "vat_rate": "0.00",
+                                        "markup_percentage": null,
+                                        "default_supplier_price": null,
+                                        "default_selling_price": null,
+                                        "label_price": null,
+                                        "max_discount": null,
+                                        "max_discount_type": "fixed",
+                                        "main_category_id": 3,
+                                        "sub_category_id": 9,
+                                        "supplier_id": null,
+                                        "base_unit_id": 5,
+                                        "is_active": 1,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "reorder_level": null,
+                                        "reorder_quantity": null,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "department_id": null
+                                    }
+                                },
+                                "unit": {
+                                    "$model": "App\\Models\\Lookups\\UnitOfMeasure",
+                                    "attributes": {
+                                        "id": 5,
+                                        "tenant_id": 1,
+                                        "uuid": "01J00000000000002000000005",
+                                        "code": "KG",
+                                        "name": "Kilogram",
+                                        "is_fractional": 1,
+                                        "default_is_batch_tracked": 0,
+                                        "default_is_serial_tracked": 0,
+                                        "default_is_expiry_tracked": 0,
+                                        "sort_order": 50,
+                                        "is_active": 1,
+                                        "created_by": null,
+                                        "updated_by": null,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "branch": {
+                        "$model": "App\\Models\\Branch",
+                        "attributes": {
+                            "id": 1,
+                            "tenant_id": 1,
+                            "name": "Colombo City Store",
+                            "phone": "0112345678",
+                            "email": "colombo.city.store@vellix.lk",
+                            "address": "No. 149, Main Street",
+                            "city": "Colombo",
+                            "country": "Sri Lanka",
+                            "manager_user_id": 2,
+                            "is_active": 1,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    },
+                    "supplier": {
+                        "$model": "App\\Models\\Purchasing\\Supplier",
+                        "attributes": {
+                            "id": 12,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000048",
+                            "name": "Hintz (Pvt) Ltd",
+                            "code": "SUP0012",
+                            "business_name": "Hintz (Pvt) Ltd",
+                            "category": null,
+                            "city": null,
+                            "registration_number": "PV98175",
+                            "tax_number": "VAT82898089",
+                            "phone": "0111567913",
+                            "fax": null,
+                            "email": "hintzpvtltd@supplier.lk",
+                            "website": null,
+                            "payment_terms_id": 4,
+                            "lead_time_days": null,
+                            "credit_limit": "0.00",
+                            "outstanding_balance": "32176479.71",
+                            "opening_balance": "0.00",
+                            "opening_balance_type": "debit",
+                            "status_id": 54,
+                            "is_blacklisted": 0,
+                            "blacklisted_reason": null,
+                            "blacklisted_at": null,
+                            "blacklisted_by": null,
+                            "notes": null,
+                            "department_id": null,
+                            "main_category_id": null,
+                            "sub_category_id": null,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "cheque_maturity_period": null,
+                            "cheque_maturity_custom_value": null,
+                            "cheque_maturity_custom_unit": null
+                        }
+                    },
+                    "status": {
+                        "$model": "App\\Models\\Lookups\\Status",
+                        "attributes": {
+                            "id": 2,
+                            "tenant_id": 1,
+                            "context": "purchase_order",
+                            "code": "confirmed",
+                            "name": "Confirmed",
+                            "color": "indigo",
+                            "sort_order": 15,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": "*PURCHASE ORDER PO-202600047*\nBranch: Colombo City Store\nExpected date: 2026-07-01\nNotes: Call first\n\nItems:\n1. Cappuccino — 12.5 EACH × Rs.100.00 = Rs.1,250.00\n2. Red Lentils (Dhal) 1kg — 3 KG × Rs.0.00 = Rs.0.00\n\nTotal: Rs.1,250.00\n\nPlease confirm this order. Thank you!"
+        },
+        {
+            "result": "https://wa.me/94111567913?text=%2APURCHASE%20ORDER%20PO-202600047%2A%0ABranch%3A%20Colombo%20City%20Store%0AExpected%20date%3A%202026-07-01%0ANotes%3A%20Call%20first%0A%0AItems%3A%0A1.%20Cappuccino%20%E2%80%94%2012.5%20EACH%20%C3%97%20Rs.100.00%20%3D%20Rs.1%2C250.00%0A2.%20Red%20Lentils%20%28Dhal%29%201kg%20%E2%80%94%203%20KG%20%C3%97%20Rs.0.00%20%3D%20Rs.0.00%0A%0ATotal%3A%20Rs.1%2C250.00%0A%0APlease%20confirm%20this%20order.%20Thank%20you%21"
+        },
+        {
+            "result": null
+        },
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Only confirmed purchase orders can be sent."
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.created",
+                    "description": "Admin User created purchase order PO-202600047.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"po_number\": \"PO-202600047\", \"items_count\": 2, \"supplier_id\": 12}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.confirmed",
+                    "description": "Purchase Order - Confirmed on PurchaseOrder#47.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"po_number\": \"PO-202600047\", \"ai_generated\": false}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.sent",
+                    "description": "Admin User sent purchase order PO-202600047.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"po_number\": \"PO-202600047\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 7
+                    },
+                    "changes": {
+                        "next_value": [
+                            47,
+                            48
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "purchase_order_items": {
+            "inserted": [
+                {
+                    "id": 242,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "purchase_order_id": 47,
+                    "product_id": 120,
+                    "unit_id": 1,
+                    "ordered_quantity": "12.5000",
+                    "received_quantity": "0.0000",
+                    "unit_cost": "100.00",
+                    "ai_recommended_quantity": null,
+                    "ai_reason": null,
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": null
+                },
+                {
+                    "id": 243,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000004",
+                    "purchase_order_id": 47,
+                    "product_id": 41,
+                    "unit_id": 5,
+                    "ordered_quantity": "3.0000",
+                    "received_quantity": "0.0000",
+                    "unit_cost": null,
+                    "ai_recommended_quantity": null,
+                    "ai_reason": null,
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": null
+                }
+            ]
+        },
+        "purchase_orders": {
+            "inserted": [
+                {
+                    "id": 47,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "po_number": "PO-202600047",
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "status_id": 58,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "expected_date": "2026-07-01",
+                    "notes": "Call first",
+                    "ai_generated": 0,
+                    "ai_summary": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

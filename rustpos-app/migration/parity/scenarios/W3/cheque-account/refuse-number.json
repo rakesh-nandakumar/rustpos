@@ -1,0 +1,26 @@
+{
+    "id": "W3/cheque-account/refuse-number",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\ChequeService@saveAccount",
+            "args": [
+                {
+                    "$new": "App\\Models\\Cheques\\ChequeAccount",
+                    "args": {}
+                },
+                {
+                    "bank_key": "boc",
+                    "account_number": " ",
+                    "branch_name": "Fort",
+                    "account_name": "Main",
+                    "seal_text": "",
+                    "last_cheque_number": "000099"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "id": "W9/data-purge/model-without-expiry",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `tenant_data_purges` (`id`, `uuid`, `tenant_id`, `status`, `selections`, `summary`, `fingerprint`, `backup_path`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "9b2f0a52-0000-4000-8000-000000000001",
+                    1,
+                    "completed",
+                    "[]",
+                    "{}",
+                    "x",
+                    "a",
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `tenant_data_purges` (`id`, `uuid`, `tenant_id`, `status`, `selections`, `summary`, `fingerprint`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9002,
+                    "9b2f0a52-0000-4000-8000-000000000002",
+                    1,
+                    "completed",
+                    "[]",
+                    "{\"categories\":[{\"label\":\"A & B\"},{\"label\":\"C\"}]}",
+                    "x",
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$model": "App\\Models\\Central\\TenantDataPurge",
+                        "where": {
+                            "id": 9001
+                        }
+                    },
+                    "isRestorable"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$model": "App\\Models\\Central\\TenantDataPurge",
+                        "where": {
+                            "id": 9001
+                        }
+                    },
+                    "categoryLabels"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$model": "App\\Models\\Central\\TenantDataPurge",
+                        "where": {
+                            "id": 9002
+                        }
+                    },
+                    "isRestorable"
+                ]
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$model": "App\\Models\\Central\\TenantDataPurge",
+                        "where": {
+                            "id": 9002
+                        }
+                    },
+                    "categoryLabels"
+                ]
+            ]
+        }
+    ]
+}

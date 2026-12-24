@@ -1,0 +1,111 @@
+{
+    "id": "W9/data-purge/vouchers-usable-again",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update vouchers set usage_limit = 1, used_count = 9, initial_balance = 2000, remaining_balance = 0, status_id = 65 where id = 2",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update voucher_redemptions set redeemed_amount = 100.10, is_reversed = (id % 2) where voucher_id = 2",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update vouchers set status_id = 65 where id in (3, 13)",
+                []
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "sales_invoices",
+                        "filters": {
+                            "branch": [
+                                1,
+                                2
+                            ]
+                        }
+                    }
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgePlanner@plan",
+            "args": [
+                1,
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataPurgeService@execute",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$ref": "0.result"
+                },
+                {
+                    "$ref": "1.result.fingerprint"
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                false,
+                null
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update vouchers set status_id = 64 where id = 2",
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataRestoreService@restore",
+            "args": [
+                {
+                    "$ref": "2.result"
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ],
+    "mask": [
+        "files.*.bytes",
+        "files.*.sha1",
+        "db.tenant_data_purges.inserted.*.backup_bytes",
+        "db.tenant_data_purges.inserted.*.backup_sha256",
+        "steps.*.result.attributes.backup_bytes",
+        "steps.*.result.attributes.backup_sha256"
+    ]
+}

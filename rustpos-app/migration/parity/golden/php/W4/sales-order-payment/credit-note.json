@@ -1,0 +1,348 @@
+{
+    "id": "W4/sales-order-payment/credit-note",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "attributes": {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 61,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 15,
+                        "order_date": "2026-06-15",
+                        "deadline_date": null,
+                        "subtotal": "8537.49",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "8537.49",
+                        "advance_paid": "0.00",
+                        "balance": "8537.49",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "customer": {
+                            "$model": "App\\Models\\Customers\\Customer",
+                            "attributes": {
+                                "id": 61,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000000330",
+                                "business_name": "Rodriguez Ventures",
+                                "phone": "0758322972",
+                                "nic": null,
+                                "email": "rodriguezventures@business.lk",
+                                "street_line1": "No. 177, Hilda Mews",
+                                "street_line2": null,
+                                "city_id": 93,
+                                "legacy_city": null,
+                                "assigned_rep_id": null,
+                                "assigned_user_id": null,
+                                "is_active": 1,
+                                "allow_credit": 1,
+                                "credit_limit": "0.00",
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        },
+                        "branch": {
+                            "$model": "App\\Models\\Branch",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "name": "Colombo City Store",
+                                "phone": "0112345678",
+                                "email": "colombo.city.store@vellix.lk",
+                                "address": "No. 149, Main Street",
+                                "city": "Colombo",
+                                "country": "Sri Lanka",
+                                "manager_user_id": 2,
+                                "is_active": 1,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "sales_order.created",
+                        "description": "Admin User created sales order SO-202600001 for \"Rodriguez Ventures\" at \"Colombo City Store\" with 2 line(s) — total: 8537.49.",
+                        "subject_type": "App\\Models\\Sales\\SalesOrder",
+                        "subject_id": 1,
+                        "context": "{\"items\": 2, \"total\": \"8537.49\", \"branch\": \"Colombo City Store\", \"customer\": \"Rodriguez Ventures\", \"deadline\": null, \"reference\": \"SO-202600001\", \"custom_items\": 0}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "inserted": [
+                    {
+                        "id": 12,
+                        "tenant_id": 1,
+                        "sequence_key": "sales_order:2026",
+                        "next_value": 2,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "sales_order_items": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": 85,
+                        "unit_id": null,
+                        "stock_batch_id": 85,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Ball Valve 1/2in",
+                        "product_sku": "HW-PLUMB-003",
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "2.0000",
+                        "unit_price": "3798.27",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "gross_total": "7596.54",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "7596.54",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": 120,
+                        "unit_id": null,
+                        "stock_batch_id": 120,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Cappuccino",
+                        "product_sku": "CAFE-HOT-002",
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "3.0000",
+                        "unit_price": "313.65",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "gross_total": "940.95",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "940.95",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "sales_orders": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 61,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 15,
+                        "order_date": "2026-06-15",
+                        "deadline_date": null,
+                        "subtotal": "8537.49",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "8537.49",
+                        "advance_paid": "0.00",
+                        "balance": "8537.49",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "document_sequences": 13,
+            "sales_order_items": 3,
+            "sales_orders": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\SalesOrder",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "order_number": "SO-202600001",
+                    "branch_id": 1,
+                    "customer_id": 61,
+                    "delivery_address_id": null,
+                    "sales_rep_id": null,
+                    "status_id": 34,
+                    "payment_status_id": 16,
+                    "order_date": "2026-06-15",
+                    "deadline_date": null,
+                    "subtotal": "8537.49",
+                    "vat_total": "0.00",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount": "0.00",
+                    "net_total": "8537.49",
+                    "advance_paid": "100.00",
+                    "balance": "8437.49",
+                    "note": null,
+                    "converted_invoice_id": null,
+                    "converted_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                "relations": {
+                    "status": {
+                        "$model": "App\\Models\\Lookups\\Status",
+                        "attributes": {
+                            "id": 34,
+                            "tenant_id": 1,
+                            "context": "sales_order",
+                            "code": "confirmed",
+                            "name": "Confirmed",
+                            "color": "blue",
+                            "sort_order": 20,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    },
+                    "invoice": null
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "sales_order.payment_added",
+                    "description": "Sales Order - Payment Added on SalesOrder#1.",
+                    "subject_type": "App\\Models\\Sales\\SalesOrder",
+                    "subject_id": 1,
+                    "context": "{\"amount\": \"Rs. 100.00\", \"method\": \"credit\", \"reference\": \"SO-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "sales_order_payments": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "sales_order_id": 1,
+                    "method": "credit",
+                    "amount": "100.00",
+                    "reference": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "credit_note_id": 1,
+                    "cash_movement_id": null,
+                    "received_at": "2026-06-15",
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "sales_orders": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "payment_status_id": [
+                            15,
+                            16
+                        ],
+                        "advance_paid": [
+                            "0.00",
+                            "100.00"
+                        ],
+                        "balance": [
+                            "8537.49",
+                            "8437.49"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,162 @@
+{
+    "id": "W5/legacy-totals/every-rule",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Support\\Invoice\\LegacyInvoiceTotals::calculate",
+            "args": [
+                [],
+                [],
+                0.0
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\LegacyInvoiceTotals::calculate",
+            "args": [
+                [],
+                [],
+                -5.0
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\LegacyInvoiceTotals::calculate",
+            "args": [
+                [],
+                [
+                    {
+                        "type": "percentage",
+                        "value": 10,
+                        "label": " A "
+                    },
+                    {
+                        "type": "percentage",
+                        "value": 10,
+                        "label": null
+                    },
+                    {
+                        "type": "fixed",
+                        "value": 5000,
+                        "label": null
+                    }
+                ],
+                100.005
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\LegacyInvoiceTotals::calculate",
+            "args": [
+                [
+                    {
+                        "product_name": "A",
+                        "quantity": 3,
+                        "unit_price": 33.335
+                    },
+                    {
+                        "product_name": "B",
+                        "quantity": 1.5,
+                        "unit_price": 0.99,
+                        "discount_type": "percentage",
+                        "discount_value": 12.345
+                    },
+                    {
+                        "product_name": "C",
+                        "quantity": 2,
+                        "unit_price": 10,
+                        "discount_type": "other",
+                        "discount_value": 1
+                    },
+                    {
+                        "product_name": "D",
+                        "quantity": 2,
+                        "unit_price": 10,
+                        "discount_type": "fixed",
+                        "discount_value": 11
+                    },
+                    {
+                        "product_name": "E",
+                        "quantity": 2,
+                        "unit_price": 10,
+                        "discount_type": "percentage",
+                        "discount_value": 150
+                    },
+                    {
+                        "product_name": "F",
+                        "quantity": 0,
+                        "unit_price": 10,
+                        "discount_value": 5
+                    },
+                    {
+                        "product_name": "G",
+                        "quantity": -1,
+                        "unit_price": 10,
+                        "discount_value": 5
+                    },
+                    {
+                        "product_name": "H",
+                        "quantity": 1,
+                        "unit_price": 10,
+                        "discount_value": -5
+                    },
+                    []
+                ],
+                [
+                    {
+                        "type": "percentage",
+                        "value": 7.77,
+                        "label": null
+                    },
+                    {
+                        "type": "other",
+                        "value": 7,
+                        "label": null
+                    },
+                    {
+                        "type": null,
+                        "value": 7,
+                        "label": null
+                    },
+                    {
+                        "type": "fixed",
+                        "value": -7,
+                        "label": null
+                    },
+                    {
+                        "type": "fixed",
+                        "value": "1.005",
+                        "label": "0"
+                    },
+                    {
+                        "type": "percentage",
+                        "value": 200,
+                        "label": null
+                    }
+                ],
+                999.0
+            ]
+        },
+        {
+            "call": "App\\Support\\Invoice\\LegacyInvoiceTotals::calculate",
+            "args": [
+                {
+                    "a": {
+                        "product_name": "A",
+                        "quantity": "2",
+                        "unit_price": "1.5"
+                    }
+                },
+                {
+                    "x": {
+                        "type": "fixed",
+                        "value": "1",
+                        "label": null
+                    }
+                },
+                0.0
+            ]
+        }
+    ]
+}

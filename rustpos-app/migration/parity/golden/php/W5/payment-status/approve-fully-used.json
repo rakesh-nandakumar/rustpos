@@ -1,0 +1,365 @@
+{
+    "id": "W5/payment-status/approve-fully-used",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\Transaction",
+                    "attributes": {
+                        "id": 254,
+                        "tenant_id": 1,
+                        "transaction_number": "TRN-000211",
+                        "customer_id": 55,
+                        "branch_id": 1,
+                        "payment_method_id": 4,
+                        "card_machine_id": null,
+                        "status_id": 18,
+                        "amount": "5000.00",
+                        "used_amount": "0.00",
+                        "usable_amount": "0.00",
+                        "usable_pending": "0.00",
+                        "reference": null,
+                        "note": null,
+                        "taken_on": "2026-06-15 10:00:00",
+                        "cheque_number": "000123",
+                        "cheque_bank": "BOC",
+                        "cheque_branch_code": "660",
+                        "cheque_date": "2026-07-01",
+                        "custom_fields": null,
+                        "cheque_reminder_sent_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "pos_session_id": null
+                    },
+                    "relations": {
+                        "method": {
+                            "$model": "App\\Models\\Lookups\\PaymentMethod",
+                            "attributes": {
+                                "id": 4,
+                                "tenant_id": 1,
+                                "code": "cheque",
+                                "name": "Cheque",
+                                "requires_reference": 0,
+                                "requires_cheque_fields": 1,
+                                "fields": null,
+                                "auto_approve": 0,
+                                "sort_order": 40,
+                                "is_active": 1,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "transaction.allocated",
+                        "description": "Admin User allocated 5000 from a transaction of 5000.",
+                        "subject_type": "App\\Models\\Sales\\Transaction",
+                        "subject_id": 254,
+                        "context": "{\"amount\": \"5000\", \"allocated\": \"5000\", \"leftover_credit\": \"0\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "next_value": [
+                                223,
+                                224
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-06-15 10:00:00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "next_value": [
+                                211,
+                                212
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-06-15 10:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "transaction_claims": {
+                "inserted": [
+                    {
+                        "id": 266,
+                        "tenant_id": 1,
+                        "claim_number": "CLM-000223",
+                        "transaction_id": 254,
+                        "invoice_id": 1,
+                        "amount": "5000.00",
+                        "note": null,
+                        "created_by": 1,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "transactions": {
+                "inserted": [
+                    {
+                        "id": 254,
+                        "tenant_id": 1,
+                        "transaction_number": "TRN-000211",
+                        "customer_id": 55,
+                        "branch_id": 1,
+                        "payment_method_id": 4,
+                        "card_machine_id": null,
+                        "status_id": 18,
+                        "amount": "5000.00",
+                        "used_amount": "0.00",
+                        "usable_amount": "0.00",
+                        "usable_pending": "0.00",
+                        "reference": null,
+                        "note": null,
+                        "taken_on": "2026-06-15 10:00:00",
+                        "cheque_number": "000123",
+                        "cheque_bank": "BOC",
+                        "cheque_branch_code": "660",
+                        "cheque_date": "2026-07-01",
+                        "custom_fields": null,
+                        "cheque_reminder_sent_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "pos_session_id": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "document_sequences": 12,
+            "transaction_claims": 267,
+            "transactions": 255
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Transaction",
+                "attributes": {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 4,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "5000.00",
+                    "used_amount": "5000.00",
+                    "usable_amount": "5000.00",
+                    "usable_pending": 0,
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 10:00:00",
+                    "cheque_number": "000123",
+                    "cheque_bank": "BOC",
+                    "cheque_branch_code": "660",
+                    "cheque_date": "2026-07-01",
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                },
+                "relations": {
+                    "status": {
+                        "$model": "App\\Models\\Lookups\\Status",
+                        "attributes": {
+                            "id": 18,
+                            "tenant_id": 1,
+                            "context": "transaction",
+                            "code": "pending",
+                            "name": "Pending",
+                            "color": "amber",
+                            "sort_order": 10,
+                            "is_active": 1,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00"
+                        }
+                    },
+                    "claims": [
+                        {
+                            "$model": "App\\Models\\Sales\\TransactionClaim",
+                            "attributes": {
+                                "id": 266,
+                                "tenant_id": 1,
+                                "claim_number": "CLM-000223",
+                                "transaction_id": 254,
+                                "invoice_id": 1,
+                                "amount": "5000.00",
+                                "note": null,
+                                "created_by": 1,
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00"
+                            },
+                            "relations": {
+                                "invoice": {
+                                    "$model": "App\\Models\\Sales\\Invoice",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "uuid": "01J00000000000003000001780",
+                                        "invoice_number": "I2612000001",
+                                        "physical_reference": null,
+                                        "offline_reference": null,
+                                        "offline_sold_at": null,
+                                        "branch_id": 1,
+                                        "customer_id": 55,
+                                        "delivery_address_id": null,
+                                        "till_id": null,
+                                        "pos_session_id": null,
+                                        "amended_from_invoice_id": null,
+                                        "sales_rep_id": null,
+                                        "channel": "sales",
+                                        "is_legacy": 0,
+                                        "order_status_id": 8,
+                                        "payment_status_id": 16,
+                                        "subtotal": "38187.25",
+                                        "vat_total": "0.00",
+                                        "total": "38187.25",
+                                        "discount": "500.00",
+                                        "cart_discount_amount": "0.00",
+                                        "cart_discount_name": null,
+                                        "net_total": "37687.25",
+                                        "invoice_payable": "37687.25",
+                                        "paid_amount": "5000.00",
+                                        "tendered_amount": null,
+                                        "change_amount": null,
+                                        "balance": "32687.25",
+                                        "note": null,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-07-14 18:19:44",
+                                        "updated_at": "2026-06-15 10:00:00",
+                                        "deleted_at": null,
+                                        "is_ta_invoice": 0
+                                    },
+                                    "relations": {
+                                        "customer": {
+                                            "$model": "App\\Models\\Customers\\Customer",
+                                            "attributes": "<too deep>",
+                                            "relations": "<too deep>"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.approved",
+                    "description": "Admin User approved transaction Transaction#254.",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 254,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "invoices": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "payment_status_id": [
+                            15,
+                            16
+                        ],
+                        "paid_amount": [
+                            "0.00",
+                            "5000.00"
+                        ],
+                        "balance": [
+                            "37687.25",
+                            "32687.25"
+                        ],
+                        "updated_at": [
+                            "2026-07-14 18:19:44",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transactions": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 254
+                    },
+                    "changes": {
+                        "status_id": [
+                            18,
+                            20
+                        ],
+                        "used_amount": [
+                            "0.00",
+                            "5000.00"
+                        ],
+                        "usable_amount": [
+                            "0.00",
+                            "5000.00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

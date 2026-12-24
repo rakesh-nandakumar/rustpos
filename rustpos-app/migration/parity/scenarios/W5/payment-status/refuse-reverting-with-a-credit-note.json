@@ -1,0 +1,42 @@
+{
+    "id": "W5/payment-status/refuse-reverting-with-a-credit-note",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\PaymentService@createAllocatedTransaction",
+            "args": [
+                {
+                    "customer_id": 55,
+                    "payment_method_id": 1,
+                    "amount": 5000,
+                    "branch_id": 1
+                },
+                [
+                    {
+                        "invoice_id": 1,
+                        "amount": 1000
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@revertTransactionToPending",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Transaction",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

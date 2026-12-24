@@ -1,0 +1,159 @@
+{
+    "id": "W5/invoice-discount-limit/rules-with-costs",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$object": "App\\Services\\DiscountLimits",
+                    "props": []
+                }
+            },
+            {
+                "result": {
+                    "$object": "App\\Services\\DiscountAuthorizationService",
+                    "props": []
+                }
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "discount_limit_price": [
+                                null,
+                                "3500.00"
+                            ],
+                            "min_sale_price": [
+                                null,
+                                "3000.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 86
+                        },
+                        "changes": {
+                            "discount_limit_price": [
+                                null,
+                                "1300.00"
+                            ],
+                            "min_sale_price": [
+                                null,
+                                "1200.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "stock_batches": 463,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "approval": [
+                    {
+                        "product_id": 86,
+                        "product": "Teflon Tape",
+                        "quantity": 1.0,
+                        "selling": 1381.38,
+                        "limit": 1300.0,
+                        "minimum": 1200.0,
+                        "charged": 1250.0,
+                        "below": 50.0
+                    },
+                    {
+                        "product_id": 120,
+                        "product": "Cappuccino",
+                        "quantity": 1.0,
+                        "selling": 313.65,
+                        "limit": 258.47,
+                        "minimum": 203.29,
+                        "charged": 210.0,
+                        "below": 48.47
+                    }
+                ],
+                "refused": [
+                    {
+                        "product_id": 85,
+                        "product": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "selling": 3798.27,
+                        "limit": 3500.0,
+                        "minimum": 3000.0,
+                        "charged": 2900.0,
+                        "below": 1200.0
+                    },
+                    {
+                        "product_id": null,
+                        "bill_discount": 100.0,
+                        "most": 56.71,
+                        "below": 100.0
+                    }
+                ]
+            }
+        },
+        {
+            "result": {
+                "approval": [],
+                "refused": [
+                    {
+                        "product_id": null,
+                        "bill_discount": 1500.0,
+                        "most": 1000.0,
+                        "below": 1500.0
+                    }
+                ]
+            }
+        },
+        {
+            "result": {
+                "approval": [
+                    {
+                        "product_id": null,
+                        "bill_discount": 800.0,
+                        "most": 0.0,
+                        "below": 800.0
+                    }
+                ],
+                "refused": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

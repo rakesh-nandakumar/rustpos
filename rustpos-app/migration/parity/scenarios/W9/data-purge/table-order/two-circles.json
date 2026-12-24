@@ -1,0 +1,29 @@
+{
+    "id": "W9/data-purge/table-order/two-circles",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\TableTopology::order",
+            "args": [
+                {
+                    "d": [
+                        "c"
+                    ],
+                    "c": [
+                        "d"
+                    ],
+                    "b": [
+                        "a"
+                    ],
+                    "a": [
+                        "b",
+                        "c"
+                    ],
+                    "e": []
+                }
+            ]
+        }
+    ]
+}

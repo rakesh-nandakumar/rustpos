@@ -7,7 +7,7 @@
 {#- Livewire syncs an all-unchecked checkbox group back as `false` rather
 than `[]` or `null` — array_flip(null ?? []) alone doesn't catch that. #}
 {%- set selected = (state if state is array else [])|array_flip %}
-{% call filament.dynamic({"component": get_field_wrapper_view, "field": field}) %}
+{% call filament.dynamic({"component": "field-wrapper"}) %}
     <div
         x-data="{
             search: '',
@@ -151,7 +151,7 @@ than `[]` or `null` — array_flip(null ?? []) alone doesn't catch that. #}
 
         {# ── Sections ────────────────────────────────────────────────── +#}
         {% for section_index, section in groups|pairs %}
-            {% set section_icon = section.heroicon_try_from_get_icon_for_size if section.icon is truthy else "heroicon-m-squares-2x2" %}
+            {% set section_icon = section.icon|heroicon("m") if section.icon is truthy else "heroicon-m-squares-2x2" %}
             {%- set section_key = "section-" ~ section_index|string %}
 
             <div
@@ -165,7 +165,7 @@ than `[]` or `null` — array_flip(null ?? []) alone doesn't catch that. #}
                     class="flex w-full items-center gap-3 px-4 py-3 text-start hover:bg-gray-50 dark:hover:bg-white/5"
                 >
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400">
-                        {{ filament.icon({"icon": section_icon|e, "class": "h-4 w-4"}) }}{##}
+                        {{ filament.icon({"icon": section_icon, "class": "h-4 w-4"}) }}{##}
                     </span>
 
                     <span class="min-w-0 flex-1">
@@ -227,11 +227,11 @@ than `[]` or `null` — array_flip(null ?? []) alone doesn't catch that. #}
                         class="space-y-4"
                     >
                         {% for module in section.modules|values %}
-                            {% set module_icon = module.heroicon_try_from_get_icon_for_size if module.icon is truthy else "heroicon-c-squares-2x2" %}
+                            {% set module_icon = module.icon|heroicon("c") if module.icon is truthy else "heroicon-c-squares-2x2" %}
 
                             <div class="perm-row" x-bind:class="rowMatches($el) ? '' : 'hidden'">
                                 <div class="mb-2 flex items-center gap-2">
-                                    {{ filament.icon({"icon": module_icon|e, "class": "h-3.5 w-3.5 text-gray-400"}) }}{##}
+                                    {{ filament.icon({"icon": module_icon, "class": "h-3.5 w-3.5 text-gray-400"}) }}{##}
                                     <span class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ module.label }}</span>
                                     <div class="ms-auto flex items-center gap-1.5">
                                         <button

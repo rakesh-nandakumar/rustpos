@@ -1,0 +1,59 @@
+{
+    "id": "W7/order-recommendations/as-seeded",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-12-20 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 2,
+                    "include_zero": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 3,
+                    "mode": "ai"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1,
+                    "mode": "reorder_level"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 999,
+                    "include_zero": true
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "id": "W4/quotation-save/all-fields",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET invoice_vat_enabled = 1 WHERE tenant_id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET pos_unlisted_items_enabled = 1 WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@save",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "items": {
+                        "a": {
+                            "product_id": 85,
+                            "quantity": 1.5,
+                            "unit_price": 9999.99
+                        },
+                        "b": {
+                            "is_unlisted": true,
+                            "product_name": " Soap ",
+                            "quantity": 2,
+                            "unit_price": 10.55,
+                            "unit_id": 3,
+                            "product_id": 5
+                        },
+                        "c": {
+                            "product_id": 86,
+                            "quantity": 1,
+                            "unit_price": 0
+                        }
+                    },
+                    "expires_at": "2026-06-20",
+                    "note": "Call",
+                    "extra": 1
+                }
+            ]
+        }
+    ]
+}

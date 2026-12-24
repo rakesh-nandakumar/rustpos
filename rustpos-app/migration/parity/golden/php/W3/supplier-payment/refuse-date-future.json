@@ -1,0 +1,23 @@
+{
+    "id": "W3/supplier-payment/refuse-date-future",
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "The payment date field must be a date before or equal to today. (and 1 more error)",
+                "errors": {
+                    "payment_date": [
+                        "The payment date field must be a date before or equal to today."
+                    ],
+                    "settled_date": [
+                        "The settled date field must be a date after or equal to payment date."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,15 @@
+{
+    "id": "W5/invoice-create/refuse-unpaid-walk-in",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CreditLimitExceededException",
+                "message": "Credit sales are not allowed at this point of sale — take the full amount (Rs. 8,537.49 is still owed)."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,40 @@
+{
+    "id": "W3/grn/levels-allowed",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@assertPriceLevels",
+            "args": [
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 2.0,
+                        "unit_cost": 100,
+                        "sale_price": 180,
+                        "discount_limit_price": " ",
+                        "min_sale_price": ""
+                    },
+                    {
+                        "product_id": 120,
+                        "quantity": 2.0,
+                        "unit_cost": 100,
+                        "sale_price": null,
+                        "discount_limit_price": 500
+                    },
+                    {
+                        "product_id": 120,
+                        "quantity": 2.0,
+                        "unit_cost": 100,
+                        "sale_price": 180,
+                        "min_sale_price": 999,
+                        "min_sale_price_entered": false,
+                        "discount_limit_price": 180.0001
+                    }
+                ]
+            ]
+        }
+    ]
+}

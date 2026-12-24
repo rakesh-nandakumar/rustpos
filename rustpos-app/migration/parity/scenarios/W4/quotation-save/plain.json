@@ -1,0 +1,31 @@
+{
+    "id": "W4/quotation-save/plain",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@save",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "items": [
+                        {
+                            "product_id": 85,
+                            "quantity": 2,
+                            "unit_price": 3500
+                        },
+                        {
+                            "product_id": 120,
+                            "quantity": "3",
+                            "unit_price": "313.65"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

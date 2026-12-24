@@ -1,0 +1,51 @@
+{
+    "id": "W3/grn-calculator/bill-thresholds",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnDiscountCalculator@calculate",
+            "args": [
+                [
+                    {
+                        "quantity": 7.0,
+                        "unit_cost": 20
+                    },
+                    {
+                        "quantity": 3.0,
+                        "unit_cost": 5
+                    }
+                ],
+                [
+                    {
+                        "type": "percentage",
+                        "value": 10,
+                        "label": " Bill ",
+                        "minimum_amount": 155
+                    },
+                    {
+                        "type": "fixed",
+                        "value": 5,
+                        "label": " Bill ",
+                        "minimum_amount": 155.01
+                    },
+                    {
+                        "type": "fixed",
+                        "value": 5,
+                        "label": " Bill ",
+                        "minimum_quantity": 10
+                    },
+                    {
+                        "type": "fixed",
+                        "value": 5,
+                        "label": " Bill ",
+                        "minimum_quantity": "10.0001",
+                        "minimum_amount": ""
+                    }
+                ]
+            ]
+        }
+    ]
+}

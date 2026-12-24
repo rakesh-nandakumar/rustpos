@@ -1,0 +1,150 @@
+{
+    "id": "W7/order-recommendations/suppliers",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-12-20 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET reorder_level = 5 + (id % 7) * 12.5 WHERE id % 2 = 0",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET reorder_quantity = 24 + (id % 5) * 1.25 WHERE id % 6 = 0",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET base_unit_id = 5 WHERE id % 5 = 0",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE suppliers SET lead_time_days = 0 WHERE id = 12",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE suppliers SET lead_time_days = 21 WHERE id = 4",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET supplier_id = 4 WHERE id % 9 = 0",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET supplier_id = 18 WHERE id % 11 = 0",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET is_active = 0 WHERE id % 13 = 0",
+                []
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1,
+                    "supplier_id": 4
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "include_zero": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 2,
+                    "supplier_id": 18,
+                    "mode": "reorder_level"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 2,
+                    "supplier_id": 17
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 3,
+                    "supplier_id": 15,
+                    "include_zero": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1,
+                    "supplier_id": 99999
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1,
+                    "supplier_id": 0
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1
+                }
+            ]
+        }
+    ]
+}

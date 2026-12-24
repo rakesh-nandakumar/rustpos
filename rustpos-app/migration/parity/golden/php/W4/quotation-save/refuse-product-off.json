@@ -1,0 +1,42 @@
+{
+    "id": "W4/quotation-save/refuse-product-off",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Database\\Eloquent\\ModelNotFoundException",
+                "message": "No query results for model [App\\Models\\Catalog\\Product] 120"
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

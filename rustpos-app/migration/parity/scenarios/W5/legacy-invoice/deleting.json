@@ -1,0 +1,38 @@
+{
+    "id": "W5/legacy-invoice/deleting",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\InvoiceService@createLegacy",
+            "args": [
+                {
+                    "total": 1234.56,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "invoice_date": "2024-02-29"
+                },
+                [],
+                1000
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@delete",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

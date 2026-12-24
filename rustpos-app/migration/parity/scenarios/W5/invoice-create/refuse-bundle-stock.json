@@ -1,0 +1,30 @@
+{
+    "id": "W5/invoice-create/refuse-bundle-stock",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": null,
+                        "product_bundle_id": 1,
+                        "product_name": "Bundle",
+                        "quantity": 130.0,
+                        "unit_price": 1
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

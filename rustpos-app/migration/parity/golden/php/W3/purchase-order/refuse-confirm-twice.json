@@ -1,0 +1,63 @@
+{
+    "id": "W3/purchase-order/refuse-confirm-twice",
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Only draft purchase orders can be confirmed."
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.confirmed",
+                    "description": "Purchase Order - Confirmed on PurchaseOrder#1.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 1,
+                    "context": "{\"po_number\": \"PO-202600001\", \"ai_generated\": false}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "purchase_orders": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "status_id": [
+                            57,
+                            2
+                        ],
+                        "confirmed_by": [
+                            null,
+                            1
+                        ],
+                        "confirmed_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ],
+                        "updated_at": [
+                            "2026-11-10 13:36:25",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,42 @@
+{
+    "id": "W5/invoice-create/refuse-switched-off-method",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "payment_methods": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "payment_methods": 7
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "InvalidArgumentException",
+                "message": "Unknown or unavailable method: bank_transfer"
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

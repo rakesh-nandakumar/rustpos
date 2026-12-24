@@ -1,0 +1,250 @@
+{
+    "id": "W9/data-purge/by-hand/part-of-a-document",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_data_purges": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "uuid": "9b2f0a52-0000-4000-8000-000000000001",
+                        "tenant_id": 1,
+                        "central_admin_id": null,
+                        "status": "completed",
+                        "selections": "[]",
+                        "summary": "{}",
+                        "fingerprint": "x",
+                        "note": null,
+                        "continue_numbering": 0,
+                        "total_rows": 0,
+                        "backup_path": "tenant-data-backups/1/by-hand.ndjson.gz",
+                        "backup_bytes": 0,
+                        "backup_sha256": "5839cf663057509eb25866432b95c2fd074bee95d93db69408564e6edd5a765e",
+                        "expires_at": null,
+                        "restored_at": null,
+                        "restored_by": null,
+                        "restore_summary": null,
+                        "created_at": "2026-06-10 08:00:00",
+                        "updated_at": "2026-06-10 08:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_data_purges": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": true
+        },
+        {
+            "result": true
+        },
+        {
+            "result": true
+        },
+        {
+            "result": {
+                "dry_run": false,
+                "restored": {
+                    "quotations": 1,
+                    "quotation_items": 1
+                },
+                "total_restored": 2,
+                "skipped": {
+                    "total": 3,
+                    "by_table": {
+                        "quotation_items": 2,
+                        "quotations": 1
+                    },
+                    "samples": [
+                        {
+                            "table": "quotation_items",
+                            "id": 9002,
+                            "reason": "Skipped Quotation items #9002: its id was taken by a newer record."
+                        },
+                        {
+                            "table": "quotations",
+                            "id": 9001,
+                            "reason": "Skipped Quotations #9001: part of it could not be restored, so the whole record was left out."
+                        }
+                    ]
+                },
+                "renumbered": {
+                    "total": 0,
+                    "samples": []
+                },
+                "unlinked": [],
+                "relinked": 0,
+                "state_repairs_reverted": 0,
+                "state_repairs_left_alone": 0,
+                "dropped_columns": {
+                    "quotations": [
+                        "gone_column"
+                    ]
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": null,
+                    "action": "tenant.data_restored",
+                    "description": "Central admin admin@vellix.com restored 2 record(s) from purge 9b2f0a52-0000-4000-8000-000000000001 (3 skipped, 0 renumbered).",
+                    "subject_type": "App\\Models\\Central\\Tenant",
+                    "subject_id": 1,
+                    "context": "{\"purge\": \"9b2f0a52-0000-4000-8000-000000000001\", \"skipped\": 3, \"restored\": 2, \"central_admin\": \"admin@vellix.com\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "quotation_items": {
+            "inserted": [
+                {
+                    "id": 9002,
+                    "tenant_id": 1,
+                    "quotation_id": 9100,
+                    "product_id": 1,
+                    "is_unlisted": 0,
+                    "unit_id": null,
+                    "product_name": "P9002",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "reference_price": "1.00",
+                    "unit_price": "1.00",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "1.00",
+                    "created_at": "2026-06-10 08:00:00",
+                    "updated_at": null
+                },
+                {
+                    "id": 9003,
+                    "tenant_id": 1,
+                    "quotation_id": 9002,
+                    "product_id": 1,
+                    "is_unlisted": 0,
+                    "unit_id": null,
+                    "product_name": "P9003",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "reference_price": "1.00",
+                    "unit_price": "1.00",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "1.00",
+                    "created_at": null,
+                    "updated_at": null
+                }
+            ]
+        },
+        "quotations": {
+            "inserted": [
+                {
+                    "id": 9002,
+                    "tenant_id": 1,
+                    "quotation_number": "QT-2026009002",
+                    "branch_id": 1,
+                    "customer_id": null,
+                    "status": "draft",
+                    "revision": 1,
+                    "expires_at": null,
+                    "subtotal": "0.00",
+                    "vat_total": "0.00",
+                    "net_total": "0.00",
+                    "note": null,
+                    "confirmed_by": null,
+                    "confirmed_at": null,
+                    "converted_invoice_id": null,
+                    "held_sale_id": null,
+                    "sent_to_pos_at": null,
+                    "invoiced_at": null,
+                    "created_by": null,
+                    "updated_by": null,
+                    "deleted_by": null,
+                    "created_at": "2026-06-10 08:00:00",
+                    "updated_at": "2026-06-10 08:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 9100,
+                    "tenant_id": 1,
+                    "quotation_number": "Q9",
+                    "branch_id": 1,
+                    "customer_id": null,
+                    "status": "draft",
+                    "revision": 1,
+                    "expires_at": null,
+                    "subtotal": "0.00",
+                    "vat_total": "0.00",
+                    "net_total": "0.00",
+                    "note": null,
+                    "confirmed_by": null,
+                    "confirmed_at": null,
+                    "converted_invoice_id": null,
+                    "held_sale_id": null,
+                    "sent_to_pos_at": null,
+                    "invoiced_at": null,
+                    "created_by": null,
+                    "updated_by": null,
+                    "deleted_by": null,
+                    "created_at": "2026-06-10 08:00:00",
+                    "updated_at": "2026-06-10 08:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "tenant_data_purges": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status": [
+                            "completed",
+                            "restored"
+                        ],
+                        "restored_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ],
+                        "restored_by": [
+                            null,
+                            1
+                        ],
+                        "restore_summary": [
+                            null,
+                            "{\"skipped\": {\"total\": 3, \"samples\": [{\"id\": 9002, \"table\": \"quotation_items\", \"reason\": \"Skipped Quotation items #9002: its id was taken by a newer record.\"}, {\"id\": 9001, \"table\": \"quotations\", \"reason\": \"Skipped Quotations #9001: part of it could not be restored, so the whole record was left out.\"}], \"by_table\": {\"quotations\": 1, \"quotation_items\": 2}}, \"relinked\": 0, \"restored\": {\"quotations\": 1, \"quotation_items\": 1}, \"unlinked\": [], \"renumbered\": {\"total\": 0, \"samples\": []}, \"total_restored\": 2, \"dropped_columns\": {\"quotations\": [\"gone_column\"]}, \"state_repairs_reverted\": 0, \"state_repairs_left_alone\": 0}"
+                        ],
+                        "updated_at": [
+                            "2026-06-10 08:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": {
+        "local/tenant-data-backups/1/by-hand.ndjson.gz": {
+            "bytes": 1425,
+            "sha1": "113c2548c1fe5362547167170ad3775cede577f5"
+        }
+    }
+}

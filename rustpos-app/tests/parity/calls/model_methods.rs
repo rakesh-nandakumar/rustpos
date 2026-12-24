@@ -9,9 +9,10 @@ use laravel::model::Model;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json as value};
 
-use super::{approvals, json};
+use super::{approvals, data_purge, json};
 use crate::args::Args;
 use app::models::User;
+use app::models::central::TenantDataPurge;
 use app::tenancy::Scoped;
 
 pub async fn call(args: &Args) -> Option<laravel::Result<Value>> {
@@ -31,6 +32,7 @@ pub async fn call(args: &Args) -> Option<laravel::Result<Value>> {
             Ok(user) => call_user(user, method, parameters).await,
             Err(error) => Some(Err(error)),
         },
+        TenantDataPurge::PHP_CLASS => Some(data_purge::model(&target[0]["key"], method).await),
         _ => super::customer_models::call(&target[0], method, args.get(1, "parameters")).await,
     }
 }

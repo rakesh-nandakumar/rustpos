@@ -1,0 +1,27 @@
+{
+    "id": "W9/data-purge/refused/one-open-shift",
+    "steps": [
+        {
+            "result": [
+                {
+                    "key": "till_sessions",
+                    "filters": {
+                        "branch": [
+                            2
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "exception": {
+                "class": "App\\Services\\Tenancy\\DataPurge\\PurgeAbortedException",
+                "message": "There is 1 open till shift in this selection — close it before deleting till shifts. Nothing was changed."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,31 @@
+{
+    "id": "W4/quotation-send/refuse-unlisted-off",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO quotations (id, tenant_id, quotation_number, branch_id, status, revision, subtotal, vat_total, net_total) VALUES (1, 1, 'Q-1', 1, 'confirmed', 1, 1, 0, 1)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO quotation_items (tenant_id, quotation_id, is_unlisted, product_name, quantity, reference_price, unit_price, vat_rate, vat_amount, line_total) VALUES (1, 1, 1, 'Soap', 1, 1, 1, 0, 0, 1)"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@sendToPos",
+            "args": [
+                1,
+                1
+            ]
+        }
+    ]
+}

@@ -6,6 +6,7 @@ import { registerScreen } from './runtime/alpine';
 import { ScreenContext, useSnapshot, useStore } from './runtime/context';
 import { HostContext } from './runtime/host';
 import { ScreenStore } from './runtime/store';
+import { Schema } from './schema/Schema';
 import type { ScreenData } from './types';
 import { Button } from './ui/Button';
 import { LoadingIndicator } from './ui/Icon';
@@ -63,7 +64,7 @@ function Body({ unsavedAlerts }: { unsavedAlerts?: boolean }) {
     if (view.type === 'page') return <Page view={view} unsavedAlerts={unsavedAlerts} />;
     return (
         <>
-            <Widget view={view} />
+            {view.type === 'relationManager' ? <Schema nodes={view.content} /> : <Widget view={view} />}
             {view.modals?.length ? <Modals modals={view.modals} /> : null}
         </>
     );

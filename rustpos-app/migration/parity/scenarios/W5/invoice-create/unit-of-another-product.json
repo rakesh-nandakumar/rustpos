@@ -1,0 +1,31 @@
+{
+    "id": "W5/invoice-create/unit-of-another-product",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 1.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18,
+                        "unit_id": 2
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

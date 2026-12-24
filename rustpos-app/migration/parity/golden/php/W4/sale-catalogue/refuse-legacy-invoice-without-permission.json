@@ -1,0 +1,38 @@
+{
+    "id": "W4/sale-catalogue/refuse-legacy-invoice-without-permission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_permissions": {
+                "deleted": [
+                    {
+                        "id": 79,
+                        "tenant_id": 1,
+                        "permission_id": 63,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_permissions": 349
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+                "message": ""
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

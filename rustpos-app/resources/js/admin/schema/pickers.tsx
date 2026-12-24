@@ -17,6 +17,16 @@ function alpine(component: string, data: string): Record<string, string> {
     return { 'x-load': '', 'x-load-src': source(component), 'x-data': data };
 }
 
+/**
+ * The component's methods on the server, which Filament's own scripts call as
+ * `$callSchemaComponentMethod(name, arguments)` or by name: see the magics in `runtime/alpine.ts`.
+ */
+const schemaMethods = (methods: Record<string, string>) => ({
+    'data-schema-methods': `({ ${Object.entries(methods)
+        .map(([name, body]) => `${name}: ${body}`)
+        .join(', ')} })`,
+});
+
 /** Alpine reads `x-data` once, so what the server changes needs a new element. */
 const identity = (value: unknown) => js(value);
 
@@ -70,12 +80,14 @@ export function JsSelect({ node }: { node: ComponentNode }) {
     };
     const data = `selectFormComponent({
         ...${js(settings)},
-        getOptionLabelUsing: async () => (await ${call('getOptionLabels')})?.[0]?.[1] ?? null,
-        getOptionLabelsUsing: async () => (${pairs})(await ${call('getOptionLabels')}),
-        getOptionsUsing: async () => ${js(options)},
-        getSearchResultsUsing: async (search) => (${pairs})(await ${call('getSearchResults', 'search')}),
         state: $wire.$entangle(${js(field.path)}, ${props.live === 'change'}),
     })`;
+    const methods = schemaMethods({
+        getOptionLabel: `async () => (await ${call('getOptionLabels')})?.[0]?.[1] ?? null`,
+        getOptionLabelsForJs: `async () => (${pairs})(await ${call('getOptionLabels')})`,
+        getOptionsForJs: `async () => ${js(options)}`,
+        getSearchResultsForJs: `async ({ search }) => (${pairs})(await ${call('getSearchResults', 'search')})`,
+    });
 
     return (
         <InputWrapper
@@ -94,6 +106,8 @@ export function JsSelect({ node }: { node: ComponentNode }) {
                 key={identity([options, node.disabled, labels])}
                 className="fi-select-input"
                 {...alpine('select', data)}
+                {...methods}
+                {...(props.extraAlpineAttributes as object)}
                 dangerouslySetInnerHTML={{ __html: '<div x-ref="select"></div>' }}
             />
         </InputWrapper>
@@ -226,6 +240,8 @@ export function FileUpload({ node }: { node: ComponentNode }) {
         maxSize: props.maxSize ? `${props.maxSize}KB` : null,
         mimeTypeMap: [],
         panelLayout: 'compact',
+        // `null` is FilePond's own text.
+        placeholder: props.placeholder ?? null,
         removeUploadedFileButtonPosition: 'left',
         shouldOrientImageFromExif: true,
         uploadButtonPosition: 'right',
@@ -235,24 +251,24 @@ export function FileUpload({ node }: { node: ComponentNode }) {
     const data = useMemo(
         () => `fileUploadFormComponent({
         ...${js(settings)},
-        cancelUploadUsing: (fileKey) => $wire.cancelUpload(${path} + '.' + fileKey),
-        deleteUploadedFileUsing: async (fileKey) => ${call('removeUploadedFile', 'fileKey')},
-        removeUploadedFileUsing: async (fileKey) => ${call('removeUploadedFile', 'fileKey')},
-        reorderUploadedFilesUsing: async () => {},
-        getUploadedFilesUsing: async () => {
-            const files = {};
-            for (const [fileKey, value] of Object.entries($wire.$get(${path}) ?? {})) {
-                if (! String(value).startsWith('livewire-file:')) files[fileKey] = await ${call('loadStateFile', 'fileKey')};
-            }
-            return files;
-        },
         state: $wire.$entangle(${path}),
-        uploadUsing: (fileKey, file, success, error) =>
-            $wire.upload(${path} + '.' + fileKey, file, () => success(fileKey), error),
+        statePath: ${path},
     })`,
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [JSON.stringify(settings), key, path],
     );
+    const methods = schemaMethods({
+        deleteUploadedFile: `async ({ fileKey }) => ${call('removeUploadedFile', 'fileKey')}`,
+        removeUploadedFile: `async ({ fileKey }) => ${call('removeUploadedFile', 'fileKey')}`,
+        reorderUploadedFiles: 'async () => {}',
+        getUploadedFiles: `async () => {
+                        const files = {};
+                        for (const [fileKey, value] of Object.entries($wire.$get(${path}) ?? {})) {
+                            if (! String(value).startsWith('livewire-file:')) files[fileKey] = await ${call('loadStateFile', 'fileKey')};
+                        }
+                        return files;
+                    }`,
+    });
     const id = attribute(fieldId(node));
     const html = `<div class="fi-fo-file-upload-input-ctn"><input x-ref="input" aria-labelledby="${id}-label" type="file" ${node.disabled ? 'disabled' : ''} /></div>
 <div x-show="error" x-text="error" x-cloak role="alert" class="fi-fo-file-upload-error-message"></div>`;
@@ -264,6 +280,7 @@ export function FileUpload({ node }: { node: ComponentNode }) {
             role="group"
             className={cn('fi-fo-file-upload', `fi-align-${props.alignment ?? 'start'}`)}
             {...alpine('file-upload', data)}
+            {...methods}
             dangerouslySetInnerHTML={{ __html: html }}
         />
     );

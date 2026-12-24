@@ -1,0 +1,61 @@
+{
+    "id": "W7/order-recommendations/stockouts-and-reversals",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-12-20 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE branch_stock SET quantity = 0 WHERE product_id % 3 = 0",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE branch_stock SET quantity = -2.5 WHERE product_id % 10 = 1",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE stock_movements SET quantity_change = 60, movement_type_id = (SELECT id FROM movement_types WHERE code = 'invoice_reversal' LIMIT 1) WHERE product_id % 4 = 0 AND created_at BETWEEN '2026-11-25 00:00:00' AND '2026-12-12 00:00:00'",
+                []
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1,
+                    "include_zero": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 2
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 3
+                }
+            ]
+        }
+    ]
+}

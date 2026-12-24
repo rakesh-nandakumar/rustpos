@@ -15,14 +15,14 @@ use services::theme::theme_palette::{self, FilamentColors};
 use super::look::{self, Hooks};
 use crate::models::central::CentralAdmin;
 use crate::tenancy::context::{self, Principal};
-use resources::CentralAdminResource;
+use resources::{CentralAdminResource, TenantResource};
 
 pub fn panel() -> Panel {
     Panel {
         id: "admin",
         path: "admin",
         tenant: false,
-        resources: vec![&CentralAdminResource],
+        resources: vec![&TenantResource, &CentralAdminResource],
         pages: vec![&pages::Dashboard],
         widgets: Vec::new(),
         embedded_widgets: Vec::new(),
@@ -39,6 +39,8 @@ pub async fn look() -> laravel::Result<Look> {
     hooks.chrome()?;
     let clock = json!({ "locale_tag": context.locale_tag().await?, "timezone": context.timezone().await? });
     hooks.view("globalSearchAfter", "clock", clock)?;
+    // The invoice preview on a business's settings.
+    hooks.html("head", r#"<link rel="stylesheet" href="/css/app/tenant-preview.css">"#);
     let (hooks, head) = hooks.finish();
 
     let logo = logo();
@@ -53,6 +55,7 @@ pub async fn look() -> laravel::Result<Look> {
         css: css(),
         head,
         hooks,
+        scripts: vec!["/js/app/preview-bridge.js".to_owned()],
         user: match context.principal() {
             Some(Principal::Central(admin)) => {
                 Some(look::account(&admin.name, &admin.email, &look::ramp("zinc"), "/admin"))

@@ -1,0 +1,53 @@
+{
+    "id": "W9/data-purge/by-hand/empty-file",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `tenant_data_purges` (`id`, `uuid`, `tenant_id`, `status`, `selections`, `summary`, `fingerprint`, `backup_path`, `backup_sha256`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "9b2f0a52-0000-4000-8000-000000000001",
+                    1,
+                    "completed",
+                    "[]",
+                    "{}",
+                    "x",
+                    "tenant-data-backups/1/by-hand.ndjson.gz",
+                    "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "Illuminate\\Support\\Facades\\Storage::put",
+            "args": [
+                "tenant-data-backups/1/by-hand.ndjson.gz",
+                "\n"
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataRestoreService@restore",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\TenantDataPurge",
+                    "where": {
+                        "id": 9001
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

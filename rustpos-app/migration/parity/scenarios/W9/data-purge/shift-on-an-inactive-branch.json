@@ -1,0 +1,45 @@
+{
+    "id": "W9/data-purge/shift-on-an-inactive-branch",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update warehouses set is_active = 0",
+                []
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "till_sessions"
+                    }
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgePlanner@plan",
+            "args": [
+                1,
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        }
+    ],
+    "mask": [
+        "files.*.bytes",
+        "files.*.sha1",
+        "db.tenant_data_purges.inserted.*.backup_bytes",
+        "db.tenant_data_purges.inserted.*.backup_sha256",
+        "steps.*.result.attributes.backup_bytes",
+        "steps.*.result.attributes.backup_sha256"
+    ]
+}

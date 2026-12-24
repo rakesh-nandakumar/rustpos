@@ -1,0 +1,19 @@
+{
+    "id": "W9/data-purge/normalize/key-is-not-text",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": 5
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "id": "W9/data-purge/normalize/unknown-category",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "customers"
+                    },
+                    {
+                        "key": "nope"
+                    }
+                ],
+                1
+            ]
+        }
+    ]
+}

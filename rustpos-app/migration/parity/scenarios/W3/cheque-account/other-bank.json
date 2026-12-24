@@ -1,0 +1,74 @@
+{
+    "id": "W3/cheque-account/other-bank",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\ChequeService@saveAccount",
+            "args": [
+                {
+                    "$new": "App\\Models\\Cheques\\ChequeAccount",
+                    "args": {}
+                },
+                {
+                    "bank_key": "other",
+                    "bank_name": " Village Bank ",
+                    "account_number": "9",
+                    "last_cheque_number": "999",
+                    "century_printed": true,
+                    "seal_text": "For Us\nDirector"
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$ref": "0.result"
+                    },
+                    "label"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$ref": "0.result"
+                    },
+                    "sealText"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$ref": "0.result"
+                    },
+                    "nextChequeNumber"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$ref": "0.result"
+                    },
+                    "forBrowser"
+                ],
+                {}
+            ]
+        }
+    ]
+}

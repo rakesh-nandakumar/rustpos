@@ -1,6 +1,7 @@
 /** The runtime's promises: one request at a time, nothing typed is lost, an old page is noticed. */
 import { describe, expect, test } from 'vite-plus/test';
 import { evaluate } from '../runtime/expressions';
+import { notifications } from '../runtime/notifications';
 import { ScreenStore, type Host, type Request } from '../runtime/store';
 import type { ScreenData } from '../types';
 
@@ -63,6 +64,19 @@ describe('a screen', () => {
         expect(store.snapshot().loading.size).toBe(0);
     });
 
+    test('leaves its notifications to the page that a redirect loads', async () => {
+        const { host, answer } = server();
+        const gone: string[] = [];
+        const store = open({ ...host, redirect: (url) => gone.push(url) });
+        void store.call('create');
+        await settle();
+        const effects = { redirect: '/admin/tenants', notifications: [{ title: 'Created' }] };
+        await answer(200, { ...screen({ name: '', code: '' }), effects });
+        expect(gone).toEqual(['/admin/tenants']);
+        expect(notifications.get()).toEqual([]);
+        expect(sessionStorage.getItem('admin.notifications')).toContain('Created');
+    });
+
     test('says that the page has expired, and then sends nothing', async () => {
         const { host, sent, answer } = server();
         const store = open(host);
@@ -85,6 +99,16 @@ describe('a screen', () => {
         void store.call('save');
         await settle();
         expect(sent[1].updates).toEqual({ 'data.name': 'Tea' });
+    });
+
+    test('leaves a screen inside it that the server did not send again', () => {
+        const store = open(server().host);
+        const child = { type: 'Embedded', key: 'relation-0', lazy: true, screen: screen({}) };
+        const page = (node: object) =>
+            ({ ...screen({}), view: { type: 'page', content: [node] } }) as unknown as ScreenData;
+        store.receive(page(child));
+        store.receive(page({ type: 'Embedded', key: 'relation-0', keep: true }));
+        expect(store.snapshot().view).toMatchObject({ content: [child] });
     });
 
     test('lets `$get` and `$set` reach the fields beside a field', () => {

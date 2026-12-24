@@ -1,0 +1,73 @@
+{
+    "id": "W7/order-recommendations/reorder-levels",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-12-20 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET reorder_level = 5 + (id % 7) * 12.5 WHERE id % 2 = 0",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET reorder_quantity = 24 + (id % 5) * 1.25 WHERE id % 6 = 0",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "UPDATE products SET base_unit_id = 5 WHERE id % 5 = 0",
+                []
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1,
+                    "mode": "reorder_level"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 2,
+                    "mode": "reorder_level",
+                    "include_zero": true
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 3,
+                    "include_zero": true
+                }
+            ]
+        }
+    ]
+}

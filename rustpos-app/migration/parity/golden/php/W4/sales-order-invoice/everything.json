@@ -1,0 +1,1071 @@
+{
+    "id": "W4/sales-order-invoice/everything",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "attributes": {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 16,
+                        "order_date": "2026-06-15",
+                        "deadline_date": null,
+                        "subtotal": "10610.30",
+                        "vat_total": "1595.59",
+                        "discount_type": "percentage",
+                        "discount_value": "7.50",
+                        "discount": "1029.76",
+                        "net_total": "11176.13",
+                        "advance_paid": "1000.00",
+                        "balance": "10176.13",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    },
+                    "relations": {
+                        "customer": {
+                            "$model": "App\\Models\\Customers\\Customer",
+                            "attributes": {
+                                "id": 55,
+                                "tenant_id": 1,
+                                "uuid": "01J00000000000003000000324",
+                                "business_name": "Joany Klocko",
+                                "phone": "0786164687",
+                                "nic": "976916159837",
+                                "email": "joany.klocko961@gmail.com",
+                                "street_line1": "No. 195, Orin Cliffs",
+                                "street_line2": null,
+                                "city_id": 53,
+                                "legacy_city": null,
+                                "assigned_rep_id": null,
+                                "assigned_user_id": null,
+                                "is_active": 1,
+                                "allow_credit": 1,
+                                "credit_limit": "0.00",
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        },
+                        "branch": {
+                            "$model": "App\\Models\\Branch",
+                            "attributes": {
+                                "id": 1,
+                                "tenant_id": 1,
+                                "name": "Colombo City Store",
+                                "phone": "0112345678",
+                                "email": "colombo.city.store@vellix.lk",
+                                "address": "No. 149, Main Street",
+                                "city": "Colombo",
+                                "country": "Sri Lanka",
+                                "manager_user_id": 2,
+                                "is_active": 1,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "deleted_by": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "sales_order.created",
+                        "description": "Admin User created sales order SO-202600001 for \"Joany Klocko\" at \"Colombo City Store\" with 4 line(s) (1 custom) — total: 11176.13.",
+                        "subject_type": "App\\Models\\Sales\\SalesOrder",
+                        "subject_id": 1,
+                        "context": "{\"items\": 4, \"total\": \"11176.13\", \"branch\": \"Colombo City Store\", \"customer\": \"Joany Klocko\", \"deadline\": null, \"reference\": \"SO-202600001\", \"custom_items\": 1}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cash_movements": {
+                "inserted": [
+                    {
+                        "id": 111,
+                        "tenant_id": 1,
+                        "pos_session_id": 13,
+                        "type": "in",
+                        "source": "sale",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "1000.00",
+                        "note": "Order SO-202600001 advance",
+                        "created_by": 1,
+                        "created_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "document_sequences": {
+                "inserted": [
+                    {
+                        "id": 12,
+                        "tenant_id": 1,
+                        "sequence_key": "sales_order:2026",
+                        "next_value": 2,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "sales_order_items": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": 85,
+                        "unit_id": null,
+                        "stock_batch_id": 85,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Ball Valve 1/2in",
+                        "product_sku": "HW-PLUMB-003",
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "2.0000",
+                        "unit_price": "3798.27",
+                        "vat_rate": "18.00",
+                        "vat_amount": "1321.84",
+                        "gross_total": "7596.54",
+                        "discount_type": "percentage",
+                        "discount_value": "3.33",
+                        "discount_amount": "252.96",
+                        "line_total": "7343.58",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": 41,
+                        "unit_id": 2,
+                        "stock_batch_id": 41,
+                        "is_custom": 0,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Red Lentils (Dhal) 1kg",
+                        "product_sku": "GRO-RICE-005",
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "1.0000",
+                        "unit_price": "1492.93",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "gross_total": "1492.93",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "1492.93",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    },
+                    {
+                        "id": 3,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": null,
+                        "unit_id": null,
+                        "stock_batch_id": null,
+                        "is_custom": 1,
+                        "is_unlisted": 0,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "product_name": "Shelf",
+                        "product_sku": null,
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "1.5000",
+                        "unit_price": "1000.55",
+                        "vat_rate": "18.00",
+                        "vat_amount": "270.15",
+                        "gross_total": "1500.83",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "1500.83",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    },
+                    {
+                        "id": 4,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "product_id": null,
+                        "unit_id": null,
+                        "stock_batch_id": null,
+                        "is_custom": 0,
+                        "is_unlisted": 1,
+                        "main_category_id": 1,
+                        "sub_category_id": 2,
+                        "product_name": "Soap",
+                        "product_sku": null,
+                        "custom_description": null,
+                        "custom_specification": null,
+                        "quantity": "1.0000",
+                        "unit_price": "20.00",
+                        "vat_rate": "18.00",
+                        "vat_amount": "3.60",
+                        "gross_total": "20.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount_amount": "0.00",
+                        "line_total": "20.00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "sales_order_payments": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "sales_order_id": 1,
+                        "method": "cash",
+                        "amount": "1000.00",
+                        "reference": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "custom_fields": null,
+                        "credit_note_id": null,
+                        "cash_movement_id": 111,
+                        "received_at": "2026-06-14",
+                        "created_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "sales_orders": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000002",
+                        "order_number": "SO-202600001",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 16,
+                        "order_date": "2026-06-15",
+                        "deadline_date": null,
+                        "subtotal": "10610.30",
+                        "vat_total": "1595.59",
+                        "discount_type": "percentage",
+                        "discount_value": "7.50",
+                        "discount": "1029.76",
+                        "net_total": "11176.13",
+                        "advance_paid": "1000.00",
+                        "balance": "10176.13",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "invoice_vat_enabled": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "cash_movements": 112,
+            "document_sequences": 13,
+            "sales_order_items": 5,
+            "sales_order_payments": 2,
+            "sales_orders": 2,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Invoice",
+                "attributes": {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "invoice_number": "I2606000001",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "sales_order",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 16,
+                    "subtotal": "10610.30",
+                    "vat_total": "1595.59",
+                    "total": "12205.89",
+                    "discount": "1029.76",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "11176.13",
+                    "invoice_payable": "11176.13",
+                    "paid_amount": "1000.00",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "10176.13",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1832,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 85,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 85,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 8,
+                                "product_name": "Ball Valve 1/2in",
+                                "product_sku": "HW-PLUMB-003",
+                                "product_barcode": null,
+                                "quantity": "2.0000",
+                                "unit_price": "3798.27",
+                                "vat_rate": "18.00",
+                                "vat_amount": "1321.84",
+                                "line_total": "7343.58",
+                                "gross_total": "7596.54",
+                                "discount_type": "percentage",
+                                "discount_value": "3.33000000000000",
+                                "discount_amount": "252.96",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": "5325.400000",
+                                "original_net_sales": 6792.81
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1833,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 41,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 41,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 2,
+                                "product_name": "Red Lentils (Dhal) 1kg",
+                                "product_sku": "GRO-RICE-005",
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "1492.93",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "1492.93",
+                                "gross_total": "1492.93",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": "24722.880000",
+                                "original_net_sales": 1380.96
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1834,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": null,
+                                "is_unlisted": 1,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": 1,
+                                "sub_category_id": 2,
+                                "stock_batch_id": null,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": null,
+                                "product_name": "Soap",
+                                "product_sku": null,
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "20.00",
+                                "vat_rate": "18.00",
+                                "vat_amount": "3.60",
+                                "line_total": "20.00",
+                                "gross_total": "20.00",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": null,
+                                "original_net_sales": 18.5
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1835,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": null,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": null,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": null,
+                                "product_name": "Shelf",
+                                "product_sku": null,
+                                "product_barcode": null,
+                                "quantity": "1.5000",
+                                "unit_price": "1000.55",
+                                "vat_rate": "18.00",
+                                "vat_amount": "270.15",
+                                "line_total": "1500.83",
+                                "gross_total": "1500.83",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "cogs_total": null,
+                                "original_net_sales": 1388.27
+                            }
+                        }
+                    ],
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 55,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000324",
+                            "business_name": "Joany Klocko",
+                            "phone": "0786164687",
+                            "nic": "976916159837",
+                            "email": "joany.klocko961@gmail.com",
+                            "street_line1": "No. 195, Orin Cliffs",
+                            "street_line2": null,
+                            "city_id": 53,
+                            "legacy_city": null,
+                            "assigned_rep_id": null,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#85\" at \"Branch#1\" via Sale: qty 184 → 182 (2 unit(s) out). Reference: I2606000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#85\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 182, \"quantity_before\": 184, \"quantity_change\": -2, \"reference_number\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#41\" at \"Branch#1\" via Sale: qty 25 → 1 (24 unit(s) out). Reference: I2606000001.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#41\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 1, \"quantity_before\": 25, \"quantity_change\": -24, \"reference_number\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice.created",
+                    "description": "Admin User created invoice I2606000001 for \"Joany Klocko\" — total: 11176.13.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 603,
+                    "context": "{\"total\": \"11176.13\", \"channel\": \"sales_order\", \"customer\": \"Joany Klocko\", \"reference\": \"I2606000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "sales_order.invoiced",
+                    "description": "Admin User invoiced sales order SO-202600001 as I2606000001 — total: 11176.13.",
+                    "subject_type": "App\\Models\\Sales\\SalesOrder",
+                    "subject_id": 1,
+                    "context": "{\"total\": \"11176.13\", \"invoice\": \"I2606000001\", \"reference\": \"SO-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 41
+                    },
+                    "changes": {
+                        "quantity": [
+                            "25.0000",
+                            "1.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 85
+                    },
+                    "changes": {
+                        "quantity": [
+                            "184.0000",
+                            "182.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 13,
+                    "tenant_id": 1,
+                    "sequence_key": "invoice:2606",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ],
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_value": [
+                            223,
+                            224
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoice_items": {
+            "inserted": [
+                {
+                    "id": 1832,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 85,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 85,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 8,
+                    "product_name": "Ball Valve 1/2in",
+                    "product_sku": "HW-PLUMB-003",
+                    "product_barcode": null,
+                    "quantity": "2.0000",
+                    "unit_price": "3798.27",
+                    "vat_rate": "18.00",
+                    "vat_amount": "1321.84",
+                    "line_total": "7343.58",
+                    "gross_total": "7596.54",
+                    "discount_type": "percentage",
+                    "discount_value": "3.33000000000000",
+                    "discount_amount": "252.96",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "5325.400000",
+                    "original_net_sales": "6792.810000"
+                },
+                {
+                    "id": 1833,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 41,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 41,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 2,
+                    "product_name": "Red Lentils (Dhal) 1kg",
+                    "product_sku": "GRO-RICE-005",
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "unit_price": "1492.93",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "1492.93",
+                    "gross_total": "1492.93",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": "24722.880000",
+                    "original_net_sales": "1380.960000"
+                },
+                {
+                    "id": 1834,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": null,
+                    "is_unlisted": 1,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": 1,
+                    "sub_category_id": 2,
+                    "stock_batch_id": null,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": null,
+                    "product_name": "Soap",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "unit_price": "20.00",
+                    "vat_rate": "18.00",
+                    "vat_amount": "3.60",
+                    "line_total": "20.00",
+                    "gross_total": "20.00",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": null,
+                    "original_net_sales": "18.500000"
+                },
+                {
+                    "id": 1835,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": null,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": null,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": null,
+                    "product_name": "Shelf",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "1.5000",
+                    "unit_price": "1000.55",
+                    "vat_rate": "18.00",
+                    "vat_amount": "270.15",
+                    "line_total": "1500.83",
+                    "gross_total": "1500.83",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "cogs_total": null,
+                    "original_net_sales": "1388.270000"
+                }
+            ]
+        },
+        "invoice_settlements": {
+            "inserted": [
+                {
+                    "id": 184,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "invoice_id": 603,
+                    "payment_method_id": 1,
+                    "pos_session_id": null,
+                    "amount": "1000.00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "invoices": {
+            "inserted": [
+                {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "invoice_number": "I2606000001",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "sales_order",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 16,
+                    "subtotal": "10610.30",
+                    "vat_total": "1595.59",
+                    "total": "12205.89",
+                    "discount": "1029.76",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "11176.13",
+                    "invoice_payable": "11176.13",
+                    "paid_amount": "1000.00",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "10176.13",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            ]
+        },
+        "sales_orders": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "status_id": [
+                            34,
+                            38
+                        ],
+                        "converted_invoice_id": [
+                            null,
+                            603
+                        ],
+                        "converted_at": [
+                            null,
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 41
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "25.0000",
+                            "1.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 85
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "184.0000",
+                            "182.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "stock_batch_id": 85,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2606000001",
+                    "quantity_before": "184.0000",
+                    "quantity_change": "-2.0000",
+                    "quantity_after": "182.0000",
+                    "unit_id": 8,
+                    "unit_cost": "2662.700000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 41,
+                    "stock_batch_id": 41,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2606000001",
+                    "quantity_before": "25.0000",
+                    "quantity_change": "-24.0000",
+                    "quantity_after": "1.0000",
+                    "unit_id": 5,
+                    "unit_cost": "1030.120000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "transaction_claims": {
+            "inserted": [
+                {
+                    "id": 266,
+                    "tenant_id": 1,
+                    "claim_number": "CLM-000223",
+                    "transaction_id": 254,
+                    "invoice_id": 603,
+                    "amount": "1000.00",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "1000.00",
+                    "used_amount": "1000.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 10:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

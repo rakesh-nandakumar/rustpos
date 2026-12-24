@@ -1,0 +1,38 @@
+{
+    "id": "W5/cash-movement/refuse-too-much-without-seeing-the-cash",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_permissions": {
+                "deleted": [
+                    {
+                        "id": 46,
+                        "tenant_id": 1,
+                        "permission_id": 26,
+                        "created_at": "2026-12-23 09:00:00",
+                        "updated_at": "2026-12-23 09:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_permissions": 349
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "That is more than the till holds. Check the amount."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

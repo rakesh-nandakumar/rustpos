@@ -35,6 +35,17 @@ export interface Snapshot {
 
 const parseState = (snapshot: string): State => (JSON.parse(snapshot) as { state?: State }).state ?? {};
 
+/** Livewire's `commit` hook, for the scripts of the PHP app that wait for an answer. */
+export interface Commit {
+    component: ScreenStore;
+    commit: { updates: Record<string, Json>; calls: Call[] };
+    respond(callback: () => void): void;
+    succeed(callback: (answer: { effects: Effects }) => void): void;
+    fail(callback: () => void): void;
+}
+
+export const commitHooks = new Set<(commit: Commit) => void>();
+
 export class ScreenStore {
     state: State;
     private server: State;
@@ -135,6 +146,20 @@ export class ScreenStore {
         if (calls.length === 0 && this.dirty.size === 0 && this.current.view) return null;
         const sent = this.dirty;
         this.dirty = new Map();
+        const waiting = {
+            respond: [] as (() => void)[],
+            succeed: [] as ((answer: { effects: Effects }) => void)[],
+            fail: [] as (() => void)[],
+        };
+        commitHooks.forEach((hook) =>
+            hook({
+                component: this,
+                commit: { updates, calls },
+                respond: (callback) => waiting.respond.push(callback),
+                succeed: (callback) => waiting.succeed.push(callback),
+                fail: (callback) => waiting.fail.push(callback),
+            }),
+        );
         let answer: { status: number; body: unknown };
         try {
             answer = await this.host.send({
@@ -146,8 +171,11 @@ export class ScreenStore {
         } catch (error) {
             this.dirty = new Map([...sent, ...this.dirty]);
             this.notify({ failure: error instanceof Error ? error.message : String(error) });
+            waiting.fail.forEach((callback) => callback());
             return null;
         }
+        waiting.respond.forEach((callback) => callback());
+        if (answer.status < 200 || answer.status >= 300) waiting.fail.forEach((callback) => callback());
         if (answer.status === 419) {
             this.notify({ expired: true });
             return null;
@@ -157,7 +185,12 @@ export class ScreenStore {
             this.notify({ failure: typeof answer.body === 'string' ? answer.body : `HTTP ${answer.status}` });
             return null;
         }
-        return this.receive(answer.body as ScreenData);
+        const effects = this.receive(answer.body as ScreenData);
+        // Once the answer is on the page.
+        if (waiting.succeed.length > 0) {
+            setTimeout(() => waiting.succeed.forEach((callback) => callback({ effects })));
+        }
+        return effects;
     }
 
     receive(data: ScreenData): Effects {
@@ -179,7 +212,9 @@ export class ScreenStore {
     }
 
     private apply(effects: Effects): void {
-        effects.notifications?.forEach((notification) => notifications.send(notification));
+        const leaves = Boolean(effects.redirect) && !effects.navigate;
+        if (leaves) notifications.carry(effects.notifications ?? []);
+        else effects.notifications?.forEach((notification) => notifications.send(notification));
         effects.dispatches?.forEach((event) => this.host.dispatch(event));
         effects.scripts?.forEach((source) => this.host.script(source, this));
         if (effects.download) this.host.download(effects.download);

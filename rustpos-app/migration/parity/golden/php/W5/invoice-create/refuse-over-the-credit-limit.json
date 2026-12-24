@@ -1,0 +1,42 @@
+{
+    "id": "W5/invoice-create/refuse-over-the-credit-limit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "customers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 55
+                        },
+                        "changes": {
+                            "credit_limit": [
+                                "0.00",
+                                "40000.00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "customers": 76
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CreditLimitExceededException",
+                "message": "Joany Klocko would owe Rs. 46,664.78, over their credit limit of Rs. 40,000.00."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

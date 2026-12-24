@@ -1,0 +1,38 @@
+{
+    "id": "W4/quotation-rules/latest-price",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9001, 1, '01J00000000000009000009001', 1, 85, 'PAR-9001', 0, 0, NULL, 4321, 41, '2026-12-24 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE stock_batches SET sale_price = NULL WHERE product_id = 120"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@latestPrice",
+            "args": [
+                85,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\QuotationService@latestPrice",
+            "args": [
+                120,
+                1
+            ]
+        }
+    ]
+}

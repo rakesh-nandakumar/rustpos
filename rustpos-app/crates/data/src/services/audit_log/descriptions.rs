@@ -3,19 +3,11 @@
 
 use std::cell::RefCell;
 
-use laravel::config::Section;
 use serde_json::Value;
 
+use crate::config::TenancyPurge;
 use crate::support::mixed::{self, numeric};
 use crate::support::{exceptions, php};
-
-/// `config/tenancy-purge.php`, as far as a description reads it.
-#[derive(Clone, Copy, Debug, Section)]
-pub struct PurgeBackups {
-    /// The days that a purged tenant's backup is kept.
-    #[env("TENANT_PURGE_RETENTION_DAYS", default = 90)]
-    pub retention_days: i64,
-}
 
 /// `describeForAction(..)`: used both when recording an entry and when showing an old one that
 /// has no description. `subject` is the row the entry is about, such as `Invoice#12`.
@@ -39,7 +31,7 @@ pub(super) fn describe(action: &str, actor: &str, subject: Option<&str>, context
         ));
     }
 
-    let retention_days = laravel::config().section::<PurgeBackups>().retention_days;
+    let retention_days = laravel::config().section::<TenancyPurge>().retention_days;
     let description = match action {
         // ── Auth ──────────────────────────────────────────────────────────
         "user.login" => format!("{actor} signed in successfully."),

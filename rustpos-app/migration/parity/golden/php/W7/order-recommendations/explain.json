@@ -1,0 +1,180 @@
+{
+    "id": "W7/order-recommendations/explain",
+    "steps": [
+        {
+            "result": {
+                "signal": "steady",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity).",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "trending_up",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity), trending up over the last 7 days.",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "steady",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity), trending down over the last 7 days."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "stockout",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity).",
+                    "Currently out of stock at this branch.",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "stockout",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity).",
+                    "Currently out of stock at this branch.",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "runs_out_before_delivery",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity).",
+                    "17.49 available is 7 day(s) of cover — less than the supplier's 7-day lead time.",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "steady",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity).",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "runs_out_before_delivery",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity).",
+                    "0 available is 0 day(s) of cover — less than the supplier's 7-day lead time.",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "below_reorder_level",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity).",
+                    "1,000 on hand (plus 100.25 incoming) is at or below the reorder level of 1,234.5.",
+                    "100.25 unit(s) already incoming on open purchase orders have been deducted from this recommendation.",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "below_reorder_level",
+                "reasons": [
+                    "-3 on hand (plus 0 incoming) is at or below the reorder level of 0."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "steady",
+                "reasons": [
+                    "Sells ~2.5/day (Vellix AI 30-day velocity).",
+                    "1.1 unit(s) already incoming on open purchase orders have been deducted from this recommendation.",
+                    "4.01 unit(s) expire before they would sell and were excluded from available stock.",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "no_history",
+                "reasons": [
+                    "No sales recorded yet at this branch — nothing for Vellix AI to base a recommendation on."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "no_history",
+                "reasons": [
+                    "No sales recorded yet at this branch — nothing for Vellix AI to base a recommendation on."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "steady",
+                "reasons": [
+                    "Sells ~0/day (Vellix AI 30-day velocity).",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "slow_moving",
+                "reasons": [
+                    "No recorded sales — Vellix AI does not recommend reordering this."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "slow_moving",
+                "reasons": [
+                    "No sales since 5 Mar 2026 — Vellix AI does not recommend reordering this."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "trending_up",
+                "reasons": [
+                    "Stock cover looks healthy — no order needed right now."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "trending_up",
+                "reasons": [
+                    "2 unit(s) already incoming on open purchase orders have been deducted from this recommendation."
+                ]
+            }
+        },
+        {
+            "result": {
+                "signal": "steady",
+                "reasons": [
+                    "Sells ~1,234,567.89/day (Vellix AI 30-day velocity).",
+                    "Target covers the 7-day lead time + 14-day order cover + 3-day safety stock."
+                ]
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

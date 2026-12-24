@@ -1,0 +1,88 @@
+{
+    "id": "W4/sales-order-create/everything",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "session": {
+        "pos_till_id": 1
+    },
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET invoice_vat_enabled = 1 WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SalesOrderService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "sales_rep_id": 1,
+                    "status_code": "draft",
+                    "order_date": "2026-06-10",
+                    "deadline_date": "2026-06-20",
+                    "discount_type": "percentage",
+                    "discount_value": 7.5,
+                    "note": "Ring first"
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18,
+                        "discount_type": "percentage",
+                        "discount_value": 3.33
+                    },
+                    {
+                        "product_id": 41,
+                        "product_name": "Red Lentils (Dhal) 1kg",
+                        "quantity": 1.0,
+                        "unit_price": 1492.93,
+                        "vat_rate": 0,
+                        "unit_id": 2,
+                        "discount_type": "fixed",
+                        "discount_value": 5
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": " Shelf ",
+                        "quantity": 1.5,
+                        "unit_price": 1000.555,
+                        "is_custom": true,
+                        "custom_description": "Oak",
+                        "custom_specification": "2m",
+                        "vat_rate": 18,
+                        "unit_id": 8
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "",
+                        "quantity": 1.0,
+                        "unit_price": 20.0,
+                        "is_unlisted": true,
+                        "main_category_id": 1,
+                        "sub_category_id": 2,
+                        "vat_rate": 18
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": " ",
+                        "quantity": -1.0,
+                        "unit_price": 20.0,
+                        "is_custom": true,
+                        "is_unlisted": true
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

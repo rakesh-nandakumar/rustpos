@@ -1,0 +1,76 @@
+{
+    "id": "W5/invoice-for-quotation/some-prices",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO deals (id, tenant_id, uuid, name, is_active, discount_type_id, discount_value, applies_to_all) VALUES (9001, 1, '01J00000000000007000009001', 'Deal 9001', 1, 1, 10, 1)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET invoice_vat_enabled = 1 WHERE tenant_id = 1"
+            ]
+        },
+        {
+            "call": "App\\Models\\Promotions\\CartDiscount::create",
+            "args": [
+                {
+                    "name": "Over 50",
+                    "is_active": true,
+                    "min_cart_value": 50,
+                    "discount_type_id": 2,
+                    "discount_value": 5
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@createForQuotation",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 2.0,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18,
+                        "discount_type": "percentage",
+                        "discount_value": 5
+                    },
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 3.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    },
+                    {
+                        "product_id": null,
+                        "product_name": "Soap",
+                        "quantity": 1.0,
+                        "unit_price": 9.0
+                    }
+                ],
+                {
+                    "1": 100,
+                    "2": 5,
+                    "7": 1
+                },
+                []
+            ]
+        }
+    ]
+}

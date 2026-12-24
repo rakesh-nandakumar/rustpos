@@ -1,0 +1,127 @@
+{
+    "id": "W3/cheque/other-user-prints",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Cheques\\ChequeAccount",
+                    "attributes": {
+                        "feed": "cheque",
+                        "offset_x": 0,
+                        "offset_y": 0,
+                        "is_active": true,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "account_number": "0012",
+                        "century_printed": false,
+                        "created_by": 6,
+                        "updated_by": 6,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Cheques\\Cheque",
+                    "attributes": {
+                        "cheque_account_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "account_number": "0012",
+                        "cheque_number": "000100",
+                        "active_number": "000100",
+                        "cheque_date": "2026-07-01 00:00:00",
+                        "payee": "A",
+                        "amount": 5,
+                        "amount_in_words": "Five Only",
+                        "status": "issued",
+                        "print_count": 0,
+                        "created_by": 6,
+                        "updated_by": 6,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 1
+                    }
+                }
+            }
+        ],
+        "db": {
+            "cheque_accounts": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0012",
+                        "account_name": null,
+                        "seal_text": null,
+                        "last_cheque_number": null,
+                        "century_printed": 0,
+                        "feed": "cheque",
+                        "offset_x": "0.0",
+                        "offset_y": "0.0",
+                        "field_offsets": null,
+                        "is_active": 1,
+                        "created_by": 6,
+                        "updated_by": 6,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "cheques": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "cheque_account_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0012",
+                        "cheque_number": "000100",
+                        "active_number": "000100",
+                        "cheque_date": "2026-07-01",
+                        "payee": "A",
+                        "amount": "5.00",
+                        "amount_in_words": "Five Only",
+                        "details": null,
+                        "is_account_payee": 1,
+                        "is_crossed": 1,
+                        "has_company_seal": 0,
+                        "four_digit_year": 0,
+                        "status": "issued",
+                        "cancel_reason": null,
+                        "cancelled_at": null,
+                        "cancelled_by": null,
+                        "print_count": 0,
+                        "last_printed_at": null,
+                        "created_by": 6,
+                        "updated_by": 6,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cheque_accounts": 2,
+            "cheques": 2
+        }
+    },
+    "steps": [
+        {
+            "result": false
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,58 @@
+{
+    "id": "W4/quotation-warnings/unknown-cost",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\QuotationService@save",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "items": [
+                        {
+                            "product_id": 85,
+                            "quantity": 2,
+                            "unit_price": 3500
+                        },
+                        {
+                            "product_id": 120,
+                            "quantity": "3",
+                            "unit_price": "313.65"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE stock_batches SET batch_cost = NULL WHERE id = 85"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE stock_batches SET batch_cost = 400 WHERE id = 120"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\QuotationService@costWarnings",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Quotation",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

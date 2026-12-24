@@ -1,11 +1,10 @@
 {# Shown only while a central admin is impersonating a tenant user #}
-{%- set impersonator = session("impersonator") %}
-{%- set admin = impersonator.by_email|coalesce(none) %}
+{%- set admin = (impersonator|opt).by_email|coalesce(none) %}
 <div class="fi-impersonation-banner bg-danger-600 text-white text-sm shadow-sm">
     <div class="mx-auto flex max-w-7xl items-center justify-center gap-3 px-4 py-2">
         {{ filament.icon({"icon": "heroicon-m-user-circle", "class": "h-4 w-4 shrink-0"}) }}
         <span class="font-medium">
-            You are viewing {{ auth_web_user.name|coalesce("this account") }} as a tenant user
+            You are viewing {{ (auth_web_user|opt).name|coalesce("this account") }} as a tenant user
             {% if admin is truthy %}
                 (impersonating on behalf of {{ admin }})
             {% endif %}

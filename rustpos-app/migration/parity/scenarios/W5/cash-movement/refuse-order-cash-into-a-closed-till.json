@@ -1,0 +1,50 @@
+{
+    "id": "W5/cash-movement/refuse-order-cash-into-a-closed-till",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\SalesOrderService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "product_name": "Cappuccino",
+                        "quantity": 1.0,
+                        "unit_price": 313.65,
+                        "vat_rate": 0
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CashMovementService@recordOrderCash",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\SalesOrder",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Sales\\PosSession",
+                    "where": {
+                        "id": 12
+                    }
+                },
+                1.0
+            ]
+        }
+    ]
+}

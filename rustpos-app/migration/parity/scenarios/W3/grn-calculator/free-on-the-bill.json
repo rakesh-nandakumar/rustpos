@@ -1,0 +1,27 @@
+{
+    "id": "W3/grn-calculator/free-on-the-bill",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnDiscountCalculator@calculate",
+            "args": [
+                [
+                    {
+                        "quantity": 12.0,
+                        "unit_cost": 10.55,
+                        "free_quantity": 2
+                    },
+                    {
+                        "quantity": 5.0,
+                        "unit_cost": 7
+                    }
+                ],
+                [],
+                "bill"
+            ]
+        }
+    ]
+}

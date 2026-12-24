@@ -1,0 +1,98 @@
+{
+    "id": "W5/card-machine/which-machine",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": null,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active, is_ta_machine) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1, 0)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active, is_ta_machine) VALUES (9002, 1, 'CM-9002', 'Machine 9002', 2, 0, 0)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active, is_ta_machine) VALUES (9003, 1, 'CM-9003', 'Machine 9003', 3, 0, 0)"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CardMachineService@requiresMachine",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@requiresMachine",
+            "args": [
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@requiresMachine",
+            "args": [
+                2
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@requiresMachine",
+            "args": [
+                3
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@machineForPayment",
+            "args": [
+                null,
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@machineForPayment",
+            "args": [
+                "",
+                2,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@machineForPayment",
+            "args": [
+                "0",
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@machineForPayment",
+            "args": [
+                "9001",
+                1,
+                true
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@machineForPayment",
+            "args": [
+                9002,
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\CardMachineService@machineForPayment",
+            "args": [
+                9003,
+                3
+            ]
+        }
+    ]
+}

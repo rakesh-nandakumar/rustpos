@@ -1,0 +1,31 @@
+{
+    "id": "W3/grn-payment/shown-none",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnPaymentService@displayDetails",
+            "args": [
+                {
+                    "$model": "App\\Models\\Inventory\\Grn",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@allocationsForConfirmation",
+            "args": [
+                {
+                    "$model": "App\\Models\\Inventory\\Grn",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

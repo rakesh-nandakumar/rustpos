@@ -1,0 +1,23 @@
+{
+    "id": "W9/data-purge/refused/wrong-fingerprint",
+    "steps": [
+        {
+            "result": [
+                {
+                    "key": "sales_returns",
+                    "filters": []
+                }
+            ]
+        },
+        {
+            "exception": {
+                "class": "App\\Services\\Tenancy\\DataPurge\\PurgeConflictException",
+                "message": "The tenant's data changed since you previewed this purge. Preview again to see the current numbers. Nothing was deleted."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

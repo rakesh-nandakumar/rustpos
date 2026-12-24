@@ -79,15 +79,25 @@ pub(crate) fn of_relation(mut table: Table, relation: &'static str, owner: &Reco
         };
         let column = format!("{}.{foreign_key}", related.table);
         let key = value::to_db(&owner.get(local_key));
-        table.query = Some(hook(move |_| {
+        // With `deleted`, the owner's deleted rows are among them: the trashed filter needs them.
+        let rows = move |deleted: bool| {
             let condition = col(column.clone()).eq(key.clone());
-            async move {
-                let query = related.visible().await?.filter(condition);
-                Ok(relation
-                    .limit
-                    .map_or_else(|| query.clone(), |limit| limit(query.clone())))
-            }
-        }));
+            hook(move |_| {
+                let condition = condition.clone();
+                let mut without = relation.without;
+                without.soft_deletes |= deleted;
+                async move {
+                    let query = (related.query)(without).await?.filter(condition);
+                    Ok(relation
+                        .limit
+                        .map_or_else(|| query.clone(), |limit| limit(query.clone())))
+                }
+            })
+        };
+        table.query = Some(rows(false));
+        if related.soft_deletes {
+            table.trashed_query = Some(rows(true));
+        }
     }
 
     Ok(with_row_defaults(table, None, cx))

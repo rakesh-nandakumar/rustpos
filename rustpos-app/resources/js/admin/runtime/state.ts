@@ -46,6 +46,9 @@ export function share<T>(before: unknown, next: T): T {
     if (before === null || next === null || typeof before !== 'object' || typeof next !== 'object') return next;
     if (Array.isArray(before) !== Array.isArray(next)) return next;
     const old = before as Record<string, unknown>;
+    const node = next as Record<string, unknown>;
+    // A screen inside this one that the server didn't send again stays as it is.
+    if (node.type === 'Embedded' && node.keep === true && node.key === old.key) return before as T;
     const copy = (Array.isArray(next) ? [...next] : { ...next }) as Record<string, unknown>;
     let same = Object.keys(old).length === Object.keys(copy).length;
     for (const key of Object.keys(copy)) {

@@ -15,6 +15,7 @@ use crate::config::PhpApp;
 use crate::models::central::{CentralAdmin, Tenant, TenantSetting};
 use crate::models::sales::Till;
 use crate::models::{Branch, User};
+use crate::services::storage::storage_config;
 use crate::support::{php, shared};
 use crate::tenancy::scope::{Scoped, never};
 
@@ -93,6 +94,7 @@ struct Memo {
     branches: Option<Vec<Branch>>,
     /// By tenant id.
     settings: HashMap<u64, Option<Arc<TenantSetting>>>,
+    storage: Option<storage_config::Remembered>,
 }
 
 /// What the archived-invoice (TA) mode does to the amounts that the signed-in user sees.
@@ -292,6 +294,15 @@ impl CurrentContext {
 
     pub fn forget_settings(&self, tenant_id: u64) {
         lock(&self.memo).settings.remove(&tenant_id);
+    }
+
+    /// Where files are stored, once this request has asked.
+    pub fn storage(&self) -> Option<storage_config::Remembered> {
+        lock(&self.memo).storage.clone()
+    }
+
+    pub fn remember_storage(&self, storage: storage_config::Remembered) {
+        lock(&self.memo).storage = Some(storage);
     }
 
     // ------------------------------------------- branding and locale

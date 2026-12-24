@@ -1,0 +1,35 @@
+{
+    "id": "W4/held-sale/resume-little",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\HeldSaleService@hold",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "exchange": []
+                },
+                []
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\HeldSaleService@resume",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\HeldSale",
+                    "where": {
+                        "id": {
+                            "$ref": "setup.0.result.id"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

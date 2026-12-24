@@ -120,7 +120,40 @@ impl Hooks for Grn {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): isDraft() app/Models/Inventory/Grn.php:104-107
-// TODO(port): isConfirmed() app/Models/Inventory/Grn.php:109-112
-// TODO(port): isDeleted() app/Models/Inventory/Grn.php:114-117
-// TODO(port): supplierPayableCents() app/Models/Inventory/Grn.php:119-124
+use crate::models::lookups::GrnStatus;
+use crate::support::php;
+use crate::tenancy::scope::Without;
+
+impl Grn {
+    /// `query()->withoutGlobalScope(BranchScope::class)`, for a query that names its branch itself, or
+    /// that looks at every branch.
+    pub async fn everywhere() -> laravel::Result<Builder<Self>> {
+        Self::scoped_without(Without {
+            branch: true,
+            ..Without::default()
+        })
+        .await
+    }
+
+    pub fn is_draft(&self) -> bool {
+        i64::from(self.grn_status_id) == GrnStatus::DRAFT
+    }
+
+    pub fn is_confirmed(&self) -> bool {
+        i64::from(self.grn_status_id) == GrnStatus::CONFIRMED
+    }
+
+    pub fn is_deleted(&self) -> bool {
+        i64::from(self.grn_status_id) == GrnStatus::DELETED
+    }
+
+    /// What the supplier is owed for this receipt, in cents: the net total without the expenses,
+    /// which are paid to others, less the adjustment.
+    pub fn supplier_payable_cents(&self) -> i64 {
+        let net_total = self.net_total.clone().map_or(0.0, php::float);
+        let without_expenses = (net_total - php::float(self.expense_total.clone())).max(0.0);
+        let adjustment = php::float(self.supplier_adjustment_amount.clone());
+
+        (php::round(without_expenses * 100.0, 0) as i64 - php::round(adjustment * 100.0, 0) as i64).max(0)
+    }
+}

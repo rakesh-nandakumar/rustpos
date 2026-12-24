@@ -267,7 +267,8 @@ function generated_part(string $class, string $relative): string
     $booted = (new ReflectionClass($class))->hasMethod('booted') && (new ReflectionMethod($class, 'booted'))->getDeclaringClass()->getName() === $class;
     // An attribute with a setter, such as an email in lower case, is a hand-written hook too.
     $booted = $booted || array_filter((new ReflectionClass($class))->getMethods(), fn ($method) => $method->getDeclaringClass()->getName() === $class
-        && (string) $method->getReturnType() === Illuminate\Database\Eloquent\Casts\Attribute::class) !== [];
+        && ((string) $method->getReturnType() === Illuminate\Database\Eloquent\Casts\Attribute::class
+            || preg_match('/^set.+Attribute$/', $method->getName()) === 1)) !== [];
     if ($booted) {
         $creating .= "        Self::on_creating(draft).await?;\n";
         $updating .= "        self.on_updating(changes).await?;\n";

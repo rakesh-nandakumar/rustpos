@@ -1,5 +1,5 @@
 /** HTML from the server, inserted as it is. */
-import { type HTMLAttributes, memo, useContext, useEffect, useRef } from 'react';
+import { type HTMLAttributes, memo, useContext, useEffect, useRef, useState } from 'react';
 import { ScreenContext } from '../runtime/context';
 import { fillModels, listen } from '../runtime/wire';
 
@@ -14,6 +14,24 @@ function runScripts(root: Element): void {
     }
 }
 
+/**
+ * Puts the server's next HTML in place as Livewire does: what stays the same keeps its Alpine state
+ * (an open section, the page of a list) and its scripts don't run again.
+ */
+function replaceHtml(root: Element, html: string): void {
+    if (!window.Alpine) {
+        root.innerHTML = html;
+        runScripts(root);
+        return;
+    }
+    const next = root.cloneNode(false) as Element;
+    next.innerHTML = html;
+    window.Alpine.morph(root, next, {
+        key: (element: Element) => element.getAttribute?.('wire:key') ?? element.id,
+        lookahead: false,
+    });
+}
+
 export const Html = memo(function Html({
     html,
     as: Tag = 'div',
@@ -24,11 +42,16 @@ export const Html = memo(function Html({
 }) {
     const element = useRef<HTMLDivElement>(null);
     const store = useContext(ScreenContext);
+    // React writes the first HTML and then leaves the element alone.
+    const [first] = useState(html);
+    const shown = useRef<string | null>(null);
 
     useEffect(() => {
         const root = element.current;
-        if (!root) return;
-        runScripts(root);
+        if (!root || shown.current === html) return;
+        if (shown.current === null) runScripts(root);
+        else replaceHtml(root, html);
+        shown.current = html;
     }, [html]);
 
     useEffect(() => {
@@ -49,7 +72,7 @@ export const Html = memo(function Html({
             {...attributes}
             ref={element as never}
             style={Tag === 'div' && !attributes.className ? { display: 'contents' } : attributes.style}
-            dangerouslySetInnerHTML={{ __html: html }}
+            dangerouslySetInnerHTML={{ __html: first }}
         />
     );
 });

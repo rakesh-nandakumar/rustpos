@@ -1,0 +1,27 @@
+{
+    "id": "W3/supplier-payment/refuse-supplier",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPaymentService@save",
+            "args": [
+                {
+                    "$new": "App\\Models\\Purchasing\\SupplierPayment",
+                    "args": {}
+                },
+                {
+                    "supplier_id": 9999,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "amount": "250.50",
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14"
+                }
+            ]
+        }
+    ]
+}

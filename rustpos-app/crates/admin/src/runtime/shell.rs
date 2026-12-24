@@ -25,6 +25,8 @@ pub struct Look {
     pub head: String,
     /// The HTML of the other render hooks, by name: `topbarEnd`.
     pub hooks: Map<String, Value>,
+    /// `->assets([Js::make(..)])`: scripts that run once the page is drawn, by their address.
+    pub scripts: Vec<String>,
     pub user: Option<Account>,
     pub notifications_url: Option<String>,
     pub unsaved_changes_alerts: bool,
@@ -69,6 +71,7 @@ pub async fn shell(screen: &str, look: Look) -> laravel::Result<Value> {
         "navigation": navigation(panel, screen).await?,
         "user": user,
         "hooks": look.hooks,
+        "scripts": look.scripts,
         "notificationsUrl": look.notifications_url,
         "spa": panel.spa,
         "unsavedChangesAlerts": look.unsaved_changes_alerts,

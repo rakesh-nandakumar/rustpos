@@ -1,0 +1,182 @@
+{
+    "id": "W5/payment-status/refuse-reverting-pending",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\Transaction",
+                    "attributes": {
+                        "id": 254,
+                        "tenant_id": 1,
+                        "transaction_number": "TRN-000211",
+                        "customer_id": 55,
+                        "branch_id": 1,
+                        "payment_method_id": 4,
+                        "card_machine_id": null,
+                        "status_id": 18,
+                        "amount": "5000.00",
+                        "used_amount": "0.00",
+                        "usable_amount": "0.00",
+                        "usable_pending": "4000.00",
+                        "reference": null,
+                        "note": null,
+                        "taken_on": "2026-06-15 10:00:00",
+                        "cheque_number": "000123",
+                        "cheque_bank": "BOC",
+                        "cheque_branch_code": "660",
+                        "cheque_date": "2026-07-01",
+                        "custom_fields": null,
+                        "cheque_reminder_sent_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "pos_session_id": null
+                    },
+                    "relations": {
+                        "method": {
+                            "$model": "App\\Models\\Lookups\\PaymentMethod",
+                            "attributes": {
+                                "id": 4,
+                                "tenant_id": 1,
+                                "code": "cheque",
+                                "name": "Cheque",
+                                "requires_reference": 0,
+                                "requires_cheque_fields": 1,
+                                "fields": null,
+                                "auto_approve": 0,
+                                "sort_order": 40,
+                                "is_active": 1,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "transaction.allocated",
+                        "description": "Admin User allocated 1000 from a transaction of 5000. Remaining credit: 4000.",
+                        "subject_type": "App\\Models\\Sales\\Transaction",
+                        "subject_id": 254,
+                        "context": "{\"amount\": \"5000\", \"allocated\": \"1000\", \"leftover_credit\": \"4000\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "next_value": [
+                                223,
+                                224
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-06-15 10:00:00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "next_value": [
+                                211,
+                                212
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-06-15 10:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "transaction_claims": {
+                "inserted": [
+                    {
+                        "id": 266,
+                        "tenant_id": 1,
+                        "claim_number": "CLM-000223",
+                        "transaction_id": 254,
+                        "invoice_id": 1,
+                        "amount": "1000.00",
+                        "note": null,
+                        "created_by": 1,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "transactions": {
+                "inserted": [
+                    {
+                        "id": 254,
+                        "tenant_id": 1,
+                        "transaction_number": "TRN-000211",
+                        "customer_id": 55,
+                        "branch_id": 1,
+                        "payment_method_id": 4,
+                        "card_machine_id": null,
+                        "status_id": 18,
+                        "amount": "5000.00",
+                        "used_amount": "0.00",
+                        "usable_amount": "0.00",
+                        "usable_pending": "4000.00",
+                        "reference": null,
+                        "note": null,
+                        "taken_on": "2026-06-15 10:00:00",
+                        "cheque_number": "000123",
+                        "cheque_bank": "BOC",
+                        "cheque_branch_code": "660",
+                        "cheque_date": "2026-07-01",
+                        "custom_fields": null,
+                        "cheque_reminder_sent_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "pos_session_id": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "document_sequences": 12,
+            "transaction_claims": 267,
+            "transactions": 255
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Only confirmed or rejected transactions can be reverted to pending."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

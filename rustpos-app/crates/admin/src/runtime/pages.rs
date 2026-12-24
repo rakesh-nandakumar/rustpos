@@ -341,6 +341,43 @@ impl PageScreen {
         Ok(crumbs)
     }
 
+    /// `getRecordSubNavigation($page)`: the record's own pages, on each of them.
+    async fn sub_navigation(&self, cx: &Cx) -> laravel::Result<Vec<Value>> {
+        let (Some(resource), Some(record)) = (self.resource(), cx.screen_record()) else {
+            return Ok(Vec::new());
+        };
+        let routes = resource.pages();
+        let mut items = Vec::new();
+        for name in resource.record_sub_navigation() {
+            let Some(route) = routes.iter().find(|route| route.name == name) else {
+                continue;
+            };
+            let allowed = match route.page.kind() {
+                PageKind::EditRecord => resource.can_edit(&record).await?,
+                PageKind::ViewRecord => resource.can_view(&record).await?,
+                _ => resource.can_view_any().await?,
+            };
+            if !allowed || !route.page.can_access(cx).await? {
+                continue;
+            }
+            let (label, icon) = match route.page.kind() {
+                PageKind::EditRecord => ("Edit", "heroicon-o-pencil-square"),
+                PageKind::ViewRecord => ("View", "heroicon-o-eye"),
+                _ => ("", ""),
+            };
+            let own = route.page.navigation().unwrap_or_default();
+            let or = |text: &'static str, default| if text.is_empty() { default } else { text };
+            items.push(json!({
+                "label": or(own.label, label),
+                "icon": Some(or(own.icon, icon)).filter(|icon| !icon.is_empty()),
+                "url": resource.url(name, Some(&record)).await?,
+                "active": self.path == route.path,
+            }));
+        }
+
+        Ok(items)
+    }
+
     /// The tabs above a table, and which one is open.
     async fn tabs(&self, cx: &Cx) -> laravel::Result<Value> {
         let tabs = self.page.tabs(cx).await?;
@@ -545,7 +582,7 @@ impl Screen for PageScreen {
                 _ => None,
             },
             "relationManagers": self.relation_managers(cx).await?,
-            "subNavigation": [],
+            "subNavigation": self.sub_navigation(cx).await?,
             "maxContentWidth": self.page.max_content_width(),
             "html": self.html(cx).await?,
         });

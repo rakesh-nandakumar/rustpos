@@ -1,0 +1,25 @@
+{
+    "id": "W5/card-machine/refuse-deleted",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active, is_ta_machine, deleted_at) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1, 0, '2026-06-01 00:00:00')"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\CardMachineService@machineForPayment",
+            "args": [
+                9001,
+                1
+            ]
+        }
+    ]
+}

@@ -1,0 +1,249 @@
+{
+    "id": "W3/supplier-payment/custom-fields",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Lookups\\PaymentMethod",
+                    "attributes": {
+                        "code": "wallet",
+                        "name": "Wallet",
+                        "is_active": true,
+                        "requires_reference": false,
+                        "requires_cheque_fields": false,
+                        "auto_approve": true,
+                        "sort_order": 9,
+                        "fields": "[{\"key\":\"wallet\",\"label\":\"Wallet no\",\"type\":\"text\",\"required\":true},{\"key\":\"pin\",\"label\":\"Pin\",\"type\":\"number\"},{\"key\":\"net\",\"label\":\"Network\",\"type\":\"dropdown\",\"options\":[\"Dialog\",\"Hutch\"]},{\"key\":\"proof\",\"label\":\"Proof\",\"type\":\"file\"}]",
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 7
+                    }
+                }
+            }
+        ],
+        "db": {
+            "payment_methods": {
+                "inserted": [
+                    {
+                        "id": 7,
+                        "tenant_id": 1,
+                        "code": "wallet",
+                        "name": "Wallet",
+                        "requires_reference": 0,
+                        "requires_cheque_fields": 0,
+                        "fields": "[{\"key\": \"wallet\", \"type\": \"text\", \"label\": \"Wallet no\", \"required\": true}, {\"key\": \"pin\", \"type\": \"number\", \"label\": \"Pin\"}, {\"key\": \"net\", \"type\": \"dropdown\", \"label\": \"Network\", \"options\": [\"Dialog\", \"Hutch\"]}, {\"key\": \"proof\", \"type\": \"file\", \"label\": \"Proof\"}]",
+                        "auto_approve": 1,
+                        "sort_order": 9,
+                        "is_active": 1,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "payment_methods": 8
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Purchasing\\SupplierPayment",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "grn_id": null,
+                    "payment_method_id": 7,
+                    "payment_number": "SP-202600001",
+                    "amount": "250.50",
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14",
+                    "reference": null,
+                    "invoice_reference": null,
+                    "payee": null,
+                    "bank_name": null,
+                    "bank_account": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch": null,
+                    "cheque_date": null,
+                    "active_cheque_key": null,
+                    "status_reason": null,
+                    "notes": null,
+                    "custom_fields": "{\"net\": \"Hutch\", \"pin\": \"12\", \"proof\": null, \"wallet\": \"077\"}",
+                    "attachment_path": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Purchasing\\SupplierPayment",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "grn_id": null,
+                    "payment_method_id": 7,
+                    "payment_number": "SP-202600001",
+                    "amount": "250.50",
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14",
+                    "reference": null,
+                    "invoice_reference": null,
+                    "payee": null,
+                    "bank_name": null,
+                    "bank_account": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch": null,
+                    "cheque_date": null,
+                    "active_cheque_key": null,
+                    "status_reason": null,
+                    "notes": null,
+                    "custom_fields": "{\"net\": null, \"pin\": null, \"proof\": null, \"wallet\": \"x\"}",
+                    "attachment_path": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.created",
+                    "description": "Recorded supplier payment SP-202600001.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 1,
+                    "context": "{\"after\": {\"id\": 1, \"amount\": \"250.50\", \"grn_id\": null, \"status\": \"paid\", \"branch_id\": 1, \"tenant_id\": 1, \"created_at\": \"2026-06-15T10:00:00.000000Z\", \"created_by\": 1, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": null, \"cheque_date\": null, \"supplier_id\": 12, \"payment_date\": \"2026-06-14T00:00:00.000000Z\", \"settled_date\": \"2026-06-14T00:00:00.000000Z\", \"cheque_branch\": null, \"cheque_number\": null, \"custom_fields\": {\"net\": \"Hutch\", \"pin\": \"12\", \"proof\": null, \"wallet\": \"077\"}, \"status_reason\": null, \"payment_number\": \"SP-202600001\", \"active_cheque_key\": null, \"payment_method_id\": 7}, \"before\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.updated",
+                    "description": "Updated supplier payment SP-202600001.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 1,
+                    "context": "{\"after\": {\"id\": 1, \"notes\": null, \"payee\": null, \"amount\": \"250.50\", \"grn_id\": null, \"status\": \"paid\", \"bank_name\": null, \"branch_id\": 1, \"reference\": null, \"tenant_id\": 1, \"created_at\": \"2026-06-15T10:00:00.000000Z\", \"created_by\": 1, \"deleted_at\": null, \"deleted_by\": null, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": null, \"cheque_date\": null, \"supplier_id\": 12, \"bank_account\": null, \"payment_date\": \"2026-06-14T00:00:00.000000Z\", \"settled_date\": \"2026-06-14T00:00:00.000000Z\", \"cheque_branch\": null, \"cheque_number\": null, \"custom_fields\": {\"net\": null, \"pin\": null, \"proof\": null, \"wallet\": \"x\"}, \"status_reason\": null, \"payment_number\": \"SP-202600001\", \"attachment_path\": null, \"active_cheque_key\": null, \"invoice_reference\": null, \"payment_method_id\": 7}, \"before\": {\"id\": 1, \"notes\": null, \"payee\": null, \"amount\": \"250.50\", \"grn_id\": null, \"status\": \"paid\", \"bank_name\": null, \"branch_id\": 1, \"reference\": null, \"tenant_id\": 1, \"created_at\": \"2026-06-15T10:00:00.000000Z\", \"created_by\": 1, \"deleted_at\": null, \"deleted_by\": null, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": null, \"cheque_date\": null, \"supplier_id\": 12, \"bank_account\": null, \"payment_date\": \"2026-06-14T00:00:00.000000Z\", \"settled_date\": \"2026-06-14T00:00:00.000000Z\", \"cheque_branch\": null, \"cheque_number\": null, \"custom_fields\": {\"net\": \"Hutch\", \"pin\": \"12\", \"proof\": null, \"wallet\": \"077\"}, \"status_reason\": null, \"payment_number\": \"SP-202600001\", \"attachment_path\": null, \"active_cheque_key\": null, \"invoice_reference\": null, \"payment_method_id\": 7}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "supplier_payment:2026",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "supplier_ledgers": {
+            "inserted": [
+                {
+                    "id": 76,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "supplier_id": 12,
+                    "reference_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "reference_id": 1,
+                    "reference_number": null,
+                    "ledger_entry_type_id": 2,
+                    "amount": "250.50",
+                    "balance_after": "32176229.21",
+                    "note": "Payment: SP-202600001",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "supplier_payments": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "grn_id": null,
+                    "payment_method_id": 7,
+                    "payment_number": "SP-202600001",
+                    "amount": "250.50",
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14",
+                    "reference": null,
+                    "invoice_reference": null,
+                    "payee": null,
+                    "bank_name": null,
+                    "bank_account": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch": null,
+                    "cheque_date": null,
+                    "active_cheque_key": null,
+                    "status_reason": null,
+                    "notes": null,
+                    "custom_fields": "{\"net\": null, \"pin\": null, \"proof\": null, \"wallet\": \"x\"}",
+                    "attachment_path": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "suppliers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 12
+                    },
+                    "changes": {
+                        "outstanding_balance": [
+                            "32176479.71",
+                            "32176229.21"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

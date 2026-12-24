@@ -1,0 +1,169 @@
+{
+    "id": "W3/cheque/write",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\ChequeService@saveAccount",
+            "args": [
+                {
+                    "$new": "App\\Models\\Cheques\\ChequeAccount",
+                    "args": {}
+                },
+                {
+                    "bank_key": "boc",
+                    "account_number": " 0012 ",
+                    "branch_name": "Fort",
+                    "account_name": "Main",
+                    "seal_text": "",
+                    "last_cheque_number": "000099"
+                }
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\ChequeService@write",
+            "args": [
+                {
+                    "cheque_account_id": {
+                        "$ref": "setup.0.result.id"
+                    },
+                    "cheque_date": "2026-07-01",
+                    "payee": " A. Perera ",
+                    "amount": "1,250.5",
+                    "cheque_number": "000100",
+                    "details": "",
+                    "is_account_payee": true,
+                    "is_crossed": false,
+                    "has_company_seal": true,
+                    "four_digit_year": true
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$model": "App\\Models\\Cheques\\Cheque",
+                        "where": {
+                            "id": {
+                                "$ref": "0.result.id"
+                            }
+                        }
+                    },
+                    "forBrowser"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@canPrint",
+            "args": [
+                {
+                    "$model": "App\\Models\\Cheques\\Cheque",
+                    "where": {
+                        "id": {
+                            "$ref": "0.result.id"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@markPrinted",
+            "args": [
+                {
+                    "$model": "App\\Models\\Cheques\\Cheque",
+                    "where": {
+                        "id": {
+                            "$ref": "0.result.id"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@canPrint",
+            "args": [
+                {
+                    "$model": "App\\Models\\Cheques\\Cheque",
+                    "where": {
+                        "id": {
+                            "$ref": "0.result.id"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@markPrinted",
+            "args": [
+                {
+                    "$model": "App\\Models\\Cheques\\Cheque",
+                    "where": {
+                        "id": {
+                            "$ref": "0.result.id"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@write",
+            "args": [
+                {
+                    "cheque_account_id": {
+                        "$ref": "setup.0.result.id"
+                    },
+                    "cheque_date": "2020-01-01",
+                    "payee": " A. Perera ",
+                    "amount": " 1 000 000 ",
+                    "cheque_number": "7",
+                    "details": "",
+                    "is_account_payee": true,
+                    "is_crossed": false,
+                    "has_company_seal": true,
+                    "four_digit_year": true
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Container\\Container@call",
+            "args": [
+                [
+                    {
+                        "$model": "App\\Models\\Cheques\\ChequeAccount",
+                        "where": {
+                            "account_number": "0012"
+                        }
+                    },
+                    "nextChequeNumber"
+                ],
+                {}
+            ]
+        },
+        {
+            "call": "App\\Services\\ChequeService@write",
+            "args": [
+                {
+                    "cheque_account_id": {
+                        "$ref": "setup.0.result.id"
+                    },
+                    "cheque_date": "2026-07-01",
+                    "payee": " A. Perera ",
+                    "amount": "1,250.5",
+                    "cheque_number": "000100",
+                    "details": "",
+                    "is_account_payee": true,
+                    "is_crossed": false,
+                    "has_company_seal": true,
+                    "four_digit_year": true
+                }
+            ]
+        }
+    ]
+}

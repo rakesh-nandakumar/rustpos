@@ -1,0 +1,21 @@
+{
+    "id": "W3/grn-calculator/refuse-discounts-text",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnDiscountCalculator@calculate",
+            "args": [
+                [
+                    {
+                        "quantity": 1.0,
+                        "unit_cost": 10,
+                        "discounts": "x"
+                    }
+                ]
+            ]
+        }
+    ]
+}

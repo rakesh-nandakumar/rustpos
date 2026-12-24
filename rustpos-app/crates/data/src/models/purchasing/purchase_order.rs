@@ -115,14 +115,18 @@ impl Hooks for PurchaseOrder {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Purchasing/PurchaseOrder.php:38-45
-// TODO(port): isDraft() app/Models/Purchasing/PurchaseOrder.php:77-80
-// TODO(port): isConfirmed() app/Models/Purchasing/PurchaseOrder.php:82-85
-// TODO(port): isReceivable() app/Models/Purchasing/PurchaseOrder.php:92-97
-// TODO(port): isFullyReceived() app/Models/Purchasing/PurchaseOrder.php:99-102
+use laravel::str;
+
+use crate::models::lookups::Status;
+use crate::models::purchasing::PurchaseOrderItem;
+use crate::support::{lazy, php};
 
 impl PurchaseOrder {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if php::empty(draft.get(Self::uuid).map(String::as_str)) {
+            draft.set(Self::uuid, str::ulid().to_string());
+        }
+
         Ok(())
     }
 
@@ -132,5 +136,53 @@ impl PurchaseOrder {
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    /// `$po->status`, loaded or not.
+    pub async fn current_status(&self) -> laravel::Result<Option<Status>> {
+        lazy::one(self.status.try_loaded(), self.status_id).await
+    }
+
+    async fn has_status(&self, codes: &[&str]) -> laravel::Result<bool> {
+        let status = self.current_status().await?;
+
+        Ok(status.is_some_and(|status| codes.contains(&status.code.as_str())))
+    }
+
+    pub async fn is_draft(&self) -> laravel::Result<bool> {
+        self.has_status(&[Status::PO_DRAFT]).await
+    }
+
+    pub async fn is_confirmed(&self) -> laravel::Result<bool> {
+        self.has_status(&[Status::PO_CONFIRMED]).await
+    }
+
+    /// Whether a GRN can receive goods against this order: confirmed or anything after it, but
+    /// never a draft that is still to be reviewed, nor a cancelled order.
+    pub async fn is_receivable(&self) -> laravel::Result<bool> {
+        self.has_status(&[
+            Status::PO_CONFIRMED,
+            Status::PO_SENT,
+            Status::PO_PARTIAL,
+            Status::PO_RECEIVED,
+        ])
+        .await
+    }
+
+    pub async fn is_fully_received(&self) -> laravel::Result<bool> {
+        let items = match self.items.try_loaded() {
+            Some(items) => items.to_vec(),
+            None => {
+                PurchaseOrderItem::scoped()
+                    .await?
+                    .filter(PurchaseOrderItem::purchase_order_id.eq(self.id))
+                    .get()
+                    .await?
+            }
+        };
+
+        Ok(items
+            .iter()
+            .all(|item| php::float(item.received_quantity.clone()) >= php::float(item.ordered_quantity.clone())))
     }
 }

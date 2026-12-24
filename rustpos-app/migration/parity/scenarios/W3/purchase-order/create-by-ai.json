@@ -1,0 +1,49 @@
+{
+    "id": "W3/purchase-order/create-by-ai",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PurchaseOrderService@create",
+            "args": [
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "ai_generated": true,
+                    "ai_summary": {
+                        "mode": "restock",
+                        "text": "Low"
+                    }
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "unit_id": 1,
+                        "quantity": 5,
+                        "unit_cost": 10,
+                        "ai_recommended_quantity": 6,
+                        "ai_reason": [
+                            "Low stock"
+                        ]
+                    },
+                    {
+                        "product_id": 121,
+                        "unit_id": 1,
+                        "quantity": 1
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\PurchaseOrderService@confirm",
+            "args": [
+                {
+                    "$ref": "0.result"
+                },
+                1
+            ]
+        }
+    ]
+}

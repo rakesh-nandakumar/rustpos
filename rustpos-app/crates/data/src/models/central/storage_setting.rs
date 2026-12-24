@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{Changes, Draft, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "storage_settings", morph = "App\\Models\\Central\\StorageSetting", hooks)]
+#[model(
+    connection = "shared",
+    table = "storage_settings",
+    morph = "App\\Models\\Central\\StorageSetting",
+    hooks
+)]
 pub struct StorageSetting {
     pub id: u64,
     pub config: Option<String>,
@@ -47,7 +52,26 @@ impl Hooks for StorageSetting {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): current() app/Models/Central/StorageSetting.php:48-51
-// TODO(port): decodedConfig() app/Models/Central/StorageSetting.php:64-79
 // TODO(port): hasUnreadableConfig() app/Models/Central/StorageSetting.php:87-90
 // TODO(port): writeConfig() app/Models/Central/StorageSetting.php:101-133
+
+use laravel::crypt;
+use serde_json::Value;
+
+use crate::support::{php, serialized};
+
+impl StorageSetting {
+    /// The only row, or `None` when nobody ever saved one.
+    pub async fn current() -> laravel::Result<Option<Self>> {
+        Self::scoped().await?.order_by(Self::id.asc()).first().await
+    }
+
+    /// The saved credentials. `None` when there are none, or when this `APP_KEY` can't read them:
+    /// the environment's credentials then count.
+    pub fn decoded_config(&self) -> Option<Value> {
+        let raw = self.config.as_deref().filter(|raw| !php::blank(Some(raw)))?;
+        let config = serialized::parse(&crypt::decrypt_string(raw).ok()?)?;
+
+        (config.is_object() || config.is_array()).then_some(config)
+    }
+}

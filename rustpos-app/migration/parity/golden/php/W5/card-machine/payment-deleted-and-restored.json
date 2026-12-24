@@ -1,0 +1,249 @@
+{
+    "id": "W5/card-machine/payment-deleted-and-restored",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Sales\\Transaction",
+                    "attributes": {
+                        "transaction_number": "TRN-000211",
+                        "customer_id": 55,
+                        "branch_id": 1,
+                        "pos_session_id": null,
+                        "payment_method_id": 2,
+                        "card_machine_id": 9001,
+                        "status_id": 19,
+                        "amount": 1500,
+                        "used_amount": 0,
+                        "usable_amount": 1500,
+                        "usable_pending": 0,
+                        "reference": "S-1",
+                        "note": null,
+                        "taken_on": "2026-06-15 10:00:00",
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch_code": null,
+                        "cheque_date": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 10:00:00",
+                        "created_at": "2026-06-15 10:00:00",
+                        "id": 254
+                    }
+                }
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "transaction.created",
+                        "description": "Admin User recorded a payment transaction of 1500 via CARD (status: approved).",
+                        "subject_type": "App\\Models\\Sales\\Transaction",
+                        "subject_id": 254,
+                        "context": "{\"amount\": \"1500\", \"method\": \"card\", \"status\": \"approved\"}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "card_machine_movements": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "1500.00",
+                        "transaction_id": 254,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": "S-1",
+                        "note": "Payment TRN-000211",
+                        "created_by": 1,
+                        "created_at": "2026-06-15 10:00:00"
+                    }
+                ]
+            },
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Machine 9001",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "identifier": "CM-9002",
+                        "name": "Machine 9002",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "document_sequences": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "next_value": [
+                                211,
+                                212
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-06-15 10:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "transactions": {
+                "inserted": [
+                    {
+                        "id": 254,
+                        "tenant_id": 1,
+                        "transaction_number": "TRN-000211",
+                        "customer_id": 55,
+                        "branch_id": 1,
+                        "payment_method_id": 2,
+                        "card_machine_id": 9001,
+                        "status_id": 19,
+                        "amount": "1500.00",
+                        "used_amount": "0.00",
+                        "usable_amount": "1500.00",
+                        "usable_pending": "0.00",
+                        "reference": "S-1",
+                        "note": null,
+                        "taken_on": "2026-06-15 10:00:00",
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch_code": null,
+                        "cheque_date": null,
+                        "custom_fields": null,
+                        "cheque_reminder_sent_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-15 10:00:00",
+                        "updated_at": "2026-06-15 10:00:00",
+                        "deleted_at": null,
+                        "pos_session_id": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "card_machine_movements": 2,
+            "card_machines": 9003,
+            "document_sequences": 12,
+            "transactions": 255
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": 1500.0
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "card_machine_movements": {
+            "inserted": [
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "card_machine_id": 9001,
+                    "type": "out",
+                    "source": "reversal",
+                    "amount": "1500.00",
+                    "transaction_id": 254,
+                    "invoice_id": null,
+                    "return_id": null,
+                    "settlement_id": null,
+                    "pos_session_id": null,
+                    "reason": null,
+                    "reference": "S-1",
+                    "note": "Payment TRN-000211 reversed (Payment TRN-000211)",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "card_machine_id": 9001,
+                    "type": "in",
+                    "source": "sale",
+                    "amount": "1500.00",
+                    "transaction_id": 254,
+                    "invoice_id": null,
+                    "return_id": null,
+                    "settlement_id": null,
+                    "pos_session_id": null,
+                    "reason": null,
+                    "reference": "S-1",
+                    "note": "Payment TRN-000211 restored (Payment TRN-000211)",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

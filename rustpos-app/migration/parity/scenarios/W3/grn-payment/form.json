@@ -1,0 +1,107 @@
+{
+    "id": "W3/grn-payment/form",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnPaymentService@detailsFromForm",
+            "args": [
+                null,
+                {
+                    "payment_type": "cash"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@detailsFromForm",
+            "args": [
+                1,
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@detailsFromForm",
+            "args": [
+                1,
+                {
+                    "payment_type": " "
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@detailsFromForm",
+            "args": [
+                1,
+                {
+                    "payment_type": "cash",
+                    "payment_reference": " a ",
+                    "cheque_number": "1"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@detailsFromForm",
+            "args": [
+                1,
+                {
+                    "payment_type": "cheque",
+                    "payment_reference": "a",
+                    "cheque_number": "1",
+                    "cheque_bank": "",
+                    "cheque_date": "2026-07-01"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@detailsFromForm",
+            "args": [
+                1,
+                {
+                    "payment_type": "split",
+                    "payment_allocations": {
+                        "x": {
+                            "method": "cash",
+                            "amount": 5,
+                            "extra": 1
+                        },
+                        "y": "no"
+                    }
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@detailsFromForm",
+            "args": [
+                1,
+                {
+                    "payment_type": "split"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@formState",
+            "args": [
+                null
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@formState",
+            "args": [
+                {
+                    "payment_type": "cash"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@detailsFromForm",
+            "args": [
+                1,
+                {
+                    "payment_type": "gold"
+                }
+            ]
+        }
+    ]
+}

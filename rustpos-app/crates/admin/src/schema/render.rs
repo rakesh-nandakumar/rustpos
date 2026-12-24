@@ -428,6 +428,13 @@ impl Node {
             data["field"] = field;
             data["is_disabled"] = self.disabled().await?.into();
             data["get_field_wrapper_view"] = "field-wrapper".into();
+            // `$applyStateBindingModifiers('wire:model')`.
+            data["wire_model"] = match self.props.get("live", &self.cx).await? {
+                Value::Null => "wire:model".into(),
+                Value::Number(wait) => format!("wire:model.live.debounce.{wait}ms").into(),
+                live if live == "blur" => "wire:model.blur".into(),
+                _ => "wire:model.live".into(),
+            };
         }
         if self.kind.is_entry() {
             data["entry"] = json!({ "get_state": state });

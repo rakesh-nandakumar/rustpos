@@ -104,20 +104,48 @@ impl Hooks for GrnItem {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Inventory/GrnItem.php:59-62
-// TODO(port): setSerialNumbersAttribute() app/Models/Inventory/GrnItem.php:75-80
-// TODO(port): paidQuantity() app/Models/Inventory/GrnItem.php:83-86
+use serde_json::Value;
+
+use crate::services::cost_tracking;
+use crate::support::{php, serial_input};
 
 impl GrnItem {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        cost_tracking::guard_new(draft, &[Self::unit_cost, Self::batch_cost, Self::cost_override]).await?;
+        let serials = draft.get(Self::serial_numbers).cloned().flatten();
+        draft.set(Self::serial_numbers, Self::serial_list(serials));
+
         Ok(())
     }
 
-    async fn on_updating(&mut self, _changes: &Changes<Self>) -> laravel::Result<()> {
+    async fn on_updating(&mut self, changes: &Changes<Self>) -> laravel::Result<()> {
+        cost_tracking::guard_changed(&mut self.unit_cost, changes, Self::unit_cost).await?;
+        cost_tracking::guard_changed(&mut self.batch_cost, changes, Self::batch_cost).await?;
+        cost_tracking::guard_changed(&mut self.cost_override, changes, Self::cost_override).await?;
+        if changes.has(Self::serial_numbers) {
+            self.serial_numbers = Self::serial_list(self.serial_numbers.take());
+        }
+
         Ok(())
     }
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    /// `setSerialNumbersAttribute()`: the form submits the serials as one text. They are stored as a
+    /// list, and none of them as null.
+    pub fn serial_list(serials: Option<PhpJson>) -> Option<PhpJson> {
+        let numbers = serial_input::numbers(&serials?.0);
+
+        (!numbers.is_empty()).then(|| PhpJson(Value::from(numbers)))
+    }
+
+    /// What is paid for: everything received, less the free units in it.
+    pub fn paid_quantity(&self) -> f64 {
+        php::round(
+            php::float(self.quantity.clone()) - php::float(self.free_quantity.clone()),
+            4,
+        )
     }
 }

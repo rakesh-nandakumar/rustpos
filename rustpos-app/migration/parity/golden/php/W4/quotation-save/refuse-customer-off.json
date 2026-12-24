@@ -1,0 +1,42 @@
+{
+    "id": "W4/quotation-save/refuse-customer-off",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "customers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 55
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "customers": 76
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Database\\Eloquent\\ModelNotFoundException",
+                "message": "No query results for model [App\\Models\\Customers\\Customer] 55"
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,71 @@
+{
+    "id": "W3/supplier-payment/deleted-supplier-kept",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\SupplierPaymentService@save",
+            "args": [
+                {
+                    "$new": "App\\Models\\Purchasing\\SupplierPayment",
+                    "args": {}
+                },
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "amount": "250.50",
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14"
+                }
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE suppliers SET deleted_at = '2026-06-01' WHERE id = 12"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\SupplierPaymentService@save",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "amount": "250.50",
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14",
+                    "notes": "x"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\SupplierPaymentService@save",
+            "args": [
+                {
+                    "$new": "App\\Models\\Purchasing\\SupplierPayment",
+                    "args": {}
+                },
+                {
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "amount": "250.50",
+                    "payment_date": "2026-06-14",
+                    "status": "paid",
+                    "settled_date": "2026-06-14"
+                }
+            ]
+        }
+    ]
+}

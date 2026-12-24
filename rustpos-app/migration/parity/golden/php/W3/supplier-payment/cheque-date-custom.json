@@ -1,0 +1,149 @@
+{
+    "id": "W3/supplier-payment/cheque-date-custom",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "suppliers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 12
+                        },
+                        "changes": {
+                            "cheque_maturity_period": [
+                                null,
+                                "custom"
+                            ],
+                            "cheque_maturity_custom_value": [
+                                null,
+                                10
+                            ],
+                            "cheque_maturity_custom_unit": [
+                                null,
+                                "days"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "suppliers": 19
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Purchasing\\SupplierPayment",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "grn_id": null,
+                    "payment_method_id": 4,
+                    "payment_number": "SP-202600001",
+                    "amount": "250.50",
+                    "payment_date": "2026-01-31",
+                    "status": "pending",
+                    "settled_date": null,
+                    "reference": null,
+                    "invoice_reference": null,
+                    "payee": null,
+                    "bank_name": null,
+                    "bank_account": "55-1",
+                    "cheque_number": "000123",
+                    "cheque_bank": "BOC",
+                    "cheque_branch": null,
+                    "cheque_date": "2026-02-10",
+                    "active_cheque_key": "d6a726c0996999fd77d6b29757523e5f2e73d817057ff7c28ff1fce18322f2bb",
+                    "status_reason": null,
+                    "notes": null,
+                    "custom_fields": "[]",
+                    "attachment_path": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.created",
+                    "description": "Recorded supplier payment SP-202600001.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 1,
+                    "context": "{\"after\": {\"id\": 1, \"amount\": \"250.50\", \"grn_id\": null, \"status\": \"pending\", \"branch_id\": 1, \"tenant_id\": 1, \"created_at\": \"2026-06-15T10:00:00.000000Z\", \"created_by\": 1, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": \"BOC\", \"cheque_date\": \"2026-02-10T00:00:00.000000Z\", \"supplier_id\": 12, \"bank_account\": \"55-1\", \"payment_date\": \"2026-01-31T00:00:00.000000Z\", \"settled_date\": null, \"cheque_number\": \"000123\", \"custom_fields\": [], \"status_reason\": null, \"payment_number\": \"SP-202600001\", \"active_cheque_key\": \"d6a726c0996999fd77d6b29757523e5f2e73d817057ff7c28ff1fce18322f2bb\", \"payment_method_id\": 4}, \"before\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "supplier_payment:2026",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "supplier_payments": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "grn_id": null,
+                    "payment_method_id": 4,
+                    "payment_number": "SP-202600001",
+                    "amount": "250.50",
+                    "payment_date": "2026-01-31",
+                    "status": "pending",
+                    "settled_date": null,
+                    "reference": null,
+                    "invoice_reference": null,
+                    "payee": null,
+                    "bank_name": null,
+                    "bank_account": "55-1",
+                    "cheque_number": "000123",
+                    "cheque_bank": "BOC",
+                    "cheque_branch": null,
+                    "cheque_date": "2026-02-10",
+                    "active_cheque_key": "d6a726c0996999fd77d6b29757523e5f2e73d817057ff7c28ff1fce18322f2bb",
+                    "status_reason": null,
+                    "notes": null,
+                    "custom_fields": "[]",
+                    "attachment_path": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

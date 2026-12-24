@@ -1,0 +1,759 @@
+{
+    "id": "W3/grn-update/lines",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Grn",
+                "attributes": {
+                    "id": 82,
+                    "tenant_id": 1,
+                    "grn_number": "DOC-00082",
+                    "branch_id": 1,
+                    "supplier_document_id": null,
+                    "supplier_id": 12,
+                    "purchase_order_id": null,
+                    "grn_status_id": 2,
+                    "reference": "NEW-1",
+                    "grn_date": "2026-06-01",
+                    "note": "Changed",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "discounts": "[]",
+                    "gross_total": 7800.0,
+                    "free_discount_total": 0.0,
+                    "line_discount_total": 0.0,
+                    "bill_discount_total": 0.0,
+                    "expenses": "[{\"label\":\"Transport\",\"amount\":40}]",
+                    "expense_total": 40.0,
+                    "net_total": 7840.0,
+                    "total_cost": 7840.0,
+                    "free_goods_allocation": "item",
+                    "payment_details": null,
+                    "prn_credit_details": "[]",
+                    "supplier_adjustment_reason": null,
+                    "supplier_adjustment_other_reason": null,
+                    "supplier_adjustment_amount": "0.00"
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Inventory\\GrnItem",
+                            "attributes": {
+                                "id": 1033,
+                                "tenant_id": 1,
+                                "grn_id": 82,
+                                "product_id": 41,
+                                "unit_id": 2,
+                                "expiry_date": null,
+                                "manufacture_date": null,
+                                "batch_cost": null,
+                                "stock_batch_id": 41,
+                                "serial_numbers": null,
+                                "quantity": 3.0,
+                                "unit_cost": 2500.0,
+                                "sale_price": "165.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "free_quantity": 0.0,
+                                "discounts": "[]",
+                                "gross_total": 7500.0,
+                                "free_discount_total": 0.0,
+                                "line_discount_total": 0.0,
+                                "bill_discount_total": 0.0,
+                                "expense_total": 38.46,
+                                "net_total": 7538.46,
+                                "effective_unit_cost": 2512.82,
+                                "cost_override": null,
+                                "calculated_unit_cost": 2512.82,
+                                "cost_total": 7538.46,
+                                "markup_percentage": null,
+                                "min_sale_price": null,
+                                "discount_limit_price": null,
+                                "min_sale_price_entered": false
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 41,
+                                        "name": "Red Lentils (Dhal) 1kg",
+                                        "sku": "GRO-RICE-005",
+                                        "base_unit_id": 5,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "markup_percentage": null
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Inventory\\GrnItem",
+                            "attributes": {
+                                "id": 1034,
+                                "tenant_id": 1,
+                                "grn_id": 82,
+                                "product_id": 121,
+                                "unit_id": 1,
+                                "expiry_date": null,
+                                "manufacture_date": null,
+                                "batch_cost": null,
+                                "stock_batch_id": 121,
+                                "serial_numbers": null,
+                                "quantity": 5.0,
+                                "unit_cost": 60.0,
+                                "sale_price": "95.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "free_quantity": 0.0,
+                                "discounts": "[]",
+                                "gross_total": 300.0,
+                                "free_discount_total": 0.0,
+                                "line_discount_total": 0.0,
+                                "bill_discount_total": 0.0,
+                                "expense_total": 1.54,
+                                "net_total": 301.54,
+                                "effective_unit_cost": 60.308,
+                                "cost_override": null,
+                                "calculated_unit_cost": 60.308,
+                                "cost_total": 301.54,
+                                "markup_percentage": null,
+                                "min_sale_price": null,
+                                "discount_limit_price": null,
+                                "min_sale_price_entered": false
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 121,
+                                        "name": "Cafe Latte",
+                                        "sku": "CAFE-HOT-003",
+                                        "base_unit_id": 1,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "markup_percentage": null
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "branch": {
+                        "$model": "App\\Models\\Branch",
+                        "attributes": {
+                            "id": 1,
+                            "name": "Colombo City Store"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Grn",
+                "attributes": {
+                    "id": 82,
+                    "tenant_id": 1,
+                    "grn_number": "DOC-00082",
+                    "branch_id": 1,
+                    "supplier_document_id": null,
+                    "supplier_id": 12,
+                    "purchase_order_id": null,
+                    "grn_status_id": 1,
+                    "reference": "NEW-1",
+                    "grn_date": "2026-06-01",
+                    "note": "Changed",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "confirmed_by": null,
+                    "confirmed_at": null,
+                    "discounts": "[]",
+                    "gross_total": "7800.00",
+                    "free_discount_total": "0.00",
+                    "line_discount_total": "0.00",
+                    "bill_discount_total": "0.00",
+                    "expenses": "[{\"label\": \"Transport\", \"amount\": 40}]",
+                    "expense_total": "40.00",
+                    "net_total": "7840.00",
+                    "total_cost": "7840.00",
+                    "free_goods_allocation": "item",
+                    "payment_details": null,
+                    "prn_credit_details": "[]",
+                    "supplier_adjustment_reason": null,
+                    "supplier_adjustment_other_reason": null,
+                    "supplier_adjustment_amount": "0.00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\Grn",
+                "attributes": {
+                    "id": 82,
+                    "tenant_id": 1,
+                    "grn_number": "DOC-00082",
+                    "branch_id": 1,
+                    "supplier_document_id": null,
+                    "supplier_id": 12,
+                    "purchase_order_id": null,
+                    "grn_status_id": 2,
+                    "reference": "NEW-1",
+                    "grn_date": "2026-06-01",
+                    "note": "Changed",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "discounts": "[]",
+                    "gross_total": 7800.0,
+                    "free_discount_total": 0.0,
+                    "line_discount_total": 0.0,
+                    "bill_discount_total": 0.0,
+                    "expenses": "[{\"label\":\"Transport\",\"amount\":40}]",
+                    "expense_total": 40.0,
+                    "net_total": 7840.0,
+                    "total_cost": 7840.0,
+                    "free_goods_allocation": "item",
+                    "payment_details": null,
+                    "prn_credit_details": "[]",
+                    "supplier_adjustment_reason": null,
+                    "supplier_adjustment_other_reason": null,
+                    "supplier_adjustment_amount": "0.00"
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Inventory\\GrnItem",
+                            "attributes": {
+                                "id": 1033,
+                                "tenant_id": 1,
+                                "grn_id": 82,
+                                "product_id": 41,
+                                "unit_id": 2,
+                                "expiry_date": null,
+                                "manufacture_date": null,
+                                "batch_cost": null,
+                                "stock_batch_id": 41,
+                                "serial_numbers": null,
+                                "quantity": 3.0,
+                                "unit_cost": 2500.0,
+                                "sale_price": "165.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "free_quantity": 0.0,
+                                "discounts": "[]",
+                                "gross_total": 7500.0,
+                                "free_discount_total": 0.0,
+                                "line_discount_total": 0.0,
+                                "bill_discount_total": 0.0,
+                                "expense_total": 38.46,
+                                "net_total": 7538.46,
+                                "effective_unit_cost": 2512.82,
+                                "cost_override": null,
+                                "calculated_unit_cost": 2512.82,
+                                "cost_total": 7538.46,
+                                "markup_percentage": null,
+                                "min_sale_price": null,
+                                "discount_limit_price": null,
+                                "min_sale_price_entered": false
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 41,
+                                        "name": "Red Lentils (Dhal) 1kg",
+                                        "sku": "GRO-RICE-005",
+                                        "base_unit_id": 5,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "markup_percentage": null
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Inventory\\GrnItem",
+                            "attributes": {
+                                "id": 1034,
+                                "tenant_id": 1,
+                                "grn_id": 82,
+                                "product_id": 121,
+                                "unit_id": 1,
+                                "expiry_date": null,
+                                "manufacture_date": null,
+                                "batch_cost": null,
+                                "stock_batch_id": 121,
+                                "serial_numbers": null,
+                                "quantity": 5.0,
+                                "unit_cost": 60.0,
+                                "sale_price": "95.00",
+                                "created_at": "2026-06-15 10:00:00",
+                                "updated_at": "2026-06-15 10:00:00",
+                                "free_quantity": 0.0,
+                                "discounts": "[]",
+                                "gross_total": 300.0,
+                                "free_discount_total": 0.0,
+                                "line_discount_total": 0.0,
+                                "bill_discount_total": 0.0,
+                                "expense_total": 1.54,
+                                "net_total": 301.54,
+                                "effective_unit_cost": 60.308,
+                                "cost_override": null,
+                                "calculated_unit_cost": 60.308,
+                                "cost_total": 301.54,
+                                "markup_percentage": null,
+                                "min_sale_price": null,
+                                "discount_limit_price": null,
+                                "min_sale_price_entered": false
+                            },
+                            "relations": {
+                                "product": {
+                                    "$model": "App\\Models\\Catalog\\Product",
+                                    "attributes": {
+                                        "id": 121,
+                                        "name": "Cafe Latte",
+                                        "sku": "CAFE-HOT-003",
+                                        "base_unit_id": 1,
+                                        "is_batch_tracked": 0,
+                                        "is_serial_tracked": 0,
+                                        "is_expiry_tracked": 0,
+                                        "markup_percentage": null
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "branch": {
+                        "$model": "App\\Models\\Branch",
+                        "attributes": {
+                            "id": 1,
+                            "name": "Colombo City Store"
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "grn.created",
+                    "description": "Admin User created GRN DOC-00082 at branch \"Colombo City Store\" as a draft with 2 item(s). Reference: GRN-00054.",
+                    "subject_type": "App\\Models\\Inventory\\Grn",
+                    "subject_id": 82,
+                    "context": "{\"note\": null, \"branch\": \"Colombo City Store\", \"status\": \"draft\", \"reference\": \"GRN-00054\", \"grn_number\": \"DOC-00082\", \"items_count\": 2}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "grn.updated",
+                    "description": "Grn - Updated on Grn#82.",
+                    "subject_type": "App\\Models\\Inventory\\Grn",
+                    "subject_id": 82,
+                    "context": "{\"grn_number\": \"DOC-00082\", \"items_count\": 2}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Red Lentils (Dhal) 1kg\" at \"Colombo City Store\" via Purchase (GRN): qty 25 → 97 (72 unit(s) in). Reference: DOC-00082.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Colombo City Store\", \"product\": \"Red Lentils (Dhal) 1kg\", \"movement_code\": \"purchase\", \"movement_type\": \"Purchase (GRN)\", \"quantity_after\": 97, \"quantity_before\": 25, \"quantity_change\": 72, \"reference_number\": \"DOC-00082\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Cafe Latte\" at \"Colombo City Store\" via Purchase (GRN): qty 165.06 → 170.06 (5 unit(s) in). Reference: DOC-00082.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Colombo City Store\", \"product\": \"Cafe Latte\", \"movement_code\": \"purchase\", \"movement_type\": \"Purchase (GRN)\", \"quantity_after\": 170.06, \"quantity_before\": 165.06, \"quantity_change\": 5, \"reference_number\": \"DOC-00082\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "grn.confirmed",
+                    "description": "Admin User confirmed GRN DOC-00082 at branch \"Colombo City Store\". Stock updated for 2 item(s).",
+                    "subject_type": "App\\Models\\Inventory\\Grn",
+                    "subject_id": 82,
+                    "context": "{\"items\": [{\"qty\": 3, \"batch\": \"BATCH-000041\", \"product\": \"Red Lentils (Dhal) 1kg\", \"discounts\": [], \"net_total\": \"7538.46\", \"cost_price\": \"2512.820000\", \"sale_price\": 165, \"free_quantity\": 0, \"min_sale_price\": null, \"cost_price_entered\": false, \"bill_discount_total\": \"0.00\", \"discount_limit_price\": null, \"min_sale_price_entered\": false}, {\"qty\": 5, \"batch\": \"BATCH-000121\", \"product\": \"Cafe Latte\", \"discounts\": [], \"net_total\": \"301.54\", \"cost_price\": \"60.308000\", \"sale_price\": 95, \"free_quantity\": 0, \"min_sale_price\": null, \"cost_price_entered\": false, \"bill_discount_total\": \"0.00\", \"discount_limit_price\": null, \"min_sale_price_entered\": false}], \"branch\": \"Colombo City Store\", \"expenses\": [{\"label\": \"Transport\", \"amount\": 40}], \"discounts\": [], \"net_total\": \"7840.00\", \"grn_number\": \"DOC-00082\", \"items_count\": 2, \"supplier_debit\": 7800, \"supplier_payable\": 7800, \"free_goods_allocation\": \"item\", \"supplier_adjustment_amount\": \"0.00\", \"supplier_adjustment_reason\": null, \"supplier_adjustment_other_reason\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 41
+                    },
+                    "changes": {
+                        "quantity": [
+                            "25.0000",
+                            "97.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 121
+                    },
+                    "changes": {
+                        "quantity": [
+                            "165.0600",
+                            "170.0600"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 4
+                    },
+                    "changes": {
+                        "next_value": [
+                            54,
+                            55
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 5
+                    },
+                    "changes": {
+                        "next_value": [
+                            82,
+                            83
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "grn_items": {
+            "inserted": [
+                {
+                    "id": 1033,
+                    "tenant_id": 1,
+                    "grn_id": 82,
+                    "product_id": 41,
+                    "unit_id": 2,
+                    "expiry_date": null,
+                    "manufacture_date": null,
+                    "batch_cost": null,
+                    "stock_batch_id": 41,
+                    "serial_numbers": null,
+                    "quantity": "3.0000",
+                    "unit_cost": "2500.00",
+                    "sale_price": "165.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "free_quantity": "0.0000",
+                    "discounts": "[]",
+                    "gross_total": "7500.00",
+                    "free_discount_total": "0.00",
+                    "line_discount_total": "0.00",
+                    "bill_discount_total": "0.00",
+                    "expense_total": "38.46",
+                    "net_total": "7538.46",
+                    "effective_unit_cost": "2512.820000",
+                    "cost_override": null,
+                    "calculated_unit_cost": "2512.820000",
+                    "cost_total": "7538.460000",
+                    "markup_percentage": null,
+                    "min_sale_price": null,
+                    "discount_limit_price": null,
+                    "min_sale_price_entered": 0
+                },
+                {
+                    "id": 1034,
+                    "tenant_id": 1,
+                    "grn_id": 82,
+                    "product_id": 121,
+                    "unit_id": 1,
+                    "expiry_date": null,
+                    "manufacture_date": null,
+                    "batch_cost": null,
+                    "stock_batch_id": 121,
+                    "serial_numbers": null,
+                    "quantity": "5.0000",
+                    "unit_cost": "60.00",
+                    "sale_price": "95.00",
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "free_quantity": "0.0000",
+                    "discounts": "[]",
+                    "gross_total": "300.00",
+                    "free_discount_total": "0.00",
+                    "line_discount_total": "0.00",
+                    "bill_discount_total": "0.00",
+                    "expense_total": "1.54",
+                    "net_total": "301.54",
+                    "effective_unit_cost": "60.308000",
+                    "cost_override": null,
+                    "calculated_unit_cost": "60.308000",
+                    "cost_total": "301.540000",
+                    "markup_percentage": null,
+                    "min_sale_price": null,
+                    "discount_limit_price": null,
+                    "min_sale_price_entered": 0
+                }
+            ]
+        },
+        "grns": {
+            "inserted": [
+                {
+                    "id": 82,
+                    "tenant_id": 1,
+                    "grn_number": "DOC-00082",
+                    "branch_id": 1,
+                    "supplier_document_id": null,
+                    "supplier_id": 12,
+                    "purchase_order_id": null,
+                    "grn_status_id": 2,
+                    "reference": "NEW-1",
+                    "grn_date": "2026-06-01",
+                    "note": "Changed",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:00:00",
+                    "updated_at": "2026-06-15 10:00:00",
+                    "deleted_at": null,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 10:00:00",
+                    "discounts": "[]",
+                    "gross_total": "7800.00",
+                    "free_discount_total": "0.00",
+                    "line_discount_total": "0.00",
+                    "bill_discount_total": "0.00",
+                    "expenses": "[{\"label\": \"Transport\", \"amount\": 40}]",
+                    "expense_total": "40.00",
+                    "net_total": "7840.00",
+                    "total_cost": "7840.00",
+                    "free_goods_allocation": "item",
+                    "payment_details": null,
+                    "prn_credit_details": "[]",
+                    "supplier_adjustment_reason": null,
+                    "supplier_adjustment_other_reason": null,
+                    "supplier_adjustment_amount": "0.00"
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 41
+                    },
+                    "changes": {
+                        "received_quantity": [
+                            "36.0000",
+                            "108.0000"
+                        ],
+                        "available_quantity": [
+                            "25.0000",
+                            "97.0000"
+                        ],
+                        "batch_cost": [
+                            "1030.120000",
+                            null
+                        ],
+                        "sale_price": [
+                            "1492.93",
+                            "165.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 120
+                    },
+                    "changes": {
+                        "sale_price": [
+                            "313.65",
+                            "180.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 121
+                    },
+                    "changes": {
+                        "received_quantity": [
+                            "169.0600",
+                            "174.0600"
+                        ],
+                        "available_quantity": [
+                            "165.0600",
+                            "170.0600"
+                        ],
+                        "batch_cost": [
+                            "179.150006",
+                            null
+                        ],
+                        "sale_price": [
+                            "303.65",
+                            "95.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 41,
+                    "stock_batch_id": 41,
+                    "movement_type_id": 13,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 82,
+                    "reference_number": "DOC-00082",
+                    "quantity_before": "25.0000",
+                    "quantity_change": "72.0000",
+                    "quantity_after": "97.0000",
+                    "unit_id": 5,
+                    "unit_cost": "104.700833",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 121,
+                    "stock_batch_id": 121,
+                    "movement_type_id": 13,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 82,
+                    "reference_number": "DOC-00082",
+                    "quantity_before": "165.0600",
+                    "quantity_change": "5.0000",
+                    "quantity_after": "170.0600",
+                    "unit_id": 1,
+                    "unit_cost": "60.308000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "supplier_ledgers": {
+            "inserted": [
+                {
+                    "id": 76,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000002",
+                    "supplier_id": 12,
+                    "reference_type": "App\\Models\\Inventory\\Grn",
+                    "reference_id": 82,
+                    "reference_number": "DOC-00082",
+                    "ledger_entry_type_id": 1,
+                    "amount": "7800.00",
+                    "balance_after": "32184279.71",
+                    "note": "GRN DOC-00082 received",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 10:00:00"
+                }
+            ]
+        },
+        "suppliers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 12
+                    },
+                    "changes": {
+                        "outstanding_balance": [
+                            "32176479.71",
+                            "32184279.71"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 10:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

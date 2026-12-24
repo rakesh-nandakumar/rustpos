@@ -1,0 +1,73 @@
+{
+    "id": "W3/grn/supplier-products",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 41
+                        },
+                        "changes": {
+                            "supplier_id": [
+                                null,
+                                12
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "supplier_id": [
+                                null,
+                                3
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "\"Cafe Latte\" has no supplier set, so it cannot be received from Hintz (Pvt) Ltd. Add it under Suppliers → Hintz (Pvt) Ltd → Add products first.",
+                "errors": {
+                    "items.1.product_id": [
+                        "\"Cafe Latte\" has no supplier set, so it cannot be received from Hintz (Pvt) Ltd. Add it under Suppliers → Hintz (Pvt) Ltd → Add products first."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

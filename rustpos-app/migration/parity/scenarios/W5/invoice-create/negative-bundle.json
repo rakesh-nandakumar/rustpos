@@ -1,0 +1,37 @@
+{
+    "id": "W5/invoice-create/negative-bundle",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE tenant_settings SET pos_allow_negative_stock = 1 WHERE tenant_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "sales",
+                    "branch_id": 1,
+                    "customer_id": 55
+                },
+                [
+                    {
+                        "product_bundle_id": 1,
+                        "product_name": "Breakfast Combo",
+                        "quantity": 130,
+                        "unit_price": 477.94
+                    }
+                ],
+                []
+            ]
+        }
+    ]
+}

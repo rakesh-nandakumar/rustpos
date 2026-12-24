@@ -31,6 +31,26 @@ pub async fn block<T>(
         tokio::time::sleep(PAUSE).await;
     }
 
+    run(key, owner, callback).await
+}
+
+/// `Cache::lock($name, $seconds)->get()`, which doesn't wait: `None` when somebody else holds the
+/// lock. It's released after `callback`.
+pub async fn attempt<T>(
+    name: &str,
+    seconds: i64,
+    callback: impl AsyncFnOnce() -> laravel::Result<T>,
+) -> laravel::Result<Option<T>> {
+    let key = php_cache::prefixed(name);
+    let owner = str::random(16);
+    if !acquire(&key, &owner, seconds).await? {
+        return Ok(None);
+    }
+
+    run(key, owner, callback).await.map(Some)
+}
+
+async fn run<T>(key: String, owner: String, callback: impl AsyncFnOnce() -> laravel::Result<T>) -> laravel::Result<T> {
     let result = callback().await;
     let released = shared::table("cache_locks")
         .filter(col("key").eq(key))

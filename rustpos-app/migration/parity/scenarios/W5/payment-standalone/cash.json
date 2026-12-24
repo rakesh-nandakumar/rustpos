@@ -1,0 +1,24 @@
+{
+    "id": "W5/payment-standalone/cash",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@createStandalone",
+            "args": [
+                {
+                    "payment_method": "cash",
+                    "customer_id": 55,
+                    "amount": 1500.255,
+                    "branch_id": 1,
+                    "pos_session_id": 13,
+                    "note": "Deposit",
+                    "taken_on": "2026-06-14 08:00:00"
+                }
+            ]
+        }
+    ]
+}

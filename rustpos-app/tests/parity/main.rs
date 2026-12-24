@@ -13,7 +13,9 @@ mod args;
 mod calls;
 mod compare;
 mod database;
+mod files;
 
+use std::collections::BTreeMap;
 use std::fs::File;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -132,7 +134,12 @@ async fn run_shard(shard: usize) -> laravel::Result<()> {
         .create();
 
     app.scope(async || {
+        let disks = files::Disks::fake()?;
         let before = Snapshot::take().await?;
+        // A run that was stopped halfway leaves the ids it used behind.
+        let ids = database::next_ids().await?;
+        database::set_auto_increment(ids.keys().map(|table| (table, 1))).await?;
+        let ids = database::next_ids().await?;
         let mut failed = Vec::new();
         for file in &files {
             let scenario = read(file);
@@ -143,9 +150,11 @@ async fn run_shard(shard: usize) -> laravel::Result<()> {
                 continue;
             }
             let golden = read(&golden);
-            match run(&app, &scenario, &golden["setup"], &before).await? {
+            disks.empty().await?;
+            match run(&app, &scenario, &golden["setup"], &before, &ids).await? {
                 Run::NotPorted(call) => println!("TODO  {id}: {call}"),
-                Run::Done(record) => {
+                Run::Done(mut record) => {
+                    record["files"] = disks.written().await?;
                     let differences = compare::differences(&golden, &record);
                     if differences.is_empty() {
                         println!("PASS  {id}");
@@ -167,12 +176,18 @@ enum Run {
     NotPorted(String),
 }
 
-async fn run(app: &Application, scenario: &Value, setup: &Value, before: &Snapshot) -> laravel::Result<Run> {
+async fn run(
+    app: &Application,
+    scenario: &Value,
+    setup: &Value,
+    before: &Snapshot,
+    ids: &BTreeMap<String, u64>,
+) -> laravel::Result<Run> {
     let next_ids = setup["next_ids"].as_object().cloned().unwrap_or_default();
     database::set_auto_increment(next_ids.iter().map(|(table, id)| (table, id.as_u64().expect("an id")))).await?;
 
     let mut transaction = shared::connection()?.begin().await?;
-    let (steps, changes) = transaction
+    let (steps, changes, used) = transaction
         .scope(async |_| {
             let start = if setup.is_null() {
                 None
@@ -186,11 +201,21 @@ async fn run(app: &Application, scenario: &Value, setup: &Value, before: &Snapsh
                 .await?;
             let changes = start.as_ref().unwrap_or(before).changes(&Snapshot::take().await?);
 
-            Ok((steps, changes))
+            let mut used = database::next_ids().await?;
+            used.retain(|table, id| ids.get(table) != Some(id));
+
+            Ok((steps, changes, used))
         })
         .await?;
     transaction.rollback().await?;
-    database::set_auto_increment(next_ids.keys().chain(changes.keys()).map(|table| (table, 1))).await?;
+    database::set_auto_increment(
+        next_ids
+            .keys()
+            .chain(changes.keys())
+            .chain(used.keys())
+            .map(|table| (table, 1)),
+    )
+    .await?;
 
     Ok(match steps {
         Err(call) => Run::NotPorted(call),
@@ -233,7 +258,8 @@ async fn play(app: &Application, scenario: &Value, setup: &Value) -> laravel::Re
                     travel_to(app, time).await?;
                 }
                 let args = Args::resolve(&step["args"], &results).await?;
-                match calls::call(call, &args).await {
+                // Boxed: the future of every service together is too big for the stack.
+                match Box::pin(calls::call(call, &args)).await {
                     None => return Ok(Err(call.to_owned())),
                     Some(Ok(value)) => {
                         results.push(&value);

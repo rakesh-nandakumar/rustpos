@@ -1,0 +1,38 @@
+{
+    "id": "W5/payment-settle/refuse-paid",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\PaymentService@settleInvoice",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 411
+                    }
+                },
+                [
+                    {
+                        "method": "cash",
+                        "amount": 1.0
+                    }
+                ]
+            ]
+        },
+        {
+            "call": "App\\Services\\PaymentService@recomputeInvoicePayment",
+            "args": [
+                {
+                    "$model": "App\\Models\\Sales\\Invoice",
+                    "where": {
+                        "id": 411
+                    }
+                }
+            ]
+        }
+    ]
+}

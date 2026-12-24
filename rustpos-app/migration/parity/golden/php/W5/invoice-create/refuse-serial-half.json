@@ -1,0 +1,189 @@
+{
+    "id": "W5/invoice-create/refuse-serial-half",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_serials": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009001",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9001",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009002",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9002",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009003",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9003",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009004",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9004",
+                        "status_id": 47,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9005,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009005",
+                        "product_id": 120,
+                        "stock_batch_id": null,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9005",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9006,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009006",
+                        "product_id": 85,
+                        "stock_batch_id": 85,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9006",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ],
+                            "is_serial_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_serials": 9007,
+            "products": 155
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\StockReferenceException",
+                "message": "Product Cappuccino: exactly 2 serial number(s) must be selected for this line, 2 given"
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

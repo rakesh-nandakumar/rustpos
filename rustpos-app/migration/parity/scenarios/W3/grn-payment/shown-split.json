@@ -1,0 +1,69 @@
+{
+    "id": "W3/grn-payment/shown-split",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "payment_details": {
+                        "payment_type": "split",
+                        "payment_allocations": [
+                            {
+                                "method": "cash",
+                                "amount": 40
+                            },
+                            {
+                                "method": "cheque",
+                                "amount": "60.00",
+                                "cheque_number": "5",
+                                "cheque_bank": "HNB",
+                                "cheque_date": "2026-07-15"
+                            }
+                        ]
+                    }
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 1.0,
+                        "unit_cost": 100,
+                        "sale_price": 180
+                    }
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\GrnPaymentService@displayDetails",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@allocationsForConfirmation",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\GrnPaymentService@allocationsForConfirmation",
+            "args": [
+                {
+                    "$ref": "setup.0.result"
+                },
+                0
+            ]
+        }
+    ]
+}

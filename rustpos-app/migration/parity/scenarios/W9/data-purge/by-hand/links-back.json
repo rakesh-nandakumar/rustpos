@@ -1,0 +1,60 @@
+{
+    "id": "W9/data-purge/by-hand/links-back",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::insert",
+            "args": [
+                "insert into `tenant_data_purges` (`id`, `uuid`, `tenant_id`, `status`, `selections`, `summary`, `fingerprint`, `backup_path`, `backup_sha256`, `created_at`, `updated_at`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    9001,
+                    "9b2f0a52-0000-4000-8000-000000000001",
+                    1,
+                    "completed",
+                    "[]",
+                    "{}",
+                    "x",
+                    "tenant-data-backups/1/by-hand.ndjson.gz",
+                    "74d819c2e9aba9d5d6bd6c5e3594ff07fb3956921a5c5f336bba770644d9b352",
+                    "2026-06-10 08:00:00",
+                    "2026-06-10 08:00:00"
+                ]
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "Illuminate\\Support\\Facades\\Storage::put",
+            "args": [
+                "tenant-data-backups/1/by-hand.ndjson.gz",
+                "{\"type\":\"header\",\"version\":1,\"tenant_id\":1,\"created_at\":\"2026-06-10 08:00:00\",\"order\":[\"quotations\",\"quotation_items\"],\"columns\":{\"quotations\":[\"id\",\"tenant_id\",\"quotation_number\",\"branch_id\",\"customer_id\",\"status\",\"created_at\",\"updated_at\",\"gone_column\"],\"quotation_items\":[\"id\",\"tenant_id\",\"quotation_id\",\"product_id\",\"product_name\",\"quantity\",\"reference_price\",\"unit_price\",\"line_total\"]}}\n{\"type\":\"nullify\",\"table\":\"invoices\",\"column\":\"customer_id\",\"loose\":false,\"rows\":{\"1\":1,\"2\":1,\"3\":99999,\"999999\":1}}\n{\"type\":\"reconcile\",\"changes\":[{\"kind\":\"set\",\"table\":\"vouchers\",\"id\":1,\"column\":\"status_id\",\"old\":65,\"new\":62},{\"kind\":\"set\",\"table\":\"vouchers\",\"id\":2,\"column\":\"status_id\",\"old\":65,\"new\":64},{\"kind\":\"delta\",\"table\":\"vouchers\",\"id\":3,\"column\":\"used_count\",\"amount\":-2},{\"kind\":\"delta\",\"table\":\"branch_stock\",\"id\":1,\"column\":\"quantity\",\"amount\":-2.125},{\"kind\":\"delta\",\"table\":\"branch_stock\",\"id\":999999,\"column\":\"quantity\",\"amount\":1},{\"kind\":\"delta\",\"table\":\"vouchers\",\"id\":5,\"column\":\"used_count\",\"amount\":0}]}\n{\"type\":\"footer\",\"counts\":{}}\n"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update invoices set customer_id = null where id < 3",
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataRestoreService@restore",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\TenantDataPurge",
+                    "where": {
+                        "id": 9001
+                    }
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,49 @@
+{
+    "id": "W3/grn/create-discounts",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnService@create",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "supplier_id": 12,
+                    "discounts": [
+                        {
+                            "type": "percentage",
+                            "value": 5,
+                            "label": " Bill "
+                        }
+                    ],
+                    "free_goods_allocation": "bill"
+                },
+                [
+                    {
+                        "product_id": 120,
+                        "quantity": 12.0,
+                        "unit_cost": 100.5,
+                        "sale_price": 180,
+                        "free_quantity": 2,
+                        "discounts": [
+                            {
+                                "type": "fixed",
+                                "value": 2.5,
+                                "scope": "unit",
+                                "label": "Deal"
+                            }
+                        ]
+                    },
+                    {
+                        "product_id": 121,
+                        "quantity": 3.0,
+                        "unit_cost": 60,
+                        "sale_price": 90
+                    }
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,70 @@
+{
+    "id": "W3/grn-payment/form",
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        },
+        {
+            "result": {
+                "payment_type": "cash",
+                "payment_reference": "a"
+            }
+        },
+        {
+            "result": {
+                "payment_type": "cheque",
+                "cheque_number": "1",
+                "cheque_date": "2026-07-01"
+            }
+        },
+        {
+            "result": {
+                "payment_type": "split",
+                "payment_allocations": [
+                    {
+                        "method": "cash",
+                        "amount": 5
+                    }
+                ]
+            }
+        },
+        {
+            "result": {
+                "payment_type": "split",
+                "payment_allocations": []
+            }
+        },
+        {
+            "result": {
+                "payment_type": null,
+                "payment_allocations": []
+            }
+        },
+        {
+            "result": {
+                "payment_type": "cash"
+            }
+        },
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Choose a valid GRN payment method.",
+                "errors": {
+                    "payment_type": [
+                        "Choose a valid GRN payment method."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

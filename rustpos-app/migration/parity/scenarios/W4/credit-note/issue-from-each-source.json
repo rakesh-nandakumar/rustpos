@@ -8,9 +8,9 @@
   "steps": [
     {"call":"App\\Services\\CreditNoteService@issueForOverpayment","args":[1,50.25,7]},
     {"call":"App\\Services\\CreditNoteService@issueForOverpayment","args":[55,1000,8]},
-    {"call":"App\\Services\\CreditNoteService@issueForCheckoutOverpayment","args":[36,99.999,{"$model":"App\\Models\\Sales\\Invoice","where":{"id":3}}]},
+    {"call":"App\\Services\\CreditNoteService@issueForCheckoutOverpayment","args":[36,99.999,{"$model":"App\\Models\\Sales\\Invoice","where":{"id":322}}]},
     {"call":"App\\Services\\CreditNoteService@issueForReturn","args":[{"$model":"App\\Models\\Returns\\ReturnDoc","where":{"id":1}},1278.78]},
-    {"call":"App\\Services\\CreditNoteService@issueForReturn","args":[{"$model":"App\\Models\\Returns\\ReturnDoc","where":{"id":2}},0]},
+    {"call":"App\\Services\\CreditNoteService@issueForReturn","args":[{"$model":"App\\Models\\Returns\\ReturnDoc","where":{"id":8}},0]},
     {"call":"App\\Services\\CreditNoteService@issueRemainder","args":[61,217.87,25]},
     {"call":"App\\Services\\CreditNoteService@issueRemainder","args":[61,0.1,0]},
     {"call":"App\\Services\\CreditNoteService@issueRemainder","args":[61,10000000.0]},

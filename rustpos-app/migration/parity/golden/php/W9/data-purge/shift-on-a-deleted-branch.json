@@ -1,0 +1,298 @@
+{
+    "id": "W9/data-purge/shift-on-a-deleted-branch",
+    "setup": {
+        "results": [
+            {
+                "result": 1
+            },
+            {
+                "result": 2
+            }
+        ],
+        "db": {
+            "pos_sessions": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 26
+                        },
+                        "changes": {
+                            "status_id": [
+                                31,
+                                32
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 39
+                        },
+                        "changes": {
+                            "status_id": [
+                                31,
+                                32
+                            ]
+                        }
+                    }
+                ]
+            },
+            "warehouses": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-06-10 08:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "pos_sessions": 40,
+            "warehouses": 4
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "key": "till_sessions",
+                    "filters": []
+                }
+            ]
+        },
+        {
+            "result": {
+                "$object": "App\\Services\\Tenancy\\DataPurge\\PurgePlan",
+                "props": {
+                    "tenantId": 1,
+                    "selections": [
+                        {
+                            "key": "till_sessions",
+                            "filters": []
+                        }
+                    ],
+                    "categories": {
+                        "till_sessions": {
+                            "label": "Till shifts & cash movements",
+                            "module": "till",
+                            "master": false,
+                            "roots": {
+                                "pos_sessions": 39
+                            },
+                            "total": 39
+                        }
+                    },
+                    "ids": {
+                        "cash_movements": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            36,
+                            37,
+                            38,
+                            39,
+                            40,
+                            41,
+                            42,
+                            43,
+                            44,
+                            45,
+                            46,
+                            47,
+                            48,
+                            49,
+                            50,
+                            51,
+                            52,
+                            53,
+                            54,
+                            55,
+                            56,
+                            57,
+                            58,
+                            59,
+                            60,
+                            61,
+                            62,
+                            63,
+                            64,
+                            65,
+                            66,
+                            67,
+                            68,
+                            69,
+                            70,
+                            71,
+                            72,
+                            73,
+                            74,
+                            75,
+                            76,
+                            77,
+                            78,
+                            79,
+                            80,
+                            81,
+                            84,
+                            88,
+                            95,
+                            99,
+                            105,
+                            106,
+                            109,
+                            110
+                        ],
+                        "pos_sessions": [
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8,
+                            9,
+                            10,
+                            11,
+                            12,
+                            13,
+                            14,
+                            15,
+                            16,
+                            17,
+                            18,
+                            19,
+                            20,
+                            21,
+                            22,
+                            23,
+                            24,
+                            25,
+                            26,
+                            27,
+                            28,
+                            29,
+                            30,
+                            31,
+                            32,
+                            33,
+                            34,
+                            35,
+                            36,
+                            37,
+                            38,
+                            39
+                        ]
+                    },
+                    "seeded": {
+                        "pos_sessions": 39
+                    },
+                    "reasons": {
+                        "cash_movements": [
+                            {
+                                "kind": "cascade",
+                                "table": "pos_sessions",
+                                "count": 89
+                            }
+                        ]
+                    },
+                    "nullify": [
+                        {
+                            "table": "invoice_settlements",
+                            "column": "pos_session_id",
+                            "loose": false,
+                            "rows": {
+                                "88": 7,
+                                "25": 9,
+                                "172": 10,
+                                "173": 10,
+                                "70": 11,
+                                "98": 12,
+                                "152": 16,
+                                "134": 18,
+                                "13": 30,
+                                "136": 30,
+                                "137": 30,
+                                "89": 32,
+                                "166": 32,
+                                "93": 35,
+                                "101": 35,
+                                "57": 37,
+                                "170": 38
+                            }
+                        },
+                        {
+                            "table": "invoices",
+                            "column": "pos_session_id",
+                            "loose": false,
+                            "rows": {
+                                "387": 7,
+                                "157": 9,
+                                "594": 10,
+                                "330": 11,
+                                "411": 12,
+                                "577": 16,
+                                "527": 18,
+                                "106": 30,
+                                "532": 30,
+                                "396": 32,
+                                "587": 32,
+                                "399": 35,
+                                "422": 35,
+                                "288": 37,
+                                "592": 38
+                            }
+                        }
+                    ],
+                    "warnings": [
+                        "1 till shift(s) left open on an inactive or deleted branch will be deleted."
+                    ],
+                    "zeroStock": null,
+                    "fingerprint": "b4a18d7f8a8c00fb36d4d9f8adbbed015a43dd4db5cee78b39fe34bd3c9d276e"
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,36 @@
+{
+    "id": "W3/grn-calculator/expenses",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\GrnDiscountCalculator@calculate",
+            "args": [
+                [
+                    {
+                        "quantity": 3.0,
+                        "unit_cost": 33.33
+                    },
+                    {
+                        "quantity": 7.0,
+                        "unit_cost": 1.11
+                    }
+                ],
+                [],
+                "item",
+                [
+                    {
+                        "label": "Transport",
+                        "amount": 100.005
+                    },
+                    {
+                        "label": "Loading",
+                        "amount": "49.99"
+                    }
+                ]
+            ]
+        }
+    ]
+}

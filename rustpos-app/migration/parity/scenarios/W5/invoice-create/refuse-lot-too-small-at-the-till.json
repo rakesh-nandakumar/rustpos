@@ -1,0 +1,76 @@
+{
+    "id": "W5/invoice-create/refuse-lot-too-small-at-the-till",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET is_batch_tracked = 1 WHERE id = 85"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9001, 1, '01J00000000000009000009001', 1, 85, 'PAR-9001', 5, 5, 2800, 4000, 40, '2026-12-24 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9002, 1, '01J00000000000009000009002', 2, 85, 'PAR-9002', 6, 6, NULL, 4100, 40, '2026-12-24 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9003, 1, '01J00000000000009000009003', 1, 85, 'PAR-9003', 7, 7, 2000, NULL, 40, '2026-12-24 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) VALUES (9004, 1, '01J00000000000009000009004', 1, 85, 'PAR-9004', 8, 8, 2000, 4200, 43, '2026-12-24 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE branch_stock SET quantity = 204 WHERE product_id = 85 AND branch_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\InvoiceService@create",
+            "args": [
+                {
+                    "channel": "till",
+                    "branch_id": 1,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "customer_id": null
+                },
+                [
+                    {
+                        "product_id": 85,
+                        "product_name": "Ball Valve 1/2in",
+                        "quantity": 6.5,
+                        "unit_price": 3798.27,
+                        "vat_rate": 18,
+                        "batch_id": 9001
+                    }
+                ],
+                [
+                    {
+                        "method": "cash",
+                        "amount": 26000.0
+                    }
+                ]
+            ]
+        }
+    ]
+}

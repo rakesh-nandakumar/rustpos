@@ -1,0 +1,94 @@
+{
+    "id": "W9/data-purge/loyalty-changed-since",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "now": "2026-12-24 04:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgeCatalog@normalize",
+            "args": [
+                [
+                    {
+                        "key": "sales_invoices",
+                        "filters": {
+                            "branch": [
+                                1
+                            ]
+                        }
+                    }
+                ],
+                1
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\PurgePlanner@plan",
+            "args": [
+                1,
+                {
+                    "$ref": "0.result"
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataPurgeService@execute",
+            "args": [
+                {
+                    "$model": "App\\Models\\Central\\Tenant",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                {
+                    "$ref": "0.result"
+                },
+                {
+                    "$ref": "1.result.fingerprint"
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                },
+                false,
+                null
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::update",
+            "args": [
+                "update customer_loyalty_balances set points_balance = points_balance + 7.25",
+                []
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::delete",
+            "args": [
+                "delete from customer_loyalty_balances where id in (1, 2, 3, 4, 5) and not exists (select 1 from loyalty_programs where id = 0)",
+                []
+            ]
+        },
+        {
+            "call": "App\\Services\\Tenancy\\DataPurge\\DataRestoreService@restore",
+            "args": [
+                {
+                    "$ref": "2.result"
+                },
+                {
+                    "$model": "App\\Models\\Central\\CentralAdmin",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ],
+    "mask": [
+        "files.*.bytes",
+        "files.*.sha1",
+        "db.tenant_data_purges.inserted.*.backup_bytes",
+        "db.tenant_data_purges.inserted.*.backup_sha256",
+        "steps.*.result.attributes.backup_bytes",
+        "steps.*.result.attributes.backup_sha256"
+    ]
+}

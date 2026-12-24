@@ -339,17 +339,18 @@ async fn index_of_page(cx: &Cx) -> laravel::Result<Option<String>> {
 
 /// `$record = new $model($data)`, saved through the relationship on a relation manager.
 async fn create(cx: &Cx) -> laravel::Result<Record> {
-    let (host, mut data) = (cx.host(), cx.data().clone());
+    let (host, data) = (cx.host(), cx.data().clone());
     let model = registry::model(host.model)?;
     if let (Some(relation), Some(owner)) = (host.relation, cx.screen_record()) {
         let relation = registry::model(owner.class())?.relation(relation.relationship())?;
         let RelationKind::HasMany { foreign_key, local_key } = relation.kind else {
             return data::support::exceptions::not_ported("CreateAction on this kind of relationship");
         };
-        if !model.fillable.contains(&foreign_key) {
-            return data::support::exceptions::not_ported("CreateAction with a foreign key that isn't fillable");
-        }
-        crate::value::set(&mut data, foreign_key, owner.get(local_key));
+        let mut own = Map::new();
+        own.insert(foreign_key.to_owned(), owner.get(local_key));
+
+        // `$relationship->save()`: the relation's own key goes in whether it's fillable or not.
+        return model.create_with(data, own.into()).await;
     }
 
     (model.create)(data).await

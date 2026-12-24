@@ -1,0 +1,40 @@
+{
+    "id": "W3/purchase-order/message-details",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "now": "2026-06-15 10:00:00",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE purchase_orders SET expected_date = '2026-07-03', notes = 'Gate 2' WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE purchase_order_items SET ordered_quantity = 1234.5, unit_cost = NULL WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE products SET deleted_at = '2026-01-01' WHERE id = 127"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "App\\Services\\PurchaseOrderService@whatsappMessage",
+            "args": [
+                {
+                    "$model": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "where": {
+                        "id": 1
+                    }
+                }
+            ]
+        }
+    ]
+}

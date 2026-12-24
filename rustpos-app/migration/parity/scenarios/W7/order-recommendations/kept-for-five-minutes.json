@@ -1,0 +1,57 @@
+{
+    "id": "W7/order-recommendations/kept-for-five-minutes",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "branch": 1,
+    "now": "2026-12-20 10:00:00",
+    "steps": [
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "fresh": true,
+                    "branch_id": 1
+                }
+            ]
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "branch_id": 1
+                }
+            ],
+            "now": "2026-12-20 10:04:00"
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "include_zero": true
+                }
+            ],
+            "now": "2026-12-20 10:04:30"
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "branch_id": 1
+                }
+            ],
+            "now": "2026-12-20 10:06:00"
+        },
+        {
+            "call": "App\\Services\\Ai\\OrderRecommendationEngine@recommend",
+            "args": [
+                {
+                    "branch_id": 1,
+                    "fresh": true
+                }
+            ],
+            "now": "2026-12-20 10:07:00"
+        }
+    ]
+}

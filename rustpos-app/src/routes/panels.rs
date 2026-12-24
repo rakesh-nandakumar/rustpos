@@ -3,7 +3,7 @@
 use admin::panel::Panel;
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, central_auth, panel};
+use crate::http::handlers::{auth, central_auth, impersonation, panel};
 use crate::http::middleware::panel::{
     authenticate_panel, check_active_user, enter_context, enter_master_control, identify_tenant,
     redirect_to_accessible_home, resolve_branch,
@@ -33,6 +33,17 @@ pub fn routes(route: &mut Router) {
         ))
         .group(|route| screens(route, &panels::app::panel()));
 
+    // Public: a token of Master Control is what lets one in.
+    route
+        .prefix("/{tenant}/impersonate")
+        .middleware((enter_context, identify_tenant, resolve_branch))
+        .group(|route| {
+            route.get("/{token}", impersonation::consume);
+            route
+                .post("/stop", impersonation::stop)
+                .middleware((authenticate_panel, check_active_user));
+        });
+
     route
         .prefix("/admin")
         .middleware((enter_context, enter_master_control))
@@ -55,4 +66,6 @@ fn screens(route: &mut Router, panel: &Panel) {
         route.get(&format!("/{path}"), panel::show);
     }
     route.post("/_screen", panel::update);
+    route.post("/_upload", panel::upload);
+    route.get("/_upload/{upload}", panel::preview);
 }
