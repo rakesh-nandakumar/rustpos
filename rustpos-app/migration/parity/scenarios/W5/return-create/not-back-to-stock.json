@@ -1,0 +1,40 @@
+{
+  "id": "W5/return-create/not-back-to-stock",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 2,
+            "unit_price": 30263.75,
+            "is_add_back_to_stock": false,
+            "reason_note": "Opened"
+          },
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1526,
+            "product_id": 6,
+            "quantity": 1,
+            "unit_price": 62568.5,
+            "is_add_back_to_stock": 0,
+            "reason_note": "Opened too",
+            "return_reason_code": "QUALITY"
+          }
+        ]
+      ]
+    }
+  ]
+}

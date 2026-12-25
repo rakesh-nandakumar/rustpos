@@ -1,0 +1,195 @@
+{
+    "id": "W5/profit-entry/expense-branch-user",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\ExpenseCategory",
+                    "attributes": {
+                        "classification": "operating",
+                        "is_active": true,
+                        "name": "Rent",
+                        "code": null,
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-24 04:00:00",
+                        "created_at": "2026-12-24 04:00:00",
+                        "id": 1
+                    }
+                }
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": null,
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-12-24 04:00:00",
+                        "updated_at": "2026-12-24 04:00:00"
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 324,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 326,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 327,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 328,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\Expense",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 2,
+                    "category_id": 1,
+                    "amount": "25.50",
+                    "expense_date": "2026-12-20",
+                    "reference": null,
+                    "description": null,
+                    "payment_status": "paid",
+                    "payment_method_id": null,
+                    "attachment_path": null,
+                    "is_template": 0,
+                    "is_active": 1,
+                    "recurrence": null,
+                    "next_occurrence_date": null,
+                    "template_id": null,
+                    "occurrence_date": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "exception": {
+                "class": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+                "message": ""
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "expense.saved",
+                    "description": "Expense - Saved on Expense#1.",
+                    "subject_type": "App\\Models\\Finance\\Expense",
+                    "subject_id": 1,
+                    "context": "{\"date\": \"2026-12-20\", \"amount\": \"25.50\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "expense.deleted",
+                    "description": "Kandy Branch Manager deleted expense \"Expense#1\".",
+                    "subject_type": "App\\Models\\Finance\\Expense",
+                    "subject_id": 1,
+                    "context": "{\"amount\": \"25.50\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "expenses": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 2,
+                    "category_id": 1,
+                    "amount": "25.50",
+                    "expense_date": "2026-12-20",
+                    "reference": null,
+                    "description": null,
+                    "payment_status": "paid",
+                    "payment_method_id": null,
+                    "attachment_path": null,
+                    "is_template": 0,
+                    "is_active": 1,
+                    "recurrence": null,
+                    "next_occurrence_date": null,
+                    "template_id": null,
+                    "occurrence_date": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

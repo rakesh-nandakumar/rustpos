@@ -1,0 +1,50 @@
+{
+    "id": "W6/pos-checkout/refuse-own-method-without-its-field",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "payment_methods": {
+                "inserted": [
+                    {
+                        "id": 7,
+                        "tenant_id": 1,
+                        "code": "koko",
+                        "name": "Koko Pay",
+                        "requires_reference": 1,
+                        "requires_cheque_fields": 0,
+                        "fields": "[{\"key\": \"phone\", \"label\": \"Phone\", \"required\": true}, {\"key\": \"note\", \"label\": \"Note\", \"required\": false}]",
+                        "auto_approve": 1,
+                        "sort_order": 70,
+                        "is_active": 1,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "payment_methods": 8
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "\"Phone\" is required for Koko Pay.",
+                "errors": [
+                    "\"Phone\" is required for Koko Pay."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

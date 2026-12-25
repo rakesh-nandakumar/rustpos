@@ -1,0 +1,58 @@
+{
+  "id": "W6/pos-checkout/by-a-branch-cashier",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "branch": 2,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 24,
+              "quantity": 1,
+              "price": 12055.76,
+              "batch_id": 178
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 12055.76
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 3
+              }
+            },
+            "branchId": 2,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 26
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

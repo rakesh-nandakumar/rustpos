@@ -1,0 +1,44 @@
+{
+  "id": "W5/return-create/refuse-discount-without-permission",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 107, 'deny')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 70,
+          "branch_id": 2,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 372,
+            "invoice_item_id": 1156,
+            "product_id": 24,
+            "quantity": 1,
+            "unit_price": 12055.76,
+            "discount_type": "fixed",
+            "discount_value": "1"
+          }
+        ]
+      ]
+    }
+  ]
+}

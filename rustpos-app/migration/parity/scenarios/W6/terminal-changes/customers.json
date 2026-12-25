@@ -1,0 +1,77 @@
+{
+  "id": "W6/terminal-changes/customers",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE customers SET updated_at = '2026-12-24 03:59:00' WHERE id IN (8, 24)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE customers SET updated_at = '2026-12-24 03:59:00', is_active = 0 WHERE id = 55"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE customers SET updated_at = '2026-12-24 03:59:00', deleted_at = '2026-12-24 03:59:00' WHERE id = 59"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE customers SET updated_at = '2026-12-24 03:58:01' WHERE id = 43"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@customers",
+      "args": [
+        "2026-12-24 04:00:00",
+        null
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@customers",
+      "args": [
+        "2026-12-24 04:00:00",
+        {
+          "$ref": "0.result.seen"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@customers",
+      "args": [
+        "2026-12-24 04:00:30",
+        {
+          "$ref": "0.result.seen"
+        }
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE customers SET updated_at = '2026-12-24 03:59:00', business_name = 'New' WHERE id = 8"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@customers",
+      "args": [
+        "2026-12-24 04:00:00",
+        {
+          "$ref": "0.result.seen"
+        }
+      ]
+    }
+  ]
+}

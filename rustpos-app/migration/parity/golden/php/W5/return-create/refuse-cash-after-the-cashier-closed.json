@@ -1,0 +1,42 @@
+{
+    "id": "W5/return-create/refuse-cash-after-the-cashier-closed",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "pos_sessions": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 13
+                        },
+                        "changes": {
+                            "cashier_closed_at": [
+                                null,
+                                "2026-12-24 03:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "pos_sessions": 40
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "A cash refund needs an open till session so the money leaving the drawer can be reconciled. Open a till for this branch, or refund as a credit note instead."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

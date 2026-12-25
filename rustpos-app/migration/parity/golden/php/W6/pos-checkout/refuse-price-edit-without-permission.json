@@ -1,0 +1,52 @@
+{
+    "id": "W6/pos-checkout/refuse-price-edit-without-permission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 9,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "You do not have permission to edit POS unit prices.",
+                "errors": [
+                    "You do not have permission to edit POS unit prices."
+                ],
+                "reason": "permission",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

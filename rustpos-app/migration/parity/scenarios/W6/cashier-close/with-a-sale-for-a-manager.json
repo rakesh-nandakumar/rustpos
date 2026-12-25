@@ -1,0 +1,35 @@
+{
+  "id": "W6/cashier-close/with-a-sale-for-a-manager",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, payload, expected_total, status, reason_code, error) VALUES (9003, 1, LPAD('9003', 26, '0'), 'T-9003', 1, 1, 13, 1, '2026-12-23 03:15:00', '2026-12-23 09:00:00', '{}', 9003.5, 'needs_review', NULL, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, payload, expected_total, status, reason_code, error) VALUES (9004, 1, LPAD('9004', 26, '0'), 'T-9004', 1, 1, 13, 1, '2026-12-23 04:15:00', '2026-12-23 09:00:00', '{}', 9004.5, 'voided', NULL, NULL)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@closeCashier",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        },
+        430308.45
+      ]
+    }
+  ]
+}

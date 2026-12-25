@@ -1,0 +1,29 @@
+{
+  "id": "W6/cashier-close/after-the-cashier",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE pos_sessions SET cashier_closed_at = '2026-12-24 03:00:00', cashier_closed_by = 1, cashier_counted_balance = 1, cashier_expected_balance = 2 WHERE id = 13"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@closeCashier",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        },
+        430308.45
+      ]
+    }
+  ]
+}

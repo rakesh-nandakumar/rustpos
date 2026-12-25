@@ -1,0 +1,47 @@
+{
+    "id": "W6/pos-checkout/refuse-price-change-of-a-deleted-product",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-12-01 00:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The product for a price edit no longer exists.",
+                "errors": [
+                    "The product for a price edit no longer exists."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

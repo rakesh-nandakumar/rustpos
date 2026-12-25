@@ -1,13 +1,14 @@
 pub mod app_settings;
 pub mod approval_passwords;
-pub mod cost_tracking;
 pub mod audit_log;
+pub mod card_machine_service;
+pub mod cost_tracking;
 pub mod document_number_service;
 pub mod grn_discount_calculator;
+pub mod permission_catalog;
 pub mod pos_settings;
 pub mod price_settings;
 pub mod product_barcodes;
 pub mod product_tracking_settings;
-pub mod supplier_pricing;
-pub mod permission_catalog;
 pub mod storage;
+pub mod supplier_pricing;

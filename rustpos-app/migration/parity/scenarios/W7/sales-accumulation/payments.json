@@ -1,0 +1,43 @@
+{
+  "id": "W7/sales-accumulation/payments",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE transactions SET status_id = 18 WHERE id % 5 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE transactions SET status_id = 20 WHERE id % 7 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE transactions SET deleted_at = '2026-12-01 00:00:00' WHERE id % 11 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE transactions SET payment_method_id = 2 WHERE id % 2 = 0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@salesAccumulation",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "W5/recurring-expense/edit-off",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "100.00",
+          "payment_status": "unpaid",
+          "is_template": true,
+          "description": "Rent",
+          "reference": "T",
+          "payment_method_id": 3,
+          "expense_date": "2026-01-31",
+          "recurrence": "monthly",
+          "next_occurrence_date": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "100.00",
+          "payment_status": "unpaid",
+          "is_template": false,
+          "description": "Rent",
+          "reference": "T",
+          "payment_method_id": 3,
+          "template_id": {
+            "$ref": "setup.1.result.id"
+          },
+          "occurrence_date": "2026-01-31",
+          "expense_date": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "100.00",
+          "payment_status": "unpaid",
+          "is_template": false,
+          "description": "Rent",
+          "reference": "T",
+          "payment_method_id": 3,
+          "template_id": {
+            "$ref": "setup.1.result.id"
+          },
+          "occurrence_date": "2026-02-28",
+          "expense_date": "2026-02-28"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitEntryService@save",
+      "args": [
+        {
+          "$ref": "setup.1.result"
+        },
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "100.00",
+          "payment_status": "unpaid",
+          "is_template": true,
+          "description": "Rent",
+          "reference": "T",
+          "payment_method_id": 3,
+          "expense_date": "2026-01-31",
+          "recurrence": "monthly",
+          "is_active": false
+        }
+      ]
+    }
+  ]
+}

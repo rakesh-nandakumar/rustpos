@@ -21,12 +21,15 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use laravel::Application;
+use laravel::cache;
+use laravel::db::DatabaseError;
 use laravel::time::civil::DateTime;
 use laravel::time::tz::TimeZone;
 use serde_json::{Map, Value, json};
 
 use app::models::User;
-use app::models::central::Tenant;
+use app::models::central::{CentralAdmin, Tenant};
+use app::services::pos::CheckoutRejected;
 use app::support::exceptions::{Exception, NotPorted};
 use app::support::shared;
 use app::tenancy::{CurrentContext, Scoped};
@@ -141,6 +144,7 @@ async fn run_shard(shard: usize) -> laravel::Result<()> {
         database::set_auto_increment(ids.keys().map(|table| (table, 1))).await?;
         let ids = database::next_ids().await?;
         let mut failed = Vec::new();
+        let mut passed = 0;
         for file in &files {
             let scenario = read(file);
             let id = scenario["id"].as_str().expect("a scenario has an id").to_owned();
@@ -151,12 +155,14 @@ async fn run_shard(shard: usize) -> laravel::Result<()> {
             }
             let golden = read(&golden);
             disks.empty().await?;
+            cache::flush().await?;
             match run(&app, &scenario, &golden["setup"], &before, &ids).await? {
                 Run::NotPorted(call) => println!("TODO  {id}: {call}"),
                 Run::Done(mut record) => {
                     record["files"] = disks.written().await?;
                     let differences = compare::differences(&golden, &record);
                     if differences.is_empty() {
+                        passed += 1;
                         println!("PASS  {id}");
                     } else {
                         failed.push(format!("DIFF  {id}\n      {}", differences.join("\n      ")));
@@ -164,6 +170,8 @@ async fn run_shard(shard: usize) -> laravel::Result<()> {
                 }
             }
         }
+        // Missing from the output when a scenario crashed and took the rest of the shard with it.
+        println!("TOTAL  {passed} of {}", files.len());
         assert!(failed.is_empty(), "\n{}", failed.join("\n"));
 
         Ok(())
@@ -250,6 +258,16 @@ async fn play(app: &Application, scenario: &Value, setup: &Value) -> laravel::Re
                 context.set_branch(branch);
             }
 
+            if let Some(email) = scenario["central"].as_str() {
+                let admin = CentralAdmin::unscoped()
+                    .filter(CentralAdmin::email.eq(email))
+                    .first_or_fail()
+                    .await?;
+                context.forget_tenant();
+                context.mark_central(true);
+                context.set_central_admin(Arc::new(admin));
+            }
+
             let mut results = Results::new(setup, &scenario["session"]);
             let mut played = Vec::new();
             for step in scenario["steps"].as_array().expect("a scenario has steps") {
@@ -269,7 +287,7 @@ async fn play(app: &Application, scenario: &Value, setup: &Value) -> laravel::Re
                         if let Some(NotPorted(method)) = error.downcast_ref() {
                             return Ok(Err((*method).to_owned()));
                         }
-                        played.push(json!({ "exception": exception(&error) }));
+                        played.push(json!({ "exception": exception(&error, scenario) }));
                         break;
                     }
                 }
@@ -280,7 +298,17 @@ async fn play(app: &Application, scenario: &Value, setup: &Value) -> laravel::Re
         .await
 }
 
-fn exception(error: &laravel::Error) -> Value {
+fn exception(error: &laravel::Error, scenario: &Value) -> Value {
+    if let Some(refusal) = error.downcast_ref::<CheckoutRejected>() {
+        let mut said = json!({ "class": CheckoutRejected::PHP_CLASS, "message": refusal.to_string() });
+        if scenario["rejections"] == true {
+            said["errors"] = json!(refusal.errors);
+            said["reason"] = json!(refusal.reason);
+            said["context"] = refusal.context.clone();
+        }
+
+        return said;
+    }
     if let Some(exception) = error.downcast_ref::<Exception>() {
         return json!({ "class": exception.class, "message": exception.message });
     }
@@ -301,6 +329,10 @@ fn exception(error: &laravel::Error) -> Value {
             "message": message,
             "errors": errors,
         });
+    }
+
+    if error.downcast_ref::<DatabaseError>().is_some() {
+        return json!({ "class": "Illuminate\\Database\\QueryException", "message": format!("{error:?}") });
     }
 
     json!({ "class": "(Rust error)", "message": format!("{error:?}") })

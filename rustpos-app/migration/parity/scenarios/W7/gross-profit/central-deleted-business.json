@@ -1,0 +1,28 @@
+{
+  "id": "W7/gross-profit/central-deleted-business",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "now": "2026-12-24 04:00:00",
+  "central": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenants SET deleted_at = '2026-12-01 00:00:00'"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@centralReport",
+      "args": [
+        {
+          "range": "all"
+        },
+        [
+          1
+        ]
+      ]
+    }
+  ]
+}

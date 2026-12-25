@@ -7,6 +7,7 @@ mod audit_log;
 mod barcodes;
 mod batch_service;
 mod branch_stock;
+mod card_machines;
 mod cart_discount_service;
 mod catalogue;
 mod catalogue_models;
@@ -25,8 +26,12 @@ mod menu;
 mod model_methods;
 mod negative_stock_lots;
 mod permission_catalog;
+mod pos;
+mod profits;
 mod purchasing;
 mod pwa;
+mod returns;
+mod sales;
 mod serial_service;
 mod settings;
 mod stock_changes;
@@ -40,13 +45,34 @@ mod tenant_setup;
 mod theme;
 mod voucher_service;
 
+use app::services::sale_catalogue::Document;
+use app::support::sale_id;
 use serde::Serialize;
 use serde_json::Value;
 
 use crate::args::Args;
 
 /// Runs a call such as `App\Services\DocumentNumberService@next`, or `None` when it isn't ported.
+async fn shared_statement(sql: &str) -> laravel::Result<bool> {
+    app::support::shared::connection()?
+        .query(laravel::db::AssertSqlSafe(sql.to_owned()))
+        .statement()
+        .await?;
+
+    Ok(true)
+}
+
 pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
+    // A PHP service that a later step passes on. Rust has no object for it.
+    if call == "Illuminate\\Container\\Container@make" {
+        return Some(Ok(Value::Null));
+    }
+    // A change between two steps, which someone else made.
+    if call == "Illuminate\\Support\\Facades\\DB::statement" {
+        let sql = args.text(0, "query");
+
+        return json(shared_statement(&sql).await);
+    }
     if call == "Illuminate\\Container\\Container@call" {
         if let Some(result) = catalogue_models::call_method(args).await {
             return Some(result);
@@ -67,6 +93,7 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         ("Illuminate\\Support\\Facades\\DB", _) => return data_purge::database(method, args).await,
         ("Illuminate\\Support\\Facades\\Artisan", "call") => return data_purge::command(args).await,
         ("Illuminate\\Support\\Facades\\Storage", "put") => return data_purge::put_file(args).await,
+        ("Illuminate\\Http\\Testing\\FileFactory", _) => return profits::fake_file(method, args),
         ("Illuminate\\Support\\Collection", "make") => return Some(Ok(args.get(0, "items").clone())),
         ("Illuminate\\Support\\Js", "encode") => return Some(data_purge::encoded(args.get(0, "data"))),
         _ => {}
@@ -78,6 +105,20 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
 
     match class {
         "Models\\BranchStock" => branch_stock::call(method, args).await,
+        "Models\\Returns\\RefundMethod" => profits::refund_method(method, args).await,
+        "Services\\GrossProfitService" => profits::gross_profit(method, args).await,
+        "Services\\Central\\BusinessPulseService" => profits::business_pulse(method, args).await,
+        "Services\\NetProfitService" if method == "report" => profits::net_profit(args).await,
+        "Services\\ProfitCategoryService" => profits::categories(method, args).await,
+        "Services\\ProfitEntryService" => profits::entries(method, args).await,
+        "Services\\RecurringExpenseService" => profits::recurring(method, args).await,
+        "Services\\ReturnService" => returns::returns(method, args).await,
+        "Services\\Returns\\PosExchange" => returns::exchange(method, args).await,
+        "Services\\Returns\\ReturnableSale" => returns::returnable(method, args).await,
+        "Services\\RepairService" => profits::repairs(method, args).await,
+        "Support\\Reports\\ProfitPresentation" => profits::presentation(method, args).await,
+        "Support\\Returns\\InvoiceSearchRange" => profits::search_range(method, args).await,
+        "Support\\Returns\\RefundOptions" => profits::refunds(method, args).await,
         "Services\\Ai\\OrderRecommendationEngine" => ai::recommend(method, args).await,
         "Services\\Ai\\RecommendationExplainer" => ai::explain(method, args).await,
         "Services\\Ai\\RuleBasedDemandForecaster" => ai::forecast(method, args).await,
@@ -166,6 +207,34 @@ pub async fn call(call: &str, args: &Args) -> Option<laravel::Result<Value>> {
         "Services\\BundleService" => catalogue::bundle_service(method, args).await,
         "Services\\CategorySkuService" => catalogue::category_sku_service(method, args).await,
         "Services\\InHouseBarcodes" => barcodes::in_house(method, args).await,
+        "Services\\CardMachineService" => card_machines::call(method, args).await,
+        "Services\\CashMovementService" => sales::cash_movements(method, args).await,
+        "Services\\HeldSaleService" => sales::held_sales(method, args).await,
+        "Services\\InvoiceService" => sales::invoices(method, args).await,
+        "Services\\LegacyInvoiceCatalogue" => sales::catalogue(Document::LegacyInvoice, method, args).await,
+        "Services\\PaymentService" => sales::payments(method, args).await,
+        "Services\\Pos\\PosCheckoutService" => pos::checkouts(method, args).await,
+        "Services\\Pos\\ResolutionOverrides" => pos::overrides(method, args),
+        "Services\\Pos\\QueuedSaleProcessor" => pos::queue(method, args).await,
+        "Services\\Pos\\QueuedSaleDiagnoser" => pos::diagnoser(args).await,
+        "Services\\Pos\\QueuedSaleResolver" => pos::resolver(method, args).await,
+        "Services\\Pos\\QueuedSaleAutoResolver" => pos::auto_resolver(method, args).await,
+        "Services\\Pos\\QueuedSaleAlert" => pos::alert(args).await,
+        "Filament\\Resources\\StockAdjustmentResource" => stock_changes::corrections(method, args).await,
+        "Services\\PosSessionService" => pos::sessions(method, args).await,
+        "Services\\TillHistoryService" => pos::till_history(method, args).await,
+        "Support\\TillCash" => pos::till_cash(method, args).await,
+        "Support\\SaleId" => json(Ok(serde_json::json!(sale_id::normalise(
+            args.to::<Option<String>>(0, "id").as_deref()
+        )))),
+        "Services\\Pos\\PosSaleResponse" => pos::sale_response(method, args).await,
+        "Services\\Pos\\TerminalChanges" => pos::terminal_changes(method, args).await,
+        "Services\\QuotationService" => sales::quotations(method, args).await,
+        "Services\\SalesOrderCatalog" => sales::order_catalogue(method, args).await,
+        "Services\\SalesOrderCatalogService" => sales::terminal_catalogue(method, args).await,
+        "Services\\SalesOrderService" => sales::orders(method, args).await,
+        "Support\\DraftKey" => sales::draft_keys(method, args),
+        "Support\\Invoice\\LegacyInvoiceTotals" => sales::legacy_totals(method, args).await,
         "Services\\ChequeService" => cheques::service(method, args).await,
         "Services\\GrnDiscountCalculator" => purchasing::discounts(method, args).await,
         "Services\\GrnPaymentService" => purchasing::grn_payments(method, args).await,

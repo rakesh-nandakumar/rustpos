@@ -1,0 +1,794 @@
+{
+    "id": "W6/queued-sale-fixes/serials",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_serials": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009001",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9001",
+                        "status_id": 46,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009002",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9002",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009003",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9003",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ],
+                            "is_serial_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            },
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"price\": 313.65, \"batch_id\": 120, \"quantity\": 2, \"vat_rate\": 0, \"product_id\": 120, \"serial_ids\": [9001, 9002]}], \"payments\": [{\"amount\": 627.3, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "627.30",
+                        "status": "needs_review",
+                        "reason_code": "serial",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_serials": 9004,
+            "products": 155,
+            "queued_sales": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Invoice",
+                "attributes": {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000077",
+                    "invoice_number": "I2612000206",
+                    "physical_reference": null,
+                    "offline_reference": "T1-0077",
+                    "offline_sold_at": "2026-12-24 03:30:00",
+                    "branch_id": 1,
+                    "customer_id": null,
+                    "delivery_address_id": null,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "till",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 17,
+                    "subtotal": "627.30",
+                    "vat_total": "0.00",
+                    "total": "627.30",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "627.30",
+                    "invoice_payable": "627.30",
+                    "paid_amount": "627.30",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "0.00",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1832,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 120,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 120,
+                                "product_serial_id": 9002,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 1,
+                                "product_name": "Cappuccino",
+                                "product_sku": null,
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "313.65",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "313.65",
+                                "gross_total": "313.65",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-12-24 04:00:00",
+                                "updated_at": "2026-12-24 04:00:00",
+                                "cogs_total": "203.290000",
+                                "original_net_sales": 313.65
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1833,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": 120,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": null,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": 120,
+                                "product_serial_id": 9003,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": 1,
+                                "product_name": "Cappuccino",
+                                "product_sku": null,
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "313.65",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "313.65",
+                                "gross_total": "313.65",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-12-24 04:00:00",
+                                "updated_at": "2026-12-24 04:00:00",
+                                "cogs_total": "203.290000",
+                                "original_net_sales": 313.65
+                            }
+                        }
+                    ],
+                    "customer": null
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#120\" at \"Branch#1\" via Sale: qty 87 → 86 (1 unit(s) out). Reference: I2612000206.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#120\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 86, \"quantity_before\": 87, \"quantity_change\": -1, \"reference_number\": \"I2612000206\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#120\" at \"Branch#1\" via Sale: qty 86 → 85 (1 unit(s) out). Reference: I2612000206.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#120\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 85, \"quantity_before\": 86, \"quantity_change\": -1, \"reference_number\": \"I2612000206\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice.created",
+                    "description": "Admin User created invoice I2612000206 — total: 627.3.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 603,
+                    "context": "{\"total\": \"627.3\", \"channel\": \"till\", \"customer\": null, \"reference\": \"I2612000206\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "queued_sale.resolved",
+                    "description": "Admin User posted till sale T1-0077 as I2612000206. Reason: Checked the shelf",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 603,
+                    "context": "{\"note\": \"Checked the shelf\", \"overrides\": {\"drop_points\": false, \"lot_by_line\": [], \"allow_any_lot\": true, \"drop_vouchers\": false, \"serials_by_line\": [[9002, 9003]], \"honour_gap_limit\": null, \"detach_from_shift\": false, \"honour_receipt_total\": true, \"allow_over_credit_limit\": false, \"leave_balance_on_account\": false, \"skip_discount_permissions\": false}, \"reference\": \"T1-0077\", \"queued_sale_id\": 9001, \"stock_adjustments\": []}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 120
+                    },
+                    "changes": {
+                        "quantity": [
+                            "87.0000",
+                            "85.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "cash_movements": {
+            "inserted": [
+                {
+                    "id": 111,
+                    "tenant_id": 1,
+                    "pos_session_id": 13,
+                    "type": "in",
+                    "source": "sale",
+                    "invoice_id": 603,
+                    "return_id": null,
+                    "reason_id": null,
+                    "amount": "627.30",
+                    "note": "Sale I2612000206",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_value": [
+                            223,
+                            224
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 8
+                    },
+                    "changes": {
+                        "next_value": [
+                            206,
+                            207
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoice_items": {
+            "inserted": [
+                {
+                    "id": 1832,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 120,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 120,
+                    "product_serial_id": 9002,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Cappuccino",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "unit_price": "313.65",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "313.65",
+                    "gross_total": "313.65",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "cogs_total": "203.290000",
+                    "original_net_sales": "313.650000"
+                },
+                {
+                    "id": 1833,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": 120,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 120,
+                    "product_serial_id": 9003,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 1,
+                    "product_name": "Cappuccino",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "unit_price": "313.65",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "313.65",
+                    "gross_total": "313.65",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "cogs_total": "203.290000",
+                    "original_net_sales": "313.650000"
+                }
+            ]
+        },
+        "invoice_settlements": {
+            "inserted": [
+                {
+                    "id": 184,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "invoice_id": 603,
+                    "payment_method_id": 1,
+                    "pos_session_id": 13,
+                    "amount": "627.30",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "invoices": {
+            "inserted": [
+                {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000077",
+                    "invoice_number": "I2612000206",
+                    "physical_reference": null,
+                    "offline_reference": "T1-0077",
+                    "offline_sold_at": "2026-12-24 03:30:00",
+                    "branch_id": 1,
+                    "customer_id": null,
+                    "delivery_address_id": null,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "till",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 17,
+                    "subtotal": "627.30",
+                    "vat_total": "0.00",
+                    "total": "627.30",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "627.30",
+                    "invoice_payable": "627.30",
+                    "paid_amount": "627.30",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "0.00",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            ]
+        },
+        "product_serials": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9002
+                    },
+                    "changes": {
+                        "branch_id": [
+                            1,
+                            null
+                        ],
+                        "current_customer_id": [
+                            null,
+                            0
+                        ],
+                        "status_id": [
+                            45,
+                            47
+                        ],
+                        "updated_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9003
+                    },
+                    "changes": {
+                        "branch_id": [
+                            1,
+                            null
+                        ],
+                        "current_customer_id": [
+                            null,
+                            0
+                        ],
+                        "status_id": [
+                            45,
+                            47
+                        ],
+                        "updated_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "queued_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status": [
+                            "needs_review",
+                            "resolved"
+                        ],
+                        "error": [
+                            "Old error",
+                            null
+                        ],
+                        "invoice_id": [
+                            null,
+                            603
+                        ],
+                        "resolved_by": [
+                            null,
+                            1
+                        ],
+                        "resolved_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ],
+                        "resolution": [
+                            null,
+                            "{\"note\": \"Checked the shelf\", \"problems\": [\"serial_gone\"], \"automatic\": false, \"overrides\": {\"drop_points\": false, \"lot_by_line\": [], \"allow_any_lot\": true, \"drop_vouchers\": false, \"serials_by_line\": [[9002, 9003]], \"honour_gap_limit\": null, \"detach_from_shift\": false, \"honour_receipt_total\": true, \"allow_over_credit_limit\": false, \"leave_balance_on_account\": false, \"skip_discount_permissions\": false}, \"employee_ids\": [], \"stock_adjustments\": []}"
+                        ],
+                        "updated_at": [
+                            "2026-12-24 03:59:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "serial_ownership_history": {
+            "inserted": [
+                {
+                    "id": 846,
+                    "tenant_id": 1,
+                    "product_serial_id": 9002,
+                    "customer_id": 0,
+                    "invoice_id": 603,
+                    "return_id": null,
+                    "event_type": "sold",
+                    "occurred_at": "2026-12-24 04:00:00",
+                    "notes": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 847,
+                    "tenant_id": 1,
+                    "product_serial_id": 9003,
+                    "customer_id": 0,
+                    "invoice_id": 603,
+                    "return_id": null,
+                    "event_type": "sold",
+                    "occurred_at": "2026-12-24 04:00:00",
+                    "notes": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 120
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "87.0000",
+                            "85.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 120,
+                    "stock_batch_id": 120,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2612000206",
+                    "quantity_before": "87.0000",
+                    "quantity_change": "-1.0000",
+                    "quantity_after": "86.0000",
+                    "unit_id": 1,
+                    "unit_cost": "203.290000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 120,
+                    "stock_batch_id": 120,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 603,
+                    "reference_number": "I2612000206",
+                    "quantity_before": "86.0000",
+                    "quantity_change": "-1.0000",
+                    "quantity_after": "85.0000",
+                    "unit_id": 1,
+                    "unit_cost": "203.290000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "transaction_claims": {
+            "inserted": [
+                {
+                    "id": 266,
+                    "tenant_id": 1,
+                    "claim_number": "CLM-000223",
+                    "transaction_id": 254,
+                    "invoice_id": 603,
+                    "amount": "627.30",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": null,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "627.30",
+                    "used_amount": "627.30",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-12-24 04:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

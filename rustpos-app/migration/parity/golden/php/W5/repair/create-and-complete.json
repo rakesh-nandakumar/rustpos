@@ -1,0 +1,250 @@
+{
+    "id": "W5/repair/create-and-complete",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Repair",
+                "attributes": {
+                    "repair_number": "RPR-202600001",
+                    "invoice_id": 594,
+                    "invoice_item_id": 1817,
+                    "invoice_number": "I2612000199",
+                    "product_name": "Mixed Fruit Smoothie",
+                    "product_sku": "CAFE-COLD-005",
+                    "customer_id": 19,
+                    "branch_id": 1,
+                    "status_id": 3,
+                    "repair_note": "Screen cracked",
+                    "received_at": "2026-12-24 04:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 1
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Repair",
+                "attributes": {
+                    "repair_number": "RPR-202600002",
+                    "invoice_id": 594,
+                    "invoice_item_id": 1817,
+                    "invoice_number": "I2612000199",
+                    "product_name": "Mixed Fruit Smoothie",
+                    "product_sku": "CAFE-COLD-005",
+                    "customer_id": 19,
+                    "branch_id": 1,
+                    "status_id": 3,
+                    "repair_note": null,
+                    "received_at": "2026-12-24 04:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 2
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Repair",
+                "attributes": {
+                    "repair_number": "RPR-202600003",
+                    "invoice_id": 602,
+                    "invoice_item_id": 1831,
+                    "invoice_number": "I2612000205",
+                    "product_name": "Green Gram 1kg",
+                    "product_sku": null,
+                    "customer_id": 25,
+                    "branch_id": 1,
+                    "status_id": 3,
+                    "repair_note": null,
+                    "received_at": "2026-12-24 04:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 3
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Repair",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "repair_number": "RPR-202600001",
+                    "invoice_id": 594,
+                    "invoice_item_id": 1817,
+                    "invoice_number": "I2612000199",
+                    "product_name": "Mixed Fruit Smoothie",
+                    "product_sku": "CAFE-COLD-005",
+                    "customer_id": 19,
+                    "branch_id": 1,
+                    "status_id": 4,
+                    "repair_note": "Screen cracked",
+                    "received_at": "2026-12-24 04:00:00",
+                    "completed_at": "2026-12-24 04:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Only pending repairs can be marked completed.",
+                "errors": {
+                    "repair": [
+                        "Only pending repairs can be marked completed."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "repair.created",
+                    "description": "Repair - Created on Repair#1.",
+                    "subject_type": "App\\Models\\Sales\\Repair",
+                    "subject_id": 1,
+                    "context": "{\"product_name\": \"Mixed Fruit Smoothie\", \"repair_number\": \"RPR-202600001\", \"invoice_number\": \"I2612000199\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "repair.created",
+                    "description": "Repair - Created on Repair#2.",
+                    "subject_type": "App\\Models\\Sales\\Repair",
+                    "subject_id": 2,
+                    "context": "{\"product_name\": \"Mixed Fruit Smoothie\", \"repair_number\": \"RPR-202600002\", \"invoice_number\": \"I2612000199\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "repair.created",
+                    "description": "Repair - Created on Repair#3.",
+                    "subject_type": "App\\Models\\Sales\\Repair",
+                    "subject_id": 3,
+                    "context": "{\"product_name\": \"Green Gram 1kg\", \"repair_number\": \"RPR-202600003\", \"invoice_number\": \"I2612000205\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "repair.completed",
+                    "description": "Repair - Completed on Repair#1.",
+                    "subject_type": "App\\Models\\Sales\\Repair",
+                    "subject_id": 1,
+                    "context": "{\"repair_number\": \"RPR-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "repair:2026",
+                    "next_value": 4,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "repairs": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "repair_number": "RPR-202600001",
+                    "invoice_id": 594,
+                    "invoice_item_id": 1817,
+                    "invoice_number": "I2612000199",
+                    "product_name": "Mixed Fruit Smoothie",
+                    "product_sku": "CAFE-COLD-005",
+                    "customer_id": 19,
+                    "branch_id": 1,
+                    "status_id": 4,
+                    "repair_note": "Screen cracked",
+                    "received_at": "2026-12-24 04:00:00",
+                    "completed_at": "2026-12-24 04:00:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "repair_number": "RPR-202600002",
+                    "invoice_id": 594,
+                    "invoice_item_id": 1817,
+                    "invoice_number": "I2612000199",
+                    "product_name": "Mixed Fruit Smoothie",
+                    "product_sku": "CAFE-COLD-005",
+                    "customer_id": 19,
+                    "branch_id": 1,
+                    "status_id": 3,
+                    "repair_note": null,
+                    "received_at": "2026-12-24 04:00:00",
+                    "completed_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "repair_number": "RPR-202600003",
+                    "invoice_id": 602,
+                    "invoice_item_id": 1831,
+                    "invoice_number": "I2612000205",
+                    "product_name": "Green Gram 1kg",
+                    "product_sku": null,
+                    "customer_id": 25,
+                    "branch_id": 1,
+                    "status_id": 3,
+                    "repair_note": null,
+                    "received_at": "2026-12-24 04:00:00",
+                    "completed_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

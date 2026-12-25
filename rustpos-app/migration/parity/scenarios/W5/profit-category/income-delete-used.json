@@ -1,0 +1,45 @@
+{
+  "id": "W5/profit-category/income-delete-used",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\OtherIncomeCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\OtherIncome::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": 5,
+          "income_date": "2026-12-01",
+          "payment_status": "paid"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitCategoryService@delete",
+      "args": [
+        {
+          "$ref": "setup.0.result"
+        }
+      ]
+    }
+  ]
+}

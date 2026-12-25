@@ -1,0 +1,95 @@
+{
+  "id": "W6/pos-checkout/several-ways",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_credit_sales_enabled = 1 WHERE tenant_id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 10,
+              "price": 3798.27,
+              "vat_rate": 18
+            },
+            {
+              "product_id": 120,
+              "quantity": 3,
+              "price": 313.65,
+              "vat_rate": 0
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 1000
+            },
+            {
+              "method": "card",
+              "amount": "10000.5",
+              "card_number": "0042",
+              "card_machine_id": "9001",
+              "custom_fields": {
+                "bank": "Demo"
+              }
+            },
+            {
+              "method": "bank_transfer",
+              "amount": 5000,
+              "reference": "TX-1"
+            },
+            {
+              "method": "cheque",
+              "amount": 22923.15,
+              "cheque_number": "000123",
+              "cheque_bank": "Demo Bank",
+              "cheque_branch": "001",
+              "cheque_date": "2026-12-31"
+            }
+          ],
+          "customer_id": 55,
+          "order_notes": "Deliver at noon"
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

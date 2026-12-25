@@ -1,0 +1,120 @@
+{
+    "id": "W6/queued-sale-fixes/refuse-void-with-a-short-note",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "posted",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000078",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "needs_review",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000079",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "processing",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9004
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "Say why the sale is being cancelled.",
+                "errors": [
+                    "Say why the sale is being cancelled."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

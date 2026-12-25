@@ -1,0 +1,26 @@
+{
+  "id": "W7/net-profit/nothing-recorded",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\NetProfitService@report",
+      "args": [
+        {
+          "range": "this_month"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\NetProfitService@report",
+      "args": [
+        {
+          "range": "selected_month",
+          "month": "2020-02"
+        }
+      ]
+    }
+  ]
+}

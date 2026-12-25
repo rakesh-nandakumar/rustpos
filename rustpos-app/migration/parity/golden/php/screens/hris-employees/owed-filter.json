@@ -1,0 +1,50 @@
+{
+    "id": "screens/hris-employees/owed-filter",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "employees": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "employee_id": "EMP009",
+                        "first_name": "Nimal",
+                        "middle_name": null,
+                        "last_name": null,
+                        "date_of_birth": null,
+                        "gender": null,
+                        "marital_status": null,
+                        "nic": null,
+                        "nationality": null,
+                        "religion": null,
+                        "blood_group": null,
+                        "is_active": 1,
+                        "created_at": "2026-05-01 10:00:00",
+                        "updated_at": "2026-05-01 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "employees": 9002
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\View\\ViewException",
+                "message": "SQLSTATE[42S22]: Column not found: 1054 Unknown column 'commission_balance' in 'where clause' (Connection: mysql, Host: 127.0.0.1, Port: 3307, Database: vellix_point_4_parity, SQL: select count(*) as aggregate from `employees` where (`commission_balance` > 0) and `employees`.`tenant_id` = 1 and `employees`.`deleted_at` is null) (View: C:\\Users\\rakes\\Desktop\\rustpos\\point-filament\\vendor\\filament\\tables\\resources\\views\\index.blade.php) (View: C:\\Users\\rakes\\Desktop\\rustpos\\point-filament\\vendor\\filament\\tables\\resources\\views\\index.blade.php)"
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

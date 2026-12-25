@@ -1,0 +1,53 @@
+{
+  "id": "W5/returnable-sale/by-code-in-a-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET offline_reference = 'T3261100041', physical_reference = 'BOOK-9' WHERE id = 594"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET offline_reference = 'T2612000101' WHERE id = 288"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET offline_reference = 'T12261100041' WHERE id = 65"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::byCode",
+      "args": [
+        "I2612000101"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::byCode",
+      "args": [
+        "T3261100041"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::byCode",
+      "args": [
+        "BOOK-9"
+      ]
+    }
+  ]
+}

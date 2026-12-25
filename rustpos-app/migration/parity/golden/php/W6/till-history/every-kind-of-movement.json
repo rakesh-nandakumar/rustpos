@@ -1,0 +1,447 @@
+{
+    "id": "W6/till-history/every-kind-of-movement",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "cash_movements": {
+                "inserted": [
+                    {
+                        "id": 90001,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "in",
+                        "source": "manual",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": 1,
+                        "amount": "100.50",
+                        "note": "Change",
+                        "created_by": 1,
+                        "created_at": "2026-12-13 12:00:00"
+                    },
+                    {
+                        "id": 90002,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "out",
+                        "source": "manual",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": 2,
+                        "amount": "20.25",
+                        "note": "0",
+                        "created_by": 3,
+                        "created_at": "2026-12-13 12:00:00"
+                    },
+                    {
+                        "id": 90003,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "cash_refund",
+                        "source": "manual",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "1.00",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 09:00:00"
+                    },
+                    {
+                        "id": 90004,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "out",
+                        "source": "refund",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "5.00",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 12:00:00"
+                    },
+                    {
+                        "id": 90005,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "out",
+                        "source": "voucher",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "3.34",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 12:00:00"
+                    },
+                    {
+                        "id": 90006,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "in",
+                        "source": "sale",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "7.00",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 08:30:00"
+                    },
+                    {
+                        "id": 90007,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "cash_refund",
+                        "source": "refund",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "2.00",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 12:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cash_movements": 90008
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "kind": "opened",
+                    "at": "2026-12-13 08:05:00",
+                    "label": "Till opened",
+                    "detail": "Opening float counted into the drawer",
+                    "by": "Admin User",
+                    "in": null,
+                    "out": null,
+                    "balance": 421042.21
+                },
+                {
+                    "kind": "sale",
+                    "at": "2026-12-13 08:30:00",
+                    "label": "Cash sale",
+                    "detail": null,
+                    "by": null,
+                    "in": 7.0,
+                    "out": null,
+                    "balance": 421049.21
+                },
+                {
+                    "kind": "manual",
+                    "at": "2026-12-13 09:00:00",
+                    "label": "Cash refund",
+                    "detail": null,
+                    "by": null,
+                    "in": null,
+                    "out": 1.0,
+                    "balance": 421048.21
+                },
+                {
+                    "kind": "manual",
+                    "at": "2026-12-13 10:05:00",
+                    "label": "Cash in",
+                    "detail": "Bank deposit run",
+                    "by": "Admin User",
+                    "in": 3346.97,
+                    "out": null,
+                    "balance": 424395.18
+                },
+                {
+                    "kind": "manual",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Cash in",
+                    "detail": "Petty Cash · Change",
+                    "by": "Admin User",
+                    "in": 100.5,
+                    "out": null,
+                    "balance": 424495.68
+                },
+                {
+                    "kind": "manual",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Cash out",
+                    "detail": "Bank Deposit",
+                    "by": "Kandy Branch Manager",
+                    "in": null,
+                    "out": 20.25,
+                    "balance": 424475.43
+                },
+                {
+                    "kind": "refund",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Cash refund",
+                    "detail": null,
+                    "by": null,
+                    "in": null,
+                    "out": 5.0,
+                    "balance": 424470.43
+                },
+                {
+                    "kind": "voucher",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Voucher cash-out",
+                    "detail": null,
+                    "by": null,
+                    "in": null,
+                    "out": 3.34,
+                    "balance": 424467.09
+                },
+                {
+                    "kind": "refund",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Cash refund",
+                    "detail": null,
+                    "by": null,
+                    "in": null,
+                    "out": 2.0,
+                    "balance": 424465.09
+                },
+                {
+                    "kind": "sale",
+                    "at": "2026-12-23 09:00:00",
+                    "label": "Cash sale",
+                    "detail": "Sale I2612000126",
+                    "by": "Admin User",
+                    "in": 7.92,
+                    "out": null,
+                    "balance": 424473.01
+                },
+                {
+                    "kind": "closed",
+                    "at": "2026-12-13 17:05:00",
+                    "label": "Till closed",
+                    "detail": "Counted 432,845.80 · over by 8,456.62 · Counting Difference",
+                    "by": "Admin User",
+                    "in": null,
+                    "out": null,
+                    "balance": 432845.8
+                }
+            ]
+        },
+        {
+            "result": {
+                "reconciliation": {
+                    "opening_balance": 421042.21,
+                    "sales_cash": 14.92,
+                    "cash_in": 3447.47,
+                    "cash_out": 20.25,
+                    "voucher_payouts": 3.34,
+                    "refunds": 7.0,
+                    "expected_balance": 424389.18,
+                    "counted_balance": 432845.8,
+                    "variance": 8456.62,
+                    "movement_count": 9,
+                    "cash_in_lines": [
+                        {
+                            "amount": 3346.97,
+                            "reason": null,
+                            "note": "Bank deposit run",
+                            "at": "2026-12-13T10:05:00+00:00",
+                            "time": "10:05",
+                            "by": "Admin User"
+                        },
+                        {
+                            "amount": 100.5,
+                            "reason": "Petty Cash",
+                            "note": "Change",
+                            "at": "2026-12-13T12:00:00+00:00",
+                            "time": "12:00",
+                            "by": "Admin User"
+                        }
+                    ],
+                    "cash_out_lines": [
+                        {
+                            "amount": 20.25,
+                            "reason": "Bank Deposit",
+                            "note": "0",
+                            "at": "2026-12-13T12:00:00+00:00",
+                            "time": "12:00",
+                            "by": "Kandy Branch Manager"
+                        }
+                    ],
+                    "total_sales": 7.92,
+                    "total_paid": 7.92,
+                    "total_balance": 0.0,
+                    "payment_methods": [],
+                    "card_machines": [],
+                    "vouchers_applied": [],
+                    "vouchers_applied_total": 0.0,
+                    "voucher_encashments": [],
+                    "voucher_encashed_value": 0.0,
+                    "voucher_commission": 0.0,
+                    "sync_pending": 0,
+                    "sync_issues": [],
+                    "gross_sales": 7.92,
+                    "item_discount": 0.0,
+                    "overall_discount": 0.0,
+                    "loyalty_points": 7.92,
+                    "advance_sales": 0.0,
+                    "cancelled_bills_count": 0,
+                    "cancelled_bills_amount": 0.0,
+                    "returned_bills_count": 0,
+                    "returned_bills_amount": 0.0,
+                    "onhold_bills_count": 0,
+                    "onhold_bills_amount": 0.0,
+                    "cash_bill_count": 1
+                },
+                "sales": {
+                    "invoice_count": 1,
+                    "total": 7.92,
+                    "by_method": [
+                        {
+                            "name": "Cash",
+                            "amount": 7.92
+                        }
+                    ]
+                },
+                "activity": [
+                    {
+                        "kind": "opened",
+                        "at": "2026-12-13 08:05:00",
+                        "label": "Till opened",
+                        "detail": "Opening float counted into the drawer",
+                        "by": "Admin User",
+                        "in": null,
+                        "out": null,
+                        "balance": 421042.21
+                    },
+                    {
+                        "kind": "sale",
+                        "at": "2026-12-13 08:30:00",
+                        "label": "Cash sale",
+                        "detail": null,
+                        "by": null,
+                        "in": 7.0,
+                        "out": null,
+                        "balance": 421049.21
+                    },
+                    {
+                        "kind": "manual",
+                        "at": "2026-12-13 09:00:00",
+                        "label": "Cash refund",
+                        "detail": null,
+                        "by": null,
+                        "in": null,
+                        "out": 1.0,
+                        "balance": 421048.21
+                    },
+                    {
+                        "kind": "manual",
+                        "at": "2026-12-13 10:05:00",
+                        "label": "Cash in",
+                        "detail": "Bank deposit run",
+                        "by": "Admin User",
+                        "in": 3346.97,
+                        "out": null,
+                        "balance": 424395.18
+                    },
+                    {
+                        "kind": "manual",
+                        "at": "2026-12-13 12:00:00",
+                        "label": "Cash in",
+                        "detail": "Petty Cash · Change",
+                        "by": "Admin User",
+                        "in": 100.5,
+                        "out": null,
+                        "balance": 424495.68
+                    },
+                    {
+                        "kind": "manual",
+                        "at": "2026-12-13 12:00:00",
+                        "label": "Cash out",
+                        "detail": "Bank Deposit",
+                        "by": "Kandy Branch Manager",
+                        "in": null,
+                        "out": 20.25,
+                        "balance": 424475.43
+                    },
+                    {
+                        "kind": "refund",
+                        "at": "2026-12-13 12:00:00",
+                        "label": "Cash refund",
+                        "detail": null,
+                        "by": null,
+                        "in": null,
+                        "out": 5.0,
+                        "balance": 424470.43
+                    },
+                    {
+                        "kind": "voucher",
+                        "at": "2026-12-13 12:00:00",
+                        "label": "Voucher cash-out",
+                        "detail": null,
+                        "by": null,
+                        "in": null,
+                        "out": 3.34,
+                        "balance": 424467.09
+                    },
+                    {
+                        "kind": "refund",
+                        "at": "2026-12-13 12:00:00",
+                        "label": "Cash refund",
+                        "detail": null,
+                        "by": null,
+                        "in": null,
+                        "out": 2.0,
+                        "balance": 424465.09
+                    },
+                    {
+                        "kind": "sale",
+                        "at": "2026-12-23 09:00:00",
+                        "label": "Cash sale",
+                        "detail": "Sale I2612000126",
+                        "by": "Admin User",
+                        "in": 7.92,
+                        "out": null,
+                        "balance": 424473.01
+                    },
+                    {
+                        "kind": "closed",
+                        "at": "2026-12-13 17:05:00",
+                        "label": "Till closed",
+                        "detail": "Counted 432,845.80 · over by 8,456.62 · Counting Difference",
+                        "by": "Admin User",
+                        "in": null,
+                        "out": null,
+                        "balance": 432845.8
+                    }
+                ],
+                "is_open": false,
+                "duration": "9h 0m"
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

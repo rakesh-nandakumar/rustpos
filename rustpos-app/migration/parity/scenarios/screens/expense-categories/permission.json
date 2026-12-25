@@ -1,0 +1,60 @@
+{
+  "id": "screens/expense-categories/permission",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,125)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,126)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expense_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9001,1,'Rent','RNT','operating',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/expense-categories",
+        "press": [
+          {
+            "mount": "create"
+          },
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "mount": "view",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "W5/return-delete/of-each-kind",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "credit_note"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 1,
+            "unit_price": 30263.75
+          },
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1526,
+            "product_id": 6,
+            "quantity": 1,
+            "unit_price": 62568.5,
+            "return_reason_code": "DAMAGE_TRANSIT"
+          },
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1527,
+            "product_id": 6,
+            "quantity": 1,
+            "unit_price": 62568.5,
+            "is_in_return_box": true,
+            "reason_note": "x"
+          },
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1530,
+            "product_id": 127,
+            "quantity": 1.5,
+            "unit_price": 598.72,
+            "is_add_back_to_stock": false,
+            "reason_note": "y"
+          }
+        ]
+      ]
+    },
+    {
+      "call": "App\\Services\\ReturnService@delete",
+      "args": [
+        {
+          "$ref": "0.result"
+        }
+      ]
+    }
+  ]
+}

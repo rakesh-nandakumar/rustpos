@@ -1,0 +1,23 @@
+{
+  "id": "W5/refund-options/method-ids-empty",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "DELETE FROM refund_methods WHERE id NOT IN (SELECT refund_method_id FROM (SELECT refund_method_id FROM returns WHERE refund_method_id IS NOT NULL) x)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "cheque"
+      ]
+    }
+  ]
+}

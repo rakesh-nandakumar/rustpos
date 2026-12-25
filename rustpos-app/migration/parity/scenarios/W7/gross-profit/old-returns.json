@@ -1,0 +1,37 @@
+{
+  "id": "W7/gross-profit/old-returns",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET cogs_total = NULL WHERE id % 5 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET original_net_sales = NULL WHERE id % 10 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE return_items SET net_sales_reversal = NULL, verified_cogs_reversal = NULL, assumed_cogs_reversal = NULL"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    }
+  ]
+}

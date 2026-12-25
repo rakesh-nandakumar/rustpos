@@ -16,7 +16,9 @@ pub async fn all() -> laravel::Result<SalesOrderSection> {
 pub async fn for_tenant(tenant: &Tenant) -> laravel::Result<SalesOrderSection> {
     let settings = tenant.settings().await?;
 
-    Ok(settings.map_or(TenantSetting::SALES_ORDER_DEFAULTS, |settings| settings.sales_order_section()))
+    Ok(settings.map_or(TenantSetting::SALES_ORDER_DEFAULTS, |settings| {
+        settings.sales_order_section()
+    }))
 }
 
 /// How many days before its delivery deadline a sales order reads as urgent in the list. 0 turns

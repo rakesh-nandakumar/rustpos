@@ -1,0 +1,193 @@
+{
+    "id": "W5/refund-options/own-tender-first",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "payment_methods": {
+                "inserted": [
+                    {
+                        "id": 7,
+                        "tenant_id": 1,
+                        "code": "lanka_qr",
+                        "name": "Lanka QR",
+                        "requires_reference": 0,
+                        "requires_cheque_fields": 0,
+                        "fields": null,
+                        "auto_approve": 1,
+                        "sort_order": 1,
+                        "is_active": 1,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "payment_methods": 8
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "code": "cash",
+                    "name": "Cash",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "lanka_qr",
+                    "name": "Lanka QR",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "card",
+                    "name": "Card",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "cheque",
+                    "name": "Cheque",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "credit_note",
+                    "name": "Credit Note",
+                    "is_credit_note": true
+                }
+            ]
+        },
+        {
+            "result": {
+                "cash": "Cash",
+                "lanka_qr": "Lanka QR",
+                "card": "Card",
+                "bank_transfer": "Bank Transfer",
+                "cheque": "Cheque",
+                "credit_note": "Credit Note"
+            }
+        },
+        {
+            "result": true
+        },
+        {
+            "result": "cash"
+        },
+        {
+            "result": true
+        },
+        {
+            "result": null
+        },
+        {
+            "result": true
+        },
+        {
+            "result": null
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": [
+                {
+                    "code": "cash",
+                    "name": "Cash",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "lanka_qr",
+                    "name": "Lanka QR",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "card",
+                    "name": "Card",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "cheque",
+                    "name": "Cheque",
+                    "is_credit_note": false
+                }
+            ]
+        },
+        {
+            "result": {
+                "cash": "Cash",
+                "lanka_qr": "Lanka QR",
+                "card": "Card",
+                "bank_transfer": "Bank Transfer",
+                "cheque": "Cheque"
+            }
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "cash"
+        },
+        {
+            "result": true
+        },
+        {
+            "result": null
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "A credit note has to belong to somebody. Add a customer to this sale, or refund cash."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

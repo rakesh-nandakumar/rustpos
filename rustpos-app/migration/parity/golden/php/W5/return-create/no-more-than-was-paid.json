@@ -1,0 +1,692 @@
+{
+    "id": "W5/return-create/no-more-than-was-paid",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 494
+                        },
+                        "changes": {
+                            "paid_amount": [
+                                "170303.65",
+                                "40000.00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Returns\\ReturnDoc",
+                "attributes": {
+                    "return_number": "RTN-202600042",
+                    "request_key": null,
+                    "request_hash": null,
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": 30263.75,
+                    "refund_method_id": 2,
+                    "refund_amount": 30263.75,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 57
+                },
+                "relations": {
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 43,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000312",
+                            "business_name": "O'Connell (Pvt) Ltd",
+                            "phone": "0762857147",
+                            "nic": null,
+                            "email": "o'connellpvtltd@business.lk",
+                            "street_line1": "No. 33, Miracle Trail",
+                            "street_line2": null,
+                            "city_id": 5,
+                            "legacy_city": null,
+                            "assigned_rep_id": null,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Returns\\ReturnDoc",
+                "attributes": {
+                    "return_number": "RTN-202600043",
+                    "request_key": null,
+                    "request_hash": null,
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": 30263.75,
+                    "refund_method_id": 2,
+                    "refund_amount": 9736.25,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 58
+                },
+                "relations": {
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 43,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000312",
+                            "business_name": "O'Connell (Pvt) Ltd",
+                            "phone": "0762857147",
+                            "nic": null,
+                            "email": "o'connellpvtltd@business.lk",
+                            "street_line1": "No. 33, Miracle Trail",
+                            "street_line2": null,
+                            "city_id": 5,
+                            "legacy_city": null,
+                            "assigned_rep_id": null,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Returns\\ReturnDoc",
+                "attributes": {
+                    "return_number": "RTN-202600044",
+                    "request_key": null,
+                    "request_hash": null,
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": 30263.75,
+                    "refund_method_id": 2,
+                    "refund_amount": 0.0,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 59
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#79\" at \"Branch#1\" via Customer Return — Restock: qty 209 → 210 (1 unit(s) in). Reference: RTN-202600042.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#79\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 210, \"quantity_before\": 209, \"quantity_change\": 1, \"reference_number\": \"RTN-202600042\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.issued",
+                    "description": "Admin User issued credit note CreditNote#87 of 30263.75 against return #RTN-202600042.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 87,
+                    "context": "{\"amount\": \"30263.75\", \"return\": \"RTN-202600042\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#57.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 57,
+                    "context": "{\"invoice_ids\": [494]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.created",
+                    "description": "Admin User created customer return #RTN-202600042 — credit note CN-202600087 issued for 30263.75.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 57,
+                    "context": "{\"cn\": \"CN-202600087\", \"total\": \"30263.75\", \"reference\": \"RTN-202600042\", \"refund_amount\": \"30263.75\", \"refund_method\": \"credit_note\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#79\" at \"Branch#1\" via Customer Return — Restock: qty 210 → 211 (1 unit(s) in). Reference: RTN-202600043.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#79\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 211, \"quantity_before\": 210, \"quantity_change\": 1, \"reference_number\": \"RTN-202600043\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.issued",
+                    "description": "Admin User issued credit note CreditNote#88 of 9736.25 against return #RTN-202600043.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 88,
+                    "context": "{\"amount\": \"9736.25\", \"return\": \"RTN-202600043\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4039,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#58.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 58,
+                    "context": "{\"invoice_ids\": [494]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4040,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.created",
+                    "description": "Admin User created customer return #RTN-202600043 — credit note CN-202600088 issued for 30263.75.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 58,
+                    "context": "{\"cn\": \"CN-202600088\", \"total\": \"30263.75\", \"reference\": \"RTN-202600043\", \"refund_amount\": \"9736.25\", \"refund_method\": \"credit_note\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4041,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#79\" at \"Branch#1\" via Customer Return — Restock: qty 211 → 212 (1 unit(s) in). Reference: RTN-202600044.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#79\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 212, \"quantity_before\": 211, \"quantity_change\": 1, \"reference_number\": \"RTN-202600044\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4042,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#59.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 59,
+                    "context": "{\"invoice_ids\": [494]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4043,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.created",
+                    "description": "Admin User created customer return #RTN-202600044 for 30263.75.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 59,
+                    "context": "{\"total\": \"30263.75\", \"reference\": \"RTN-202600044\", \"refund_amount\": \"0\", \"refund_method\": \"credit_note\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 79
+                    },
+                    "changes": {
+                        "quantity": [
+                            "209.0000",
+                            "212.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "credit_notes": {
+            "inserted": [
+                {
+                    "id": 87,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600087",
+                    "customer_id": 43,
+                    "return_id": 57,
+                    "claimed_invoice_id": null,
+                    "status_id": 23,
+                    "amount": "30263.75",
+                    "applied_amount": null,
+                    "note": null,
+                    "issued_at": "2026-12-24 04:00:00",
+                    "claimed_at": null,
+                    "voided_at": null,
+                    "void_reason": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 88,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600088",
+                    "customer_id": 43,
+                    "return_id": 58,
+                    "claimed_invoice_id": null,
+                    "status_id": 23,
+                    "amount": "9736.25",
+                    "applied_amount": null,
+                    "note": null,
+                    "issued_at": "2026-12-24 04:00:00",
+                    "claimed_at": null,
+                    "voided_at": null,
+                    "void_reason": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "inserted": [
+                {
+                    "id": 53,
+                    "tenant_id": 1,
+                    "customer_id": 43,
+                    "balance": "40000.00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 43,
+                    "type": "credit_in",
+                    "amount": "30263.75",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 87,
+                    "balance_after": "30263.75",
+                    "note": "Credit note CN-202600087 issued from return RTN-202600042.",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 84,
+                    "tenant_id": 1,
+                    "customer_id": 43,
+                    "type": "credit_in",
+                    "amount": "9736.25",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 88,
+                    "balance_after": "40000.00",
+                    "note": "Credit note CN-202600088 issued from return RTN-202600043.",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9
+                    },
+                    "changes": {
+                        "next_value": [
+                            87,
+                            89
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 10
+                    },
+                    "changes": {
+                        "next_value": [
+                            42,
+                            45
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "return_items": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_id": 57,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1528,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": null,
+                    "quantity": "1.0000",
+                    "unit_price": "30263.75",
+                    "line_total": "30263.75",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "grand_total": "30263.75",
+                    "is_add_back_to_stock": 1,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "net_sales_reversal": "30262.890000",
+                    "verified_cogs_reversal": "19335.170000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                },
+                {
+                    "id": 58,
+                    "tenant_id": 1,
+                    "return_id": 58,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1528,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": null,
+                    "quantity": "1.0000",
+                    "unit_price": "30263.75",
+                    "line_total": "30263.75",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "grand_total": "30263.75",
+                    "is_add_back_to_stock": 1,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "net_sales_reversal": "30262.890000",
+                    "verified_cogs_reversal": "19335.170000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                },
+                {
+                    "id": 59,
+                    "tenant_id": 1,
+                    "return_id": 59,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1528,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": null,
+                    "quantity": "1.0000",
+                    "unit_price": "30263.75",
+                    "line_total": "30263.75",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "grand_total": "30263.75",
+                    "is_add_back_to_stock": 1,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "net_sales_reversal": "30262.890000",
+                    "verified_cogs_reversal": "19335.170000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                }
+            ]
+        },
+        "returns": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600042",
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": "30263.75",
+                    "refund_method_id": 2,
+                    "card_machine_id": null,
+                    "refund_amount": "30263.75",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "request_key": null,
+                    "request_hash": null
+                },
+                {
+                    "id": 58,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600043",
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": "30263.75",
+                    "refund_method_id": 2,
+                    "card_machine_id": null,
+                    "refund_amount": "9736.25",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "request_key": null,
+                    "request_hash": null
+                },
+                {
+                    "id": 59,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600044",
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": "30263.75",
+                    "refund_method_id": 2,
+                    "card_machine_id": null,
+                    "refund_amount": "0.00",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "request_key": null,
+                    "request_hash": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 79
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "209.0000",
+                            "212.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 57,
+                    "reference_number": "RTN-202600042",
+                    "quantity_before": "209.0000",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "210.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19335.170000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 58,
+                    "reference_number": "RTN-202600043",
+                    "quantity_before": "210.0000",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "211.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19335.170000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 59,
+                    "reference_number": "RTN-202600044",
+                    "quantity_before": "211.0000",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "212.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19335.170000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

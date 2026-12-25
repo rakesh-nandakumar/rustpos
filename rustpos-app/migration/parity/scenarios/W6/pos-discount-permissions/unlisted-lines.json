@@ -1,0 +1,83 @@
+{
+  "id": "W6/pos-discount-permissions/unlisted-lines",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@hasUnlistedLine",
+      "args": [
+        {}
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@hasUnlistedLine",
+      "args": [
+        {
+          "items": []
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@hasUnlistedLine",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 120,
+              "quantity": 3,
+              "price": 313.65,
+              "vat_rate": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@hasUnlistedLine",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 120,
+              "quantity": 3,
+              "price": 313.65,
+              "vat_rate": 0
+            },
+            {
+              "is_unlisted": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@hasUnlistedLine",
+      "args": [
+        {
+          "items": [
+            {
+              "is_unlisted": "1",
+              "gift_voucher_code": "G"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@hasUnlistedLine",
+      "args": [
+        {
+          "items": [
+            {
+              "is_unlisted": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

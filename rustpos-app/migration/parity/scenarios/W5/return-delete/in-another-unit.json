@@ -1,0 +1,50 @@
+{
+  "id": "W5/return-delete/in-another-unit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_units (uuid, tenant_id, product_id, unit_id, conversion_factor) VALUES (LPAD('77', 26, '0'), 1, 79, 3, 12)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET unit_id = 3 WHERE id = 1528"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 1,
+            "unit_price": 30263.75
+          }
+        ]
+      ]
+    },
+    {
+      "call": "App\\Services\\ReturnService@delete",
+      "args": [
+        {
+          "$ref": "0.result"
+        }
+      ]
+    }
+  ]
+}

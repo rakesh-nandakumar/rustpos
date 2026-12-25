@@ -1,0 +1,75 @@
+{
+  "id": "W6/till-history/every-kind-of-movement",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cash_movements (id, tenant_id, pos_session_id, type, source, amount, created_at, reason_id, note, created_by) VALUES (90001, 1, 12, 'in', 'manual', 100.5, '2026-12-13 12:00:00', 1, 'Change', 1)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cash_movements (id, tenant_id, pos_session_id, type, source, amount, created_at, reason_id, note, created_by) VALUES (90002, 1, 12, 'out', 'manual', 20.25, '2026-12-13 12:00:00', 2, '0', 3)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cash_movements (id, tenant_id, pos_session_id, type, source, amount, created_at) VALUES (90003, 1, 12, 'cash_refund', 'manual', 1, '2026-12-13 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cash_movements (id, tenant_id, pos_session_id, type, source, amount, created_at) VALUES (90004, 1, 12, 'out', 'refund', 5, '2026-12-13 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cash_movements (id, tenant_id, pos_session_id, type, source, amount, created_at, created_by) VALUES (90005, 1, 12, 'out', 'voucher', 3.335, '2026-12-13 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cash_movements (id, tenant_id, pos_session_id, type, source, amount, created_at) VALUES (90006, 1, 12, 'in', 'sale', 7, '2026-12-13 08:30:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cash_movements (id, tenant_id, pos_session_id, type, source, amount, created_at) VALUES (90007, 1, 12, 'cash_refund', 'refund', 2, '2026-12-13 12:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\TillHistoryService@activity",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 12
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\TillHistoryService@detail",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 12
+          }
+        }
+      ]
+    }
+  ]
+}

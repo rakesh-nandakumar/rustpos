@@ -1,0 +1,101 @@
+{
+    "id": "screens/hris-employees/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.employee_id": "The employee ID field is required.",
+                        "data.first_name": "The first name field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.employee_id": ""
+                    }
+                },
+                {
+                    "errors": {
+                        "data.employee_id": "The employee ID field must not be greater than 30 characters.",
+                        "data.first_name": "The first name field must not be greater than 100 characters.",
+                        "data.middle_name": "The middle name field must not be greater than 100 characters.",
+                        "data.date_of_birth": "The date of birth field must be a date before or equal to 2026-06-15 00:00:00.",
+                        "data.gender": "The selected gender is invalid.",
+                        "data.nic": "The nIC field must not be greater than 30 characters.",
+                        "data.blood_group": "The selected blood group is invalid."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.employee_id": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+                        "data.first_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                        "data.middle_name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                        "data.date_of_birth": "2027-01-01",
+                        "data.gender": "robot",
+                        "data.nic": "1111111111111111111111111111111",
+                        "data.blood_group": "Z"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/hris/employees/1",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.employee_id": "EMP009",
+                        "data.first_name": "Nimal",
+                        "data.middle_name": "Kumara",
+                        "data.last_name": "Perera",
+                        "data.date_of_birth": "1990-02-28",
+                        "data.gender": "male",
+                        "data.marital_status": "single",
+                        "data.nic": "901234567V",
+                        "data.nationality": "Sri Lankan",
+                        "data.religion": "Buddhist",
+                        "data.blood_group": "O+",
+                        "data.is_active": false
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "employees": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "employee_id": "EMP009",
+                    "first_name": "Nimal",
+                    "middle_name": "Kumara",
+                    "last_name": "Perera",
+                    "date_of_birth": "1990-02-28",
+                    "gender": "male",
+                    "marital_status": "single",
+                    "nic": "901234567V",
+                    "nationality": "Sri Lankan",
+                    "religion": "Buddhist",
+                    "blood_group": "O+",
+                    "is_active": 0,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "W5/pos-exchange/quote-no-more-than-was-paid",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET paid_amount = 1000.5 WHERE id = 494"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

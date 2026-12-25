@@ -1,0 +1,20 @@
+{
+    "id": "W6/pos-checkout/refuse-closed-shift",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The cashier shift is closed. Wait for the manager to close the till.",
+                "errors": [
+                    "The cashier shift is closed. Wait for the manager to close the till."
+                ],
+                "reason": "session",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "card_machine_movements", morph = "App\\Models\\Sales\\CardMachineMovement", hooks)]
+#[model(
+    connection = "shared",
+    table = "card_machine_movements",
+    morph = "App\\Models\\Sales\\CardMachineMovement",
+    hooks
+)]
 pub struct CardMachineMovement {
     pub id: u64,
     pub tenant_id: Option<u64>,
@@ -61,7 +66,14 @@ impl CardMachineMovement {
     pub const SOURCE_ADJUSTMENT: &'static str = "adjustment";
     pub const SOURCE_SETTLEMENT: &'static str = "settlement";
     pub const SOURCE_VARIANCE: &'static str = "variance";
-    pub const SOURCE_LABELS: &'static [(&'static str, &'static str)] = &[("sale", "Card sale"), ("reversal", "Payment reversed"), ("refund", "Card refund"), ("adjustment", "Adjustment"), ("settlement", "Settlement"), ("variance", "Settlement variance")];
+    pub const SOURCE_LABELS: &'static [(&'static str, &'static str)] = &[
+        ("sale", "Card sale"),
+        ("reversal", "Payment reversed"),
+        ("refund", "Card refund"),
+        ("adjustment", "Adjustment"),
+        ("settlement", "Settlement"),
+        ("variance", "Settlement variance"),
+    ];
 }
 
 impl Scoped for CardMachineMovement {
@@ -87,4 +99,13 @@ impl Hooks for CardMachineMovement {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): signedAmount() app/Models/Sales/CardMachineMovement.php:103-106
+use crate::support::php;
+
+impl CardMachineMovement {
+    /// What the movement does to the balance: more for money in, less for money out.
+    pub fn signed_amount(&self) -> f64 {
+        let amount = php::float(self.amount.clone());
+
+        if self.r#type == Self::IN { amount } else { -amount }
+    }
+}

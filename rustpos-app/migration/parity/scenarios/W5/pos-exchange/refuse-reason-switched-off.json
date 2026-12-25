@@ -1,0 +1,32 @@
+{
+  "id": "W5/pos-exchange/refuse-reason-switched-off",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE return_reasons SET is_active = 0 WHERE code = 'QUALITY'"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ],
+          "reason_code": "QUALITY"
+        }
+      ]
+    }
+  ]
+}

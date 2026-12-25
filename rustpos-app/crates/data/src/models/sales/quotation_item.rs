@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "quotation_items", morph = "App\\Models\\Sales\\QuotationItem", hooks)]
+#[model(
+    connection = "shared",
+    table = "quotation_items",
+    morph = "App\\Models\\Sales\\QuotationItem",
+    hooks
+)]
 pub struct QuotationItem {
     pub id: u64,
     #[default]
@@ -75,4 +80,18 @@ impl Hooks for QuotationItem {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): discountPercentage() app/Models/Sales/QuotationItem.php:42-47
+use crate::support::php;
+
+impl QuotationItem {
+    /// How far the agreed price is below the reference price, in percent.
+    pub fn discount_percentage(&self) -> f64 {
+        let reference = php::float(self.reference_price.clone());
+        let unit_price = php::float(self.unit_price.clone());
+
+        if reference > 0.0 {
+            php::round((reference - unit_price).max(0.0) / reference * 100.0, 14)
+        } else {
+            0.0
+        }
+    }
+}

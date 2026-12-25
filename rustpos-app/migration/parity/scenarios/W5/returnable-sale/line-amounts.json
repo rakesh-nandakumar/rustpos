@@ -1,0 +1,86 @@
+{
+  "id": "W5/returnable-sale/line-amounts",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::lineAmount",
+      "args": [
+        {
+          "quantity": 3,
+          "paid_total": 100
+        },
+        1
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::lineAmount",
+      "args": [
+        {
+          "quantity": 3,
+          "paid_total": 100
+        },
+        2
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::lineAmount",
+      "args": [
+        {
+          "quantity": 0,
+          "paid_total": 100
+        },
+        1
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::lineAmount",
+      "args": [
+        {
+          "quantity": 3,
+          "paid_total": 100
+        },
+        0
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::lineAmount",
+      "args": [
+        {
+          "quantity": 3,
+          "paid_total": 100
+        },
+        -1
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::lineAmount",
+      "args": [
+        {
+          "quantity": "4",
+          "paid_total": "10.01"
+        },
+        4
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::lineAmount",
+      "args": [
+        {},
+        1
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::lineAmount",
+      "args": [
+        {
+          "quantity": 7,
+          "paid_total": 0.05
+        },
+        3.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "W5/return-delete/custom-line",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE return_items SET product_id = NULL WHERE id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@delete",
+      "args": [
+        {
+          "$model": "App\\Models\\Returns\\ReturnDoc",
+          "where": {
+            "id": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "W5/refund-options/search-range",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::from",
+      "args": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::untilExclusive",
+      "args": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::from",
+      "args": [
+        "2026-12-08T09:01"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::untilExclusive",
+      "args": [
+        "2026-12-08T09:01"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::from",
+      "args": [
+        "2026-12-08 09:01"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::untilExclusive",
+      "args": [
+        "2026-12-08 09:01"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::from",
+      "args": [
+        "2026-12-08 09:01:59"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::untilExclusive",
+      "args": [
+        "2026-12-08 09:01:59"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        "",
+        " "
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        "2026-12-08",
+        null
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        "2026-12-09",
+        null
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        null,
+        "2026-12-07"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        null,
+        "2026-12-08"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        "2026-12-08T09:01",
+        "2026-12-08T09:01"
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        "2026-12-08T09:02",
+        null
+      ]
+    },
+    {
+      "call": "App\\Support\\Returns\\InvoiceSearchRange::contains",
+      "args": [
+        {
+          "$carbon": "2026-12-08 09:01:30"
+        },
+        null,
+        "2026-12-08T09:00"
+      ]
+    }
+  ]
+}

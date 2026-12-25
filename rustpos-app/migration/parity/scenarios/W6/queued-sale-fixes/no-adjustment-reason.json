@@ -1,0 +1,64 @@
+{
+  "id": "W6/queued-sale-fixes/no-adjustment-reason",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE stock_batches SET available_quantity = 1 WHERE id = 85"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE branch_stock SET quantity = 1 WHERE branch_id = 1 AND product_id = 85"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE adjustment_reasons SET is_active = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE adjustment_reasons SET code = 'X' WHERE id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, expected_total, status, attempts, created_at, updated_at, payload, reason_code, error) VALUES (9001, 1, '01J00000000000000000000077', 'T1-0077', 1, 1, 13, 1, '2026-12-24 03:30:00', '2026-12-24 03:59:00', 7596.54, 'needs_review', 1, '2026-12-24 03:59:00', '2026-12-24 03:59:00', '{\"items\":[{\"product_id\":85,\"name\":\"Ball Valve 1/2in\",\"quantity\":2,\"price\":3798.27,\"vat_rate\":18}],\"payments\":[{\"method\":\"cash\",\"amount\":7596.54}]}', 'stock', 'Old error')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\QueuedSaleResolver@resolve",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\QueuedSale",
+          "where": {
+            "id": 9001
+          }
+        },
+        {
+          "$model": "App\\Models\\User",
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "note": "Checked the shelf",
+          "fix_stock": true
+        }
+      ]
+    }
+  ]
+}

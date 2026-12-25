@@ -1,0 +1,31 @@
+{
+    "id": "W6/pos-checkout/refuse-bad-header-types",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The discount field must be a number.",
+                "errors": [
+                    "The discount field must be a number.",
+                    "The customer id field must be an integer.",
+                    "The discount code field must be a string.",
+                    "The order notes field must be a string.",
+                    "The redeem points field must be a number.",
+                    "The selected overpay action is invalid.",
+                    "The overpay amount field must be a number.",
+                    "The quotation id field must be an integer.",
+                    "The credit_note_ids.0 field must be an integer.",
+                    "The selected credit_note_ids.1 is invalid.",
+                    "The voucher_codes.0 field must be a string.",
+                    "The voucher_codes.1 field must not be greater than 50 characters."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

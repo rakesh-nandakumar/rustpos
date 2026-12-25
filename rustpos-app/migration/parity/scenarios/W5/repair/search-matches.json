@@ -1,0 +1,76 @@
+{
+  "id": "W5/repair/search-matches",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "x",
+        19
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "x",
+        19,
+        129
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "x",
+        null,
+        129,
+        "2026-12-08",
+        "2026-12-08"
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "x",
+        null,
+        129,
+        "2026-12-08T09:01",
+        "2026-12-08T09:01"
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "x",
+        null,
+        129,
+        "2026-12-08 09:01:00",
+        ""
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "x",
+        19,
+        null,
+        "2027-01-01",
+        null
+      ]
+    }
+  ]
+}

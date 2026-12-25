@@ -1,0 +1,75 @@
+{
+  "id": "screens/hris-employees/view-only",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "branch": 2,
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_employee_commission_enabled=1, pos_employee_commission_given=1, pos_employee_commission_rate=0.05 WHERE tenant_id=1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO role_permissions (role_id,permission_id) SELECT 2, id FROM permissions WHERE name IN ('hris_employees.access','hris_employees.view')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO employees (id,tenant_id,employee_id,first_name,is_active,created_at,updated_at,deleted_at) VALUES (9001,1,'EMP009','Nimal',1,'2026-05-01 10:00:00','2026-05-01 10:00:00',NULL)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees",
+        "press": [
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "mount": "commission_settings"
+          }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees/create",
+        "press": []
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees/9001/edit",
+        "press": []
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees/9001",
+        "press": []
+      }
+    }
+  ]
+}

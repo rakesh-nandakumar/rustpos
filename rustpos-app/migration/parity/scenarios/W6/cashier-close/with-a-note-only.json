@@ -1,0 +1,22 @@
+{
+  "id": "W6/cashier-close/with-a-note-only",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@closeCashier",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        },
+        430500.4,
+        " Found a note "
+      ]
+    }
+  ]
+}

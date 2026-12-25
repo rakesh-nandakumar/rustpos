@@ -1,0 +1,27 @@
+{
+  "id": "W6/pos-sale-response/no-shift",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "mask": [
+    "steps.*.result.receipt.is_ta_invoice",
+    "steps.*.result.reconciliation.normal_only"
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::for",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 602
+          }
+        },
+        null
+      ]
+    }
+  ]
+}

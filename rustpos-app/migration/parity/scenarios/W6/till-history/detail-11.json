@@ -1,0 +1,20 @@
+{
+  "id": "W6/till-history/detail-11",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\TillHistoryService@detail",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 11
+          }
+        }
+      ]
+    }
+  ]
+}

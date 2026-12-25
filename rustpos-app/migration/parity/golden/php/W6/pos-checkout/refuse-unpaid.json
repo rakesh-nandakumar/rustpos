@@ -1,0 +1,15 @@
+{
+    "id": "W6/pos-checkout/refuse-unpaid",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CreditLimitExceededException",
+                "message": "Credit sales are not allowed at this point of sale — take the full amount (Rs. 7,596.54 is still owed)."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

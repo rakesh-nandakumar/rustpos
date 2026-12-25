@@ -1,0 +1,115 @@
+{
+  "id": "W7/profit-presentation/numbers",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::amount",
+      "args": [
+        0
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::amount",
+      "args": [
+        0,
+        true
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::amount",
+      "args": [
+        -12.3
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::amount",
+      "args": [
+        1234567.891
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::amount",
+      "args": [
+        -0.001
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::amount",
+      "args": [
+        0.004,
+        true
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::ratio",
+      "args": [
+        5,
+        0
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::ratio",
+      "args": [
+        -5,
+        -10
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::ratio",
+      "args": [
+        1,
+        3
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::ratio",
+      "args": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::ratio",
+      "args": [
+        -1,
+        5e-7
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::ratio",
+      "args": [
+        2,
+        0.000002
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::measure",
+      "args": [
+        null
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::measure",
+      "args": [
+        -12.3
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::measure",
+      "args": [
+        12.345,
+        "×"
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::measure",
+      "args": [
+        0
+      ]
+    }
+  ]
+}

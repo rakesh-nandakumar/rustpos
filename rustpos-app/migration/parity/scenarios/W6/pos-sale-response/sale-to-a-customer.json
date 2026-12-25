@@ -1,0 +1,91 @@
+{
+  "id": "W6/pos-sale-response/sale-to-a-customer",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "mask": [
+    "steps.1.result.receipt.is_ta_invoice",
+    "steps.1.result.reconciliation.normal_only"
+  ],
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (1, 26, 'allow')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_loyalty_enabled = 1 WHERE tenant_id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": 18
+            },
+            {
+              "product_id": 120,
+              "quantity": 3,
+              "price": 313.65,
+              "vat_rate": 0
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 8537.49
+            }
+          ],
+          "customer_id": 59,
+          "order_notes": "Deliver <at> noon"
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::for",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    }
+  ]
+}

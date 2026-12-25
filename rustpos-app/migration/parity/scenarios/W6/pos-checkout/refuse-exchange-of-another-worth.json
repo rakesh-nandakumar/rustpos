@@ -1,0 +1,60 @@
+{
+  "id": "W6/pos-checkout/refuse-exchange-of-another-worth",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 6,
+              "quantity": 1,
+              "price": 62568.5
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 2042.72
+            }
+          ],
+          "customer_id": 43,
+          "exchange": {
+            "invoice_id": 494,
+            "lines": [
+              {
+                "invoice_item_id": 1528,
+                "quantity": 2
+              }
+            ],
+            "amount": 60000
+          }
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

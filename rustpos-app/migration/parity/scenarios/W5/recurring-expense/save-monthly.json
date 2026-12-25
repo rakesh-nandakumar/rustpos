@@ -1,0 +1,61 @@
+{
+  "id": "W5/recurring-expense/save-monthly",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitEntryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\Expense",
+          "args": {}
+        },
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "100.00",
+          "payment_status": "unpaid",
+          "is_template": true,
+          "description": "Rent",
+          "reference": "T",
+          "payment_method_id": 3,
+          "expense_date": "2026-08-31",
+          "recurrence": "monthly"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\RecurringExpenseService@firstPendingDate",
+      "args": [
+        {
+          "$ref": "0.result"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\RecurringExpenseService@generate",
+      "args": [
+        {
+          "$ref": "0.result"
+        }
+      ]
+    }
+  ]
+}

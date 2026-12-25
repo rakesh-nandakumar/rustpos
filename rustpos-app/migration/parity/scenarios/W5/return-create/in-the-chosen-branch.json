@@ -1,0 +1,27 @@
+{
+  "id": "W5/return-create/in-the-chosen-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 2,
+            "unit_price": 30263.75
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+    "id": "W6/queued-sale-fixes/refuse-without-permission-retry",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "needs_review",
+                        "reason_code": "stock",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 5,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 6,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9002
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "You do not have permission to do that.",
+                "errors": [
+                    "You do not have permission to do that."
+                ],
+                "reason": "permission",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

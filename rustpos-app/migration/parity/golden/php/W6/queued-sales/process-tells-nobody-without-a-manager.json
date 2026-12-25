@@ -1,0 +1,148 @@
+{
+    "id": "W6/queued-sales/process-tells-nobody-without-a-manager",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 12,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "received",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "role_permissions": {
+                "deleted": [
+                    {
+                        "role_id": 1,
+                        "permission_id": 5
+                    },
+                    {
+                        "role_id": 2,
+                        "permission_id": 5
+                    }
+                ]
+            },
+            "users": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "status": [
+                                "active",
+                                "inactive"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9002,
+            "users": 11
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\QueuedSale",
+                "attributes": {
+                    "id": 9001,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000077",
+                    "reference": "T1-0077",
+                    "branch_id": 1,
+                    "till_id": 1,
+                    "pos_session_id": 12,
+                    "user_id": 1,
+                    "sold_at": "2026-12-24 03:30:00",
+                    "received_at": "2026-12-24 03:59:00",
+                    "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                    "snapshot": null,
+                    "expected_total": "7596.54",
+                    "status": "needs_review",
+                    "reason_code": "permission",
+                    "error": "The cashier who rang up this sale can no longer sign in.",
+                    "attempts": 1,
+                    "invoice_id": null,
+                    "resolved_by": null,
+                    "resolved_at": null,
+                    "resolution": null,
+                    "void_reason": null,
+                    "created_at": "2026-12-24 03:59:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        }
+    ],
+    "db": {
+        "queued_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status": [
+                            "received",
+                            "needs_review"
+                        ],
+                        "reason_code": [
+                            null,
+                            "permission"
+                        ],
+                        "error": [
+                            null,
+                            "The cashier who rang up this sale can no longer sign in."
+                        ],
+                        "attempts": [
+                            0,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-24 03:59:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

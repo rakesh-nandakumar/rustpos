@@ -1,0 +1,30 @@
+{
+    "id": "W6/pos-checkout/refuse-a-receipt-too-low",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The system total 7,596.54 differs from the 6,000.00 quoted at the till.",
+                "errors": [
+                    "The system total 7,596.54 differs from the 6,000.00 quoted at the till."
+                ],
+                "reason": "price_changed",
+                "context": {
+                    "server_total": 7596.54,
+                    "expected_total": 6000.0,
+                    "lines": [
+                        {
+                            "price": 3798.27,
+                            "batch_id": 85,
+                            "deal_id": null
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

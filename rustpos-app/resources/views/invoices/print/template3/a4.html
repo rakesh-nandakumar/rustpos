@@ -107,7 +107,7 @@
                     </div>
                 {% endif %}
                 {% if doc.loyalty is truthy %}
-                    <div style="margin-top:4mm;font-size:10px;color:#64748b;">Loyalty: {{ doc.loyalty|json_encode if doc.loyalty is array else doc.loyalty }}</div>
+                    <div style="margin-top:4mm;font-size:10px;color:#64748b;">Loyalty: {{ doc.loyalty_json }}</div>
                 {% endif %}
             </div>
 

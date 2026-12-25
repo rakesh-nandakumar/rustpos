@@ -1,0 +1,64 @@
+{
+    "id": "W5/pos-exchange/quote-no-more-than-was-paid",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 494
+                        },
+                        "changes": {
+                            "paid_amount": [
+                                "170303.65",
+                                "1000.50"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "invoice_id": 494,
+                "invoice_number": "I2612000151",
+                "customer": "O'Connell (Pvt) Ltd",
+                "lines": [
+                    {
+                        "invoice_item_id": 1528,
+                        "product_id": 79,
+                        "name": "Jigsaw 500W",
+                        "unit": "Each",
+                        "quantity": 2.0,
+                        "unit_price": 30263.75,
+                        "amount": 60525.78
+                    }
+                ],
+                "total": 60525.78,
+                "amount": 1000.5,
+                "reason_code": null,
+                "reason": null,
+                "note": null,
+                "add_back_to_stock": true,
+                "in_return_box": false,
+                "damaged": false,
+                "stock_reason": null,
+                "request_key": null
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

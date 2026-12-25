@@ -1,0 +1,712 @@
+{
+    "id": "W6/pos-checkout/gift-vouchers",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "vouchers": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009001",
+                        "code": "GV-1",
+                        "name": "Gift",
+                        "voucher_type_id": 2,
+                        "discount_type_id": null,
+                        "discount_value": "0.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 1,
+                        "customer_id": null,
+                        "branch_id": null,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 5,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009002",
+                        "code": "GV-2",
+                        "name": "Gift",
+                        "voucher_type_id": 2,
+                        "discount_type_id": null,
+                        "discount_value": "0.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 1,
+                        "customer_id": null,
+                        "branch_id": null,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 5,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009003",
+                        "code": "GV-3",
+                        "name": "Gift",
+                        "voucher_type_id": 2,
+                        "discount_type_id": null,
+                        "discount_value": "0.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 1,
+                        "customer_id": null,
+                        "branch_id": 2,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 5,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009004",
+                        "code": "GV-4",
+                        "name": "Gift",
+                        "voucher_type_id": 2,
+                        "discount_type_id": null,
+                        "discount_value": "0.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 0,
+                        "customer_id": null,
+                        "branch_id": null,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 5,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "vouchers": 9005
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Invoice",
+                "attributes": {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "invoice_number": "I2612000206",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "till",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 17,
+                    "subtotal": "3500.50",
+                    "vat_total": "0.00",
+                    "total": "3500.50",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "3500.50",
+                    "invoice_payable": "3500.50",
+                    "paid_amount": "3500.50",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "0.00",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                },
+                "relations": {
+                    "items": [
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1832,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": null,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": 9001,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": null,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": null,
+                                "product_name": "Gift Voucher GV-1",
+                                "product_sku": null,
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "2500.00",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "2500.00",
+                                "gross_total": "2500.00",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-12-24 04:00:00",
+                                "updated_at": "2026-12-24 04:00:00",
+                                "cogs_total": null,
+                                "original_net_sales": 2500.0
+                            }
+                        },
+                        {
+                            "$model": "App\\Models\\Sales\\InvoiceItem",
+                            "attributes": {
+                                "id": 1833,
+                                "tenant_id": 1,
+                                "invoice_id": 603,
+                                "product_id": null,
+                                "is_unlisted": 0,
+                                "unlisted_item_code_id": null,
+                                "voucher_id": 9002,
+                                "main_category_id": null,
+                                "sub_category_id": null,
+                                "stock_batch_id": null,
+                                "product_serial_id": null,
+                                "product_bundle_id": null,
+                                "deal_id": null,
+                                "deal_name": null,
+                                "deal_discount_amount": "0.00",
+                                "loyalty_points": null,
+                                "bundle_group_key": null,
+                                "unit_id": null,
+                                "product_name": "Gift Voucher GV-2",
+                                "product_sku": null,
+                                "product_barcode": null,
+                                "quantity": "1.0000",
+                                "unit_price": "1000.50",
+                                "vat_rate": "0.00",
+                                "vat_amount": "0.00",
+                                "line_total": "1000.50",
+                                "gross_total": "1000.50",
+                                "discount_type": null,
+                                "discount_value": "0.00000000000000",
+                                "discount_amount": "0.00",
+                                "created_at": "2026-12-24 04:00:00",
+                                "updated_at": "2026-12-24 04:00:00",
+                                "cogs_total": null,
+                                "original_net_sales": 1000.5
+                            }
+                        }
+                    ],
+                    "customer": {
+                        "$model": "App\\Models\\Customers\\Customer",
+                        "attributes": {
+                            "id": 55,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000003000000324",
+                            "business_name": "Joany Klocko",
+                            "phone": "0786164687",
+                            "nic": "976916159837",
+                            "email": "joany.klocko961@gmail.com",
+                            "street_line1": "No. 195, Orin Cliffs",
+                            "street_line2": null,
+                            "city_id": 53,
+                            "legacy_city": null,
+                            "assigned_rep_id": null,
+                            "assigned_user_id": null,
+                            "is_active": 1,
+                            "allow_credit": 1,
+                            "credit_limit": "0.00",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "deleted_by": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice.created",
+                    "description": "Admin User created invoice I2612000206 for \"Joany Klocko\" — total: 3500.5.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 603,
+                    "context": "{\"total\": \"3500.5\", \"channel\": \"till\", \"customer\": \"Joany Klocko\", \"reference\": \"I2612000206\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.issued",
+                    "description": "Voucher - Issued on Voucher#9001.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 9001,
+                    "context": "{\"code\": \"GV-1\", \"price\": \"2500\", \"value\": \"2500\", \"invoice\": \"I2612000206\", \"valid_until\": \"2027-12-24\", \"discount_type\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.issued",
+                    "description": "Voucher - Issued on Voucher#9002.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 9002,
+                    "context": "{\"code\": \"GV-2\", \"price\": \"1000.5\", \"value\": \"1000.5\", \"invoice\": \"I2612000206\", \"valid_until\": \"2027-06-30\", \"discount_type\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "cash_movements": {
+            "inserted": [
+                {
+                    "id": 111,
+                    "tenant_id": 1,
+                    "pos_session_id": 13,
+                    "type": "in",
+                    "source": "sale",
+                    "invoice_id": 603,
+                    "return_id": null,
+                    "reason_id": null,
+                    "amount": "3500.50",
+                    "note": "Sale I2612000206",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_value": [
+                            223,
+                            224
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 8
+                    },
+                    "changes": {
+                        "next_value": [
+                            206,
+                            207
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoice_items": {
+            "inserted": [
+                {
+                    "id": 1832,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": null,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": 9001,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": null,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": null,
+                    "product_name": "Gift Voucher GV-1",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "unit_price": "2500.00",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "2500.00",
+                    "gross_total": "2500.00",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "cogs_total": null,
+                    "original_net_sales": "2500.000000"
+                },
+                {
+                    "id": 1833,
+                    "tenant_id": 1,
+                    "invoice_id": 603,
+                    "product_id": null,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": 9002,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": null,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": null,
+                    "product_name": "Gift Voucher GV-2",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "unit_price": "1000.50",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "1000.50",
+                    "gross_total": "1000.50",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "cogs_total": null,
+                    "original_net_sales": "1000.500000"
+                }
+            ]
+        },
+        "invoice_settlements": {
+            "inserted": [
+                {
+                    "id": 184,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "invoice_id": 603,
+                    "payment_method_id": 1,
+                    "pos_session_id": 13,
+                    "amount": "3500.50",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "invoices": {
+            "inserted": [
+                {
+                    "id": 603,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000003",
+                    "invoice_number": "I2612000206",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "delivery_address_id": null,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "till",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 17,
+                    "subtotal": "3500.50",
+                    "vat_total": "0.00",
+                    "total": "3500.50",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "3500.50",
+                    "invoice_payable": "3500.50",
+                    "paid_amount": "3500.50",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "0.00",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            ]
+        },
+        "transaction_claims": {
+            "inserted": [
+                {
+                    "id": 266,
+                    "tenant_id": 1,
+                    "claim_number": "CLM-000223",
+                    "transaction_id": 254,
+                    "invoice_id": 603,
+                    "amount": "3500.50",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 55,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "3500.50",
+                    "used_amount": "3500.50",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-12-24 04:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        },
+        "vouchers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "initial_balance": [
+                            null,
+                            "2500.00"
+                        ],
+                        "remaining_balance": [
+                            null,
+                            "2500.00"
+                        ],
+                        "usage_limit": [
+                            null,
+                            1
+                        ],
+                        "valid_from": [
+                            null,
+                            "2026-12-24 00:00:00"
+                        ],
+                        "valid_until": [
+                            null,
+                            "2027-12-24 23:59:59"
+                        ],
+                        "status_id": [
+                            5,
+                            62
+                        ],
+                        "issued_by_invoice_id": [
+                            null,
+                            603
+                        ],
+                        "updated_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9002
+                    },
+                    "changes": {
+                        "initial_balance": [
+                            null,
+                            "1000.50"
+                        ],
+                        "remaining_balance": [
+                            null,
+                            "1000.50"
+                        ],
+                        "minimum_purchase": [
+                            "0.00",
+                            "100.00"
+                        ],
+                        "usage_limit": [
+                            null,
+                            1
+                        ],
+                        "valid_from": [
+                            null,
+                            "2026-12-24 00:00:00"
+                        ],
+                        "valid_until": [
+                            null,
+                            "2027-06-30 23:59:59"
+                        ],
+                        "status_id": [
+                            5,
+                            62
+                        ],
+                        "issued_by_invoice_id": [
+                            null,
+                            603
+                        ],
+                        "updated_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

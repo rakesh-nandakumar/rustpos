@@ -1,0 +1,75 @@
+{
+    "id": "W6/pos-sale-response/without-till-access",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 18,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 1
+                    },
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "result": {
+                "ok": true,
+                "invoice_id": 602,
+                "invoice_number": "I2612000205",
+                "message": "Sale I2612000205 completed.",
+                "receipt": {
+                    "invoice_id": 602,
+                    "invoice_number": "I2612000205",
+                    "is_ta_invoice": "<masked>",
+                    "can_print": false,
+                    "paper": "thermal80",
+                    "html": ""
+                },
+                "loyalty": {
+                    "earned": 2124.85,
+                    "balance": 2124.85
+                },
+                "reconciliation": null
+            }
+        },
+        {
+            "exception": {
+                "class": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+                "message": ""
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

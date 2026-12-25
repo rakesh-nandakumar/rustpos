@@ -1,0 +1,28 @@
+{
+  "id": "W6/till-report/closed-with-a-difference",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE pos_sessions SET closing_balance = 424000 WHERE id = 12"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@reconciliation",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 12
+          }
+        }
+      ]
+    }
+  ]
+}

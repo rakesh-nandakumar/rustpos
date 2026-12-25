@@ -1,0 +1,56 @@
+{
+  "id": "W5/return-create/of-two-sales",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET paid_amount = 1000 WHERE id = 33"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "credit_note"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 2,
+            "unit_price": 30263.75
+          },
+          {
+            "invoice_id": 33,
+            "invoice_item_id": 116,
+            "product_id": 77,
+            "quantity": 3,
+            "unit_price": 26346.33
+          },
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1530,
+            "product_id": 127,
+            "quantity": 1.5,
+            "unit_price": 598.72
+          },
+          {
+            "invoice_id": 33,
+            "product_id": 114,
+            "quantity": 1,
+            "unit_price": 5705.88
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -6,10 +6,15 @@ use laravel::model::{Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "payment_methods", morph = "App\\Models\\Lookups\\PaymentMethod", hooks)]
+#[model(
+    connection = "shared",
+    table = "payment_methods",
+    morph = "App\\Models\\Lookups\\PaymentMethod",
+    hooks
+)]
 pub struct PaymentMethod {
     pub id: u64,
     #[default]
@@ -42,7 +47,8 @@ impl PaymentMethod {
     pub const CREDIT: &'static str = "credit";
     pub const OTHER: &'static str = "other";
     pub const EXCHANGE: &'static str = "exchange";
-    pub const BUILT_IN: &'static [&'static str] = &["cash", "card", "bank_transfer", "cheque", "credit", "other", "exchange"];
+    pub const BUILT_IN: &'static [&'static str] =
+        &["cash", "card", "bank_transfer", "cheque", "credit", "other", "exchange"];
     pub const SYSTEM: &'static [&'static str] = &["credit", "other", "exchange"];
 }
 
@@ -83,17 +89,11 @@ impl Hooks for PaymentMethod {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): exchange() app/Models/Lookups/PaymentMethod.php:57-70
-// TODO(port): booted() app/Models/Lookups/PaymentMethod.php:102-109
-// TODO(port): flushActiveCache() app/Models/Lookups/PaymentMethod.php:111-114
-// TODO(port): active() app/Models/Lookups/PaymentMethod.php:119-125
-// TODO(port): isCustom() app/Models/Lookups/PaymentMethod.php:127-130
-// TODO(port): validateCustomFields() app/Models/Lookups/PaymentMethod.php:140-164
-// TODO(port): findByCode() app/Models/Lookups/PaymentMethod.php:166-169
-// TODO(port): findActiveByCode() app/Models/Lookups/PaymentMethod.php:180-183
-// TODO(port): idOf() app/Models/Lookups/PaymentMethod.php:185-188
-// TODO(port): checkoutOptions() app/Models/Lookups/PaymentMethod.php:198-204
-// TODO(port): validateRequiredFields() app/Models/Lookups/PaymentMethod.php:214-241
+use laravel::model::create;
+use serde_json::Value;
+
+use crate::support::json::truthy;
+use crate::support::{mixed, php};
 
 impl PaymentMethod {
     async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
@@ -106,5 +106,128 @@ impl PaymentMethod {
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    /// The method that books goods returned in an exchange. It's added to a workspace the first
+    /// time it needs one.
+    pub async fn exchange() -> laravel::Result<Self> {
+        if let Some(method) = Self::find_by_code(Self::EXCHANGE).await? {
+            return Ok(method);
+        }
+
+        create!(PaymentMethod {
+            code: Self::EXCHANGE,
+            name: "Exchange",
+            requires_reference: false,
+            requires_cheque_fields: false,
+            auto_approve: true,
+            sort_order: 95_u16,
+            is_active: true,
+        })
+        .await
+    }
+
+    /// The methods that are switched on, in their order. PHP keeps this list for a whole request;
+    /// here every call reads it again, so there is nothing to flush.
+    pub async fn active() -> laravel::Result<Vec<Self>> {
+        Self::scoped()
+            .await?
+            .filter(Self::is_active.eq(true))
+            .order_by(Self::sort_order.asc())
+            .get()
+            .await
+    }
+
+    /// Added by the workspace, not built in.
+    pub fn is_custom(&self) -> bool {
+        !Self::BUILT_IN.contains(&self.code.as_str())
+    }
+
+    pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
+        Self::scoped().await?.filter(Self::code.eq(code)).first().await
+    }
+
+    pub async fn find_active_by_code(code: &str) -> laravel::Result<Option<Self>> {
+        Self::scoped()
+            .await?
+            .filter(Self::code.eq(code))
+            .filter(Self::is_active.eq(true))
+            .first()
+            .await
+    }
+
+    pub async fn id_of(code: &str) -> laravel::Result<Option<u64>> {
+        Ok(Self::find_by_code(code).await?.map(|method| method.id))
+    }
+
+    /// The methods to pick from at a checkout, as (code, name).
+    pub async fn checkout_options() -> laravel::Result<Vec<(String, String)>> {
+        Ok(Self::active()
+            .await?
+            .into_iter()
+            .filter(|method| !Self::SYSTEM.contains(&method.code.as_str()))
+            .map(|method| (method.code, method.name))
+            .collect())
+    }
+
+    /// The fields that the workspace added to the method.
+    pub fn own_fields(&self) -> &[Value] {
+        self.fields
+            .as_ref()
+            .and_then(|fields| fields.as_array())
+            .map_or(&[], Vec::as_slice)
+    }
+
+    /// The first required field of an added method that `submitted` leaves blank, as a message.
+    pub async fn validate_custom_fields(code: &str, submitted: &Value) -> laravel::Result<Option<String>> {
+        if Self::BUILT_IN.contains(&code) {
+            return Ok(None);
+        }
+        let Some(method) = Self::find_active_by_code(code).await? else {
+            return Ok(None);
+        };
+
+        Ok(method
+            .own_fields()
+            .iter()
+            .filter(|field| truthy(&field["required"]))
+            .find_map(|field| method.missing_field(field, submitted)))
+    }
+
+    /// "“Label” is required for Method.", when `submitted` has nothing for the field.
+    pub fn missing_field(&self, field: &Value, submitted: &Value) -> Option<String> {
+        let value = &submitted[mixed::text(&field["key"])];
+
+        php::trim(&mixed::text(value))
+            .is_empty()
+            .then(|| format!("\"{}\" is required for {}.", mixed::text(&field["label"]), self.name))
+    }
+
+    /// The first field that the method always needs and `submitted` leaves blank, as a message.
+    pub async fn validate_required_fields(code: &str, submitted: &Value) -> laravel::Result<Option<String>> {
+        let Some(method) = Self::find_active_by_code(code).await? else {
+            return Ok(None);
+        };
+
+        Ok(method.missing_built_in_field(submitted))
+    }
+
+    pub fn missing_built_in_field(&self, submitted: &Value) -> Option<String> {
+        let is_blank = |key: &str| php::trim(&mixed::text(&submitted[key])).is_empty();
+        if self.requires_reference && is_blank("reference") {
+            return Some(format!("A reference is required for {}.", self.name));
+        }
+        if !self.requires_cheque_fields {
+            return None;
+        }
+
+        [
+            ("cheque_number", "Cheque number"),
+            ("cheque_bank", "Bank"),
+            ("cheque_date", "Cheque date"),
+        ]
+        .into_iter()
+        .find(|(key, _)| is_blank(key))
+        .map(|(_, label)| format!("{label} is required for {}.", self.name))
     }
 }

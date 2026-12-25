@@ -1,0 +1,141 @@
+{
+    "id": "W6/queued-sale-fixes/stock-on-a-picked-lot",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            },
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"batch_id\": 85, \"quantity\": 12, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 45579.24, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "45579.24",
+                        "status": "needs_review",
+                        "reason_code": "stock",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "stock_batches": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000009000009001",
+                        "branch_id": 1,
+                        "product_id": 85,
+                        "internal_batch_number": "LOT-9001",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "10.0000",
+                        "available_quantity": "5.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "2662.700000",
+                        "sale_price": "4000.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 40,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-12-23 01:00:00",
+                        "updated_at": null,
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "queued_sales": 9002,
+            "stock_batches": 9002
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "Lot LOT-9001 of Ball Valve 1/2in holds only 5, but 12 was asked for from it.",
+                "errors": [
+                    "Lot LOT-9001 of Ball Valve 1/2in holds only 5, but 12 was asked for from it."
+                ],
+                "reason": "lot",
+                "context": {
+                    "lot_id": 9001,
+                    "held": 5.0,
+                    "requested": 12.0
+                }
+            }
+        }
+    ],
+    "db": {
+        "queued_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "error": [
+                            "Old error",
+                            "Lot LOT-9001 of Ball Valve 1/2in holds only 5, but 12 was asked for from it."
+                        ],
+                        "updated_at": [
+                            "2026-12-24 03:59:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

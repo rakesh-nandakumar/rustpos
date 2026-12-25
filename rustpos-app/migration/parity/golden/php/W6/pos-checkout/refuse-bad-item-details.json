@@ -1,0 +1,45 @@
+{
+    "id": "W6/pos-checkout/refuse-bad-item-details",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The items.0.name field must be a string.",
+                "errors": [
+                    "The items.0.name field must be a string.",
+                    "The items.1.name field must not be greater than 255 characters.",
+                    "The items.0.main_category_id field must be at least 1.",
+                    "The items.0.sub_category_id field must be an integer.",
+                    "The items.0.unlisted_item_code_id field must be at least 1.",
+                    "The items.1.price field must be a number.",
+                    "The items.0.price_override field must be true or false.",
+                    "The items.0.price_approval_password field must not be greater than 20 characters.",
+                    "The items.1.price_approval_password field must be a string.",
+                    "The items.0.vat_rate field must be at least 0.",
+                    "The items.1.vat_rate field must be a number.",
+                    "The items.1.batch_id field must be an integer.",
+                    "The items.0.serial_ids field must be an array.",
+                    "The selected items.0.discount_type is invalid.",
+                    "The selected items.1.discount_type is invalid.",
+                    "The items.0.discount_value field must be at least 0.",
+                    "The items.1.discount_value field must be a number.",
+                    "The items.0.quotation_item_id field must be at least 1.",
+                    "The items.1.gift_voucher_code field must not be greater than 50 characters.",
+                    "The items.2.gift_voucher_code field must be a string.",
+                    "The items.1.gift_voucher_terms field must be an array.",
+                    "The items.2.gift_voucher_terms.value field must be a number.",
+                    "The items.2.gift_voucher_terms.discount_type field must not be greater than 20 characters.",
+                    "The items.2.gift_voucher_terms.maximum_discount field must be a number.",
+                    "The items.2.gift_voucher_terms.minimum_purchase field must be a number.",
+                    "The items.2.gift_voucher_terms.valid_until field must not be greater than 10 characters."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

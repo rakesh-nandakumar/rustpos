@@ -1,0 +1,148 @@
+{
+    "id": "W5/profit-category/expense-permitted",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 125,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 127,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 128,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 129,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "x",
+                    "code": null,
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "y",
+                    "code": null,
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": null, \"name\": \"x\", \"is_active\": null, \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": null, \"name\": \"y\", \"is_active\": true, \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "expense_categories.deleted",
+                    "description": "Expense Categories - Deleted on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": null, \"name\": \"y\", \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

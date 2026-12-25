@@ -1,0 +1,42 @@
+{
+    "id": "W5/return-create/refuse-deleted-sale",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 494
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-12-01 00:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "The source invoice is unavailable at this branch."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

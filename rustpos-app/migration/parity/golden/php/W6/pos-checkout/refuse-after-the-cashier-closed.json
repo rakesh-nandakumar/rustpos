@@ -1,0 +1,47 @@
+{
+    "id": "W6/pos-checkout/refuse-after-the-cashier-closed",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "pos_sessions": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 13
+                        },
+                        "changes": {
+                            "cashier_closed_at": [
+                                null,
+                                "2026-12-24 03:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "pos_sessions": 40
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The cashier shift is closed. Wait for the manager to close the till.",
+                "errors": [
+                    "The cashier shift is closed. Wait for the manager to close the till."
+                ],
+                "reason": "session",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

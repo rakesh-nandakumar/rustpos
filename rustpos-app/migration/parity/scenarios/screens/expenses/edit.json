@@ -1,0 +1,125 @@
+{
+  "id": "screens/expenses/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expense_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9001,1,'Rent','RNT','operating',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expense_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9002,1,'Old','OLD','operating',0,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expenses (id,tenant_id,branch_id,category_id,amount,expense_date,payment_status,is_template,is_active,created_at,updated_at,payment_method_id,attachment_path,description,reference) VALUES (9001,1,1,9002,100,'2026-06-02','unpaid',0,1,'2026-06-01 09:00:00','2026-06-01 09:00:00',5,'profit-attachments/a.pdf','Old rent','R1')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expenses (id,tenant_id,branch_id,category_id,amount,expense_date,payment_status,is_template,is_active,created_at,updated_at,recurrence,next_occurrence_date) VALUES (9002,1,1,9001,100,'2026-05-31','unpaid',1,1,'2026-06-01 09:00:00','2026-06-01 09:00:00','monthly','2026-06-30')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/expenses",
+        "press": [
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "amount": "-1"
+            }
+          },
+          {
+            "submit": {
+              "amount": "250",
+              "payment_status": "paid",
+              "remove_attachment": true,
+              "description": ""
+            }
+          },
+          {
+            "mount": "view",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "call": "unmountAction"
+          },
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "9002",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "recurrence": null
+            }
+          },
+          {
+            "submit": {
+              "recurrence": "weekly",
+              "expense_date": "2026-06-01",
+              "is_active": false
+            }
+          },
+          {
+            "mount": "view",
+            "context": {
+              "recordKey": "9002",
+              "table": true
+            }
+          },
+          {
+            "call": "unmountAction"
+          },
+          {
+            "set": {
+              "tableFilters.date.from": "2026-06-01",
+              "tableFilters.date.to": "2026-06-30",
+              "tableFilters.amount_range.from": "10",
+              "tableFilters.is_template.value": "0"
+            }
+          },
+          {
+            "call": "sortTable",
+            "args": [
+              "amount"
+            ]
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

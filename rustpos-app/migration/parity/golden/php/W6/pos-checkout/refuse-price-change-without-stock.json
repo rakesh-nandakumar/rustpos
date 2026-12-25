@@ -1,0 +1,47 @@
+{
+    "id": "W6/pos-checkout/refuse-price-change-without-stock",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "available_quantity": [
+                                "184.0000",
+                                "0.0000"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "stock_batches": 463
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The selected stock batch is not available at this branch.",
+                "errors": [
+                    "The selected stock batch is not available at this branch."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

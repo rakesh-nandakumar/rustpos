@@ -1,0 +1,83 @@
+{
+  "id": "W6/pos-checkout/opens-a-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_allow_negative_stock = 1 WHERE tenant_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET default_selling_price = 3800 WHERE id = 85"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "DELETE FROM branch_stock WHERE product_id = 85 AND branch_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE stock_batches SET deleted_at = '2026-01-01' WHERE id = 85"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3800,
+              "vat_rate": 18
+            },
+            {
+              "product_id": 120,
+              "quantity": 3,
+              "price": 313.65,
+              "vat_rate": 0
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 8540.95
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

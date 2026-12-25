@@ -1,0 +1,23 @@
+{
+  "id": "W6/till-previous/closed-at-the-same-time",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE pos_sessions SET closed_at = '2026-12-13 17:05:00' WHERE id = 9"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@previousClosedSession",
+      "args": [
+        1
+      ]
+    }
+  ]
+}

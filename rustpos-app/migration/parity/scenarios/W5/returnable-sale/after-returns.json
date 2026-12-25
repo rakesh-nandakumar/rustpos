@@ -1,0 +1,84 @@
+{
+  "id": "W5/returnable-sale/after-returns",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "credit_note"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 1,
+            "unit_price": 30263.75
+          },
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1530,
+            "product_id": 127,
+            "quantity": 1.5,
+            "unit_price": 598.72
+          }
+        ]
+      ]
+    },
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 0.3333,
+            "unit_price": 30263.75
+          }
+        ]
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::payload",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 494
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ReturnService@delete",
+      "args": [
+        {
+          "$ref": "0.result"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::payload",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 494
+          }
+        }
+      ]
+    }
+  ]
+}

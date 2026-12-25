@@ -1,0 +1,22 @@
+{
+    "id": "W6/pos-checkout/refuse-lists-that-are-not",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The payments field must be an array.",
+                "errors": [
+                    "The payments field must be an array.",
+                    "The discount field must be a number.",
+                    "The customer id field must be an integer."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

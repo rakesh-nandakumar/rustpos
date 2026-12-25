@@ -1,0 +1,48 @@
+{
+    "id": "W5/return-create/refuse-gift-voucher",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1528
+                        },
+                        "changes": {
+                            "voucher_id": [
+                                null,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "A gift voucher cannot be returned. Void the bill that sold it instead, while the voucher is unused."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

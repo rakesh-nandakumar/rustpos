@@ -1,0 +1,56 @@
+{
+  "id": "W5/recurring-expense/generate-off",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "100.00",
+          "payment_status": "unpaid",
+          "is_template": true,
+          "description": "Rent",
+          "reference": "T",
+          "payment_method_id": 3,
+          "expense_date": "2026-01-31",
+          "recurrence": "monthly",
+          "next_occurrence_date": "2026-01-31"
+        }
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE expenses SET is_active = 0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\RecurringExpenseService@generate",
+      "args": [
+        {
+          "$ref": "setup.1.result"
+        }
+      ]
+    }
+  ]
+}

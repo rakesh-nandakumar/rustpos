@@ -1,0 +1,47 @@
+{
+  "id": "W6/pos-receipt/template2",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET invoice_template = 'template2' WHERE tenant_id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::receiptHtml",
+      "args": [
+        602,
+        "thermal80"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::receiptHtml",
+      "args": [
+        602,
+        "a4"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::receiptHtml",
+      "args": [
+        599,
+        "thermal80"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::receiptHtml",
+      "args": [
+        599,
+        "a4"
+      ]
+    }
+  ]
+}

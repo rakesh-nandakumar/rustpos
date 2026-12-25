@@ -7,11 +7,16 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "sales_order_payments", morph = "App\\Models\\Sales\\SalesOrderPayment", hooks)]
+#[model(
+    connection = "shared",
+    table = "sales_order_payments",
+    morph = "App\\Models\\Sales\\SalesOrderPayment",
+    hooks
+)]
 pub struct SalesOrderPayment {
     pub id: u64,
     pub tenant_id: Option<u64>,
@@ -89,5 +94,14 @@ impl Hooks for SalesOrderPayment {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): isCreditNote() app/Models/Sales/SalesOrderPayment.php:75-78
-// TODO(port): isCash() app/Models/Sales/SalesOrderPayment.php:80-83
+use crate::models::lookups::PaymentMethod;
+
+impl SalesOrderPayment {
+    pub fn is_credit_note(&self) -> bool {
+        self.method == PaymentMethod::CREDIT && self.credit_note_id.is_some()
+    }
+
+    pub fn is_cash(&self) -> bool {
+        self.method == PaymentMethod::CASH
+    }
+}

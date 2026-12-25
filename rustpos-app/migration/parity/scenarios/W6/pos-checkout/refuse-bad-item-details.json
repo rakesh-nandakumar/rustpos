@@ -1,0 +1,88 @@
+{
+  "id": "W6/pos-checkout/refuse-bad-item-details",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": 5,
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": -1,
+              "price_override": "maybe",
+              "price_approval_password": "ppppppppppppppppppppp",
+              "serial_ids": "x",
+              "discount_type": "half",
+              "discount_value": -1,
+              "quotation_item_id": 0,
+              "main_category_id": 0,
+              "sub_category_id": "x",
+              "unlisted_item_code_id": 0
+            },
+            {
+              "product_id": 85,
+              "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+              "quantity": 2,
+              "price": "x",
+              "vat_rate": "x",
+              "batch_id": "x",
+              "discount_type": 3,
+              "discount_value": "x",
+              "price_approval_password": 5,
+              "gift_voucher_code": "ggggggggggggggggggggggggggggggggggggggggggggggggggg",
+              "gift_voucher_terms": "x"
+            },
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": 18,
+              "gift_voucher_code": 5,
+              "gift_voucher_terms": {
+                "value": "x",
+                "discount_type": "ddddddddddddddddddddd",
+                "maximum_discount": "x",
+                "minimum_purchase": "x",
+                "valid_until": "2026-12-31 10:00"
+              }
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 7596.54
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

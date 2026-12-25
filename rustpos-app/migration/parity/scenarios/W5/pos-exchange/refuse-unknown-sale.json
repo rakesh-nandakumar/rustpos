@@ -1,0 +1,23 @@
+{
+  "id": "W5/pos-exchange/refuse-unknown-sale",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 99999,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

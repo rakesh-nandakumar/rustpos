@@ -1,0 +1,116 @@
+{
+  "id": "W5/profit-entry/expense-create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": false,
+          "name": "Off",
+          "code": "OFF"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitEntryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\Expense",
+          "args": {}
+        },
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "25.50",
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "description": "December",
+          "reference": "R-1",
+          "payment_method_id": 1
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitEntryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\Expense",
+          "args": {}
+        },
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": 100,
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "payment_method_id": null,
+          "description": null
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitEntryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\Expense",
+          "args": {}
+        },
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 3,
+          "amount": 0.01,
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "tenant_id": 9,
+          "id": 900,
+          "remove_attachment": true,
+          "payment_method_id": "2"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitEntryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\Expense",
+          "args": {}
+        },
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "9999999999.99",
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "is_active": false,
+          "recurrence": "monthly"
+        }
+      ]
+    }
+  ]
+}

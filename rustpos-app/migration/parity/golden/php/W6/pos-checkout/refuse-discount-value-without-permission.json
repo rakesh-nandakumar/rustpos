@@ -1,0 +1,62 @@
+{
+    "id": "W6/pos-checkout/refuse-discount-value-without-permission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 22,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 23,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "You do not have permission to apply a cart (invoice) discount.",
+                "errors": [
+                    "You do not have permission to apply a cart (invoice) discount."
+                ],
+                "reason": "permission",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

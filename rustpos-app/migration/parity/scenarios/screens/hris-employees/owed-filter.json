@@ -1,0 +1,29 @@
+{
+  "id": "screens/hris-employees/owed-filter",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO employees (id,tenant_id,employee_id,first_name,is_active,created_at,updated_at,deleted_at) VALUES (9001,1,'EMP009','Nimal',1,'2026-05-01 10:00:00','2026-05-01 10:00:00',NULL)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees",
+        "press": [
+          {
+            "set": {
+              "tableFilters.commission_owed.isActive": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

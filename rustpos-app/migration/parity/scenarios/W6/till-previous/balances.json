@@ -1,0 +1,69 @@
+{
+  "id": "W6/till-previous/balances",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@previousClosingBalance",
+      "args": [
+        1
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@suggestedOpeningBalance",
+      "args": [
+        1
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@previousClosingBalance",
+      "args": [
+        2
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@suggestedOpeningBalance",
+      "args": [
+        2
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@previousClosingBalance",
+      "args": [
+        3
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@suggestedOpeningBalance",
+      "args": [
+        3
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@previousClosingBalance",
+      "args": [
+        5
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@suggestedOpeningBalance",
+      "args": [
+        5
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@previousClosingBalance",
+      "args": [
+        99
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@suggestedOpeningBalance",
+      "args": [
+        99
+      ]
+    }
+  ]
+}

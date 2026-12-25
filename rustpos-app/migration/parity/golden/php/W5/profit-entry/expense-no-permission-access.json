@@ -1,0 +1,78 @@
+{
+    "id": "W5/profit-entry/expense-no-permission-access",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\ExpenseCategory",
+                    "attributes": {
+                        "classification": "operating",
+                        "is_active": true,
+                        "name": "Rent",
+                        "code": null,
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-24 04:00:00",
+                        "created_at": "2026-12-24 04:00:00",
+                        "id": 1
+                    }
+                }
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": null,
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-12-24 04:00:00",
+                        "updated_at": "2026-12-24 04:00:00"
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 324,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+                "message": ""
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

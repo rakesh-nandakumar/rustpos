@@ -1,0 +1,50 @@
+{
+    "id": "W6/pos-checkout/refuse-more-owing",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_credit_sales_enabled": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The receipt shows 1,000.00 left owing, but the customer's credit notes or credit now cover less, so 2,596.54 would be owing.",
+                "errors": [
+                    "The receipt shows 1,000.00 left owing, but the customer's credit notes or credit now cover less, so 2,596.54 would be owing."
+                ],
+                "reason": "credit",
+                "context": {
+                    "server_balance": 2596.54,
+                    "expected_balance": 1000.0
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -18,15 +18,21 @@ pub const COST_ENTERED: &str = "entered";
 
 /// Turns any stored value into one of the two modes.
 pub fn cost_mode(mode: Option<&str>) -> &'static str {
-    if mode == Some(COST_CALCULATED) { COST_CALCULATED } else { COST_ENTERED }
+    if mode == Some(COST_CALCULATED) {
+        COST_CALCULATED
+    } else {
+        COST_ENTERED
+    }
 }
 
 /// Whether this workspace works with calculated costs.
 pub async fn cost_calculated() -> laravel::Result<bool> {
     let row = row().await?;
-    let mode = row.as_ref().map_or(TenantSetting::INVENTORY_DEFAULTS.cost_price_mode, |row| {
-        row.inventory_cost_price_mode.as_str()
-    });
+    let mode = row
+        .as_ref()
+        .map_or(TenantSetting::INVENTORY_DEFAULTS.cost_price_mode, |row| {
+            row.inventory_cost_price_mode.as_str()
+        });
 
     Ok(cost_mode(Some(mode)) == COST_CALCULATED)
 }
@@ -38,9 +44,11 @@ pub async fn free_goods_allocation() -> laravel::Result<&'static str> {
         return Ok(FREE_GOODS_ITEM);
     }
     let row = row().await?;
-    let method = row.as_ref().map_or(TenantSetting::INVENTORY_DEFAULTS.free_goods_allocation, |row| {
-        row.inventory_free_goods_allocation.as_str()
-    });
+    let method = row
+        .as_ref()
+        .map_or(TenantSetting::INVENTORY_DEFAULTS.free_goods_allocation, |row| {
+            row.inventory_free_goods_allocation.as_str()
+        });
 
     Ok(grn_discount_calculator::free_goods_method(Some(method)))
 }
@@ -53,7 +61,9 @@ pub async fn free_goods_allocation() -> laravel::Result<&'static str> {
 pub async fn discount_limits_enabled() -> laravel::Result<bool> {
     let enabled = row()
         .await?
-        .map_or(TenantSetting::POS_DEFAULTS.discount_limits_enabled, |row| row.pos_discount_limits_enabled);
+        .map_or(TenantSetting::POS_DEFAULTS.discount_limits_enabled, |row| {
+            row.pos_discount_limits_enabled
+        });
 
     Ok(enabled && (cost_calculated().await? || pos_settings::approval_passwords_enabled().await?))
 }
@@ -70,7 +80,9 @@ pub async fn last_prices() -> laravel::Result<bool> {
 /// How much of the room between the Selling Price and the Minimum Selling Price a cashier may
 /// give, in percent, where the goods have no Cashier Discount Limit of their own.
 pub async fn cashier_discount_share() -> laravel::Result<f64> {
-    let share = row().await?.map(|row| php::float(row.pos_cashier_discount_share.clone()));
+    let share = row()
+        .await?
+        .map(|row| php::float(row.pos_cashier_discount_share.clone()));
 
     Ok(TenantSetting::cashier_share(share))
 }

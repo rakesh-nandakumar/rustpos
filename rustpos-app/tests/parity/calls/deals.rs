@@ -9,6 +9,8 @@ use app::tenancy::Scoped;
 use laravel::time::civil::DateTime;
 use serde_json::{Map, Value};
 
+use super::sales;
+use super::stock_exceptions::by_class;
 use super::voucher_service::collection;
 use crate::args::{self, Args};
 
@@ -78,6 +80,11 @@ pub async fn statics(method: &str, args: &Args) -> Option<laravel::Result<Value>
 pub async fn built(class: &str, made_with: &Value, method: &str, with: &Value) -> Option<laravel::Result<Value>> {
     match class {
         "App\\Services\\DealPriceCheck" => Some(price_check(made_with, method, with).await),
+        "App\\Services\\Pos\\DiscountLimitCheck" => Some(
+            sales::built_limit_check(made_with, method, with)
+                .await
+                .map_err(by_class),
+        ),
         "App\\Support\\Deals\\DealCoverage" if method == "isEmpty" => {
             Some(coverage(made_with).await.map(|coverage| coverage.is_empty().into()))
         }

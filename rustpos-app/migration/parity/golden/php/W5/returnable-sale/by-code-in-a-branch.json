@@ -1,0 +1,130 @@
+{
+    "id": "W5/returnable-sale/by-code-in-a-branch",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 65
+                        },
+                        "changes": {
+                            "offline_reference": [
+                                null,
+                                "T12261100041"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 288
+                        },
+                        "changes": {
+                            "offline_reference": [
+                                null,
+                                "T2612000101"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 594
+                        },
+                        "changes": {
+                            "physical_reference": [
+                                null,
+                                "BOOK-9"
+                            ],
+                            "offline_reference": [
+                                null,
+                                "T3261100041"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\Invoice",
+                "attributes": {
+                    "id": 334,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000003000002194",
+                    "invoice_number": "I2612000101",
+                    "physical_reference": null,
+                    "offline_reference": null,
+                    "offline_sold_at": null,
+                    "branch_id": 2,
+                    "customer_id": 37,
+                    "delivery_address_id": null,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "sales",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 16,
+                    "subtotal": "757718.34",
+                    "vat_total": "0.00",
+                    "total": "757718.34",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "757718.34",
+                    "invoice_payable": "757718.34",
+                    "paid_amount": "545403.51",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "212314.83",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-22 09:53:53",
+                    "updated_at": "2026-12-22 09:53:53",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            }
+        },
+        {
+            "result": null
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

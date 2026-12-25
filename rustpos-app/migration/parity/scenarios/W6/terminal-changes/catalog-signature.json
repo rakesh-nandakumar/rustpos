@@ -1,0 +1,20 @@
+{
+  "id": "W6/terminal-changes/catalog-signature",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "mask": [
+    "steps.0.result"
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@catalogSignature",
+      "args": [
+        1
+      ]
+    }
+  ]
+}

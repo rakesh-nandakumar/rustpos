@@ -1,0 +1,41 @@
+{
+  "id": "W7/gross-profit/central",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "now": "2026-12-24 04:00:00",
+  "central": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@centralReport",
+      "args": [
+        {
+          "range": "all"
+        },
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@centralReport",
+      "args": [
+        {
+          "range": "this_month"
+        },
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@centralReport",
+      "args": [
+        {
+          "range": "all"
+        },
+        []
+      ]
+    }
+  ]
+}

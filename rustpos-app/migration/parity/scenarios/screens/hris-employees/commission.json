@@ -1,0 +1,75 @@
+{
+  "id": "screens/hris-employees/commission",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_employee_commission_enabled=1, pos_employee_commission_given=1, pos_employee_commission_rate=0.05 WHERE tenant_id=1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees",
+        "press": [
+          {
+            "mount": "commission_settings"
+          },
+          {
+            "submit": {
+              "rate": "101"
+            }
+          },
+          {
+            "submit": {
+              "rate": "-1"
+            }
+          },
+          {
+            "submit": {
+              "rate": ""
+            }
+          },
+          {
+            "submit": {
+              "rate": "abc"
+            }
+          },
+          {
+            "submit": {
+              "rate": "0.012549"
+            }
+          },
+          {
+            "mount": "commission_settings"
+          },
+          {
+            "submit": {
+              "given": false
+            }
+          },
+          {
+            "mount": "commission_settings"
+          },
+          {
+            "submit": {
+              "given": true,
+              "rate": "2.5"
+            }
+          },
+          {
+            "mount": "commission_settings"
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

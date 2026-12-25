@@ -2,13 +2,21 @@
 
 use std::collections::BTreeSet;
 
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 
 /// Every place where the two differ, PHP's value first. Mail and jobs are compared by the tests of
 /// the code that sends them.
 pub fn differences(golden: &Value, record: &Value) -> Vec<String> {
     let mut found = Vec::new();
     compare(&golden["steps"], &record["steps"], "steps", &mut found);
+    let mut record = record.clone();
+    let mut golden = golden.clone();
+    compare(
+        &bell_queued(&mut golden),
+        &bell_written(&mut record),
+        "bell",
+        &mut found,
+    );
     compare(&golden["db"], &record["db"], "db", &mut found);
     compare_files(&golden["files"], &record["files"], &mut found);
     for part in ["mail", "jobs"] {
@@ -20,6 +28,59 @@ pub fn differences(golden: &Value, record: &Value) -> Vec<String> {
         }
     }
     found
+}
+
+/// The messages for the panel's bell, which PHP queues for its worker.
+fn bell_queued(golden: &mut Value) -> Value {
+    let mut messages = Vec::new();
+    if let Some(jobs) = golden["jobs"].as_array_mut() {
+        jobs.retain(|job| {
+            let is_bell = job["class"] == "Illuminate\\Notifications\\SendQueuedNotifications";
+            if is_bell {
+                messages.extend(job["messages"].as_array().into_iter().flatten().cloned());
+            }
+
+            !is_bell
+        });
+    }
+
+    in_order(messages)
+}
+
+/// The same messages from Rust, which writes their rows itself.
+fn bell_written(record: &mut Value) -> Value {
+    let Some(tables) = record["db"].as_object_mut() else {
+        return Value::Null;
+    };
+    let rows = tables.remove("notifications").unwrap_or_default();
+    let rows: Vec<Value> = match &rows["inserted"] {
+        Value::Array(rows) => rows.clone(),
+        Value::Object(rows) => rows.values().cloned().collect(),
+        _ => Vec::new(),
+    };
+    let messages = rows.iter().map(|row| {
+        let data = row["data"].as_str().unwrap_or_default();
+
+        json!({ "to": [row["notifiable_id"]], "data": serde_json::from_str::<Value>(data).unwrap_or_default() })
+    });
+
+    in_order(messages.collect())
+}
+
+/// By person, then by text: the rows have random ids and the same time, so they can't tell the order.
+fn in_order(mut messages: Vec<Value>) -> Value {
+    messages.sort_by_cached_key(|message| {
+        let to = &message["to"][0];
+        let person = to.as_str().map_or_else(|| to.to_string(), ToOwned::to_owned);
+
+        (
+            person,
+            message["data"]["title"].to_string(),
+            message["data"]["body"].to_string(),
+        )
+    });
+
+    Value::Array(messages)
 }
 
 /// Files by path. A path may hold a generated id, so each one is looked up rather than indexed.
@@ -50,6 +111,12 @@ fn compare(php: &Value, rust: &Value, path: &str, found: &mut Vec<String>) {
                 found.push(format!("{path}: {} vs {rust}", object["$model"]));
             } else if !same(&object["attributes"]["id"], &rust["key"]) {
                 found.push(format!("{path}.id: {} vs {}", object["attributes"]["id"], rust["key"]));
+            } else if rust["key"].is_null() {
+                // Not saved, so the row can't be compared with the database.
+                for (field, value) in rust["relations"].as_object().into_iter().flatten() {
+                    let php = &object["attributes"][field.as_str()];
+                    compare(php, value, &format!("{path}.{field}"), found);
+                }
             }
         }
         (Value::Object(object), Value::Object(other)) => {
@@ -67,8 +134,40 @@ fn compare(php: &Value, rust: &Value, path: &str, found: &mut Vec<String>) {
             }
         }
         _ if same(php, rust) => {}
+        (Value::String(php), Value::String(rust)) if is_html(php) => {
+            found.push(format!("{path}: {}", first_difference(&unix_lines(php), rust)));
+        }
         _ => found.push(format!("{path}: {php} vs {rust}")),
     }
+}
+
+/// Whether a text is a rendered view.
+fn is_html(text: &str) -> bool {
+    text.trim_start().starts_with('<')
+}
+
+/// Git gives the Blade files CRLF line ends on Windows, so PHP recorded them. They're LF in the
+/// repository, and on a server.
+fn unix_lines(text: &str) -> String {
+    text.replace("\r\n", "\n")
+}
+
+/// Where two long texts part, with a bit of what's around it.
+fn first_difference(php: &str, rust: &str) -> String {
+    let at = php
+        .bytes()
+        .zip(rust.bytes())
+        .take_while(|(php, rust)| php == rust)
+        .count();
+    let around = |text: &str| -> String {
+        let from = (0..=at.saturating_sub(80))
+            .rev()
+            .find(|from| text.is_char_boundary(*from));
+
+        text[from.unwrap_or_default()..].chars().take(240).collect()
+    };
+
+    format!("at byte {at}\n        {:?}\n     vs {:?}", around(php), around(rust))
 }
 
 /// Whether two scalars are the same value: `54` and `"54"`, or `true` and `"1"`. A text is the
@@ -92,6 +191,9 @@ fn same(php: &Value, rust: &Value) -> bool {
 
 /// Whether two texts are the same, apart from generated ids.
 fn same_text(php: &str, rust: &str) -> bool {
+    if is_html(php) && php.contains("\r\n") {
+        return same_text(&unix_lines(php), rust);
+    }
     if php.len() != rust.len() {
         return false;
     }

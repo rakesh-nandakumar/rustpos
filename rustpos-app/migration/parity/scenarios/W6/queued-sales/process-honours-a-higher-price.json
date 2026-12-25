@@ -1,0 +1,30 @@
+{
+  "id": "W6/queued-sales/process-honours-a-higher-price",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, expected_total, status, attempts, created_at, updated_at, payload) VALUES (9001, 1, '01J00000000000000000000077', 'T1-0077', 1, 1, 13, 1, '2026-12-24 03:30:00', '2026-12-24 03:59:00', 7800, 'received', 0, '2026-12-24 03:59:00', '2026-12-24 03:59:00', '{\"items\":[{\"product_id\":85,\"name\":\"Ball Valve 1/2in\",\"quantity\":2,\"price\":3900,\"vat_rate\":18}],\"payments\":[{\"method\":\"cash\",\"amount\":7800}]}')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\QueuedSaleProcessor@process",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\QueuedSale",
+          "where": {
+            "id": 9001
+          }
+        }
+      ]
+    }
+  ]
+}

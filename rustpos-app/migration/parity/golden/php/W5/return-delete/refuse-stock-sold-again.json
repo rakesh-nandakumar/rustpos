@@ -1,0 +1,42 @@
+{
+    "id": "W5/return-delete/refuse-stock-sold-again",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "branch_stock": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 129
+                        },
+                        "changes": {
+                            "quantity": [
+                                "91.0000",
+                                "1.0000"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "branch_stock": 463
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\InsufficientStockException",
+                "message": "Insufficient stock for product #129 at branch #1 (available 1, requested 2)."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

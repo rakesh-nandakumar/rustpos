@@ -1,0 +1,175 @@
+{
+    "id": "W6/pos-discount-permissions/max-cashier-discount",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_suppliers": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "product_id": 85,
+                        "supplier_id": 6,
+                        "supplier_price": null,
+                        "sale_price": "5000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "max_discount": "150.00",
+                        "max_discount_type": "fixed"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "product_id": 120,
+                        "supplier_id": 6,
+                        "supplier_price": null,
+                        "sale_price": "5000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "max_discount": "10.00",
+                        "max_discount_type": "percentage"
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "discount_limit_price": [
+                                null,
+                                "3500.00"
+                            ],
+                            "min_sale_price": [
+                                null,
+                                "3000.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "inventory_cost_price_mode": [
+                                "entered",
+                                "calculated"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 23,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_suppliers": 4,
+            "stock_batches": 463,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": []
+        },
+        {
+            "result": []
+        },
+        {
+            "result": []
+        },
+        {
+            "result": []
+        },
+        {
+            "result": []
+        },
+        {
+            "result": [
+                "You do not have permission to apply a line-item discount."
+            ]
+        },
+        {
+            "result": []
+        },
+        {
+            "result": []
+        },
+        {
+            "result": [
+                "You do not have permission to apply a line-item discount."
+            ]
+        },
+        {
+            "result": []
+        },
+        {
+            "result": [
+                "You do not have permission to apply a line-item discount."
+            ]
+        },
+        {
+            "result": [
+                "You do not have permission to apply a line-item discount."
+            ]
+        },
+        {
+            "result": []
+        },
+        {
+            "result": [
+                "You do not have permission to apply a line-item discount."
+            ]
+        },
+        {
+            "result": []
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

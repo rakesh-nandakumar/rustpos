@@ -1,0 +1,79 @@
+{
+  "id": "W6/pos-checkout/refuse-bad-items",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {},
+            {
+              "product_id": 99999,
+              "quantity": 0
+            },
+            {
+              "bundle_id": 99999,
+              "quantity": "x",
+              "price": -1
+            },
+            {
+              "is_unlisted": true,
+              "quantity": 1
+            },
+            {
+              "is_unlisted": "maybe",
+              "quantity": 1
+            },
+            {
+              "product_id": "x",
+              "bundle_id": "y",
+              "unit_id": "z",
+              "quantity": 1
+            },
+            {
+              "product_id": 15,
+              "unit_id": 99999,
+              "batch_id": 99999,
+              "serial_ids": [
+                99999,
+                "x",
+                1
+              ],
+              "quantity": 1
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 7596.54
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

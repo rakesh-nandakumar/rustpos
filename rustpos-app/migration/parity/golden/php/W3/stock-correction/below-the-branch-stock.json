@@ -1,0 +1,42 @@
+{
+    "id": "W3/stock-correction/below-the-branch-stock",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "branch_stock": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "quantity": [
+                                "184.0000",
+                                "2.0000"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "branch_stock": 463
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\InsufficientStockException",
+                "message": "Insufficient stock for product #85 at branch #1 (available 2, requested 184)."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

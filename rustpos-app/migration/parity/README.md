@@ -59,6 +59,8 @@ The databases are on the private MySQL 8 (`bash tools/mysql8.sh start`, port 330
 |---|---|
 | `id` | Same as the file path under `scenarios/`, without `.json` |
 | `tenant`, `actor` | Tenant slug, and the user's email. The user is set without login side effects. |
+| `central` | Instead of `actor`: a central admin's email. The steps run in the landlord's panel, without a tenant. |
+| `rejections` | `true` records every message, the reason and the facts of a refused checkout, and not only its first message |
 | `branch`, `session` | Current branch (`CurrentContext::setBranch`) and session values |
 | `now` | Frozen clock, in UTC: PHP's `now()` and the database's `NOW()` |
 | `seed` | Seeds `mt_rand` (default 1) |

@@ -1,0 +1,21 @@
+{
+  "id": "W5/repair/refuse-day-before",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "x",
+        null,
+        129,
+        null,
+        "2026-12-07"
+      ]
+    }
+  ]
+}

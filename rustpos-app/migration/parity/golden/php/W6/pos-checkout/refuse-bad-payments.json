@@ -1,0 +1,39 @@
+{
+    "id": "W6/pos-checkout/refuse-bad-payments",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The payments.0.method field is required.",
+                "errors": [
+                    "The payments.0.method field is required.",
+                    "The selected payments.1.method is invalid.",
+                    "The selected payments.2.method is invalid.",
+                    "The payments.0.amount field is required.",
+                    "The payments.1.amount field must be at least 0.01.",
+                    "The payments.2.amount field must be a number.",
+                    "The payments.3.cheque_number field must not be greater than 50 characters.",
+                    "The payments.5.cheque_number field must be a string.",
+                    "The payments.3.cheque_bank field must not be greater than 100 characters.",
+                    "The payments.5.cheque_bank field must be a string.",
+                    "The payments.3.cheque_branch field must not be greater than 100 characters.",
+                    "The payments.5.cheque_branch field must be a string.",
+                    "The payments.3.cheque_date field must be a valid date.",
+                    "The payments.3.reference field must not be greater than 100 characters.",
+                    "The payments.5.reference field must be a string.",
+                    "The payments.4.card_number field format is invalid.",
+                    "The payments.5.card_number field must be a string.",
+                    "The payments.4.card_machine_id field must be at least 1.",
+                    "The payments.5.card_machine_id field must be an integer.",
+                    "The payments.4.custom_fields field must be an array."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

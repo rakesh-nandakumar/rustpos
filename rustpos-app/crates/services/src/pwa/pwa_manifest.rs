@@ -3,12 +3,12 @@
 //! The URLs are those of point-filament's named routes.
 
 use laravel::config::Section;
-use md5::{Digest, Md5};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
 use super::{pwa_icons, tenant_branding};
 use crate::models::central::Tenant;
+use crate::support::digest;
 use crate::tenancy::context;
 
 /// `config/pwa.php`, and the application's locale.
@@ -325,9 +325,9 @@ fn logo_hash(logo: &str) -> String {
         logo.split('?').find(|part| !part.is_empty()).unwrap_or_default()
     };
     let background = laravel::config().section::<Pwa>().background_color.clone();
-    let digest = Md5::digest(format!("{key}|{background}|{}", pwa_icons::RENDER_VERSION));
+    let hash = digest::md5(&format!("{key}|{background}|{}", pwa_icons::RENDER_VERSION));
 
-    digest.iter().take(6).map(|byte| format!("{byte:02x}")).collect()
+    hash[..12].to_owned()
 }
 
 /// A branding hiccup costs the tenant their name or colour, not the page.

@@ -1,0 +1,216 @@
+{
+    "id": "W6/queued-sale-diagnosis/serials",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_serials": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009001",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9001",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009002",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9002",
+                        "status_id": 46,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000008000009003",
+                        "product_id": 120,
+                        "stock_batch_id": 120,
+                        "branch_id": 2,
+                        "current_customer_id": null,
+                        "serial_number": "SN-9003",
+                        "status_id": 45,
+                        "purchase_price": "100.00",
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 120
+                        },
+                        "changes": {
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ],
+                            "is_serial_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            },
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"price\": 313.65, \"batch_id\": 120, \"quantity\": 3, \"vat_rate\": 0, \"product_id\": 120, \"serial_ids\": [9001, \"9002\", 9003, 99999]}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "needs_review",
+                        "reason_code": "stock",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_serials": 9004,
+            "products": 155,
+            "queued_sales": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "cashier": {
+                    "id": 1,
+                    "name": "Admin User",
+                    "active": true
+                },
+                "session": {
+                    "id": 13,
+                    "till": "Colombo Front Counter",
+                    "state": "open",
+                    "closed_at": null
+                },
+                "lines": [
+                    {
+                        "index": 0,
+                        "kind": "product",
+                        "name": "Item",
+                        "product_id": 120,
+                        "quantity": 3.0,
+                        "quoted_price": 313.65,
+                        "batch_tracked": true,
+                        "chosen_lot_id": 120,
+                        "front_lot_id": 120,
+                        "lots": [
+                            {
+                                "id": 120,
+                                "label": "BATCH-000120 · Flatley Holdings",
+                                "number": "BATCH-000120",
+                                "available": 87.0,
+                                "price": 313.65
+                            }
+                        ],
+                        "stock": 87.0,
+                        "shortfall": 0.0,
+                        "lot_price": 313.65,
+                        "price_delta": 0.0,
+                        "serial_ids": [
+                            9001,
+                            9002,
+                            9003,
+                            99999
+                        ],
+                        "serials": [
+                            {
+                                "id": 9001,
+                                "number": "SN-9001",
+                                "available": true
+                            },
+                            {
+                                "id": 9002,
+                                "number": "SN-9002",
+                                "available": false
+                            }
+                        ],
+                        "issues": [
+                            {
+                                "code": "serial_gone",
+                                "message": "Item: serial SN-9002 is no longer available."
+                            }
+                        ]
+                    }
+                ],
+                "sale_issues": [],
+                "blocking": true,
+                "shortfalls": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

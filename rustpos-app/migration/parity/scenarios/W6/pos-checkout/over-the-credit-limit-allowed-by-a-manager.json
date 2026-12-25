@@ -1,0 +1,72 @@
+{
+  "id": "W6/pos-checkout/over-the-credit-limit-allowed-by-a-manager",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_credit_sales_enabled = 1 WHERE tenant_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE customers SET allow_credit = 1, credit_limit = 100 WHERE id = 55"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": 18
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 5000
+            }
+          ],
+          "customer_id": 55
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            },
+            "overrides": {
+              "$new": "App\\Services\\Pos\\ResolutionOverrides",
+              "args": {
+                "allowOverCreditLimit": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

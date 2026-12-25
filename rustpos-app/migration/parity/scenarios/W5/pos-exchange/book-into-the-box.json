@@ -1,0 +1,50 @@
+{
+  "id": "W5/pos-exchange/book-into-the-box",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1526,
+              "quantity": 1
+            }
+          ],
+          "add_back_to_stock": false,
+          "stock_reason": "Opened"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\PosExchange@book",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        1,
+        null
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\PosExchange@link",
+      "args": [
+        {
+          "$ref": "1.result"
+        },
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 33
+          }
+        },
+        62566.72
+      ]
+    }
+  ]
+}

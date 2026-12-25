@@ -157,7 +157,7 @@ function entry(string $class): string
     $path = rust_path($class);
 
     $arms = $reads = '';
-    $fillable = $hashed = $hidden = [];
+    $fillable = $hashed = $hidden = $dates = [];
     foreach ($cols as $column => $c) {
         $cast = (string) ($casts[$column] ?? '');
         if (in_array($column, $model->getHidden(), true) || in_array($cast, ENCRYPTED, true)) {
@@ -172,6 +172,10 @@ function entry(string $class): string
             : "kit::set(columns, {$field}, value),\n");
         if ($model->isFillable($column)) {
             $fillable[] = $column;
+        }
+        // Eloquent makes a time of it, which prints with 00:00:00.
+        if ($c['data_type'] === 'date' && preg_match('/^(immutable_)?date(time)?(:|$)/', $cast)) {
+            $dates[] = $column;
         }
         if ($cast === 'hashed') {
             $hashed[] = $column;
@@ -199,7 +203,7 @@ function entry(string $class): string
     return "struct {$name};\n\nimpl Fields for {$name} {\n    type Model = {$path};\n\n    const FILLABLE: &'static [&'static str] = ".texts($fillable).";\n    const HASHED: &'static [&'static str] = ".texts($hashed).";\n\n"
         ."    fn set(columns: &mut Assignments<{$path}>, name: &str, value: &Value) -> laravel::Result<()> {\n        use {$path} as Row;\n\n        match name {\n{$arms}            _ => Err(kit::unknown_column::<Self>(name)),\n        }\n    }\n}\n\n"
         ."pub(crate) const {$constant}: ModelEntry = ModelEntry {\n    class: ".text($class).",\n    table: ".text($table).",\n    key: ".text($key).",\n"
-        ."    fillable: {$name}::FILLABLE,\n    hidden: ".texts($hidden).",\n    casts: ".$list($reads).",\n    soft_deletes: ".var_export($soft, true).",\n    relations: ".$list($relations).",\n"
+        ."    fillable: {$name}::FILLABLE,\n    hidden: ".texts($hidden).",\n    casts: ".$list($reads).",\n    dates: ".texts($dates).",\n    soft_deletes: ".var_export($soft, true).",\n    relations: ".$list($relations).",\n"
         ."    query: |without| Box::pin(async move { Ok({$path}::scoped_without(without).await?.into()) }),\n"
         ."    create: kit::create::<{$name}>,\n    update: kit::update::<{$name}>,\n    force_create: kit::force_create::<{$name}>,\n    force_update: kit::force_update::<{$name}>,\n"
         ."    delete: {$delete},\n    restore: {$restore},\n    force_delete: kit::remove::<{$name}>,\n};\n";

@@ -1,0 +1,104 @@
+{
+  "id": "W6/pos-receipt/default-letterhead",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET invoice_template = 'default', pos_show_discount_details = 1, invoice_business_name = 'Vellix & Sons', invoice_business_address = '12, Main St', invoice_business_phone = '011 222 3333', invoice_note = 'Thank you', invoice_vat_enabled = 1, invoice_tax_registration_no = 'VAT-1' WHERE tenant_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE customers SET allow_credit = 1, credit_limit = 9999999 WHERE id = 59"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_credit_sales_enabled = 1 WHERE tenant_id = 1"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "customer_id": 59,
+          "discount": 50,
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": 18,
+              "discount_type": "percentage",
+              "discount_value": 5
+            },
+            {
+              "bundle_id": 1,
+              "name": "Breakfast Combo",
+              "quantity": 1,
+              "price": 477.94
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 5000
+            },
+            {
+              "method": "bank_transfer",
+              "amount": 2644.65,
+              "reference": "TX"
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::receiptHtml",
+      "args": [
+        {
+          "$ref": "setup.3.result.id"
+        },
+        "thermal80"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::receiptHtml",
+      "args": [
+        {
+          "$ref": "setup.3.result.id"
+        },
+        "a4"
+      ]
+    }
+  ]
+}

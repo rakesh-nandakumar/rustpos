@@ -4,10 +4,15 @@
 use laravel::db::Builder;
 use laravel::model::{Draft, HasOne, Hooks, model};
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "refund_methods", morph = "App\\Models\\Returns\\RefundMethod", hooks)]
+#[model(
+    connection = "shared",
+    table = "refund_methods",
+    morph = "App\\Models\\Returns\\RefundMethod",
+    hooks
+)]
 pub struct RefundMethod {
     pub id: u16,
     #[default]
@@ -50,5 +55,42 @@ impl Hooks for RefundMethod {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): idOf() app/Models/Returns/RefundMethod.php:30-33
-// TODO(port): resolveId() app/Models/Returns/RefundMethod.php:46-60
+use laravel::model::create;
+use laravel::str::Str;
+
+use crate::models::lookups::PaymentMethod;
+use crate::support::text;
+
+impl RefundMethod {
+    /// `None` where PHP's `idOf` returns 0.
+    pub async fn id_of(code: &str) -> laravel::Result<Option<u16>> {
+        Self::scoped()
+            .await?
+            .filter(text::eq("refund_methods.code", code)?)
+            .value(Self::id)
+            .await
+    }
+
+    /// The id of a refund code. The first time a business refunds through one of its payment
+    /// methods, this writes the row, with that method's name.
+    pub async fn resolve_id(code: &str) -> laravel::Result<u16> {
+        if let Some(id) = Self::id_of(code).await? {
+            return Ok(id);
+        }
+
+        let name = PaymentMethod::scoped()
+            .await?
+            .filter(text::eq("payment_methods.code", code)?)
+            .value(PaymentMethod::name)
+            .await?;
+        let last = Self::scoped().await?.max(Self::sort_order).await?.unwrap_or(0);
+
+        Ok(create!(Self {
+            code,
+            name: name.unwrap_or_else(|| code.headline()),
+            sort_order: last + 1,
+        })
+        .await?
+        .id)
+    }
+}

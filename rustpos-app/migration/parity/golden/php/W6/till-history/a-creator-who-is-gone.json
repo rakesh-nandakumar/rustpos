@@ -1,0 +1,297 @@
+{
+    "id": "W6/till-history/a-creator-who-is-gone",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "cash_movements": {
+                "inserted": [
+                    {
+                        "id": 90001,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "in",
+                        "source": "manual",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": 1,
+                        "amount": "100.50",
+                        "note": "Change",
+                        "created_by": 1,
+                        "created_at": "2026-12-13 12:00:00"
+                    },
+                    {
+                        "id": 90002,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "out",
+                        "source": "manual",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": 2,
+                        "amount": "20.25",
+                        "note": "0",
+                        "created_by": 3,
+                        "created_at": "2026-12-13 12:00:00"
+                    },
+                    {
+                        "id": 90003,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "cash_refund",
+                        "source": "manual",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "1.00",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 09:00:00"
+                    },
+                    {
+                        "id": 90004,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "out",
+                        "source": "refund",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "5.00",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 12:00:00"
+                    },
+                    {
+                        "id": 90005,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "out",
+                        "source": "voucher",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "3.34",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 12:00:00"
+                    },
+                    {
+                        "id": 90006,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "in",
+                        "source": "sale",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "7.00",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 08:30:00"
+                    },
+                    {
+                        "id": 90007,
+                        "tenant_id": 1,
+                        "pos_session_id": 12,
+                        "type": "cash_refund",
+                        "source": "refund",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "2.00",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-13 12:00:00"
+                    }
+                ]
+            },
+            "pos_sessions": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 12
+                        },
+                        "changes": {
+                            "opened_by": [
+                                1,
+                                3
+                            ],
+                            "closed_by": [
+                                1,
+                                3
+                            ]
+                        }
+                    }
+                ]
+            },
+            "users": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "deleted_at": [
+                                null,
+                                "2026-12-24 01:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cash_movements": 90008,
+            "pos_sessions": 40,
+            "users": 11
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "kind": "opened",
+                    "at": "2026-12-13 08:05:00",
+                    "label": "Till opened",
+                    "detail": "Opening float counted into the drawer",
+                    "by": null,
+                    "in": null,
+                    "out": null,
+                    "balance": 421042.21
+                },
+                {
+                    "kind": "sale",
+                    "at": "2026-12-13 08:30:00",
+                    "label": "Cash sale",
+                    "detail": null,
+                    "by": null,
+                    "in": 7.0,
+                    "out": null,
+                    "balance": 421049.21
+                },
+                {
+                    "kind": "manual",
+                    "at": "2026-12-13 09:00:00",
+                    "label": "Cash refund",
+                    "detail": null,
+                    "by": null,
+                    "in": null,
+                    "out": 1.0,
+                    "balance": 421048.21
+                },
+                {
+                    "kind": "manual",
+                    "at": "2026-12-13 10:05:00",
+                    "label": "Cash in",
+                    "detail": "Bank deposit run",
+                    "by": "Admin User",
+                    "in": 3346.97,
+                    "out": null,
+                    "balance": 424395.18
+                },
+                {
+                    "kind": "manual",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Cash in",
+                    "detail": "Petty Cash · Change",
+                    "by": "Admin User",
+                    "in": 100.5,
+                    "out": null,
+                    "balance": 424495.68
+                },
+                {
+                    "kind": "manual",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Cash out",
+                    "detail": "Bank Deposit",
+                    "by": null,
+                    "in": null,
+                    "out": 20.25,
+                    "balance": 424475.43
+                },
+                {
+                    "kind": "refund",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Cash refund",
+                    "detail": null,
+                    "by": null,
+                    "in": null,
+                    "out": 5.0,
+                    "balance": 424470.43
+                },
+                {
+                    "kind": "voucher",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Voucher cash-out",
+                    "detail": null,
+                    "by": null,
+                    "in": null,
+                    "out": 3.34,
+                    "balance": 424467.09
+                },
+                {
+                    "kind": "refund",
+                    "at": "2026-12-13 12:00:00",
+                    "label": "Cash refund",
+                    "detail": null,
+                    "by": null,
+                    "in": null,
+                    "out": 2.0,
+                    "balance": 424465.09
+                },
+                {
+                    "kind": "sale",
+                    "at": "2026-12-23 09:00:00",
+                    "label": "Cash sale",
+                    "detail": "Sale I2612000126",
+                    "by": "Admin User",
+                    "in": 7.92,
+                    "out": null,
+                    "balance": 424473.01
+                },
+                {
+                    "kind": "closed",
+                    "at": "2026-12-13 17:05:00",
+                    "label": "Till closed",
+                    "detail": "Counted 432,845.80 · over by 8,456.62 · Counting Difference",
+                    "by": null,
+                    "in": null,
+                    "out": null,
+                    "balance": 432845.8
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

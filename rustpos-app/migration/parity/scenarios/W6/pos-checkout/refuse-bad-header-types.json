@@ -1,0 +1,68 @@
+{
+  "id": "W6/pos-checkout/refuse-bad-header-types",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": 18
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 7596.54
+            }
+          ],
+          "discount": "abc",
+          "customer_id": "abc",
+          "discount_code": 5,
+          "order_notes": 7,
+          "credit_note_ids": [
+            "x",
+            99999,
+            1
+          ],
+          "voucher_codes": [
+            5,
+            "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+          ],
+          "redeem_points": "many",
+          "overpay_action": 1,
+          "overpay_amount": "x",
+          "quotation_id": "x"
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "W3/stock-correction/the-same",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Filament\\Resources\\StockAdjustmentResource::apply",
+      "args": [
+        {
+          "branch_id": 1,
+          "product_id": 85,
+          "stock_batch_id": 85,
+          "new_stock": 184,
+          "adjustment_reason_id": 1,
+          "note": "Counted"
+        }
+      ]
+    }
+  ]
+}

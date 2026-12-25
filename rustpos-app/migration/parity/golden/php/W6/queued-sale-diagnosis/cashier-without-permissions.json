@@ -1,0 +1,174 @@
+{
+    "id": "W6/queued-sale-diagnosis/cashier-without-permissions",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 3,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85, \"discount_value\": 3}], \"discount\": 5, \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}], \"redeem_points\": 4, \"voucher_codes\": [\"A\"]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "needs_review",
+                        "reason_code": "stock",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 22,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 23,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 24,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 25,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "cashier": {
+                    "id": 3,
+                    "name": "Kandy Branch Manager",
+                    "active": true
+                },
+                "session": {
+                    "id": 13,
+                    "till": "Colombo Front Counter",
+                    "state": "open",
+                    "closed_at": null
+                },
+                "lines": [
+                    {
+                        "index": 0,
+                        "kind": "product",
+                        "name": "Ball Valve 1/2in",
+                        "product_id": 85,
+                        "quantity": 2.0,
+                        "quoted_price": 3798.27,
+                        "batch_tracked": false,
+                        "chosen_lot_id": null,
+                        "front_lot_id": 85,
+                        "lots": [
+                            {
+                                "id": 85,
+                                "label": "BATCH-000085 · Flatley Holdings",
+                                "number": "BATCH-000085",
+                                "available": 184.0,
+                                "price": 3798.27
+                            }
+                        ],
+                        "stock": 184.0,
+                        "shortfall": 0.0,
+                        "lot_price": 3798.27,
+                        "price_delta": 0.0,
+                        "serial_ids": [],
+                        "serials": [],
+                        "issues": []
+                    }
+                ],
+                "sale_issues": [
+                    {
+                        "code": "permission",
+                        "message": "You do not have permission to apply a cart (invoice) discount."
+                    },
+                    {
+                        "code": "permission",
+                        "message": "You do not have permission to apply a line-item discount."
+                    },
+                    {
+                        "code": "permission",
+                        "message": "You do not have permission to apply a voucher."
+                    },
+                    {
+                        "code": "permission",
+                        "message": "You do not have permission to redeem loyalty points."
+                    },
+                    {
+                        "code": "voucher_invalid",
+                        "message": "Voucher code 'A' was not found."
+                    }
+                ],
+                "blocking": true,
+                "shortfalls": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

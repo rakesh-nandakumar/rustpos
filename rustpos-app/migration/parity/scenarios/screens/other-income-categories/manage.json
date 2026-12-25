@@ -1,0 +1,82 @@
+{
+  "id": "screens/other-income-categories/manage",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO other_income_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9001,1,'Commission','COM','operating',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO other_income_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9002,1,'Rent received',NULL,'non_operating',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO other_incomes (id,tenant_id,branch_id,category_id,amount,income_date,payment_status,created_at,updated_at) VALUES (9001,1,1,9002,100,'2026-06-02','pending','2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/other-income-categories",
+        "press": [
+          {
+            "mount": "create"
+          },
+          {
+            "submit": {
+              "name": "Commission",
+              "code": "COM",
+              "classification": "finance"
+            }
+          },
+          {
+            "submit": {
+              "name": "Scrap sales",
+              "code": "SCR",
+              "classification": "non_operating"
+            }
+          },
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "name": "Supplier commission"
+            }
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "9002",
+              "table": true
+            }
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

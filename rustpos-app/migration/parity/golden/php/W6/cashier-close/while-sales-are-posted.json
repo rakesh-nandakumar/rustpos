@@ -1,0 +1,144 @@
+{
+    "id": "W6/cashier-close/while-sales-are-posted",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009001",
+                        "reference": "T-9001",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 01:15:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": "9001.50",
+                        "status": "received",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009002",
+                        "reference": "T-9002",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 02:15:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": "9002.50",
+                        "status": "processing",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009003",
+                        "reference": "T-9003",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 03:15:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": "9003.50",
+                        "status": "needs_review",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009004",
+                        "reference": "T-9004",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 04:15:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": "9004.50",
+                        "status": "posted",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9005
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "2 sale(s) from this shift are still being posted to the server. Wait a moment, then close the till again."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

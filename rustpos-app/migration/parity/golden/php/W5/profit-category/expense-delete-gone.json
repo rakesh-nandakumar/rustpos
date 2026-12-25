@@ -1,0 +1,88 @@
+{
+    "id": "W5/profit-category/expense-delete-gone",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\ExpenseCategory",
+                    "attributes": {
+                        "classification": "operating",
+                        "is_active": true,
+                        "name": "Rent",
+                        "code": "RENT",
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-24 04:00:00",
+                        "created_at": "2026-12-24 04:00:00",
+                        "id": 1
+                    }
+                }
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": "RENT",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-12-24 04:00:00",
+                        "updated_at": "2026-12-24 04:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 2
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "exception": {
+                "class": "Illuminate\\Database\\Eloquent\\ModelNotFoundException",
+                "message": "No query results for model [App\\Models\\Finance\\ExpenseCategory] 1"
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.deleted",
+                    "description": "Expense Categories - Deleted on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": \"RENT\", \"name\": \"Rent\", \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "expense_categories": {
+            "deleted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "Rent",
+                    "code": "RENT",
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

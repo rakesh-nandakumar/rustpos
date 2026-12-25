@@ -1,0 +1,139 @@
+{
+  "id": "W7/gross-profit/periods",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "today"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "yesterday"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "this_week"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "last_week"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "this_month"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "last_month"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "this_year"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "nonsense"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        []
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": "2026-12-01",
+          "to": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": "2026-12-01",
+          "to": ""
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": null,
+          "to": "2026-07-31"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": "2026-12-13",
+          "to": "2026-12-13",
+          "from_time": "19:00",
+          "to_time": "19:01"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": "",
+          "to": ""
+        }
+      ]
+    }
+  ]
+}

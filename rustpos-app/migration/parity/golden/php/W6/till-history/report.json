@@ -1,0 +1,1530 @@
+{
+    "id": "W6/till-history/report",
+    "steps": [
+        {
+            "result": {
+                "sessions": [
+                    {
+                        "session": {
+                            "$model": "App\\Models\\Sales\\PosSession",
+                            "attributes": {
+                                "id": 13,
+                                "tenant_id": 1,
+                                "branch_id": 1,
+                                "till_id": 1,
+                                "status_id": 31,
+                                "opening_balance": "432845.80",
+                                "opening_note": null,
+                                "closing_balance": null,
+                                "expected_balance": null,
+                                "variance": null,
+                                "close_note": null,
+                                "opened_at": "2026-12-21 08:30:00",
+                                "closed_at": null,
+                                "opened_by": 1,
+                                "closed_by": null,
+                                "created_at": "2026-12-21 08:30:00",
+                                "updated_at": "2026-12-21 08:30:00",
+                                "deleted_at": null,
+                                "normal_cash_carry_forward": null,
+                                "cashier_closed_at": null,
+                                "cashier_closed_by": null,
+                                "cashier_counted_balance": null,
+                                "cashier_expected_balance": null,
+                                "cashier_close_note": null
+                            },
+                            "relations": {
+                                "till": {
+                                    "$model": "App\\Models\\Sales\\Till",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "identifier": "COL-TILL-01",
+                                        "name": "Colombo Front Counter",
+                                        "branch_id": 1,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    },
+                                    "relations": {
+                                        "branch": {
+                                            "$model": "App\\Models\\Branch",
+                                            "attributes": {
+                                                "id": "<too deep>",
+                                                "tenant_id": "<too deep>",
+                                                "name": "<too deep>",
+                                                "phone": "<too deep>",
+                                                "email": "<too deep>",
+                                                "address": "<too deep>",
+                                                "city": "<too deep>",
+                                                "country": "<too deep>",
+                                                "manager_user_id": "<too deep>",
+                                                "is_active": "<too deep>",
+                                                "created_by": "<too deep>",
+                                                "updated_by": "<too deep>",
+                                                "deleted_by": "<too deep>",
+                                                "created_at": "<too deep>",
+                                                "updated_at": "<too deep>",
+                                                "deleted_at": "<too deep>"
+                                            }
+                                        }
+                                    }
+                                },
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Colombo City Store",
+                                        "phone": "0112345678",
+                                        "email": "colombo.city.store@vellix.lk",
+                                        "address": "No. 149, Main Street",
+                                        "city": "Colombo",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 2,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                },
+                                "status": {
+                                    "$model": "App\\Models\\Lookups\\Status",
+                                    "attributes": {
+                                        "id": 31,
+                                        "tenant_id": 1,
+                                        "context": "pos_session",
+                                        "code": "open",
+                                        "name": "Open",
+                                        "color": "green",
+                                        "sort_order": 10,
+                                        "is_active": 1,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00"
+                                    }
+                                },
+                                "openedBy": {
+                                    "$model": "App\\Models\\User",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Admin User",
+                                        "email": "admin@vellix.com",
+                                        "phone": null,
+                                        "profile_image": null,
+                                        "status": "active",
+                                        "last_login_at": "2026-12-23 09:00:00",
+                                        "last_login_ip": "127.0.0.1",
+                                        "failed_login_count": 0,
+                                        "locked_until": null,
+                                        "must_change_password": 0,
+                                        "password_changed_at": "2026-12-23 09:00:00",
+                                        "two_factor_email_enabled": 0,
+                                        "pin_hash": null,
+                                        "otp_hash": null,
+                                        "otp_expires_at": null,
+                                        "otp_attempts": 0,
+                                        "last_otp_sent_at": null,
+                                        "password_reset_otp_hash": null,
+                                        "password_reset_otp_expires_at": null,
+                                        "role_id": 1,
+                                        "is_all_branches": 0,
+                                        "created_by": null,
+                                        "updated_by": 1,
+                                        "email_verified_at": "2026-12-23 09:00:00",
+                                        "dismissed_cheque_alert_ids": null,
+                                        "password": "$2y$12$IU3iMYYm7.hbs1LBfdpLOuAfpr8EuKem7mPh0gD7WKMbDOW/NnVXW",
+                                        "two_factor_secret": null,
+                                        "two_factor_recovery_codes": null,
+                                        "two_factor_confirmed_at": null,
+                                        "remember_token": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "is_ta_user": 0
+                                    }
+                                },
+                                "closedBy": null,
+                                "cashMovements": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "detail": {
+                            "reconciliation": {
+                                "opening_balance": 432845.8,
+                                "sales_cash": 0.0,
+                                "cash_in": 3890.46,
+                                "cash_out": 4302.96,
+                                "voucher_payouts": 0.0,
+                                "refunds": 2124.85,
+                                "expected_balance": 430308.45,
+                                "counted_balance": null,
+                                "variance": null,
+                                "movement_count": 4,
+                                "cash_in_lines": [
+                                    {
+                                        "amount": 3070.66,
+                                        "reason": null,
+                                        "note": "Change float top-up",
+                                        "at": "2026-12-21T13:30:00+00:00",
+                                        "time": "13:30",
+                                        "by": "Admin User"
+                                    },
+                                    {
+                                        "amount": 819.8,
+                                        "reason": null,
+                                        "note": "Supplier cash payment",
+                                        "at": "2026-12-21T14:30:00+00:00",
+                                        "time": "14:30",
+                                        "by": "Admin User"
+                                    }
+                                ],
+                                "cash_out_lines": [
+                                    {
+                                        "amount": 4302.96,
+                                        "reason": null,
+                                        "note": "Petty cash withdrawal",
+                                        "at": "2026-12-21T13:30:00+00:00",
+                                        "time": "13:30",
+                                        "by": "Admin User"
+                                    }
+                                ],
+                                "total_sales": 0.0,
+                                "total_paid": 0.0,
+                                "total_balance": 0.0,
+                                "payment_methods": [],
+                                "card_machines": [],
+                                "vouchers_applied": [],
+                                "vouchers_applied_total": 0.0,
+                                "voucher_encashments": [],
+                                "voucher_encashed_value": 0.0,
+                                "voucher_commission": 0.0,
+                                "sync_pending": 0,
+                                "sync_issues": [],
+                                "gross_sales": 0.0,
+                                "item_discount": 0.0,
+                                "overall_discount": 0.0,
+                                "loyalty_points": 0.0,
+                                "advance_sales": 0.0,
+                                "cancelled_bills_count": 0,
+                                "cancelled_bills_amount": 0.0,
+                                "returned_bills_count": 0,
+                                "returned_bills_amount": 0.0,
+                                "onhold_bills_count": 0,
+                                "onhold_bills_amount": 0.0,
+                                "cash_bill_count": 0
+                            },
+                            "sales": {
+                                "invoice_count": 0,
+                                "total": 0.0,
+                                "by_method": []
+                            },
+                            "activity": [
+                                {
+                                    "kind": "opened",
+                                    "at": "2026-12-21 08:30:00",
+                                    "label": "Till opened",
+                                    "detail": "Opening float counted into the drawer",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": null,
+                                    "balance": 432845.8
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-21 13:30:00",
+                                    "label": "Cash out",
+                                    "detail": "Petty cash withdrawal",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": 4302.96,
+                                    "balance": 428542.84
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-21 13:30:00",
+                                    "label": "Cash in",
+                                    "detail": "Change float top-up",
+                                    "by": "Admin User",
+                                    "in": 3070.66,
+                                    "out": null,
+                                    "balance": 431613.5
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-21 14:30:00",
+                                    "label": "Cash in",
+                                    "detail": "Supplier cash payment",
+                                    "by": "Admin User",
+                                    "in": 819.8,
+                                    "out": null,
+                                    "balance": 432433.3
+                                },
+                                {
+                                    "kind": "refund",
+                                    "at": "2026-12-23 09:00:00",
+                                    "label": "Cash refund",
+                                    "detail": "Return RTN-202600041",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": 2124.85,
+                                    "balance": 430308.45
+                                }
+                            ],
+                            "is_open": true,
+                            "duration": "67h 30m"
+                        }
+                    },
+                    {
+                        "session": {
+                            "$model": "App\\Models\\Sales\\PosSession",
+                            "attributes": {
+                                "id": 12,
+                                "tenant_id": 1,
+                                "branch_id": 1,
+                                "till_id": 1,
+                                "status_id": 32,
+                                "opening_balance": "421042.21",
+                                "opening_note": null,
+                                "closing_balance": "432845.80",
+                                "expected_balance": "424389.18",
+                                "variance": "8456.62",
+                                "close_note": "Counting Difference",
+                                "opened_at": "2026-12-13 08:05:00",
+                                "closed_at": "2026-12-13 17:05:00",
+                                "opened_by": 1,
+                                "closed_by": 1,
+                                "created_at": "2026-12-13 08:05:00",
+                                "updated_at": "2026-12-13 17:05:00",
+                                "deleted_at": null,
+                                "normal_cash_carry_forward": null,
+                                "cashier_closed_at": null,
+                                "cashier_closed_by": null,
+                                "cashier_counted_balance": null,
+                                "cashier_expected_balance": null,
+                                "cashier_close_note": null
+                            },
+                            "relations": {
+                                "till": {
+                                    "$model": "App\\Models\\Sales\\Till",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "identifier": "COL-TILL-01",
+                                        "name": "Colombo Front Counter",
+                                        "branch_id": 1,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    },
+                                    "relations": {
+                                        "branch": {
+                                            "$model": "App\\Models\\Branch",
+                                            "attributes": {
+                                                "id": "<too deep>",
+                                                "tenant_id": "<too deep>",
+                                                "name": "<too deep>",
+                                                "phone": "<too deep>",
+                                                "email": "<too deep>",
+                                                "address": "<too deep>",
+                                                "city": "<too deep>",
+                                                "country": "<too deep>",
+                                                "manager_user_id": "<too deep>",
+                                                "is_active": "<too deep>",
+                                                "created_by": "<too deep>",
+                                                "updated_by": "<too deep>",
+                                                "deleted_by": "<too deep>",
+                                                "created_at": "<too deep>",
+                                                "updated_at": "<too deep>",
+                                                "deleted_at": "<too deep>"
+                                            }
+                                        }
+                                    }
+                                },
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Colombo City Store",
+                                        "phone": "0112345678",
+                                        "email": "colombo.city.store@vellix.lk",
+                                        "address": "No. 149, Main Street",
+                                        "city": "Colombo",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 2,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                },
+                                "status": {
+                                    "$model": "App\\Models\\Lookups\\Status",
+                                    "attributes": {
+                                        "id": 32,
+                                        "tenant_id": 1,
+                                        "context": "pos_session",
+                                        "code": "closed",
+                                        "name": "Closed",
+                                        "color": "gray",
+                                        "sort_order": 20,
+                                        "is_active": 1,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00"
+                                    }
+                                },
+                                "openedBy": {
+                                    "$model": "App\\Models\\User",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Admin User",
+                                        "email": "admin@vellix.com",
+                                        "phone": null,
+                                        "profile_image": null,
+                                        "status": "active",
+                                        "last_login_at": "2026-12-23 09:00:00",
+                                        "last_login_ip": "127.0.0.1",
+                                        "failed_login_count": 0,
+                                        "locked_until": null,
+                                        "must_change_password": 0,
+                                        "password_changed_at": "2026-12-23 09:00:00",
+                                        "two_factor_email_enabled": 0,
+                                        "pin_hash": null,
+                                        "otp_hash": null,
+                                        "otp_expires_at": null,
+                                        "otp_attempts": 0,
+                                        "last_otp_sent_at": null,
+                                        "password_reset_otp_hash": null,
+                                        "password_reset_otp_expires_at": null,
+                                        "role_id": 1,
+                                        "is_all_branches": 0,
+                                        "created_by": null,
+                                        "updated_by": 1,
+                                        "email_verified_at": "2026-12-23 09:00:00",
+                                        "dismissed_cheque_alert_ids": null,
+                                        "password": "$2y$12$IU3iMYYm7.hbs1LBfdpLOuAfpr8EuKem7mPh0gD7WKMbDOW/NnVXW",
+                                        "two_factor_secret": null,
+                                        "two_factor_recovery_codes": null,
+                                        "two_factor_confirmed_at": null,
+                                        "remember_token": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "is_ta_user": 0
+                                    }
+                                },
+                                "closedBy": {
+                                    "$model": "App\\Models\\User",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Admin User",
+                                        "email": "admin@vellix.com",
+                                        "phone": null,
+                                        "profile_image": null,
+                                        "status": "active",
+                                        "last_login_at": "2026-12-23 09:00:00",
+                                        "last_login_ip": "127.0.0.1",
+                                        "failed_login_count": 0,
+                                        "locked_until": null,
+                                        "must_change_password": 0,
+                                        "password_changed_at": "2026-12-23 09:00:00",
+                                        "two_factor_email_enabled": 0,
+                                        "pin_hash": null,
+                                        "otp_hash": null,
+                                        "otp_expires_at": null,
+                                        "otp_attempts": 0,
+                                        "last_otp_sent_at": null,
+                                        "password_reset_otp_hash": null,
+                                        "password_reset_otp_expires_at": null,
+                                        "role_id": 1,
+                                        "is_all_branches": 0,
+                                        "created_by": null,
+                                        "updated_by": 1,
+                                        "email_verified_at": "2026-12-23 09:00:00",
+                                        "dismissed_cheque_alert_ids": null,
+                                        "password": "$2y$12$IU3iMYYm7.hbs1LBfdpLOuAfpr8EuKem7mPh0gD7WKMbDOW/NnVXW",
+                                        "two_factor_secret": null,
+                                        "two_factor_recovery_codes": null,
+                                        "two_factor_confirmed_at": null,
+                                        "remember_token": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "is_ta_user": 0
+                                    }
+                                },
+                                "cashMovements": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "detail": {
+                            "reconciliation": {
+                                "opening_balance": 421042.21,
+                                "sales_cash": 7.92,
+                                "cash_in": 3346.97,
+                                "cash_out": 0.0,
+                                "voucher_payouts": 0.0,
+                                "refunds": 0.0,
+                                "expected_balance": 424389.18,
+                                "counted_balance": 432845.8,
+                                "variance": 8456.62,
+                                "movement_count": 2,
+                                "cash_in_lines": [
+                                    {
+                                        "amount": 3346.97,
+                                        "reason": null,
+                                        "note": "Bank deposit run",
+                                        "at": "2026-12-13T10:05:00+00:00",
+                                        "time": "10:05",
+                                        "by": "Admin User"
+                                    }
+                                ],
+                                "cash_out_lines": [],
+                                "total_sales": 7.92,
+                                "total_paid": 7.92,
+                                "total_balance": 0.0,
+                                "payment_methods": [],
+                                "card_machines": [],
+                                "vouchers_applied": [],
+                                "vouchers_applied_total": 0.0,
+                                "voucher_encashments": [],
+                                "voucher_encashed_value": 0.0,
+                                "voucher_commission": 0.0,
+                                "sync_pending": 0,
+                                "sync_issues": [],
+                                "gross_sales": 7.92,
+                                "item_discount": 0.0,
+                                "overall_discount": 0.0,
+                                "loyalty_points": 7.92,
+                                "advance_sales": 0.0,
+                                "cancelled_bills_count": 0,
+                                "cancelled_bills_amount": 0.0,
+                                "returned_bills_count": 0,
+                                "returned_bills_amount": 0.0,
+                                "onhold_bills_count": 0,
+                                "onhold_bills_amount": 0.0,
+                                "cash_bill_count": 1
+                            },
+                            "sales": {
+                                "invoice_count": 1,
+                                "total": 7.92,
+                                "by_method": [
+                                    {
+                                        "name": "Cash",
+                                        "amount": 7.92
+                                    }
+                                ]
+                            },
+                            "activity": [
+                                {
+                                    "kind": "opened",
+                                    "at": "2026-12-13 08:05:00",
+                                    "label": "Till opened",
+                                    "detail": "Opening float counted into the drawer",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": null,
+                                    "balance": 421042.21
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-13 10:05:00",
+                                    "label": "Cash in",
+                                    "detail": "Bank deposit run",
+                                    "by": "Admin User",
+                                    "in": 3346.97,
+                                    "out": null,
+                                    "balance": 424389.18
+                                },
+                                {
+                                    "kind": "sale",
+                                    "at": "2026-12-23 09:00:00",
+                                    "label": "Cash sale",
+                                    "detail": "Sale I2612000126",
+                                    "by": "Admin User",
+                                    "in": 7.92,
+                                    "out": null,
+                                    "balance": 424397.1
+                                },
+                                {
+                                    "kind": "closed",
+                                    "at": "2026-12-13 17:05:00",
+                                    "label": "Till closed",
+                                    "detail": "Counted 432,845.80 · over by 8,456.62 · Counting Difference",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": null,
+                                    "balance": 432845.8
+                                }
+                            ],
+                            "is_open": false,
+                            "duration": "9h 0m"
+                        }
+                    },
+                    {
+                        "session": {
+                            "$model": "App\\Models\\Sales\\PosSession",
+                            "attributes": {
+                                "id": 11,
+                                "tenant_id": 1,
+                                "branch_id": 1,
+                                "till_id": 1,
+                                "status_id": 32,
+                                "opening_balance": "361164.82",
+                                "opening_note": null,
+                                "closing_balance": "421042.21",
+                                "expected_balance": "367921.25",
+                                "variance": "53120.96",
+                                "close_note": "Counting Difference",
+                                "opened_at": "2026-12-11 08:24:00",
+                                "closed_at": "2026-12-11 17:24:00",
+                                "opened_by": 1,
+                                "closed_by": 1,
+                                "created_at": "2026-12-11 08:24:00",
+                                "updated_at": "2026-12-11 17:24:00",
+                                "deleted_at": null,
+                                "normal_cash_carry_forward": null,
+                                "cashier_closed_at": null,
+                                "cashier_closed_by": null,
+                                "cashier_counted_balance": null,
+                                "cashier_expected_balance": null,
+                                "cashier_close_note": null
+                            },
+                            "relations": {
+                                "till": {
+                                    "$model": "App\\Models\\Sales\\Till",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "identifier": "COL-TILL-01",
+                                        "name": "Colombo Front Counter",
+                                        "branch_id": 1,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    },
+                                    "relations": {
+                                        "branch": {
+                                            "$model": "App\\Models\\Branch",
+                                            "attributes": {
+                                                "id": "<too deep>",
+                                                "tenant_id": "<too deep>",
+                                                "name": "<too deep>",
+                                                "phone": "<too deep>",
+                                                "email": "<too deep>",
+                                                "address": "<too deep>",
+                                                "city": "<too deep>",
+                                                "country": "<too deep>",
+                                                "manager_user_id": "<too deep>",
+                                                "is_active": "<too deep>",
+                                                "created_by": "<too deep>",
+                                                "updated_by": "<too deep>",
+                                                "deleted_by": "<too deep>",
+                                                "created_at": "<too deep>",
+                                                "updated_at": "<too deep>",
+                                                "deleted_at": "<too deep>"
+                                            }
+                                        }
+                                    }
+                                },
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Colombo City Store",
+                                        "phone": "0112345678",
+                                        "email": "colombo.city.store@vellix.lk",
+                                        "address": "No. 149, Main Street",
+                                        "city": "Colombo",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 2,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                },
+                                "status": {
+                                    "$model": "App\\Models\\Lookups\\Status",
+                                    "attributes": {
+                                        "id": 32,
+                                        "tenant_id": 1,
+                                        "context": "pos_session",
+                                        "code": "closed",
+                                        "name": "Closed",
+                                        "color": "gray",
+                                        "sort_order": 20,
+                                        "is_active": 1,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00"
+                                    }
+                                },
+                                "openedBy": {
+                                    "$model": "App\\Models\\User",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Admin User",
+                                        "email": "admin@vellix.com",
+                                        "phone": null,
+                                        "profile_image": null,
+                                        "status": "active",
+                                        "last_login_at": "2026-12-23 09:00:00",
+                                        "last_login_ip": "127.0.0.1",
+                                        "failed_login_count": 0,
+                                        "locked_until": null,
+                                        "must_change_password": 0,
+                                        "password_changed_at": "2026-12-23 09:00:00",
+                                        "two_factor_email_enabled": 0,
+                                        "pin_hash": null,
+                                        "otp_hash": null,
+                                        "otp_expires_at": null,
+                                        "otp_attempts": 0,
+                                        "last_otp_sent_at": null,
+                                        "password_reset_otp_hash": null,
+                                        "password_reset_otp_expires_at": null,
+                                        "role_id": 1,
+                                        "is_all_branches": 0,
+                                        "created_by": null,
+                                        "updated_by": 1,
+                                        "email_verified_at": "2026-12-23 09:00:00",
+                                        "dismissed_cheque_alert_ids": null,
+                                        "password": "$2y$12$IU3iMYYm7.hbs1LBfdpLOuAfpr8EuKem7mPh0gD7WKMbDOW/NnVXW",
+                                        "two_factor_secret": null,
+                                        "two_factor_recovery_codes": null,
+                                        "two_factor_confirmed_at": null,
+                                        "remember_token": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "is_ta_user": 0
+                                    }
+                                },
+                                "closedBy": {
+                                    "$model": "App\\Models\\User",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Admin User",
+                                        "email": "admin@vellix.com",
+                                        "phone": null,
+                                        "profile_image": null,
+                                        "status": "active",
+                                        "last_login_at": "2026-12-23 09:00:00",
+                                        "last_login_ip": "127.0.0.1",
+                                        "failed_login_count": 0,
+                                        "locked_until": null,
+                                        "must_change_password": 0,
+                                        "password_changed_at": "2026-12-23 09:00:00",
+                                        "two_factor_email_enabled": 0,
+                                        "pin_hash": null,
+                                        "otp_hash": null,
+                                        "otp_expires_at": null,
+                                        "otp_attempts": 0,
+                                        "last_otp_sent_at": null,
+                                        "password_reset_otp_hash": null,
+                                        "password_reset_otp_expires_at": null,
+                                        "role_id": 1,
+                                        "is_all_branches": 0,
+                                        "created_by": null,
+                                        "updated_by": 1,
+                                        "email_verified_at": "2026-12-23 09:00:00",
+                                        "dismissed_cheque_alert_ids": null,
+                                        "password": "$2y$12$IU3iMYYm7.hbs1LBfdpLOuAfpr8EuKem7mPh0gD7WKMbDOW/NnVXW",
+                                        "two_factor_secret": null,
+                                        "two_factor_recovery_codes": null,
+                                        "two_factor_confirmed_at": null,
+                                        "remember_token": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "is_ta_user": 0
+                                    }
+                                },
+                                "cashMovements": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "detail": {
+                            "reconciliation": {
+                                "opening_balance": 361164.82,
+                                "sales_cash": 0.0,
+                                "cash_in": 10254.77,
+                                "cash_out": 3498.34,
+                                "voucher_payouts": 0.0,
+                                "refunds": 0.0,
+                                "expected_balance": 367921.25,
+                                "counted_balance": 421042.21,
+                                "variance": 53120.96,
+                                "movement_count": 3,
+                                "cash_in_lines": [
+                                    {
+                                        "amount": 7693.0,
+                                        "reason": null,
+                                        "note": "Petty cash withdrawal",
+                                        "at": "2026-12-11T09:24:00+00:00",
+                                        "time": "09:24",
+                                        "by": "Admin User"
+                                    },
+                                    {
+                                        "amount": 2561.77,
+                                        "reason": null,
+                                        "note": "Petty cash withdrawal",
+                                        "at": "2026-12-11T10:24:00+00:00",
+                                        "time": "10:24",
+                                        "by": "Admin User"
+                                    }
+                                ],
+                                "cash_out_lines": [
+                                    {
+                                        "amount": 3498.34,
+                                        "reason": null,
+                                        "note": "Change float top-up",
+                                        "at": "2026-12-11T10:24:00+00:00",
+                                        "time": "10:24",
+                                        "by": "Admin User"
+                                    }
+                                ],
+                                "total_sales": 1078.3,
+                                "total_paid": 1078.3,
+                                "total_balance": 0.0,
+                                "payment_methods": [
+                                    {
+                                        "name": "Bank Transfer",
+                                        "amount": 1078.3
+                                    }
+                                ],
+                                "card_machines": [],
+                                "vouchers_applied": [],
+                                "vouchers_applied_total": 0.0,
+                                "voucher_encashments": [],
+                                "voucher_encashed_value": 0.0,
+                                "voucher_commission": 0.0,
+                                "sync_pending": 0,
+                                "sync_issues": [],
+                                "gross_sales": 1078.3,
+                                "item_discount": 0.0,
+                                "overall_discount": 0.0,
+                                "loyalty_points": 0.0,
+                                "advance_sales": 0.0,
+                                "cancelled_bills_count": 0,
+                                "cancelled_bills_amount": 0.0,
+                                "returned_bills_count": 0,
+                                "returned_bills_amount": 0.0,
+                                "onhold_bills_count": 0,
+                                "onhold_bills_amount": 0.0,
+                                "cash_bill_count": 0
+                            },
+                            "sales": {
+                                "invoice_count": 1,
+                                "total": 1078.3,
+                                "by_method": [
+                                    {
+                                        "name": "Bank Transfer",
+                                        "amount": 1078.3
+                                    }
+                                ]
+                            },
+                            "activity": [
+                                {
+                                    "kind": "opened",
+                                    "at": "2026-12-11 08:24:00",
+                                    "label": "Till opened",
+                                    "detail": "Opening float counted into the drawer",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": null,
+                                    "balance": 361164.82
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-11 09:24:00",
+                                    "label": "Cash in",
+                                    "detail": "Petty cash withdrawal",
+                                    "by": "Admin User",
+                                    "in": 7693.0,
+                                    "out": null,
+                                    "balance": 368857.82
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-11 10:24:00",
+                                    "label": "Cash in",
+                                    "detail": "Petty cash withdrawal",
+                                    "by": "Admin User",
+                                    "in": 2561.77,
+                                    "out": null,
+                                    "balance": 371419.59
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-11 10:24:00",
+                                    "label": "Cash out",
+                                    "detail": "Change float top-up",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": 3498.34,
+                                    "balance": 367921.25
+                                },
+                                {
+                                    "kind": "closed",
+                                    "at": "2026-12-11 17:24:00",
+                                    "label": "Till closed",
+                                    "detail": "Counted 421,042.21 · over by 53,120.96 · Counting Difference",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": null,
+                                    "balance": 421042.21
+                                }
+                            ],
+                            "is_open": false,
+                            "duration": "9h 0m"
+                        }
+                    },
+                    {
+                        "session": {
+                            "$model": "App\\Models\\Sales\\PosSession",
+                            "attributes": {
+                                "id": 25,
+                                "tenant_id": 1,
+                                "branch_id": 2,
+                                "till_id": 3,
+                                "status_id": 32,
+                                "opening_balance": "437872.08",
+                                "opening_note": null,
+                                "closing_balance": "484758.87",
+                                "expected_balance": "453884.54",
+                                "variance": "30874.33",
+                                "close_note": "Counting Difference",
+                                "opened_at": "2026-12-10 08:22:00",
+                                "closed_at": "2026-12-10 19:22:00",
+                                "opened_by": 1,
+                                "closed_by": 1,
+                                "created_at": "2026-12-10 08:22:00",
+                                "updated_at": "2026-12-10 19:22:00",
+                                "deleted_at": null,
+                                "normal_cash_carry_forward": null,
+                                "cashier_closed_at": null,
+                                "cashier_closed_by": null,
+                                "cashier_counted_balance": null,
+                                "cashier_expected_balance": null,
+                                "cashier_close_note": null
+                            },
+                            "relations": {
+                                "till": {
+                                    "$model": "App\\Models\\Sales\\Till",
+                                    "attributes": {
+                                        "id": 3,
+                                        "tenant_id": 1,
+                                        "identifier": "KAN-TILL-01",
+                                        "name": "Kandy Front Counter",
+                                        "branch_id": 2,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    },
+                                    "relations": {
+                                        "branch": {
+                                            "$model": "App\\Models\\Branch",
+                                            "attributes": {
+                                                "id": "<too deep>",
+                                                "tenant_id": "<too deep>",
+                                                "name": "<too deep>",
+                                                "phone": "<too deep>",
+                                                "email": "<too deep>",
+                                                "address": "<too deep>",
+                                                "city": "<too deep>",
+                                                "country": "<too deep>",
+                                                "manager_user_id": "<too deep>",
+                                                "is_active": "<too deep>",
+                                                "created_by": "<too deep>",
+                                                "updated_by": "<too deep>",
+                                                "deleted_by": "<too deep>",
+                                                "created_at": "<too deep>",
+                                                "updated_at": "<too deep>",
+                                                "deleted_at": "<too deep>"
+                                            }
+                                        }
+                                    }
+                                },
+                                "branch": {
+                                    "$model": "App\\Models\\Branch",
+                                    "attributes": {
+                                        "id": 2,
+                                        "tenant_id": 1,
+                                        "name": "Kandy Branch",
+                                        "phone": "0812234567",
+                                        "email": "kandy.branch@vellix.lk",
+                                        "address": "No. 11, Main Street",
+                                        "city": "Kandy",
+                                        "country": "Sri Lanka",
+                                        "manager_user_id": 3,
+                                        "is_active": 1,
+                                        "created_by": 1,
+                                        "updated_by": 1,
+                                        "deleted_by": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null
+                                    }
+                                },
+                                "status": {
+                                    "$model": "App\\Models\\Lookups\\Status",
+                                    "attributes": {
+                                        "id": 32,
+                                        "tenant_id": 1,
+                                        "context": "pos_session",
+                                        "code": "closed",
+                                        "name": "Closed",
+                                        "color": "gray",
+                                        "sort_order": 20,
+                                        "is_active": 1,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00"
+                                    }
+                                },
+                                "openedBy": {
+                                    "$model": "App\\Models\\User",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Admin User",
+                                        "email": "admin@vellix.com",
+                                        "phone": null,
+                                        "profile_image": null,
+                                        "status": "active",
+                                        "last_login_at": "2026-12-23 09:00:00",
+                                        "last_login_ip": "127.0.0.1",
+                                        "failed_login_count": 0,
+                                        "locked_until": null,
+                                        "must_change_password": 0,
+                                        "password_changed_at": "2026-12-23 09:00:00",
+                                        "two_factor_email_enabled": 0,
+                                        "pin_hash": null,
+                                        "otp_hash": null,
+                                        "otp_expires_at": null,
+                                        "otp_attempts": 0,
+                                        "last_otp_sent_at": null,
+                                        "password_reset_otp_hash": null,
+                                        "password_reset_otp_expires_at": null,
+                                        "role_id": 1,
+                                        "is_all_branches": 0,
+                                        "created_by": null,
+                                        "updated_by": 1,
+                                        "email_verified_at": "2026-12-23 09:00:00",
+                                        "dismissed_cheque_alert_ids": null,
+                                        "password": "$2y$12$IU3iMYYm7.hbs1LBfdpLOuAfpr8EuKem7mPh0gD7WKMbDOW/NnVXW",
+                                        "two_factor_secret": null,
+                                        "two_factor_recovery_codes": null,
+                                        "two_factor_confirmed_at": null,
+                                        "remember_token": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "is_ta_user": 0
+                                    }
+                                },
+                                "closedBy": {
+                                    "$model": "App\\Models\\User",
+                                    "attributes": {
+                                        "id": 1,
+                                        "tenant_id": 1,
+                                        "name": "Admin User",
+                                        "email": "admin@vellix.com",
+                                        "phone": null,
+                                        "profile_image": null,
+                                        "status": "active",
+                                        "last_login_at": "2026-12-23 09:00:00",
+                                        "last_login_ip": "127.0.0.1",
+                                        "failed_login_count": 0,
+                                        "locked_until": null,
+                                        "must_change_password": 0,
+                                        "password_changed_at": "2026-12-23 09:00:00",
+                                        "two_factor_email_enabled": 0,
+                                        "pin_hash": null,
+                                        "otp_hash": null,
+                                        "otp_expires_at": null,
+                                        "otp_attempts": 0,
+                                        "last_otp_sent_at": null,
+                                        "password_reset_otp_hash": null,
+                                        "password_reset_otp_expires_at": null,
+                                        "role_id": 1,
+                                        "is_all_branches": 0,
+                                        "created_by": null,
+                                        "updated_by": 1,
+                                        "email_verified_at": "2026-12-23 09:00:00",
+                                        "dismissed_cheque_alert_ids": null,
+                                        "password": "$2y$12$IU3iMYYm7.hbs1LBfdpLOuAfpr8EuKem7mPh0gD7WKMbDOW/NnVXW",
+                                        "two_factor_secret": null,
+                                        "two_factor_recovery_codes": null,
+                                        "two_factor_confirmed_at": null,
+                                        "remember_token": null,
+                                        "created_at": "2026-12-23 09:00:00",
+                                        "updated_at": "2026-12-23 09:00:00",
+                                        "deleted_at": null,
+                                        "is_ta_user": 0
+                                    }
+                                },
+                                "cashMovements": [
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    },
+                                    {
+                                        "$model": "App\\Models\\Sales\\CashMovement",
+                                        "attributes": {
+                                            "id": "<too deep>",
+                                            "tenant_id": "<too deep>",
+                                            "pos_session_id": "<too deep>",
+                                            "type": "<too deep>",
+                                            "source": "<too deep>",
+                                            "invoice_id": "<too deep>",
+                                            "return_id": "<too deep>",
+                                            "reason_id": "<too deep>",
+                                            "amount": "<too deep>",
+                                            "note": "<too deep>",
+                                            "created_by": "<too deep>",
+                                            "created_at": "<too deep>"
+                                        },
+                                        "relations": {
+                                            "reason": "<too deep>",
+                                            "creator": "<too deep>"
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "detail": {
+                            "reconciliation": {
+                                "opening_balance": 437872.08,
+                                "sales_cash": 0.0,
+                                "cash_in": 16012.46,
+                                "cash_out": 0.0,
+                                "voucher_payouts": 0.0,
+                                "refunds": 0.0,
+                                "expected_balance": 453884.54,
+                                "counted_balance": 484758.87,
+                                "variance": 30874.33,
+                                "movement_count": 3,
+                                "cash_in_lines": [
+                                    {
+                                        "amount": 2593.59,
+                                        "reason": null,
+                                        "note": "Bank deposit run",
+                                        "at": "2026-12-10T11:22:00+00:00",
+                                        "time": "11:22",
+                                        "by": "Admin User"
+                                    },
+                                    {
+                                        "amount": 7024.45,
+                                        "reason": null,
+                                        "note": "Change float top-up",
+                                        "at": "2026-12-10T12:22:00+00:00",
+                                        "time": "12:22",
+                                        "by": "Admin User"
+                                    },
+                                    {
+                                        "amount": 6394.42,
+                                        "reason": null,
+                                        "note": "Change float top-up",
+                                        "at": "2026-12-10T14:22:00+00:00",
+                                        "time": "14:22",
+                                        "by": "Admin User"
+                                    }
+                                ],
+                                "cash_out_lines": [],
+                                "total_sales": 0.0,
+                                "total_paid": 0.0,
+                                "total_balance": 0.0,
+                                "payment_methods": [],
+                                "card_machines": [],
+                                "vouchers_applied": [],
+                                "vouchers_applied_total": 0.0,
+                                "voucher_encashments": [],
+                                "voucher_encashed_value": 0.0,
+                                "voucher_commission": 0.0,
+                                "sync_pending": 0,
+                                "sync_issues": [],
+                                "gross_sales": 0.0,
+                                "item_discount": 0.0,
+                                "overall_discount": 0.0,
+                                "loyalty_points": 0.0,
+                                "advance_sales": 0.0,
+                                "cancelled_bills_count": 0,
+                                "cancelled_bills_amount": 0.0,
+                                "returned_bills_count": 0,
+                                "returned_bills_amount": 0.0,
+                                "onhold_bills_count": 0,
+                                "onhold_bills_amount": 0.0,
+                                "cash_bill_count": 0
+                            },
+                            "sales": {
+                                "invoice_count": 0,
+                                "total": 0.0,
+                                "by_method": []
+                            },
+                            "activity": [
+                                {
+                                    "kind": "opened",
+                                    "at": "2026-12-10 08:22:00",
+                                    "label": "Till opened",
+                                    "detail": "Opening float counted into the drawer",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": null,
+                                    "balance": 437872.08
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-10 11:22:00",
+                                    "label": "Cash in",
+                                    "detail": "Bank deposit run",
+                                    "by": "Admin User",
+                                    "in": 2593.59,
+                                    "out": null,
+                                    "balance": 440465.67
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-10 12:22:00",
+                                    "label": "Cash in",
+                                    "detail": "Change float top-up",
+                                    "by": "Admin User",
+                                    "in": 7024.45,
+                                    "out": null,
+                                    "balance": 447490.12
+                                },
+                                {
+                                    "kind": "manual",
+                                    "at": "2026-12-10 14:22:00",
+                                    "label": "Cash in",
+                                    "detail": "Change float top-up",
+                                    "by": "Admin User",
+                                    "in": 6394.42,
+                                    "out": null,
+                                    "balance": 453884.54
+                                },
+                                {
+                                    "kind": "closed",
+                                    "at": "2026-12-10 19:22:00",
+                                    "label": "Till closed",
+                                    "detail": "Counted 484,758.87 · over by 30,874.33 · Counting Difference",
+                                    "by": "Admin User",
+                                    "in": null,
+                                    "out": null,
+                                    "balance": 484758.87
+                                }
+                            ],
+                            "is_open": false,
+                            "duration": "11h 0m"
+                        }
+                    }
+                ],
+                "totals": {
+                    "sessions": 4,
+                    "open": 1,
+                    "invoice_count": 2,
+                    "sales_total": 1086.22,
+                    "sales_cash": 7.92,
+                    "refunds": 2124.85,
+                    "cash_in": 33504.66,
+                    "cash_out": 7801.3,
+                    "voucher_payouts": 0.0,
+                    "vouchers_applied_count": 0,
+                    "vouchers_applied_total": 0.0,
+                    "variance": 92451.91,
+                    "by_method": [
+                        {
+                            "name": "Cash",
+                            "amount": 7.92
+                        },
+                        {
+                            "name": "Bank Transfer",
+                            "amount": 1078.3
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "result": {
+                "sessions": [],
+                "totals": {
+                    "sessions": 0,
+                    "open": 0,
+                    "invoice_count": 0,
+                    "sales_total": 0.0,
+                    "sales_cash": 0.0,
+                    "refunds": 0.0,
+                    "cash_in": 0.0,
+                    "cash_out": 0.0,
+                    "voucher_payouts": 0.0,
+                    "vouchers_applied_count": 0,
+                    "vouchers_applied_total": 0.0,
+                    "variance": 0.0,
+                    "by_method": []
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

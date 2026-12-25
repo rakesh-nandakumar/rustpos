@@ -1,0 +1,22 @@
+{
+  "id": "W5/profit-category/expense-nobody",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": null,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\ExpenseCategory",
+          "args": {}
+        },
+        {
+          "name": "x",
+          "classification": "operating"
+        }
+      ]
+    }
+  ]
+}

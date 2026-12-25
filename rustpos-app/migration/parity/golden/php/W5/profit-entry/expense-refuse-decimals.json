@@ -1,0 +1,83 @@
+{
+    "id": "W5/profit-entry/expense-refuse-decimals",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\ExpenseCategory",
+                    "attributes": {
+                        "classification": "operating",
+                        "is_active": true,
+                        "name": "Rent",
+                        "code": "RENT",
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-24 04:00:00",
+                        "created_at": "2026-12-24 04:00:00",
+                        "id": 1
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\ExpenseCategory",
+                    "attributes": {
+                        "classification": "operating",
+                        "is_active": false,
+                        "name": "Off",
+                        "code": "OFF",
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-24 04:00:00",
+                        "created_at": "2026-12-24 04:00:00",
+                        "id": 2
+                    }
+                }
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": "RENT",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-12-24 04:00:00",
+                        "updated_at": "2026-12-24 04:00:00"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "name": "Off",
+                        "code": "OFF",
+                        "classification": "operating",
+                        "is_active": 0,
+                        "created_at": "2026-12-24 04:00:00",
+                        "updated_at": "2026-12-24 04:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 3
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "The amount field must have 0-2 decimal places.",
+                "errors": {
+                    "amount": [
+                        "The amount field must have 0-2 decimal places."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

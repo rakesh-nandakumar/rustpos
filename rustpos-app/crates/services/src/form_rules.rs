@@ -16,7 +16,7 @@ use laravel::validation::InvalidInput;
 use serde_json::{Map, Value};
 
 use crate::support::json::{get, numeric};
-use crate::support::{clock, mixed, php};
+use crate::support::{clock, exceptions, mixed, php};
 
 /// Collects the errors of a form, in the order that Laravel finds them.
 pub struct Rules<'a> {
@@ -59,8 +59,18 @@ impl<'a> Rules<'a> {
         }
     }
 
+    /// The number of items in the list at this path.
+    pub fn count(&self, path: &str) -> usize {
+        get(self.data, path).and_then(Value::as_array).map_or(0, Vec::len)
+    }
+
     pub fn has(&self, path: &str) -> bool {
         self.invalid.errors().contains_key(path)
+    }
+
+    /// `$validator->errors()->all()`.
+    pub fn messages(&self) -> Vec<String> {
+        self.invalid.errors().values().flatten().cloned().collect()
     }
 
     pub fn finish(self) -> laravel::Result<()> {
@@ -113,6 +123,11 @@ impl<'a> Field<'_, 'a> {
         self.require("is required")
     }
 
+    /// Requires the field for a reason that the caller checked.
+    pub fn required_as(self, problem: &str) -> Self {
+        self.require(problem)
+    }
+
     /// Requires the field when another one has one of these values.
     pub fn required_if(self, other: &str, values: &[&str]) -> Self {
         let given = get(self.rules.data, other).map(mixed::text).unwrap_or_default();
@@ -163,6 +178,20 @@ impl<'a> Field<'_, 'a> {
         self.check(&problem, |value| size(value, is_number) <= max)
     }
 
+    /// `max` for a list.
+    pub fn max_items(self, max: usize) -> Self {
+        self.check(&format!("must not have more than {max} items"), |value| {
+            size(value, false) <= max as f64
+        })
+    }
+
+    /// `min`, for a number.
+    pub fn min(self, min: f64) -> Self {
+        let problem = format!("must be at least {}", php::float_to_string(min));
+
+        self.check(&problem, |value| size(value, true) >= min)
+    }
+
     pub fn between(self, min: f64, max: f64) -> Self {
         let is_number = self.is_number;
         let unit = if is_number { "" } else { " characters" };
@@ -205,6 +234,16 @@ impl<'a> Field<'_, 'a> {
         self.check_with(message, |value| {
             !value.is_array() && !value.is_object() && allowed.contains(&mixed::text(value).as_str())
         })
+    }
+
+    /// `exists`. Laravel doesn't ask the database about a field that already has an error.
+    pub fn selected(self, exists: impl FnOnce(&Value) -> bool) -> Self {
+        if self.rules.has(&self.path) {
+            return self;
+        }
+        let message = format!("The selected {} is invalid.", self.label);
+
+        self.check_with(message, exists)
     }
 
     /// `date_format:Y-m-d`.
@@ -311,14 +350,37 @@ fn whole_number(value: &Value) -> Option<i64> {
     }
 }
 
-fn any_date(value: &Value) -> Option<Date> {
+/// A date in any of the forms that a form or an import sends.
+pub fn any_date(value: &Value) -> Option<Date> {
     let text = php::trim(value.as_str()?);
 
     text.parse::<Date>()
-        .or_else(|_| text.parse::<DateTime>().map(|at| at.date()))
+        .or_else(|_| text.trim_end_matches('Z').parse::<DateTime>().map(|at| at.date()))
         .or_else(|_| Date::strptime("%d-%m-%Y", text))
         .or_else(|_| Date::strptime("%m/%d/%Y", text))
         .ok()
+}
+
+/// A date that a form may leave empty. PHP stops at one that it can't read, too.
+pub fn optional_date(value: &Value) -> laravel::Result<Option<Date>> {
+    if mixed::text(value).trim().is_empty() {
+        return Ok(None);
+    }
+
+    any_date(value).map(Some).ok_or_else(|| unreadable_date(value))
+}
+
+pub fn unreadable_date(value: &Value) -> laravel::Error {
+    exceptions::invalid_argument(format!("Could not parse '{}' as a date.", mixed::text(value)))
+}
+
+/// [`any_date`], with its time if it has one.
+pub fn any_time(value: &Value) -> Option<DateTime> {
+    let text = php::trim(value.as_str()?);
+
+    text.parse()
+        .ok()
+        .or_else(|| any_date(value).map(|date| date.at(0, 0, 0, 0)))
 }
 
 /// What `max` and `between` measure.

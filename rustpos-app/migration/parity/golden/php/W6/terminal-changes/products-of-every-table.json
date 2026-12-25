@@ -1,0 +1,102 @@
+{
+    "id": "W6/terminal-changes/products-of-every-table",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_serials": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "S9001",
+                        "product_id": 120,
+                        "stock_batch_id": null,
+                        "branch_id": 1,
+                        "current_customer_id": null,
+                        "serial_number": "SN-1",
+                        "status_id": 45,
+                        "purchase_price": null,
+                        "warranty_expires_at": null,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": "2026-12-24 03:59:59",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "product_suppliers": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "product_id": 85,
+                        "supplier_id": 1,
+                        "supplier_price": null,
+                        "sale_price": "5000.00",
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": null,
+                        "updated_at": "2026-12-24 03:59:59",
+                        "max_discount": "150.00",
+                        "max_discount_type": "fixed"
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "expiry_date": [
+                                null,
+                                "2027-01-01"
+                            ],
+                            "updated_at": [
+                                "2026-12-23 09:00:00",
+                                "2026-12-24 03:59:59"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_serials": 9002,
+            "product_suppliers": 9002,
+            "stock_batches": 463
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "ids": [
+                    85,
+                    120
+                ],
+                "seen": {
+                    "85": "af2e1f5e2ed8",
+                    "120": "e1d9f280f12f"
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

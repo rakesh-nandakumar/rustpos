@@ -1,0 +1,69 @@
+{
+  "id": "W6/pos-checkout/unlisted",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_unlisted_items_enabled = 1 WHERE tenant_id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "is_unlisted": true,
+              "name": " Delivery ",
+              "quantity": 2,
+              "price": 150.5,
+              "vat_rate": 18,
+              "main_category_id": 1,
+              "discount_type": "fixed",
+              "discount_value": 10
+            },
+            {
+              "is_unlisted": true,
+              "name": "Bag",
+              "quantity": 1,
+              "price": 5,
+              "unit_id": 1
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 286
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

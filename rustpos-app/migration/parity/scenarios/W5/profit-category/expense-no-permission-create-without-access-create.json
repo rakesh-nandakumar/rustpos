@@ -1,0 +1,59 @@
+{
+  "id": "W5/profit-category/expense-no-permission-create-without-access-create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 127, 'allow')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 128, 'allow')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 129, 'allow')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\ExpenseCategory",
+          "args": {}
+        },
+        {
+          "name": "x",
+          "classification": "operating"
+        }
+      ]
+    }
+  ]
+}

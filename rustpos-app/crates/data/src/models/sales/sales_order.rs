@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "sales_orders", morph = "App\\Models\\Sales\\SalesOrder", hooks)]
+#[model(
+    connection = "shared",
+    table = "sales_orders",
+    morph = "App\\Models\\Sales\\SalesOrder",
+    hooks
+)]
 pub struct SalesOrder {
     pub id: u64,
     pub tenant_id: Option<u64>,
@@ -140,17 +145,12 @@ impl Hooks for SalesOrder {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Sales/SalesOrder.php:60-67
-// TODO(port): isConverted() app/Models/Sales/SalesOrder.php:132-135
-// TODO(port): isCancelled() app/Models/Sales/SalesOrder.php:137-140
-// TODO(port): isEditable() app/Models/Sales/SalesOrder.php:152-155
-// TODO(port): isOpen() app/Models/Sales/SalesOrder.php:162-165
-// TODO(port): daysToDeadline() app/Models/Sales/SalesOrder.php:172-179
-
 use laravel::db::Condition;
 use laravel::model::Relation;
+use laravel::str;
 
 use crate::models::lookups::Status;
+use crate::support::{clock, lazy, php};
 
 impl SalesOrder {
     /// `open()`: orders still being worked on, so neither converted to an invoice nor cancelled.
@@ -160,7 +160,11 @@ impl SalesOrder {
         Ok(Self::converted_invoice_id.is_null() & Self::status.exists_where(not_cancelled))
     }
 
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if php::empty(draft.get(Self::uuid).map(String::as_str)) {
+            draft.set(Self::uuid, str::ulid().to_string());
+        }
+
         Ok(())
     }
 
@@ -170,5 +174,39 @@ impl SalesOrder {
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    pub fn is_converted(&self) -> bool {
+        self.converted_invoice_id.is_some()
+    }
+
+    pub async fn is_cancelled(&self) -> laravel::Result<bool> {
+        let status: Option<Status> = lazy::one(self.status.try_loaded(), self.status_id).await?;
+
+        Ok(status.is_some_and(|status| status.code == Status::SO_CANCELLED))
+    }
+
+    /// Only cancelling freezes an order. An invoiced one can still be edited, and its invoice
+    /// follows.
+    pub async fn is_editable(&self) -> laravel::Result<bool> {
+        Ok(!self.is_cancelled().await?)
+    }
+
+    /// Neither invoiced nor cancelled.
+    pub async fn is_open(&self) -> laravel::Result<bool> {
+        Ok(!self.is_converted() && !self.is_cancelled().await?)
+    }
+
+    /// Whole days until the deadline, negative once it has passed. `None` without a deadline, and
+    /// for an order that is done with.
+    pub async fn days_to_deadline(&self) -> laravel::Result<Option<i64>> {
+        let Some(deadline) = self.deadline_date else {
+            return Ok(None);
+        };
+        if !self.is_open().await? {
+            return Ok(None);
+        }
+
+        Ok(Some(i64::from((deadline - clock::today()).get_days())))
     }
 }

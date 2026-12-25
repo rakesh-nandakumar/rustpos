@@ -1,0 +1,107 @@
+{
+    "id": "W6/queued-sale-fixes/a-discount-still-without-permission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 2,
+                        "till_id": 3,
+                        "pos_session_id": 26,
+                        "user_id": 3,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3994.05, \"quantity\": 1, \"vat_rate\": 18, \"product_id\": 85, \"discount_type\": \"fixed\", \"discount_value\": 5}], \"payments\": [{\"amount\": 3989.05, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "3989.05",
+                        "status": "needs_review",
+                        "reason_code": "permission",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 23,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9002
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "You do not have permission to apply a line-item discount.",
+                "errors": [
+                    "You do not have permission to apply a line-item discount."
+                ],
+                "reason": "permission",
+                "context": []
+            }
+        }
+    ],
+    "db": {
+        "queued_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "error": [
+                            "Old error",
+                            "You do not have permission to apply a line-item discount."
+                        ],
+                        "updated_at": [
+                            "2026-12-24 03:59:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

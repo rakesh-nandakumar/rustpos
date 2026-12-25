@@ -1,0 +1,31 @@
+{
+  "id": "W6/till-cash/cashier-report-before-the-close",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "mask": [
+    "steps.0.result.normal_only"
+  ],
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (1, 26, 'allow')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Support\\TillCash::cashierReconciliationFor",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    }
+  ]
+}

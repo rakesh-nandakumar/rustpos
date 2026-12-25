@@ -1,0 +1,19 @@
+{
+  "id": "screens/suppliers/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/suppliers/create",
+        "press": [
+          { "call": "create" },
+          { "set": { "data.name": "Lanka Rice Mills", "data.email": "not-an-email" }, "call": "create" },
+          { "set": { "data.email": "rice@example.lk", "data.phone": "0771234567" }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

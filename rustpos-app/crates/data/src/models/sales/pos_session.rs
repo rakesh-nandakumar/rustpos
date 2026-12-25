@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "pos_sessions", morph = "App\\Models\\Sales\\PosSession", hooks)]
+#[model(
+    connection = "shared",
+    table = "pos_sessions",
+    morph = "App\\Models\\Sales\\PosSession",
+    hooks
+)]
 pub struct PosSession {
     pub id: u64,
     #[default]
@@ -107,12 +112,49 @@ impl Hooks for PosSession {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): scopeInStatus() app/Models/Sales/PosSession.php:114-122
+use laravel::db::Condition;
+use laravel::model::Relation;
 
 use crate::models::lookups::Status;
+use crate::models::sales::Till;
 use crate::support::lazy;
+use crate::tenancy::scope::Without;
 
 impl PosSession {
+    /// The sessions of every branch.
+    pub async fn everywhere() -> laravel::Result<Builder<Self>> {
+        Self::scoped_without(Without {
+            branch: true,
+            ..Default::default()
+        })
+        .await
+    }
+
+    /// The till of this session. It may be deleted since, or belong to a branch this user can't open:
+    /// its name still belongs on old sessions and reports.
+    pub async fn till_of(&self) -> laravel::Result<Option<Till>> {
+        Till::scoped_without(Without {
+            branch: true,
+            soft_deletes: true,
+            ..Default::default()
+        })
+        .await?
+        .find(self.till_id)
+        .await
+    }
+
+    /// `inStatus()`: sessions with this status code. Statuses belong to a workspace, so a query
+    /// across workspaces needs `any_tenant`.
+    pub async fn in_status(code: &str, any_tenant: bool) -> laravel::Result<Condition> {
+        let is_status = Status::context.eq(Status::CTX_POS_SESSION) & Status::code.eq(code);
+
+        Ok(Self::status.exists_where(if any_tenant {
+            is_status
+        } else {
+            is_status & Status::visible().await?
+        }))
+    }
+
     pub async fn is_open(&self) -> laravel::Result<bool> {
         let status: Option<Status> = lazy::one(self.status.try_loaded(), self.status_id).await?;
 

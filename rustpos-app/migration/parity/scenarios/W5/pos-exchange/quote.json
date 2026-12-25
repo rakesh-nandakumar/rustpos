@@ -1,0 +1,96 @@
+{
+  "id": "W5/pos-exchange/quote",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": "1.23456"
+            },
+            {
+              "invoice_item_id": 1530,
+              "quantity": 1
+            }
+          ],
+          "reason_code": "wrong_item",
+          "note": " n ",
+          "request_key": "k-1",
+          "add_back_to_stock": true,
+          "amount": 5,
+          "cash_back": 3
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ],
+          "add_back_to_stock": false,
+          "stock_reason": " Opened "
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ],
+          "reason_code": "DAMAGE_TRANSIT",
+          "add_back_to_stock": false
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ],
+          "reason_code": "OTHER",
+          "note": "Colour",
+          "stock_reason": "unused"
+        }
+      ]
+    }
+  ]
+}

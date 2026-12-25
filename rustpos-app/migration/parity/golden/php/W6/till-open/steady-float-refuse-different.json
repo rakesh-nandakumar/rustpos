@@ -1,0 +1,69 @@
+{
+    "id": "W6/till-open/steady-float-refuse-different",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "pos_sessions": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 13
+                        },
+                        "changes": {
+                            "status_id": [
+                                31,
+                                32
+                            ],
+                            "closing_balance": [
+                                null,
+                                "400000.50"
+                            ],
+                            "closed_at": [
+                                null,
+                                "2026-12-23 12:00:00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_steady_cash_float": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "pos_sessions": 40,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "This till was last opened with 432,845.80. Give a reason for opening it with a different amount."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

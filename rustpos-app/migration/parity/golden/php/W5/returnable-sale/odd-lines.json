@@ -1,0 +1,229 @@
+{
+    "id": "W5/returnable-sale/odd-lines",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1526
+                        },
+                        "changes": {
+                            "voucher_id": [
+                                null,
+                                1
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1528
+                        },
+                        "changes": {
+                            "product_name": [
+                                "Jigsaw 500W",
+                                ""
+                            ],
+                            "vat_amount": [
+                                "0.00",
+                                "12.34"
+                            ],
+                            "original_net_sales": [
+                                "121051.560000",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1529
+                        },
+                        "changes": {
+                            "quantity": [
+                                "1.0000",
+                                "0.0000"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1530
+                        },
+                        "changes": {
+                            "product_id": [
+                                127,
+                                null
+                            ],
+                            "is_unlisted": [
+                                0,
+                                1
+                            ],
+                            "unit_id": [
+                                1,
+                                null
+                            ],
+                            "product_name": [
+                                "Fresh Lime Soda",
+                                ""
+                            ]
+                        }
+                    }
+                ]
+            },
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 494
+                        },
+                        "changes": {
+                            "customer_id": [
+                                43,
+                                null
+                            ],
+                            "discount": [
+                                "7.07",
+                                "1000.00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832,
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "invoice_id": 494,
+                "invoice_number": "I2612000151",
+                "reference": null,
+                "branch_id": 1,
+                "sold_at": "2026-09-02T12:09:33+00:00",
+                "customer_id": null,
+                "customer": null,
+                "has_customer": false,
+                "net_total": 249118.83,
+                "paid_amount": 170303.65,
+                "already_refunded": 0.0,
+                "refundable": 170303.65,
+                "lines": [
+                    {
+                        "invoice_item_id": 1527,
+                        "product_id": 6,
+                        "name": "Halcyon Nova Smartphone",
+                        "code": "ELEC-PHN-006",
+                        "unit_id": 1,
+                        "unit": "Each",
+                        "quantity": 1.0,
+                        "returned": 0.0,
+                        "returnable": 1.0,
+                        "unit_price": 62568.5,
+                        "paid_total": 62566.72,
+                        "paid_unit": 62566.72,
+                        "is_unlisted": false
+                    },
+                    {
+                        "invoice_item_id": 1528,
+                        "product_id": 79,
+                        "name": "Jigsaw 500W",
+                        "code": "HW-POWER-003",
+                        "unit_id": 1,
+                        "unit": "Each",
+                        "quantity": 4.0,
+                        "returned": 0.0,
+                        "returnable": 4.0,
+                        "unit_price": 30263.75,
+                        "paid_total": 121063.9,
+                        "paid_unit": 30265.98,
+                        "is_unlisted": false
+                    },
+                    {
+                        "invoice_item_id": 1529,
+                        "product_id": 90,
+                        "name": "LED Bulb 9W",
+                        "code": "HW-ELEC-F-002",
+                        "unit_id": 1,
+                        "unit": "Each",
+                        "quantity": 0.0,
+                        "returned": 0.0,
+                        "returnable": 0.0,
+                        "unit_price": 539.02,
+                        "paid_total": 539.0,
+                        "paid_unit": 0.0,
+                        "is_unlisted": false
+                    },
+                    {
+                        "invoice_item_id": 1530,
+                        "product_id": null,
+                        "name": "Item",
+                        "code": null,
+                        "unit_id": null,
+                        "unit": null,
+                        "quantity": 4.0,
+                        "returned": 0.0,
+                        "returnable": 4.0,
+                        "unit_price": 598.72,
+                        "paid_total": 2394.83,
+                        "paid_unit": 598.71,
+                        "is_unlisted": true
+                    }
+                ],
+                "refunds": [
+                    {
+                        "code": "cash",
+                        "name": "Cash",
+                        "is_credit_note": false
+                    },
+                    {
+                        "code": "card",
+                        "name": "Card",
+                        "is_credit_note": false
+                    },
+                    {
+                        "code": "bank_transfer",
+                        "name": "Bank Transfer",
+                        "is_credit_note": false
+                    },
+                    {
+                        "code": "cheque",
+                        "name": "Cheque",
+                        "is_credit_note": false
+                    }
+                ],
+                "credit_note_allowed": false,
+                "previous_returns": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

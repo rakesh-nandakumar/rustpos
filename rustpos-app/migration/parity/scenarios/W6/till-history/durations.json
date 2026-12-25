@@ -1,0 +1,84 @@
+{
+  "id": "W6/till-history/durations",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE pos_sessions SET closed_at = '2026-12-13 08:23:59' WHERE id = 11"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE pos_sessions SET closed_at = '2026-12-08 08:13:01' WHERE id = 10"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE pos_sessions SET closed_at = '2026-12-03 06:58:00' WHERE id = 9"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\TillHistoryService@duration",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 9
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\TillHistoryService@duration",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 10
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\TillHistoryService@duration",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 11
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\TillHistoryService@duration",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 12
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\TillHistoryService@duration",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    }
+  ]
+}

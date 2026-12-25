@@ -1,0 +1,77 @@
+{
+  "id": "W6/pos-checkout/refuse-two-of-a-gift",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO vouchers (id, tenant_id, uuid, code, name, voucher_type_id, discount_value, status_id, is_active, branch_id) VALUES (9001, 1, LPAD('9001', 26, '0'), 'GV-1', 'Gift', 2, 0, 5, 1, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO vouchers (id, tenant_id, uuid, code, name, voucher_type_id, discount_value, status_id, is_active, branch_id) VALUES (9002, 1, LPAD('9002', 26, '0'), 'GV-2', 'Gift', 2, 0, 5, 1, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO vouchers (id, tenant_id, uuid, code, name, voucher_type_id, discount_value, status_id, is_active, branch_id) VALUES (9003, 1, LPAD('9003', 26, '0'), 'GV-3', 'Gift', 2, 0, 5, 1, 2)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO vouchers (id, tenant_id, uuid, code, name, voucher_type_id, discount_value, status_id, is_active, branch_id) VALUES (9004, 1, LPAD('9004', 26, '0'), 'GV-4', 'Gift', 2, 0, 5, 0, NULL)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "gift_voucher_code": "GV-1",
+              "is_unlisted": true,
+              "name": "Gift voucher",
+              "quantity": 2,
+              "price": 2500
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 7596.54
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

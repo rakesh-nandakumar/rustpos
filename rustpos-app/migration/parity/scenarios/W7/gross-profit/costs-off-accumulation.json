@@ -1,0 +1,25 @@
+{
+  "id": "W7/gross-profit/costs-off-accumulation",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET cost_tracking_mode = 'disabled'"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@salesAccumulation",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    }
+  ]
+}

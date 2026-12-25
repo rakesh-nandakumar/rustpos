@@ -1,0 +1,82 @@
+{
+  "id": "W6/pos-checkout/price-change-of-one-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) SELECT 9001, 1, '01J00000000000009000009001', 1, 85, 'LOT-9001', 10, 10, batch_cost, 4000, 40, '2026-12-23 01:00:00' FROM stock_batches WHERE id = 85"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE branch_stock SET quantity = quantity + 10 WHERE branch_id = 1 AND product_id = 85"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET is_batch_tracked = 1 WHERE id = 85"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3900,
+              "vat_rate": 18,
+              "batch_id": 9001,
+              "price_override": true
+            },
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 1,
+              "price": 3900,
+              "vat_rate": 18,
+              "batch_id": 9001,
+              "price_override": true
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 11700
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

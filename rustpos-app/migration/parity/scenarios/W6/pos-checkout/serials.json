@@ -1,0 +1,81 @@
+{
+  "id": "W6/pos-checkout/serials",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET is_batch_tracked = 1, is_serial_tracked = 1 WHERE id = 120"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9001, 1, '01J00000000000008000009001', 120, 120, 1, 'SN-9001', 45, 100)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9002, 1, '01J00000000000008000009002', 120, 120, 1, 'SN-9002', 45, 100)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_serials (id, tenant_id, uuid, product_id, stock_batch_id, branch_id, serial_number, status_id, purchase_price) VALUES (9003, 1, '01J00000000000008000009003', 120, 120, 1, 'SN-9003', 45, 100)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 120,
+              "quantity": 2,
+              "price": 313.65,
+              "vat_rate": 0,
+              "batch_id": 120,
+              "serial_ids": [
+                9002,
+                9001
+              ]
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 627.3
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

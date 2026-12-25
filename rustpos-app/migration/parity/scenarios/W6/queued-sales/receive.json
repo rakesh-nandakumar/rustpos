@@ -1,0 +1,110 @@
+{
+  "id": "W6/queued-sales/receive",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\QueuedSaleProcessor@receive",
+      "args": [
+        {
+          "uuid": "01J00000000000000000000078",
+          "reference": "T1-0078",
+          "branch_id": 1,
+          "till_id": 1,
+          "pos_session_id": 13,
+          "sold_at": "2026-12-24 03:30:00",
+          "payload": {
+            "items": [
+              {
+                "product_id": 85,
+                "name": "Ball Valve 1/2in",
+                "quantity": 2,
+                "price": 3798.27,
+                "vat_rate": 18
+              }
+            ],
+            "payments": [
+              {
+                "method": "cash",
+                "amount": 7596.54
+              }
+            ]
+          },
+          "snapshot": {
+            "total": 7596.54
+          },
+          "expected_total": 7596.54
+        },
+        {
+          "$model": "App\\Models\\User",
+          "where": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\QueuedSaleProcessor@receive",
+      "args": [
+        {
+          "uuid": "01J00000000000000000000078",
+          "reference": "other",
+          "branch_id": 1,
+          "till_id": 1,
+          "pos_session_id": 13,
+          "sold_at": "2026-12-24 03:30:00",
+          "payload": {
+            "items": [
+              {
+                "product_id": 85,
+                "name": "Ball Valve 1/2in",
+                "quantity": 2,
+                "price": 3798.27,
+                "vat_rate": 18
+              }
+            ],
+            "payments": [
+              {
+                "method": "cash",
+                "amount": 7596.54
+              }
+            ]
+          },
+          "snapshot": {
+            "total": 7596.54
+          },
+          "expected_total": 1
+        },
+        {
+          "$model": "App\\Models\\User",
+          "where": {
+            "id": 3
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\QueuedSaleProcessor@receive",
+      "args": [
+        {
+          "uuid": "01J00000000000000000000079",
+          "branch_id": 1,
+          "sold_at": "2026-12-24 03:30:00",
+          "payload": {
+            "items": []
+          }
+        },
+        {
+          "$model": "App\\Models\\User",
+          "where": {
+            "id": 3
+          }
+        }
+      ]
+    }
+  ]
+}

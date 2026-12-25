@@ -1,0 +1,69 @@
+{
+  "id": "W5/profit-category/income-create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\OtherIncomeCategory",
+          "args": {}
+        },
+        {
+          "name": "  Kind operating ",
+          "code": " c0 ",
+          "classification": "operating",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\OtherIncomeCategory",
+          "args": {}
+        },
+        {
+          "name": "  Kind non_operating ",
+          "code": null,
+          "classification": "non_operating",
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\OtherIncomeCategory",
+          "args": {}
+        },
+        {
+          "name": "No flag",
+          "classification": "operating"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\OtherIncomeCategory",
+          "args": {}
+        },
+        {
+          "name": "Blank code",
+          "code": "  ",
+          "classification": "operating",
+          "is_active": "1",
+          "tenant_id": 77,
+          "junk": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "W7/profit-presentation/gross-losses",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET cogs_total = line_total * 3 WHERE id % 3 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET cogs_total = NULL WHERE id % 5 = 0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        false,
+        {
+          "range": "all"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "this_month"
+        },
+        2
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "2.result"
+        },
+        false,
+        {
+          "range": "this_month"
+        },
+        2
+      ]
+    }
+  ]
+}

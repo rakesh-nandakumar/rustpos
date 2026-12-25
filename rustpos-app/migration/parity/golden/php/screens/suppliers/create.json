@@ -1,0 +1,134 @@
+{
+    "id": "screens/suppliers/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.name": "The name field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.email": "The email field must be a valid email address."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Lanka Rice Mills",
+                        "data.email": "not-an-email"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/suppliers/19/edit",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.phone": "0771234567",
+                        "data.email": "rice@example.lk"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier.created",
+                    "description": "Admin User created supplier \"Lanka Rice Mills\".",
+                    "subject_type": "App\\Models\\Purchasing\\Supplier",
+                    "subject_id": 19,
+                    "context": "{\"name\": \"Lanka Rice Mills\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 3
+                    },
+                    "changes": {
+                        "next_value": [
+                            19,
+                            20
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "suppliers": {
+            "inserted": [
+                {
+                    "id": 19,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000006",
+                    "name": "Lanka Rice Mills",
+                    "code": "SUP0019",
+                    "business_name": null,
+                    "category": null,
+                    "city": null,
+                    "registration_number": null,
+                    "tax_number": null,
+                    "phone": "0771234567",
+                    "fax": null,
+                    "email": "rice@example.lk",
+                    "website": null,
+                    "payment_terms_id": null,
+                    "lead_time_days": null,
+                    "credit_limit": "0.00",
+                    "outstanding_balance": "0.00",
+                    "opening_balance": "0.00",
+                    "opening_balance_type": "debit",
+                    "status_id": 54,
+                    "is_blacklisted": 0,
+                    "blacklisted_reason": null,
+                    "blacklisted_at": null,
+                    "blacklisted_by": null,
+                    "notes": null,
+                    "department_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null,
+                    "cheque_maturity_period": null,
+                    "cheque_maturity_custom_value": null,
+                    "cheque_maturity_custom_unit": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "W6/terminal-changes/no-products",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@products",
+      "args": [
+        1,
+        "2026-12-24 03:59:50",
+        []
+      ]
+    }
+  ]
+}

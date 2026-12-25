@@ -1,0 +1,36 @@
+{
+  "id": "W5/return-create/old-returns-by-product",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE return_items SET invoice_item_id = NULL WHERE id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 19,
+          "branch_id": 1,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 594,
+            "invoice_item_id": 1817,
+            "product_id": 129,
+            "quantity": 1,
+            "unit_price": 639.39
+          }
+        ]
+      ]
+    }
+  ]
+}

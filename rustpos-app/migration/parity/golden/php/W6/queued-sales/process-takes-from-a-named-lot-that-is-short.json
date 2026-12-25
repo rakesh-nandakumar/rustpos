@@ -1,0 +1,584 @@
+{
+    "id": "W6/queued-sales/process-takes-from-a-named-lot-that-is-short",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            },
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 4000, \"batch_id\": 9001, \"quantity\": 12, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 48000, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "48000.00",
+                        "status": "received",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "stock_batches": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000009000009001",
+                        "branch_id": 1,
+                        "product_id": 85,
+                        "internal_batch_number": "LOT-9001",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "10.0000",
+                        "available_quantity": "10.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "2662.700000",
+                        "sale_price": "4000.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 40,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-12-23 01:00:00",
+                        "updated_at": null,
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 2,
+                        "permission_id": 5,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 5,
+                        "permission_id": 5,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155,
+            "queued_sales": 9002,
+            "stock_batches": 9002,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\QueuedSale",
+                "attributes": {
+                    "id": 9001,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000077",
+                    "reference": "T1-0077",
+                    "branch_id": 1,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "user_id": 1,
+                    "sold_at": "2026-12-24 03:30:00",
+                    "received_at": "2026-12-24 03:59:00",
+                    "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 4000, \"batch_id\": 9001, \"quantity\": 12, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 48000, \"method\": \"cash\"}]}",
+                    "snapshot": null,
+                    "expected_total": "48000.00",
+                    "status": "resolved",
+                    "reason_code": "lot",
+                    "error": null,
+                    "attempts": 1,
+                    "invoice_id": 604,
+                    "resolved_by": null,
+                    "resolved_at": "2026-12-24 04:00:00",
+                    "resolution": "{\"note\": \"Posted automatically: the server could not post this sale as the till rang it up (not enough stock in the lot). The customer had already left with the goods, so the books were put right to match the till.\", \"problems\": [\"lot_short\"], \"automatic\": true, \"overrides\": {\"drop_points\": false, \"lot_by_line\": [], \"allow_any_lot\": true, \"drop_vouchers\": false, \"serials_by_line\": [], \"honour_gap_limit\": 0.1, \"detach_from_shift\": false, \"honour_receipt_total\": true, \"allow_over_credit_limit\": false, \"leave_balance_on_account\": false, \"skip_discount_permissions\": false}, \"employee_ids\": [], \"stock_adjustments\": [{\"line\": 0, \"added\": 2, \"lot_id\": 9001, \"product_id\": 85, \"adjustment_id\": 32}]}",
+                    "void_reason": null,
+                    "created_at": "2026-12-24 03:59:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#85\" at \"Branch#1\" via Adjustment: qty 184 → 186 (2 unit(s) in).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Offline sale sync correction — T1-0077\", \"branch\": \"Branch#1\", \"product\": \"Product#85\", \"movement_code\": \"adjustment\", \"movement_type\": \"Adjustment\", \"quantity_after\": 186, \"quantity_before\": 184, \"quantity_change\": 2, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#85\" at \"Branch#1\" via Sale: qty 186 → 174 (12 unit(s) out). Reference: I2612000206.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#85\", \"movement_code\": \"sale\", \"movement_type\": \"Sale\", \"quantity_after\": 174, \"quantity_before\": 186, \"quantity_change\": -12, \"reference_number\": \"I2612000206\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "invoice.created",
+                    "description": "Admin User created invoice I2612000206 — total: 48000.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 604,
+                    "context": "{\"total\": \"48000\", \"channel\": \"till\", \"customer\": null, \"reference\": \"I2612000206\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "queued_sale.auto_resolved",
+                    "description": "The system posted till sale T1-0077 as I2612000206 automatically. Reason: Posted automatically: the server could not post this sale as the till rang it up (not enough stock in the lot). The customer had already left with the goods, so the books were put right to match the till.",
+                    "subject_type": "App\\Models\\Sales\\Invoice",
+                    "subject_id": 604,
+                    "context": "{\"note\": \"Posted automatically: the server could not post this sale as the till rang it up (not enough stock in the lot). The customer had already left with the goods, so the books were put right to match the till.\", \"overrides\": {\"drop_points\": false, \"lot_by_line\": [], \"allow_any_lot\": true, \"drop_vouchers\": false, \"serials_by_line\": [], \"honour_gap_limit\": 0.1, \"detach_from_shift\": false, \"honour_receipt_total\": true, \"allow_over_credit_limit\": false, \"leave_balance_on_account\": false, \"skip_discount_permissions\": false}, \"reference\": \"T1-0077\", \"queued_sale_id\": 9001, \"stock_adjustments\": [{\"line\": 0, \"added\": 2, \"lot_id\": 9001, \"product_id\": 85, \"adjustment_id\": 32}]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 85
+                    },
+                    "changes": {
+                        "quantity": [
+                            "184.0000",
+                            "174.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "cash_movements": {
+            "inserted": [
+                {
+                    "id": 111,
+                    "tenant_id": 1,
+                    "pos_session_id": 13,
+                    "type": "in",
+                    "source": "sale",
+                    "invoice_id": 604,
+                    "return_id": null,
+                    "reason_id": null,
+                    "amount": "48000.00",
+                    "note": "Sale I2612000206",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_value": [
+                            223,
+                            224
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 8
+                    },
+                    "changes": {
+                        "next_value": [
+                            206,
+                            207
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoice_items": {
+            "inserted": [
+                {
+                    "id": 1832,
+                    "tenant_id": 1,
+                    "invoice_id": 604,
+                    "product_id": 85,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "voucher_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "stock_batch_id": 9001,
+                    "product_serial_id": null,
+                    "product_bundle_id": null,
+                    "deal_id": null,
+                    "deal_name": null,
+                    "deal_discount_amount": "0.00",
+                    "loyalty_points": null,
+                    "bundle_group_key": null,
+                    "unit_id": 8,
+                    "product_name": "Ball Valve 1/2in",
+                    "product_sku": null,
+                    "product_barcode": null,
+                    "quantity": "12.0000",
+                    "unit_price": "4000.00",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "48000.00",
+                    "gross_total": "48000.00",
+                    "discount_type": null,
+                    "discount_value": "0.00000000000000",
+                    "discount_amount": "0.00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "cogs_total": "31952.400000",
+                    "original_net_sales": "48000.000000"
+                }
+            ]
+        },
+        "invoice_settlements": {
+            "inserted": [
+                {
+                    "id": 184,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "invoice_id": 604,
+                    "payment_method_id": 1,
+                    "pos_session_id": 13,
+                    "amount": "48000.00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "invoices": {
+            "inserted": [
+                {
+                    "id": 604,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000077",
+                    "invoice_number": "I2612000206",
+                    "physical_reference": null,
+                    "offline_reference": "T1-0077",
+                    "offline_sold_at": "2026-12-24 03:30:00",
+                    "branch_id": 1,
+                    "customer_id": null,
+                    "delivery_address_id": null,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "amended_from_invoice_id": null,
+                    "sales_rep_id": null,
+                    "channel": "till",
+                    "is_legacy": 0,
+                    "order_status_id": 8,
+                    "payment_status_id": 17,
+                    "subtotal": "48000.00",
+                    "vat_total": "0.00",
+                    "total": "48000.00",
+                    "discount": "0.00",
+                    "cart_discount_amount": "0.00",
+                    "cart_discount_name": null,
+                    "net_total": "48000.00",
+                    "invoice_payable": "48000.00",
+                    "paid_amount": "48000.00",
+                    "tendered_amount": null,
+                    "change_amount": null,
+                    "balance": "0.00",
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "is_ta_invoice": 0
+                }
+            ]
+        },
+        "queued_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status": [
+                            "received",
+                            "resolved"
+                        ],
+                        "reason_code": [
+                            null,
+                            "lot"
+                        ],
+                        "attempts": [
+                            0,
+                            1
+                        ],
+                        "invoice_id": [
+                            null,
+                            604
+                        ],
+                        "resolved_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ],
+                        "resolution": [
+                            null,
+                            "{\"note\": \"Posted automatically: the server could not post this sale as the till rang it up (not enough stock in the lot). The customer had already left with the goods, so the books were put right to match the till.\", \"problems\": [\"lot_short\"], \"automatic\": true, \"overrides\": {\"drop_points\": false, \"lot_by_line\": [], \"allow_any_lot\": true, \"drop_vouchers\": false, \"serials_by_line\": [], \"honour_gap_limit\": 0.1, \"detach_from_shift\": false, \"honour_receipt_total\": true, \"allow_over_credit_limit\": false, \"leave_balance_on_account\": false, \"skip_discount_permissions\": false}, \"employee_ids\": [], \"stock_adjustments\": [{\"line\": 0, \"added\": 2, \"lot_id\": 9001, \"product_id\": 85, \"adjustment_id\": 32}]}"
+                        ],
+                        "updated_at": [
+                            "2026-12-24 03:59:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_adjustments": {
+            "inserted": [
+                {
+                    "id": 32,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "stock_batch_id": 9001,
+                    "unit_id": 8,
+                    "adjustment_reason_id": 1,
+                    "before_stock": "10.0000",
+                    "new_stock": "12.0000",
+                    "diff": "2.0000",
+                    "note": "Offline sale sync correction — T1-0077",
+                    "adjusted_by": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "10.0000",
+                            "0.0000"
+                        ],
+                        "updated_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "stock_batch_id": 9001,
+                    "movement_type_id": 17,
+                    "reference_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "reference_id": 32,
+                    "reference_number": null,
+                    "quantity_before": "184.0000",
+                    "quantity_change": "2.0000",
+                    "quantity_after": "186.0000",
+                    "unit_id": 8,
+                    "unit_cost": null,
+                    "note": "Offline sale sync correction — T1-0077",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "stock_batch_id": 9001,
+                    "movement_type_id": 14,
+                    "reference_type": "App\\Models\\Sales\\Invoice",
+                    "reference_id": 604,
+                    "reference_number": "I2612000206",
+                    "quantity_before": "186.0000",
+                    "quantity_change": "-12.0000",
+                    "quantity_after": "174.0000",
+                    "unit_id": 8,
+                    "unit_cost": "2662.700000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "transaction_claims": {
+            "inserted": [
+                {
+                    "id": 266,
+                    "tenant_id": 1,
+                    "claim_number": "CLM-000223",
+                    "transaction_id": 254,
+                    "invoice_id": 604,
+                    "amount": "48000.00",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": null,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "48000.00",
+                    "used_amount": "48000.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-12-24 04:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

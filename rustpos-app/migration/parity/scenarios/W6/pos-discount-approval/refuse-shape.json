@@ -1,0 +1,47 @@
+{
+  "id": "W6/pos-discount-approval/refuse-shape",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@authorizeDiscounts",
+      "args": [
+        {
+          "items": [
+            {}
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 6796.54
+            }
+          ],
+          "discount": -1,
+          "discount_code": 5
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

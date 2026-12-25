@@ -146,6 +146,11 @@ async fn every_list_keeps_to_its_business() -> laravel::Result<()> {
             db::values! { tenant_id: other.id, name: "Their Closed Branch", deleted_at: "2026-01-01 00:00:00" },
         )
         .await?;
+        insert(
+            "users",
+            db::values! { tenant_id: other.id, name: "Their Cashier", email: "cashier@theirs.test", password: "x" },
+        )
+        .await?;
         insert("roles", db::values! { tenant_id: other.id, name: "Their Role" }).await?;
         insert(
             "tills",
@@ -176,6 +181,7 @@ async fn every_list_keeps_to_its_business() -> laravel::Result<()> {
             .map(|item| &item["label"])
             .collect();
         let expected = [
+            "Users",
             "Roles",
             "Branches",
             "Tills",

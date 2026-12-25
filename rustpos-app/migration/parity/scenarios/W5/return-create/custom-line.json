@@ -1,0 +1,56 @@
+{
+  "id": "W5/return-create/custom-line",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET product_id = NULL, stock_batch_id = NULL, is_unlisted = 1 WHERE id = 1530"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1530,
+            "product_id": null,
+            "quantity": 1.5,
+            "unit_price": 598.72
+          }
+        ]
+      ]
+    },
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1530,
+            "product_id": null,
+            "quantity": 1,
+            "unit_price": 598.72,
+            "return_reason_code": "DAMAGE_TRANSIT"
+          }
+        ]
+      ]
+    }
+  ]
+}

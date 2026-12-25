@@ -1,0 +1,26 @@
+{
+    "id": "W6/pos-checkout/refuse-high-amounts",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The discount field must not be greater than 99999999.99.",
+                "errors": [
+                    "The discount field must not be greater than 99999999.99.",
+                    "The overpay amount field must not be greater than 99999999.99.",
+                    "The payments.0.amount field must not be greater than 99999999.99.",
+                    "The items.0.quantity field must not be greater than 1000000.",
+                    "The items.0.price field must not be greater than 99999999.99.",
+                    "The items.0.vat_rate field must not be greater than 100.",
+                    "The items.0.discount_value field must not be greater than 99999999.99."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

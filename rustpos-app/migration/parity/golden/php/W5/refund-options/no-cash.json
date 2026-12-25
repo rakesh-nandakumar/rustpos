@@ -1,0 +1,166 @@
+{
+    "id": "W5/refund-options/no-cash",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "payment_methods": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "payment_methods": 7
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "code": "card",
+                    "name": "Card",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "cheque",
+                    "name": "Cheque",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "credit_note",
+                    "name": "Credit Note",
+                    "is_credit_note": true
+                }
+            ]
+        },
+        {
+            "result": {
+                "card": "Card",
+                "bank_transfer": "Bank Transfer",
+                "cheque": "Cheque",
+                "credit_note": "Credit Note"
+            }
+        },
+        {
+            "result": true
+        },
+        {
+            "result": "card"
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": true
+        },
+        {
+            "result": null
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": [
+                {
+                    "code": "card",
+                    "name": "Card",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "cheque",
+                    "name": "Cheque",
+                    "is_credit_note": false
+                }
+            ]
+        },
+        {
+            "result": {
+                "card": "Card",
+                "bank_transfer": "Bank Transfer",
+                "cheque": "Cheque"
+            }
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "card"
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "A credit note has to belong to somebody. Add a customer to this sale, or refund cash."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

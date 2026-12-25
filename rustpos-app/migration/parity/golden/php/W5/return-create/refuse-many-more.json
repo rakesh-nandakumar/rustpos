@@ -1,0 +1,42 @@
+{
+    "id": "W5/return-create/refuse-many-more",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1528
+                        },
+                        "changes": {
+                            "quantity": [
+                                "4.0000",
+                                "1200.0000"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoice_items": 1832
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "Cannot return 12,345.68 unit(s) — only 1,200 remain returnable on this line."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

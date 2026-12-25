@@ -1,0 +1,103 @@
+{
+  "id": "W5/profit-category/expense-edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Other",
+          "code": "OTH"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$ref": "setup.0.result"
+        },
+        {
+          "name": "Rent and rates",
+          "is_active": false
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$model": "App\\Models\\Finance\\ExpenseCategory",
+          "where": {
+            "code": "RENT"
+          }
+        },
+        {
+          "name": "Rent and rates",
+          "code": "RENT",
+          "classification": "non_operating"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$model": "App\\Models\\Finance\\ExpenseCategory",
+          "where": {
+            "code": "RENT"
+          }
+        },
+        {
+          "is_active": false
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$model": "App\\Models\\Finance\\ExpenseCategory",
+          "where": {
+            "code": "RENT"
+          }
+        },
+        {
+          "code": ""
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$model": "App\\Models\\Finance\\ExpenseCategory",
+          "where": {
+            "name": "Other"
+          }
+        },
+        {
+          "code": "oth"
+        }
+      ]
+    }
+  ]
+}

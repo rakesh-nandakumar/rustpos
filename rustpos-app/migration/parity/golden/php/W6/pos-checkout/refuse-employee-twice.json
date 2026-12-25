@@ -1,0 +1,101 @@
+{
+    "id": "W6/pos-checkout/refuse-employee-twice",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "employees": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "employee_id": "E1",
+                        "first_name": "Asha",
+                        "middle_name": null,
+                        "last_name": "P",
+                        "date_of_birth": null,
+                        "gender": null,
+                        "marital_status": null,
+                        "nic": null,
+                        "nationality": null,
+                        "religion": null,
+                        "blood_group": null,
+                        "is_active": 1,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "employee_id": "E2",
+                        "first_name": "Ruwan",
+                        "middle_name": null,
+                        "last_name": "S",
+                        "date_of_birth": null,
+                        "gender": null,
+                        "marital_status": null,
+                        "nic": null,
+                        "nationality": null,
+                        "religion": null,
+                        "blood_group": null,
+                        "is_active": 1,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_employee_commission_enabled": [
+                                0,
+                                1
+                            ],
+                            "pos_employee_commission_rate": [
+                                "0.0500",
+                                "2.5000"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "employees": 9003,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The employee_ids.0 field has a duplicate value.",
+                "errors": [
+                    "The employee_ids.0 field has a duplicate value.",
+                    "The employee_ids.1 field has a duplicate value.",
+                    "The employee_ids.2 field is required.",
+                    "The employee_ids.3 field must be a string.",
+                    "The employee_ids.4 field must not be greater than 30 characters."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

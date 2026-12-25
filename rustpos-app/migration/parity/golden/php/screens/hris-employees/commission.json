@@ -1,0 +1,240 @@
+{
+    "id": "screens/hris-employees/commission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_employee_commission_enabled": [
+                                0,
+                                1
+                            ],
+                            "pos_employee_commission_given": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "commission_settings"
+                    ],
+                    "state": {
+                        "modal.0.given": true,
+                        "modal.0.rate": 0.05
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.rate": "The commission rate field must not be greater than 100."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "commission_settings"
+                    ],
+                    "state": {
+                        "modal.0.rate": "101"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.rate": "The commission rate field must be at least 0."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "commission_settings"
+                    ],
+                    "state": {
+                        "modal.0.rate": "-1"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.rate": "The commission rate field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "commission_settings"
+                    ],
+                    "state": {
+                        "modal.0.rate": ""
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.rate": "The commission rate field must be a number."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "commission_settings"
+                    ],
+                    "state": {
+                        "modal.0.rate": "abc"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Commission settings saved.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.given": null,
+                        "modal.0.rate": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "commission_settings"
+                    ],
+                    "state": {
+                        "modal.0.given": true,
+                        "modal.0.rate": 0.0125
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Commission settings saved.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.given": null,
+                        "modal.0.rate": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "commission_settings"
+                    ],
+                    "state": {
+                        "modal.0.given": false,
+                        "modal.0.rate": 0.0125
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Commission settings saved.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.given": null,
+                        "modal.0.rate": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "commission_settings"
+                    ],
+                    "state": {
+                        "modal.0.given": true,
+                        "modal.0.rate": 2.5
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Commission settings saved.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.given": null,
+                        "modal.0.rate": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "tenant_settings": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ],
+                        "pos_employee_commission_rate": [
+                            "0.0500",
+                            "2.5000"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

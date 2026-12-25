@@ -1,0 +1,58 @@
+{
+  "id": "screens/hris-employees/invoices",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO employees (id,tenant_id,employee_id,first_name,is_active,created_at,updated_at,deleted_at) VALUES (9001,1,'EMP009','Nimal',1,'2026-05-01 10:00:00','2026-05-01 10:00:00',NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_employees (tenant_id,invoice_id,employee_id,contributor_count,commission_rate,created_at,updated_at) VALUES (1,1,9001,1,0.05,'2026-05-01 10:00:00','2026-05-01 10:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_employees (tenant_id,invoice_id,employee_id,contributor_count,commission_rate,created_at,updated_at) VALUES (1,3,9001,2,NULL,'2026-05-01 10:00:00','2026-05-01 10:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees/9001",
+        "relation": "invoices",
+        "press": [
+          {
+            "set": {
+              "tableSearch": "I2612000002"
+            }
+          },
+          {
+            "call": "sortTable",
+            "args": [
+              "created_at"
+            ]
+          },
+          {
+            "set": {
+              "tableFilters.till_id.value": "1"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.date.range": "this_year"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 //! before the invoice-level discount is taken off.
 
 use serde::{Deserialize, Serialize};
+use laravel::time::civil::DateTime;
 use serde_json::{Value, json};
 
 use super::invoice_barcode;
@@ -20,7 +21,7 @@ use crate::models::people::Employee;
 use crate::models::returns::{ReturnDoc, ReturnItem};
 use crate::models::sales::{Invoice, InvoiceItem, Till, Transaction, TransactionClaim};
 use crate::models::vouchers::{Voucher, VoucherRedemption};
-use crate::support::{php, shared};
+use crate::support::{clock, json as php_json, php, shared};
 use crate::tenancy::Scoped;
 use crate::tenancy::scope::Without;
 
@@ -761,9 +762,25 @@ fn spell(number: i64) -> String {
     format!("{}{rest}", TENS.get(number / 10).copied().unwrap_or_default())
 }
 
+impl LoyaltyBlock {
+    /// `json_encode($doc->loyalty)`, which some layouts print as it is. PHP writes the date as a
+    /// moment in UTC there.
+    fn to_json(&self) -> String {
+        let mut shown = json!(self);
+        let expires_at = self
+            .expires_at
+            .as_deref()
+            .and_then(|at| at.parse::<DateTime>().ok())
+            .map(clock::instant);
+        shown["expires_at"] = json!(expires_at.map(|at| at.strftime("%Y-%m-%dT%H:%M:%S.000000Z").to_string()));
+
+        php_json::encode(&shown)
+    }
+}
+
 impl InvoiceDocument {
     /// What the print views read: `doc` with the answers of its methods in it, `groups`,
-    /// `voucher_discounts` and `barcode`.
+    /// `voucher_discounts`, `barcode`, and the letterhead's `contacts` and `reg`istration.
     pub fn view_data(&self) -> Value {
         let line = |line: &InvoiceDocumentLine| {
             let mut shown = json!(line);
@@ -783,6 +800,7 @@ impl InvoiceDocument {
         doc["has_pending_tender"] = json!(self.has_pending_tender());
         doc["net_subtotal"] = json!(self.net_subtotal());
         doc["printed_branches"] = json!(self.printed_branches());
+        doc["loyalty_json"] = json!(self.loyalty.as_ref().map(LoyaltyBlock::to_json));
         doc["business"]["display_name"] = json!(self.business.display_name(None));
         doc["business"]["monogram"] = json!(self.business.monogram(None));
         for side in ["returned", "replacement"] {
@@ -804,7 +822,14 @@ impl InvoiceDocument {
             .filter(|discount| discount.label.starts_with("Voucher "))
             .collect();
 
-        json!({ "doc": doc, "groups": groups, "voucher_discounts": vouchers, "barcode": self.barcode_svg() })
+        json!({
+            "doc": doc,
+            "groups": groups,
+            "voucher_discounts": vouchers,
+            "barcode": self.barcode_svg(),
+            "contacts": self.business.contact_lines(),
+            "reg": self.business.registration_lines(),
+        })
     }
 
     pub fn money(&self, amount: f64) -> String {

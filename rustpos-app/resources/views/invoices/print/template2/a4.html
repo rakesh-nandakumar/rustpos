@@ -133,7 +133,7 @@
         </div>
 
         {% if doc.loyalty is truthy %}
-            <div style="margin-top:6mm;font-family:Helvetica,Arial,sans-serif;font-size:10px;color:#6b7280;">Loyalty: {{ doc.loyalty|json_encode if doc.loyalty is array else doc.loyalty }}</div>
+            <div style="margin-top:6mm;font-family:Helvetica,Arial,sans-serif;font-size:10px;color:#6b7280;">Loyalty: {{ doc.loyalty_json }}</div>
         {% endif %}
 
         <div style="position:absolute;left:12mm;right:12mm;bottom:10mm;text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:10px;color:#9ca3af;border-top:1px solid #e5e7eb;padding-top:3mm;">

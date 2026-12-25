@@ -1,0 +1,20 @@
+{
+    "id": "W6/pos-checkout/no-cash-back-needed",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The cash to give back on this exchange is now 0.00, not the 0.01 that was approved.",
+                "errors": [
+                    "The cash to give back on this exchange is now 0.00, not the 0.01 that was approved."
+                ],
+                "reason": "exchange_cash_back",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

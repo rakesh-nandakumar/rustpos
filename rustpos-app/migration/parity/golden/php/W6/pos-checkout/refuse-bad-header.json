@@ -1,0 +1,29 @@
+{
+    "id": "W6/pos-checkout/refuse-bad-header",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The discount field must be at least 0.",
+                "errors": [
+                    "The discount field must be at least 0.",
+                    "The selected customer id is invalid.",
+                    "The discount code field must not be greater than 50 characters.",
+                    "The order notes field must not be greater than 500 characters.",
+                    "The credit note ids field must be an array.",
+                    "The voucher codes field must be an array.",
+                    "The redeem points field must be at least 0.",
+                    "The selected overpay action is invalid.",
+                    "The overpay amount field must be at least 0.01.",
+                    "The quotation id field must be at least 1."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

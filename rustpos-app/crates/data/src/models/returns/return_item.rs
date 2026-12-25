@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "return_items", morph = "App\\Models\\Returns\\ReturnItem", hooks)]
+#[model(
+    connection = "shared",
+    table = "return_items",
+    morph = "App\\Models\\Returns\\ReturnItem",
+    hooks
+)]
 pub struct ReturnItem {
     pub id: u64,
     #[default]
@@ -99,10 +104,17 @@ impl Hooks for ReturnItem {
 
 // @end-generated: everything below is hand-written and kept.
 
+use laravel::model::Relation;
+
+use crate::models::lookups::Status;
+use crate::models::returns::ReturnDoc;
+
 impl ReturnItem {
     /// `fromActiveReturn()`: lines of a return that wasn't cancelled or deleted.
     pub async fn from_active_return() -> laravel::Result<laravel::db::Condition> {
-        // TODO(port): scopeFromActiveReturn() app/Models/Returns/ReturnItem.php:100-103
-        crate::support::exceptions::not_ported("App\\Models\\Returns\\ReturnItem::fromActiveReturn")
+        let is_cancelled = Status::code.eq(Status::RETURN_CANCELLED) & Status::visible().await?;
+        let is_active = !ReturnDoc::status.exists_where(is_cancelled) & ReturnDoc::visible().await?;
+
+        Ok(Self::return_doc.exists_where(is_active))
     }
 }

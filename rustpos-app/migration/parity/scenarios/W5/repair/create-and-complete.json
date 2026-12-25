@@ -1,0 +1,51 @@
+{
+  "id": "W5/repair/create-and-complete",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "  Screen cracked "
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        "   "
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        602,
+        {
+          "$query": "SELECT id FROM invoice_items WHERE invoice_id = 602 ORDER BY id LIMIT 1"
+        },
+        null
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@complete",
+      "args": [
+        {
+          "$ref": "0.result.id"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@complete",
+      "args": [
+        {
+          "$ref": "0.result.id"
+        }
+      ]
+    }
+  ]
+}

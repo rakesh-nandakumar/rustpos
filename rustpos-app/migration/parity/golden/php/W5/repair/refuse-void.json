@@ -1,0 +1,66 @@
+{
+    "id": "W5/repair/refuse-void",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 594
+                        },
+                        "changes": {
+                            "order_status_id": [
+                                8,
+                                13
+                            ]
+                        }
+                    }
+                ]
+            },
+            "statuses": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 13
+                        },
+                        "changes": {
+                            "code": [
+                                "delivered",
+                                "void"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoices": 603,
+            "statuses": 66
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Select a valid sales invoice.",
+                "errors": {
+                    "invoice_id": [
+                        "Select a valid sales invoice."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

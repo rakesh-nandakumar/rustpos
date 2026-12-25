@@ -1,0 +1,255 @@
+{
+    "id": "W5/profit-category/expense-edit",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\ExpenseCategory",
+                    "attributes": {
+                        "classification": "operating",
+                        "is_active": true,
+                        "name": "Rent",
+                        "code": "RENT",
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-24 04:00:00",
+                        "created_at": "2026-12-24 04:00:00",
+                        "id": 1
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\ExpenseCategory",
+                    "attributes": {
+                        "classification": "operating",
+                        "is_active": true,
+                        "name": "Other",
+                        "code": "OTH",
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-24 04:00:00",
+                        "created_at": "2026-12-24 04:00:00",
+                        "id": 2
+                    }
+                }
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": "RENT",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-12-24 04:00:00",
+                        "updated_at": "2026-12-24 04:00:00"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "name": "Other",
+                        "code": "OTH",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-12-24 04:00:00",
+                        "updated_at": "2026-12-24 04:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 3
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "Rent and rates",
+                    "code": "RENT",
+                    "classification": "operating",
+                    "is_active": 0,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "Rent and rates",
+                    "code": "RENT",
+                    "classification": "non_operating",
+                    "is_active": 0,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "Rent and rates",
+                    "code": "RENT",
+                    "classification": "non_operating",
+                    "is_active": 0,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "Rent and rates",
+                    "code": null,
+                    "classification": "non_operating",
+                    "is_active": 0,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "name": "Other",
+                    "code": "oth",
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": \"RENT\", \"name\": \"Rent and rates\", \"is_active\": false, \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": \"RENT\", \"name\": \"Rent and rates\", \"is_active\": false, \"classification\": \"non_operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": \"RENT\", \"name\": \"Rent and rates\", \"is_active\": false, \"classification\": \"non_operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": null, \"name\": \"Rent and rates\", \"is_active\": false, \"classification\": \"non_operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#2.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 2,
+                    "context": "{\"code\": \"oth\", \"name\": \"Other\", \"is_active\": true, \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "expense_categories": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "name": [
+                            "Rent",
+                            "Rent and rates"
+                        ],
+                        "code": [
+                            "RENT",
+                            null
+                        ],
+                        "classification": [
+                            "operating",
+                            "non_operating"
+                        ],
+                        "is_active": [
+                            1,
+                            0
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "code": [
+                            "OTH",
+                            "oth"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

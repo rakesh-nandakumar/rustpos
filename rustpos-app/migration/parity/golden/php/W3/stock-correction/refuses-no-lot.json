@@ -1,0 +1,67 @@
+{
+    "id": "W3/stock-correction/refuses-no-lot",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "stock_batches": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000009000009001",
+                        "branch_id": 1,
+                        "product_id": 85,
+                        "internal_batch_number": "LOT-9001",
+                        "manufacture_date": null,
+                        "expiry_date": null,
+                        "received_quantity": "10.0000",
+                        "available_quantity": "5.0000",
+                        "reserved_quantity": "0.0000",
+                        "damaged_quantity": "0.0000",
+                        "batch_cost": "2662.700000",
+                        "sale_price": "4000.00",
+                        "grn_item_id": null,
+                        "grn_id": null,
+                        "status_id": 1,
+                        "notes": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": "2026-12-23 01:00:00",
+                        "updated_at": null,
+                        "deleted_at": null,
+                        "discount_limit_price": null,
+                        "min_sale_price": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "stock_batches": 9002
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Select which lot you are adjusting — stock is corrected lot by lot.",
+                "errors": {
+                    "stock_batch_id": [
+                        "Select which lot you are adjusting — stock is corrected lot by lot."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

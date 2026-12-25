@@ -125,7 +125,10 @@ pub fn calculate(
     }
     let subtotal = php::round(priced.iter().filter_map(|line| line.net_total).sum(), 2);
     if subtotal > MAX_AMOUNT {
-        return Err(exceptions::invalid("items", "The resulting receipt amount is too large."));
+        return Err(exceptions::invalid(
+            "items",
+            "The resulting receipt amount is too large.",
+        ));
     }
 
     let (discounts, remaining) = take_bill_discounts(&mut priced, rows, subtotal, php::round(quantity, 4))?;
@@ -134,8 +137,7 @@ pub fn calculate(
 
     // Only now are the free goods spread, once every discount is off the bill.
     let weights: Vec<f64> = priced.iter().map(|line| line.weight).collect();
-    let spreads_bill =
-        method == FREE_GOODS_BILL && is_complete && has_free && weights.iter().sum::<f64>() > 0.0;
+    let spreads_bill = method == FREE_GOODS_BILL && is_complete && has_free && weights.iter().sum::<f64>() > 0.0;
     let shares = spreads_bill.then(|| allocate(remaining, &weights));
     let items: Vec<Item> = priced
         .into_iter()
@@ -265,7 +267,11 @@ fn price_line(index: usize, line: &Value) -> laravel::Result<Priced> {
     }
 
     // What every unit received is worth at the price after the line's discounts.
-    let charged = if is_entered { quantity } else { php::round(quantity - free, 4) };
+    let charged = if is_entered {
+        quantity
+    } else {
+        php::round(quantity - free, 4)
+    };
     let weight = if charged > 0.0 {
         remaining * quantity / charged
     } else {
@@ -328,7 +334,11 @@ fn take_bill_discounts(
 
 fn total_expenses(expenses: &Value) -> laravel::Result<f64> {
     let rows: Vec<(String, &Value)> = match expenses {
-        Value::Array(rows) => rows.iter().enumerate().map(|(key, row)| (key.to_string(), row)).collect(),
+        Value::Array(rows) => rows
+            .iter()
+            .enumerate()
+            .map(|(key, row)| (key.to_string(), row))
+            .collect(),
         Value::Object(rows) => rows.iter().map(|(key, row)| (key.clone(), row)).collect(),
         _ => Vec::new(),
     };
@@ -489,7 +499,10 @@ fn number(value: &Value, path: &str, max: f64, places: i32) -> laravel::Result<f
 
 fn check_amount(amount: f64, remaining: f64, path: &str) -> laravel::Result<()> {
     if amount > remaining {
-        return Err(exceptions::invalid(path, "Discount cannot exceed the remaining amount."));
+        return Err(exceptions::invalid(
+            path,
+            "Discount cannot exceed the remaining amount.",
+        ));
     }
 
     Ok(())

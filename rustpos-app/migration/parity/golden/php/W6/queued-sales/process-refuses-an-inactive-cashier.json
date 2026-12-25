@@ -1,0 +1,276 @@
+{
+    "id": "W6/queued-sales/process-refuses-an-inactive-cashier",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 3,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "received",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 2,
+                        "permission_id": 5,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 5,
+                        "permission_id": 5,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "users": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "status": [
+                                "active",
+                                "inactive"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9002,
+            "users": 11
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Sales\\QueuedSale",
+                "attributes": {
+                    "id": 9001,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000077",
+                    "reference": "T1-0077",
+                    "branch_id": 1,
+                    "till_id": 1,
+                    "pos_session_id": 13,
+                    "user_id": 3,
+                    "sold_at": "2026-12-24 03:30:00",
+                    "received_at": "2026-12-24 03:59:00",
+                    "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                    "snapshot": null,
+                    "expected_total": "7596.54",
+                    "status": "needs_review",
+                    "reason_code": "permission",
+                    "error": "The cashier who rang up this sale can no longer sign in.",
+                    "attempts": 1,
+                    "invoice_id": null,
+                    "resolved_by": null,
+                    "resolved_at": null,
+                    "resolution": null,
+                    "void_reason": null,
+                    "created_at": "2026-12-24 03:59:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                },
+                "relations": {
+                    "cashier": {
+                        "$model": "App\\Models\\User",
+                        "attributes": {
+                            "id": 3,
+                            "tenant_id": 1,
+                            "name": "Kandy Branch Manager",
+                            "email": "kandy.branch.manager@vellix.lk",
+                            "phone": null,
+                            "profile_image": null,
+                            "status": "inactive",
+                            "last_login_at": null,
+                            "last_login_ip": null,
+                            "failed_login_count": 0,
+                            "locked_until": null,
+                            "must_change_password": 0,
+                            "password_changed_at": "2026-12-23 09:00:00",
+                            "two_factor_email_enabled": 0,
+                            "pin_hash": null,
+                            "otp_hash": null,
+                            "otp_expires_at": null,
+                            "otp_attempts": 0,
+                            "last_otp_sent_at": null,
+                            "password_reset_otp_hash": null,
+                            "password_reset_otp_expires_at": null,
+                            "role_id": 2,
+                            "is_all_branches": 0,
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "email_verified_at": "2026-12-23 09:00:00",
+                            "dismissed_cheque_alert_ids": null,
+                            "password": "$2y$12$GUTIubABb2KhbGsntVS5Ku/J6fYaMvlZsmHNX0yZhspwfuVPxy3D6",
+                            "two_factor_secret": null,
+                            "two_factor_recovery_codes": null,
+                            "two_factor_confirmed_at": null,
+                            "remember_token": null,
+                            "created_at": "2026-12-23 09:00:00",
+                            "updated_at": "2026-12-23 09:00:00",
+                            "deleted_at": null,
+                            "is_ta_user": 0
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "db": {
+        "queued_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status": [
+                            "received",
+                            "needs_review"
+                        ],
+                        "reason_code": [
+                            null,
+                            "permission"
+                        ],
+                        "error": [
+                            null,
+                            "The cashier who rang up this sale can no longer sign in."
+                        ],
+                        "attempts": [
+                            0,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-24 03:59:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [
+        {
+            "class": "Illuminate\\Notifications\\SendQueuedNotifications",
+            "count": 4,
+            "messages": [
+                {
+                    "to": [
+                        1
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Kandy Branch Manager's sale T1-0077 could not be posted: The cashier who rang up this sale can no longer sign in.",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        2
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Kandy Branch Manager's sale T1-0077 could not be posted: The cashier who rang up this sale can no longer sign in.",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        4
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Kandy Branch Manager's sale T1-0077 could not be posted: The cashier who rang up this sale can no longer sign in.",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        5
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Kandy Branch Manager's sale T1-0077 could not be posted: The cashier who rang up this sale can no longer sign in.",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                }
+            ]
+        }
+    ],
+    "files": []
+}

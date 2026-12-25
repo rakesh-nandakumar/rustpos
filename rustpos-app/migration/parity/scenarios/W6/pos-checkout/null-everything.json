@@ -1,0 +1,73 @@
+{
+  "id": "W6/pos-checkout/null-everything",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": 18,
+              "unit_id": null,
+              "batch_id": null,
+              "serial_ids": null,
+              "discount_type": null,
+              "discount_value": null,
+              "price_override": null,
+              "main_category_id": null,
+              "gift_voucher_code": null,
+              "gift_voucher_terms": null,
+              "quotation_item_id": null
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 7596.54
+            }
+          ],
+          "discount": null,
+          "customer_id": null,
+          "credit_note_ids": null,
+          "voucher_codes": null,
+          "redeem_points": null,
+          "overpay_action": null,
+          "overpay_amount": null,
+          "quotation_id": null,
+          "order_notes": null,
+          "employee_ids": null,
+          "exchange": null,
+          "discount_code": null
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

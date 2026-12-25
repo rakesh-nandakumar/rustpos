@@ -1,0 +1,20 @@
+{
+  "id": "W5/return-delete/demo-by-note",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@delete",
+      "args": [
+        {
+          "$model": "App\\Models\\Returns\\ReturnDoc",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    }
+  ]
+}

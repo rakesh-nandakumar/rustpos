@@ -1,0 +1,50 @@
+{
+    "id": "W6/till-open/refuse-different",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "pos_sessions": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 13
+                        },
+                        "changes": {
+                            "status_id": [
+                                31,
+                                32
+                            ],
+                            "closing_balance": [
+                                null,
+                                "400000.50"
+                            ],
+                            "closed_at": [
+                                null,
+                                "2026-12-23 12:00:00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "pos_sessions": 40
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "The opening balance must match the previous closing balance (400,000.50) unless you provide a reason for the difference."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

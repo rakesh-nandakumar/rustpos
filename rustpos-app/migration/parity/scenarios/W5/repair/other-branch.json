@@ -1,0 +1,35 @@
+{
+  "id": "W5/repair/other-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        593,
+        {
+          "$query": "SELECT id FROM invoice_items WHERE invoice_id = 593 ORDER BY id LIMIT 1"
+        },
+        null
+      ]
+    },
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        594,
+        1817,
+        null
+      ]
+    }
+  ]
+}

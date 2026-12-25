@@ -1,0 +1,37 @@
+{
+  "id": "W7/profit-presentation/gross-only-returns",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET created_at = '2025-01-01 10:00:00'"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "this_year"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        false,
+        {
+          "range": "this_year"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1126 @@
+{
+    "id": "W6/till-report/sales-not-posted",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "cancelled_carts": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "pos_session_id": 13,
+                        "till_id": 1,
+                        "user_id": 1,
+                        "cart_items": "[]",
+                        "total_amount": "100.25",
+                        "item_count": 2,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "pos_session_id": 13,
+                        "till_id": 1,
+                        "user_id": 1,
+                        "cart_items": "[]",
+                        "total_amount": "50.00",
+                        "item_count": 1,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "pos_session_id": 12,
+                        "till_id": 1,
+                        "user_id": 1,
+                        "cart_items": "[]",
+                        "total_amount": "7.00",
+                        "item_count": 1,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            },
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Machine 9001",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "cash_movements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "pos_session_id": 13,
+                        "type": "in",
+                        "source": "manual",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "250.50",
+                        "note": "More change",
+                        "created_by": 1,
+                        "created_at": "2026-12-23 07:01:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "pos_session_id": 13,
+                        "type": "out",
+                        "source": "manual",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "99.99",
+                        "note": null,
+                        "created_by": null,
+                        "created_at": "2026-12-23 07:00:00"
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "pos_session_id": 13,
+                        "type": "out",
+                        "source": "voucher",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "450.00",
+                        "note": null,
+                        "created_by": 1,
+                        "created_at": "2026-12-23 07:02:00"
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "pos_session_id": 13,
+                        "type": "in",
+                        "source": "sale",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "1234.56",
+                        "note": "Order 1 advance",
+                        "created_by": 1,
+                        "created_at": "2026-12-23 07:03:00"
+                    },
+                    {
+                        "id": 9005,
+                        "tenant_id": 1,
+                        "pos_session_id": 13,
+                        "type": "cash_refund",
+                        "source": "refund",
+                        "invoice_id": null,
+                        "return_id": null,
+                        "reason_id": null,
+                        "amount": "20.00",
+                        "note": null,
+                        "created_by": 1,
+                        "created_at": "2026-12-23 07:03:00"
+                    }
+                ]
+            },
+            "held_sale_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "held_sale_id": 9001,
+                        "product_id": null,
+                        "product_bundle_id": null,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "A",
+                        "quantity": "2.5000",
+                        "unit_price": "100.11",
+                        "price_override": 0,
+                        "vat_rate": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "stock_batch_id": null,
+                        "selected_serial_ids": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "held_sale_id": 9001,
+                        "product_id": null,
+                        "product_bundle_id": null,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "B",
+                        "quantity": "1.0000",
+                        "unit_price": "10.00",
+                        "price_override": 0,
+                        "vat_rate": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "stock_batch_id": null,
+                        "selected_serial_ids": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "held_sale_id": 9003,
+                        "product_id": null,
+                        "product_bundle_id": null,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "C",
+                        "quantity": "1.0000",
+                        "unit_price": "1000.00",
+                        "price_override": 0,
+                        "vat_rate": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "stock_batch_id": null,
+                        "selected_serial_ids": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "held_sale_id": 9004,
+                        "product_id": null,
+                        "product_bundle_id": null,
+                        "is_unlisted": 0,
+                        "unlisted_item_code_id": null,
+                        "main_category_id": null,
+                        "sub_category_id": null,
+                        "unit_id": null,
+                        "product_name": "D",
+                        "quantity": "1.0000",
+                        "unit_price": "1000.00",
+                        "price_override": 0,
+                        "vat_rate": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "stock_batch_id": null,
+                        "selected_serial_ids": null,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            },
+            "held_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "reference": "H1",
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": null,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": null,
+                        "exchange": null,
+                        "held_at": "2026-12-23 07:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "reference": "H2",
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": null,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": null,
+                        "exchange": null,
+                        "held_at": "2026-12-23 07:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "reference": "H3",
+                        "branch_id": 1,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": null,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": null,
+                        "exchange": null,
+                        "held_at": "2026-12-23 07:00:00",
+                        "status": "resumed",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "reference": "H4",
+                        "branch_id": 2,
+                        "till_id": null,
+                        "pos_session_id": null,
+                        "customer_id": null,
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "note": null,
+                        "exchange": null,
+                        "held_at": "2026-12-23 07:00:00",
+                        "status": "held",
+                        "invoice_id": null,
+                        "ended_at": null,
+                        "created_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "invoice_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 113
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 114
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 115
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 116
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 117
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 118
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1526
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1527
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1528
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1529
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 1530
+                        },
+                        "changes": {
+                            "loyalty_points": [
+                                null,
+                                "3.2100"
+                            ],
+                            "discount_amount": [
+                                "0.00",
+                                "10.00"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "invoice_settlements": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 74
+                        },
+                        "changes": {
+                            "pos_session_id": [
+                                null,
+                                13
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 172
+                        },
+                        "changes": {
+                            "pos_session_id": [
+                                10,
+                                13
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 173
+                        },
+                        "changes": {
+                            "pos_session_id": [
+                                10,
+                                13
+                            ]
+                        }
+                    }
+                ]
+            },
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 33
+                        },
+                        "changes": {
+                            "pos_session_id": [
+                                null,
+                                13
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 334
+                        },
+                        "changes": {
+                            "pos_session_id": [
+                                null,
+                                13
+                            ],
+                            "deleted_at": [
+                                null,
+                                "2026-12-23 10:00:00"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 494
+                        },
+                        "changes": {
+                            "pos_session_id": [
+                                null,
+                                13
+                            ],
+                            "cart_discount_amount": [
+                                "0.00",
+                                "12.34"
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 514
+                        },
+                        "changes": {
+                            "pos_session_id": [
+                                null,
+                                13
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 594
+                        },
+                        "changes": {
+                            "pos_session_id": [
+                                10,
+                                13
+                            ]
+                        }
+                    }
+                ]
+            },
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009001",
+                        "reference": "T-9001",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 08:00:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": "100.00",
+                        "status": "received",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009002",
+                        "reference": null,
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 09:30:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": "12.50",
+                        "status": "needs_review",
+                        "reason_code": "stock",
+                        "error": "Not enough stock",
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009003",
+                        "reference": "",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 08:30:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": null,
+                        "status": "needs_review",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009004",
+                        "reference": "T-9004",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 08:00:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": "100.00",
+                        "status": "processing",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9005,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009005",
+                        "reference": "T-9005",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 12,
+                        "user_id": 1,
+                        "sold_at": "2026-12-23 08:00:00",
+                        "received_at": "2026-12-23 09:00:00",
+                        "payload": "{}",
+                        "snapshot": null,
+                        "expected_total": "100.00",
+                        "status": "needs_review",
+                        "reason_code": null,
+                        "error": null,
+                        "attempts": 0,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            },
+            "returns": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "exchange_invoice_id": [
+                                null,
+                                494
+                            ]
+                        }
+                    },
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "exchange_invoice_id": [
+                                null,
+                                334
+                            ]
+                        }
+                    }
+                ]
+            },
+            "sales_order_payments": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "sales_order_id": 9001,
+                        "method": "cash",
+                        "amount": "1234.56",
+                        "reference": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "custom_fields": null,
+                        "credit_note_id": null,
+                        "cash_movement_id": 9004,
+                        "received_at": null,
+                        "created_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "sales_order_id": 9001,
+                        "method": "card",
+                        "amount": "10.00",
+                        "reference": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "custom_fields": null,
+                        "credit_note_id": null,
+                        "cash_movement_id": null,
+                        "received_at": null,
+                        "created_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "sales_orders": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009001",
+                        "order_number": "SO-9001",
+                        "branch_id": 1,
+                        "customer_id": null,
+                        "delivery_address_id": null,
+                        "sales_rep_id": null,
+                        "status_id": 34,
+                        "payment_status_id": 15,
+                        "order_date": "2026-12-23",
+                        "deadline_date": null,
+                        "subtotal": "0.00",
+                        "vat_total": "0.00",
+                        "discount_type": null,
+                        "discount_value": "0.00",
+                        "discount": "0.00",
+                        "net_total": "0.00",
+                        "advance_paid": "0.00",
+                        "balance": "0.00",
+                        "note": null,
+                        "converted_invoice_id": null,
+                        "converted_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "voucher_encashments": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000000001",
+                        "voucher_id": 9001,
+                        "pos_session_id": 13,
+                        "cash_movement_id": 9003,
+                        "branch_id": null,
+                        "face_value": "500.00",
+                        "commission_type": null,
+                        "commission_rate": "0.00",
+                        "commission_amount": "50.00",
+                        "payout_amount": "450.00",
+                        "holder_name": "Nimal",
+                        "note": null,
+                        "encashed_by": null,
+                        "approved_by": null,
+                        "encashed_at": "2026-12-23 07:02:00",
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000000002",
+                        "voucher_id": 1,
+                        "pos_session_id": 13,
+                        "cash_movement_id": null,
+                        "branch_id": null,
+                        "face_value": "20.50",
+                        "commission_type": null,
+                        "commission_rate": "0.00",
+                        "commission_amount": "0.50",
+                        "payout_amount": "20.00",
+                        "holder_name": null,
+                        "note": null,
+                        "encashed_by": null,
+                        "approved_by": null,
+                        "encashed_at": "2026-12-23 07:01:00",
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            },
+            "voucher_redemptions": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000000001",
+                        "voucher_id": 9001,
+                        "invoice_id": 494,
+                        "customer_id": null,
+                        "redeemed_amount": "500.55",
+                        "balance_before": null,
+                        "balance_after": null,
+                        "redeemed_by": null,
+                        "redeemed_at": "2026-12-23 08:09:10",
+                        "is_reversed": 0,
+                        "reversed_at": null,
+                        "reversed_by": null,
+                        "reverse_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000000002",
+                        "voucher_id": 2,
+                        "invoice_id": 33,
+                        "customer_id": null,
+                        "redeemed_amount": "100.00",
+                        "balance_before": null,
+                        "balance_after": "25.50",
+                        "redeemed_by": null,
+                        "redeemed_at": "2026-12-23 08:01:00",
+                        "is_reversed": 0,
+                        "reversed_at": null,
+                        "reversed_by": null,
+                        "reverse_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000000003",
+                        "voucher_id": 2,
+                        "invoice_id": 33,
+                        "customer_id": null,
+                        "redeemed_amount": "11.00",
+                        "balance_before": null,
+                        "balance_after": "25.50",
+                        "redeemed_by": null,
+                        "redeemed_at": "2026-12-23 08:01:00",
+                        "is_reversed": 1,
+                        "reversed_at": null,
+                        "reversed_by": null,
+                        "reverse_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000000004",
+                        "voucher_id": 2,
+                        "invoice_id": 334,
+                        "customer_id": null,
+                        "redeemed_amount": "12.00",
+                        "balance_before": null,
+                        "balance_after": "25.50",
+                        "redeemed_by": null,
+                        "redeemed_at": "2026-12-23 08:01:00",
+                        "is_reversed": 0,
+                        "reversed_at": null,
+                        "reversed_by": null,
+                        "reverse_reason": null,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            },
+            "vouchers": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009001",
+                        "code": "GIFT-1",
+                        "name": "Gift",
+                        "voucher_type_id": 3,
+                        "discount_type_id": 2,
+                        "discount_value": "500.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 1,
+                        "customer_id": null,
+                        "branch_id": null,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 62,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cancelled_carts": 9004,
+            "card_machines": 9002,
+            "cash_movements": 9006,
+            "held_sale_items": 9005,
+            "held_sales": 9005,
+            "invoice_items": 1832,
+            "invoice_settlements": 184,
+            "invoices": 603,
+            "queued_sales": 9006,
+            "returns": 57,
+            "sales_order_payments": 9003,
+            "sales_orders": 9002,
+            "voucher_encashments": 9003,
+            "voucher_redemptions": 9005,
+            "vouchers": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "sync_pending": 2,
+                "sync_issues": [
+                    {
+                        "id": 9003,
+                        "reference": "00009003",
+                        "total": 0.0,
+                        "reason": null,
+                        "message": null,
+                        "time": "08:30"
+                    },
+                    {
+                        "id": 9002,
+                        "reference": "00009002",
+                        "total": 12.5,
+                        "reason": "stock",
+                        "message": "Not enough stock",
+                        "time": "09:30"
+                    }
+                ]
+            }
+        },
+        {
+            "result": {
+                "sync_pending": 0,
+                "sync_issues": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

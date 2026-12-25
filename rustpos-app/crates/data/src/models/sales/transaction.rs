@@ -7,11 +7,16 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "transactions", morph = "App\\Models\\Sales\\Transaction", hooks)]
+#[model(
+    connection = "shared",
+    table = "transactions",
+    morph = "App\\Models\\Sales\\Transaction",
+    hooks
+)]
 pub struct Transaction {
     pub id: u64,
     #[default]
@@ -133,18 +138,37 @@ impl Hooks for Transaction {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Sales/Transaction.php:44-73
+use crate::services::card_machine_service;
 
 impl Transaction {
     async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
         Ok(())
     }
 
-    async fn on_updating(&mut self, _changes: &Changes<Self>) -> laravel::Result<()> {
+    /// A card payment that is corrected, or restored after it was deleted, moves its card
+    /// machine's balance with it.
+    async fn on_updating(&mut self, changes: &Changes<Self>) -> laravel::Result<()> {
+        let is_corrected =
+            changes.has(Self::amount) || changes.has(Self::payment_method_id) || changes.has(Self::card_machine_id);
+        let had_machine = changes.has(Self::card_machine_id) && changes.old(Self::card_machine_id).is_some();
+        if is_corrected && (self.card_machine_id.is_some() || had_machine) {
+            card_machine_service::sync_corrected(self).await?;
+        }
+
+        let is_restored = changes.has(Self::deleted_at) && self.deleted_at.is_none();
+        if is_restored && self.card_machine_id.is_some() {
+            card_machine_service::restore_transaction(self).await?;
+        }
+
         Ok(())
     }
 
+    /// A card payment leaves its card machine's balance when the payment goes, whatever deletes it.
     async fn on_deleting(&self) -> laravel::Result<()> {
+        if self.card_machine_id.is_some() {
+            card_machine_service::reverse_transaction(self).await?;
+        }
+
         Ok(())
     }
 }

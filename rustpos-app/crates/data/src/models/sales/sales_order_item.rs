@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "sales_order_items", morph = "App\\Models\\Sales\\SalesOrderItem", hooks)]
+#[model(
+    connection = "shared",
+    table = "sales_order_items",
+    morph = "App\\Models\\Sales\\SalesOrderItem",
+    hooks
+)]
 pub struct SalesOrderItem {
     pub id: u64,
     pub tenant_id: Option<u64>,
@@ -90,5 +95,16 @@ impl Hooks for SalesOrderItem {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): scopeCustom() app/Models/Sales/SalesOrderItem.php:80-83
-// TODO(port): scopeUnlisted() app/Models/Sales/SalesOrderItem.php:89-92
+use laravel::db::Condition;
+
+impl SalesOrderItem {
+    /// Made-to-order lines.
+    pub fn custom() -> Condition {
+        Self::is_custom.eq(true)
+    }
+
+    /// Goods sold before the system knew them.
+    pub fn unlisted() -> Condition {
+        Self::is_unlisted.eq(true)
+    }
+}

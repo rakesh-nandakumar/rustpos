@@ -1,0 +1,31 @@
+{
+  "id": "W5/pos-exchange/refuse-sale-of-another-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+    "id": "screens/hris-employees/edit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "employees": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "employee_id": "EMP009",
+                        "first_name": "Nimal",
+                        "middle_name": null,
+                        "last_name": null,
+                        "date_of_birth": null,
+                        "gender": null,
+                        "marital_status": null,
+                        "nic": null,
+                        "nationality": null,
+                        "religion": null,
+                        "blood_group": null,
+                        "is_active": 1,
+                        "created_at": "2026-05-01 10:00:00",
+                        "updated_at": "2026-05-01 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "employee_id": "EMP010",
+                        "first_name": "Kamala",
+                        "middle_name": null,
+                        "last_name": null,
+                        "date_of_birth": null,
+                        "gender": null,
+                        "marital_status": null,
+                        "nic": null,
+                        "nationality": null,
+                        "religion": null,
+                        "blood_group": null,
+                        "is_active": 1,
+                        "created_at": "2026-05-01 10:00:00",
+                        "updated_at": "2026-05-01 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "employees": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.employee_id": "The employee ID has already been taken.",
+                        "data.first_name": "The first name field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.employee_id": "EMP009",
+                        "data.first_name": ""
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.employee_id": "EMP010",
+                        "data.first_name": "Kamala",
+                        "data.last_name": "Silva",
+                        "data.is_active": false
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "employees": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9002
+                    },
+                    "changes": {
+                        "last_name": [
+                            null,
+                            "Silva"
+                        ],
+                        "is_active": [
+                            1,
+                            0
+                        ],
+                        "updated_at": [
+                            "2026-05-01 10:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

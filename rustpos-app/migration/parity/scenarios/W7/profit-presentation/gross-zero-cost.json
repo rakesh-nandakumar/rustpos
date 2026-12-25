@@ -1,0 +1,43 @@
+{
+  "id": "W7/profit-presentation/gross-zero-cost",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET cogs_total = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE return_items SET verified_cogs_reversal = 0, assumed_cogs_reversal = 0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        false,
+        {
+          "range": "all"
+        }
+      ]
+    }
+  ]
+}

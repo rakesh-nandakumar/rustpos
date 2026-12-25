@@ -1,0 +1,63 @@
+{
+  "id": "W6/pos-sale-response/loyalty",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_loyalty_enabled = 1 WHERE tenant_id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::loyaltySummary",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 602
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::loyaltySummary",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 599
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::loyaltySummary",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 597
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::loyaltySummary",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 594
+          }
+        }
+      ]
+    }
+  ]
+}

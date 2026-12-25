@@ -1,0 +1,98 @@
+{
+    "id": "screens/expense-categories/permission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": "RNT",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    }
+                ]
+            },
+            "role_permissions": {
+                "inserted": [
+                    {
+                        "role_id": 2,
+                        "permission_id": 125
+                    },
+                    {
+                        "role_id": 2,
+                        "permission_id": 126
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "view"
+                    ],
+                    "state": {
+                        "modal.0.id": 9001,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.name": "Rent",
+                        "modal.0.code": "RNT",
+                        "modal.0.classification": "operating",
+                        "modal.0.is_active": true
+                    }
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

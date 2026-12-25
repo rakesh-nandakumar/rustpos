@@ -1,0 +1,22 @@
+{
+  "id": "screens/suppliers/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/suppliers/18/edit",
+        "press": [
+          { "call": "mountAction", "args": ["add", {}, { "schemaComponent": "form.contacts" }] },
+          { "set": { "data.credit_limit": "2500.50", "data.code": "SUP0001" }, "call": "save" },
+          { "set": { "data.contacts.#1.name": "Nimal Perera", "data.contacts.#1.is_primary": true } },
+          { "set": { "data.code": "SUP-X", "data.opening_balance": "120" }, "call": "save" },
+          { "mount": "delete" },
+          { "submit": [] }
+        ]
+      }
+    }
+  ]
+}

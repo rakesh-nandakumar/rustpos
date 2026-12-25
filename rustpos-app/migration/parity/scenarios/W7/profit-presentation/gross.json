@@ -1,0 +1,145 @@
+{
+  "id": "W7/profit-presentation/gross",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        false,
+        {
+          "range": "all"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "this_month"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "2.result"
+        },
+        false,
+        {
+          "range": "this_month"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": "2026-12-13",
+          "to": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "4.result"
+        },
+        false,
+        {
+          "range": "custom",
+          "from": "2026-12-13",
+          "to": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": "2020-01-01",
+          "to": "2020-01-02"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "6.result"
+        },
+        false,
+        {
+          "range": "custom",
+          "from": "2020-01-01",
+          "to": "2020-01-02"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": "2026-09-24",
+          "to": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "8.result"
+        },
+        false,
+        {
+          "range": "custom",
+          "from": "2026-09-24",
+          "to": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "custom",
+          "from": "2026-09-22",
+          "to": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\Reports\\ProfitPresentation::make",
+      "args": [
+        {
+          "$ref": "10.result"
+        },
+        false,
+        {
+          "range": "custom",
+          "from": "2026-09-22",
+          "to": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

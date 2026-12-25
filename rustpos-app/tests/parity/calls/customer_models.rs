@@ -1,6 +1,5 @@
 //! The methods of the customer, loyalty, voucher and deal models.
 
-use app::models::customers::{Customer, CustomerContact};
 use app::models::lookups::{LoyaltyTransactionType, VoucherType};
 use app::models::loyalty::{LoyaltyEarnRule, LoyaltyProgram};
 use app::models::promotions::{CartDiscount, Deal, DealGroup, DiscountAuthorization};

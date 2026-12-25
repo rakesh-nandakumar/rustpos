@@ -1,0 +1,73 @@
+{
+  "id": "W6/pos-discount-approval/bill-discount",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE stock_batches SET discount_limit_price = 3500, min_sale_price = 3000 WHERE id = 85"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO discount_authorizations (id, tenant_id, uuid, code, code_hash, code_hint, max_uses, used_count, user_id, branch_id) VALUES (9001, 1, '01J00000000000006000009001', 'x', 'f5f4d57d33e33f3a09ea302c4fc287eeddb0be3c632e7681f27debdbff69a0f2', '678', 3, 2, 1, 1)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@authorizeDiscounts",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": 18
+            },
+            {
+              "product_id": 120,
+              "quantity": 3,
+              "price": 313.65,
+              "vat_rate": 0
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 6796.54
+            }
+          ],
+          "discount": 700,
+          "discount_code": "12345678"
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

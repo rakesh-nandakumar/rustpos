@@ -1,0 +1,156 @@
+{
+    "id": "W5/return-delete/custom-line",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "return_items": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "product_id": [
+                                129,
+                                null
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "return_items": 57
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided_reclaimed",
+                    "description": "Credit Note - Voided Reclaimed on CreditNote#38.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 38,
+                    "context": "{\"reason\": \"Return RTN-202600001 deleted.\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.deleted",
+                    "description": "Admin User deleted customer return #?.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 1,
+                    "context": "{\"total\": \"1278.78\", \"customer\": \"Mr. Isac Sauer IV\", \"cn_voided\": \"CN-202600038\", \"return_number\": \"RTN-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "credit_notes": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 38
+                    },
+                    "changes": {
+                        "status_id": [
+                            23,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            "Return RTN-202600001 deleted."
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 35
+                    },
+                    "changes": {
+                        "balance": [
+                            "1278.78",
+                            "0.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 19,
+                    "type": "credit_out",
+                    "amount": "1278.78",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 38,
+                    "balance_after": "0.00",
+                    "note": "Credit note CN-202600038 voided and reclaimed.",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "returns": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-10-29 19:50:33",
+                            "2026-12-24 04:00:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,9 +1,10 @@
-//! The hashes that point-filament stores (SHA-256, HMAC under the `APP_KEY`, and bcrypt), and the
-//! random codes that they are of.
+//! The hashes that point-filament stores (SHA-256, HMAC under the `APP_KEY`, and bcrypt), the
+//! random codes that they are of, and MD5 for fingerprints and cache keys.
 
 use std::fmt::Write as _;
 
 use hmac::{Hmac, KeyInit, Mac};
+use md5::Md5;
 use sha2::{Digest, Sha256};
 
 use super::exceptions;
@@ -11,6 +12,11 @@ use super::exceptions;
 /// `hash('sha256', $text)`.
 pub fn sha256(text: &str) -> String {
     hex(&Sha256::digest(text))
+}
+
+/// `md5($text)`. Only for telling contents apart, never for a secret.
+pub fn md5(text: &str) -> String {
+    hex(&Md5::digest(text))
 }
 
 /// `hash_hmac('sha256', $text, (string) config('app.key'))`. The key is the setting's own text,

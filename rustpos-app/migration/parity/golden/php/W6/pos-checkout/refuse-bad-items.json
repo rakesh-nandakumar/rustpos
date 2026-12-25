@@ -1,0 +1,37 @@
+{
+    "id": "W6/pos-checkout/refuse-bad-items",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The items.4.is_unlisted field must be true or false.",
+                "errors": [
+                    "The items.4.is_unlisted field must be true or false.",
+                    "The items.0.product_id field is required when none of items.0.bundle_id / items.0.is_unlisted are present.",
+                    "The selected items.1.product_id is invalid.",
+                    "The items.5.product_id field must be an integer.",
+                    "The items.0.bundle_id field is required when none of items.0.product_id / items.0.is_unlisted are present.",
+                    "The selected items.2.bundle_id is invalid.",
+                    "The items.5.bundle_id field must be an integer.",
+                    "The items.3.name field is required when items.3.is_unlisted is true.",
+                    "The items.4.name field is required when items.4.is_unlisted is maybe.",
+                    "The items.5.unit_id field must be an integer.",
+                    "The selected items.6.unit_id is invalid.",
+                    "The items.0.quantity field is required.",
+                    "The items.1.quantity field must be at least 0.01.",
+                    "The items.2.quantity field must be a number.",
+                    "The items.2.price field must be at least 0.",
+                    "The selected items.6.batch_id is invalid.",
+                    "The selected items.6.serial_ids.0 is invalid.",
+                    "The items.6.serial_ids.1 field must be an integer."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

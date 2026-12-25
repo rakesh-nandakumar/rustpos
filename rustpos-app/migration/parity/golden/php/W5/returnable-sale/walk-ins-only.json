@@ -1,0 +1,122 @@
+{
+    "id": "W5/returnable-sale/walk-ins-only",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_walkin_only": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "invoice_id": 594,
+                "invoice_number": "I2612000199",
+                "reference": null,
+                "branch_id": 1,
+                "sold_at": "2026-12-08T09:01:00+00:00",
+                "customer_id": 19,
+                "customer": "Mr. Isac Sauer IV",
+                "has_customer": true,
+                "net_total": 2251.38,
+                "paid_amount": 2251.38,
+                "already_refunded": 1278.78,
+                "refundable": 972.6,
+                "lines": [
+                    {
+                        "invoice_item_id": 1816,
+                        "product_id": 139,
+                        "name": "Cheese Toastie",
+                        "code": "CAFE-SNACK-005",
+                        "unit_id": 1,
+                        "unit": "Each",
+                        "quantity": 2.0,
+                        "returned": 0.0,
+                        "returnable": 2.0,
+                        "unit_price": 486.3,
+                        "paid_total": 972.6,
+                        "paid_unit": 486.3,
+                        "is_unlisted": false
+                    },
+                    {
+                        "invoice_item_id": 1817,
+                        "product_id": 129,
+                        "name": "Mixed Fruit Smoothie",
+                        "code": "CAFE-COLD-005",
+                        "unit_id": 1,
+                        "unit": "Each",
+                        "quantity": 2.0,
+                        "returned": 2.0,
+                        "returnable": 0.0,
+                        "unit_price": 639.39,
+                        "paid_total": 1278.78,
+                        "paid_unit": 639.39,
+                        "is_unlisted": false
+                    }
+                ],
+                "refunds": [
+                    {
+                        "code": "cash",
+                        "name": "Cash",
+                        "is_credit_note": false
+                    },
+                    {
+                        "code": "card",
+                        "name": "Card",
+                        "is_credit_note": false
+                    },
+                    {
+                        "code": "bank_transfer",
+                        "name": "Bank Transfer",
+                        "is_credit_note": false
+                    },
+                    {
+                        "code": "cheque",
+                        "name": "Cheque",
+                        "is_credit_note": false
+                    }
+                ],
+                "credit_note_allowed": false,
+                "previous_returns": [
+                    {
+                        "return_number": "RTN-202600001",
+                        "returned_at": "2026-10-29T19:50:33+00:00",
+                        "status": "Credited",
+                        "method": "Credit Note",
+                        "amount": 1278.78,
+                        "items": [
+                            {
+                                "product": "Mixed Fruit Smoothie",
+                                "quantity": 2.0
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

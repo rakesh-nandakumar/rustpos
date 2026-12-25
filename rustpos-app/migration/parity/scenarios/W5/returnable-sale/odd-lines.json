@@ -1,0 +1,64 @@
+{
+  "id": "W5/returnable-sale/odd-lines",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "SET FOREIGN_KEY_CHECKS = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET voucher_id = 1 WHERE id = 1526"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "SET FOREIGN_KEY_CHECKS = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET product_id = NULL, product_name = '', is_unlisted = 1, unit_id = NULL WHERE id = 1530"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET product_name = '', vat_amount = 12.34, original_net_sales = NULL WHERE id = 1528"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET quantity = 0 WHERE id = 1529"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET discount = 1000, customer_id = NULL WHERE id = 494"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::payload",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\Invoice",
+          "where": {
+            "id": 494
+          }
+        }
+      ]
+    }
+  ]
+}

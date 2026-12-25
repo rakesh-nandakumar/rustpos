@@ -1,0 +1,51 @@
+{
+  "id": "W6/pos-receipt/template3-with-employees",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_employee_commission_enabled = 1, pos_employee_commission_rate = 2.5 WHERE tenant_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO employees (id, tenant_id, employee_id, first_name, last_name) VALUES (9001, 1, 'E1', 'Asha', 'P'), (9002, 1, 'E2', 'Ruwan', 'S')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET invoice_template = 'template3' WHERE tenant_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_employees (tenant_id, invoice_id, employee_id, contributor_count, commission_rate) VALUES (1, 602, 9001, 2, 2.5), (1, 602, 9002, 2, 2.5)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::receiptHtml",
+      "args": [
+        602,
+        "thermal80"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::receiptHtml",
+      "args": [
+        602,
+        "a4"
+      ]
+    }
+  ]
+}

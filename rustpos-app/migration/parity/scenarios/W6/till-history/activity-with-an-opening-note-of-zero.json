@@ -1,0 +1,28 @@
+{
+  "id": "W6/till-history/activity-with-an-opening-note-of-zero",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE pos_sessions SET opening_note = '0' WHERE id = 12"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\TillHistoryService@activity",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 12
+          }
+        }
+      ]
+    }
+  ]
+}

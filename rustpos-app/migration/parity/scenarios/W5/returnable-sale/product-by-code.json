@@ -1,0 +1,113 @@
+{
+  "id": "W5/returnable-sale/product-by-code",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET barcode = '4792' WHERE id = 129"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET barcode = 'GRO-CAN-001', deleted_at = '2026-12-01 00:00:00' WHERE id = 79"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO products (id, tenant_id, uuid, name, sku, barcode, main_category_id) SELECT 9001, 1, LPAD('9001', 26, '0'), 'Never sold', 'NEVER-1', '777', MIN(id) FROM main_categories"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "SET FOREIGN_KEY_CHECKS = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO barcode_labels (id, tenant_id, uuid, product_id, branch_id, code, deleted_at) VALUES (1, 1, LPAD('1', 26, '0'), 56, 2, 'LBL-1', '2026-12-01 00:00:00'), (2, 1, LPAD('2', 26, '0'), 9001, 1, 'LBL-2', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "SET FOREIGN_KEY_CHECKS = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "4792"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "ELEC-LAP-004"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "elec-lap-004"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "GRO-CAN-001"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "777"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "NEVER-1"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "LBL-1"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "LBL-2"
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        ""
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        " 4792 "
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\ReturnableSale::productByCode",
+      "args": [
+        "nope"
+      ]
+    }
+  ]
+}

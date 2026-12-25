@@ -1,0 +1,246 @@
+{
+    "id": "W5/profit-category/expense-create",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "Kind operating",
+                    "code": "c0",
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "name": "Kind non_operating",
+                    "code": null,
+                    "classification": "non_operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "name": "Kind finance",
+                    "code": "c2",
+                    "classification": "finance",
+                    "is_active": 0,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 4,
+                    "tenant_id": 1,
+                    "name": "Kind income_tax",
+                    "code": null,
+                    "classification": "income_tax",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 5,
+                    "tenant_id": 1,
+                    "name": "No flag",
+                    "code": null,
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        },
+        {
+            "result": {
+                "$model": "App\\Models\\Finance\\ExpenseCategory",
+                "attributes": {
+                    "id": 6,
+                    "tenant_id": 1,
+                    "name": "Blank code",
+                    "code": null,
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#1.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 1,
+                    "context": "{\"code\": \"c0\", \"name\": \"Kind operating\", \"is_active\": true, \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#2.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 2,
+                    "context": "{\"code\": null, \"name\": \"Kind non_operating\", \"is_active\": true, \"classification\": \"non_operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#3.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 3,
+                    "context": "{\"code\": \"c2\", \"name\": \"Kind finance\", \"is_active\": false, \"classification\": \"finance\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#4.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 4,
+                    "context": "{\"code\": null, \"name\": \"Kind income_tax\", \"is_active\": true, \"classification\": \"income_tax\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#5.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 5,
+                    "context": "{\"code\": null, \"name\": \"No flag\", \"is_active\": null, \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#6.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 6,
+                    "context": "{\"code\": null, \"name\": \"Blank code\", \"is_active\": true, \"classification\": \"operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "expense_categories": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "name": "Kind operating",
+                    "code": "c0",
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "name": "Kind non_operating",
+                    "code": null,
+                    "classification": "non_operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "name": "Kind finance",
+                    "code": "c2",
+                    "classification": "finance",
+                    "is_active": 0,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 4,
+                    "tenant_id": 1,
+                    "name": "Kind income_tax",
+                    "code": null,
+                    "classification": "income_tax",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 5,
+                    "tenant_id": 1,
+                    "name": "No flag",
+                    "code": null,
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 6,
+                    "tenant_id": 1,
+                    "name": "Blank code",
+                    "code": null,
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

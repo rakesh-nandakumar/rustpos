@@ -1,0 +1,253 @@
+{
+    "id": "screens/expense-categories/edit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": "RNT",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "name": "Salaries",
+                        "code": "SAL",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    }
+                ]
+            },
+            "expenses": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "category_id": 9002,
+                        "amount": "100.00",
+                        "expense_date": "2026-06-02",
+                        "reference": null,
+                        "description": null,
+                        "payment_status": "unpaid",
+                        "payment_method_id": null,
+                        "attachment_path": null,
+                        "is_template": 0,
+                        "is_active": 1,
+                        "recurrence": null,
+                        "next_occurrence_date": null,
+                        "template_id": null,
+                        "occurrence_date": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00",
+                        "deleted_at": "2026-06-03 09:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 9003,
+            "expenses": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.id": 9001,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.name": "Rent",
+                        "modal.0.code": "RNT",
+                        "modal.0.classification": "operating",
+                        "modal.0.is_active": true
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.name": "The name has already been taken.",
+                        "mountedActions.0.data.code": "The code has already been taken."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.name": "Salaries",
+                        "modal.0.code": "SAL"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.name": null,
+                        "modal.0.code": null,
+                        "modal.0.classification": null,
+                        "modal.0.is_active": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "view"
+                    ],
+                    "state": {
+                        "modal.0.id": 9002,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.name": "Salaries",
+                        "modal.0.code": "SAL",
+                        "modal.0.classification": "operating",
+                        "modal.0.is_active": true
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.name": null,
+                        "modal.0.code": null,
+                        "modal.0.classification": null,
+                        "modal.0.is_active": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.saved",
+                    "description": "Expense Categories - Saved on ExpenseCategory#9001.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 9001,
+                    "context": "{\"code\": null, \"name\": \"Office rent\", \"is_active\": false, \"classification\": \"non_operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense_categories.deleted",
+                    "description": "Expense Categories - Deleted on ExpenseCategory#9001.",
+                    "subject_type": "App\\Models\\Finance\\ExpenseCategory",
+                    "subject_id": 9001,
+                    "context": "{\"code\": null, \"name\": \"Office rent\", \"classification\": \"non_operating\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "expense_categories": {
+            "deleted": [
+                {
+                    "id": 9001,
+                    "tenant_id": 1,
+                    "name": "Rent",
+                    "code": "RNT",
+                    "classification": "operating",
+                    "is_active": 1,
+                    "created_at": "2026-06-01 09:00:00",
+                    "updated_at": "2026-06-01 09:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

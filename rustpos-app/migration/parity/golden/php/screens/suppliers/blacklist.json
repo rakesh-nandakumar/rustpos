@@ -1,0 +1,102 @@
+{
+    "id": "screens/suppliers/blacklist",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "blacklist"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.reason": "The reason field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "blacklist"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Supplier blacklisted.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier.blacklisted",
+                    "description": "Admin User blacklisted supplier \"Supplier#1\" — reason: Late deliveries.",
+                    "subject_type": "App\\Models\\Purchasing\\Supplier",
+                    "subject_id": 1,
+                    "context": "{\"reason\": \"Late deliveries\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "suppliers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "status_id": [
+                            54,
+                            56
+                        ],
+                        "is_blacklisted": [
+                            0,
+                            1
+                        ],
+                        "blacklisted_reason": [
+                            null,
+                            "Late deliveries"
+                        ],
+                        "blacklisted_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ],
+                        "blacklisted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

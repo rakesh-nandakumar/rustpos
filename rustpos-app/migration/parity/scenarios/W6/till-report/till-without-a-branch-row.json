@@ -1,0 +1,160 @@
+{
+  "id": "W6/till-report/till-without-a-branch-row",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tills SET deleted_at = '2026-12-23 10:00:00' WHERE id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET pos_session_id = 13 WHERE id IN (494, 33, 594, 514, 334)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_settlements SET pos_session_id = 13 WHERE invoice_id IN (494, 33, 594, 514, 334)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET cart_discount_amount = 12.34 WHERE id = 494"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET loyalty_points = 3.21, discount_amount = 10 WHERE invoice_id IN (494, 33)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET deleted_at = '2026-12-23 10:00:00' WHERE id = 334"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cash_movements (id, tenant_id, pos_session_id, type, source, amount, note, created_by, created_at) VALUES (9001, 1, 13, 'in', 'manual', 250.5, 'More change', 1, '2026-12-23 07:01:00'), (9002, 1, 13, 'out', 'manual', 99.99, NULL, NULL, '2026-12-23 07:00:00'), (9003, 1, 13, 'out', 'voucher', 450, NULL, 1, '2026-12-23 07:02:00'), (9004, 1, 13, 'in', 'sale', 1234.56, 'Order 1 advance', 1, '2026-12-23 07:03:00'), (9005, 1, 13, 'cash_refund', 'refund', 20, NULL, 1, '2026-12-23 07:03:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE returns SET exchange_invoice_id = 494 WHERE id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE returns SET exchange_invoice_id = 334 WHERE id = 2"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cancelled_carts (id, tenant_id, branch_id, pos_session_id, till_id, user_id, cart_items, total_amount, item_count) VALUES (9001, 1, 1, 13, 1, 1, '[]', 100.25, 2), (9002, 1, 1, 13, 1, 1, '[]', 50, 1), (9003, 1, 1, 12, 1, 1, '[]', 7, 1)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO held_sales (id, tenant_id, reference, branch_id, held_at, status) VALUES (9001, 1, 'H1', 1, '2026-12-23 07:00:00', 'held'), (9002, 1, 'H2', 1, '2026-12-23 07:00:00', 'held'), (9003, 1, 'H3', 1, '2026-12-23 07:00:00', 'resumed'), (9004, 1, 'H4', 2, '2026-12-23 07:00:00', 'held')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO held_sale_items (id, tenant_id, held_sale_id, product_name, quantity, unit_price) VALUES (9001, 1, 9001, 'A', 2.5, 100.11), (9002, 1, 9001, 'B', 1, 10), (9003, 1, 9003, 'C', 1, 1000), (9004, 1, 9004, 'D', 1, 1000)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO vouchers (id, tenant_id, uuid, code, name, voucher_type_id, discount_type_id, discount_value, status_id) VALUES (9001, 1, LPAD('9001', 26, '0'), 'GIFT-1', 'Gift', 3, 2, 500, 62)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO voucher_redemptions (id, tenant_id, uuid, voucher_id, invoice_id, redeemed_amount, balance_after, redeemed_at, is_reversed) VALUES (9001, 1, LPAD('1', 26, '0'), 9001, 494, 500.55, NULL, '2026-12-23 08:09:10', 0), (9002, 1, LPAD('2', 26, '0'), 2, 33, 100, 25.5, '2026-12-23 08:01:00', 0), (9003, 1, LPAD('3', 26, '0'), 2, 33, 11, 25.5, '2026-12-23 08:01:00', 1), (9004, 1, LPAD('4', 26, '0'), 2, 334, 12, 25.5, '2026-12-23 08:01:00', 0)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO voucher_encashments (id, tenant_id, uuid, voucher_id, pos_session_id, cash_movement_id, face_value, commission_amount, payout_amount, holder_name, encashed_at) VALUES (9001, 1, LPAD('1', 26, '0'), 9001, 13, 9003, 500, 50, 450, 'Nimal', '2026-12-23 07:02:00'), (9002, 1, LPAD('2', 26, '0'), 1, 13, NULL, 20.5, 0.5, 20, NULL, '2026-12-23 07:01:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO sales_orders (id, tenant_id, uuid, order_number, branch_id, status_id, payment_status_id, order_date) VALUES (9001, 1, LPAD('9001', 26, '0'), 'SO-9001', 1, 34, 15, '2026-12-23')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO sales_order_payments (id, tenant_id, sales_order_id, method, amount, cash_movement_id) VALUES (9001, 1, 9001, 'cash', 1234.56, 9004), (9002, 1, 9001, 'card', 10, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, payload, expected_total, status, reason_code, error) VALUES (9001, 1, LPAD('9001', 26, '0'), 'T-9001', 1, 1, 13, 1, '2026-12-23 08:00:00', '2026-12-23 09:00:00', '{}', 100, 'received', NULL, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, payload, expected_total, status, reason_code, error) VALUES (9002, 1, LPAD('9002', 26, '0'), NULL, 1, 1, 13, 1, '2026-12-23 09:30:00', '2026-12-23 09:00:00', '{}', 12.5, 'needs_review', 'stock', 'Not enough stock')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, payload, expected_total, status, reason_code, error) VALUES (9003, 1, LPAD('9003', 26, '0'), '', 1, 1, 13, 1, '2026-12-23 08:30:00', '2026-12-23 09:00:00', '{}', NULL, 'needs_review', NULL, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, payload, expected_total, status, reason_code, error) VALUES (9004, 1, LPAD('9004', 26, '0'), 'T-9004', 1, 1, 13, 1, '2026-12-23 08:00:00', '2026-12-23 09:00:00', '{}', 100, 'processing', NULL, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, payload, expected_total, status, reason_code, error) VALUES (9005, 1, LPAD('9005', 26, '0'), 'T-9005', 1, 1, 12, 1, '2026-12-23 08:00:00', '2026-12-23 09:00:00', '{}', 100, 'needs_review', NULL, NULL)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@reconciliation",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    }
+  ]
+}

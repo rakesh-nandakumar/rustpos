@@ -1,0 +1,43 @@
+{
+  "id": "W5/return-create/refuse-machine-of-another-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9002, 1, 'CM-9002', 'Machine 9002', 2, 1)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "card",
+          "card_machine_id": 9002
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 2,
+            "unit_price": 30263.75
+          }
+        ]
+      ]
+    }
+  ]
+}

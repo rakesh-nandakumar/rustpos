@@ -1,0 +1,38 @@
+{
+  "id": "W8/business-pulse/refuses-tenant-of-another-currency",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "central": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO tenants (id, name, slug, status, storage_used_bytes, storage_calculated_at, created_at, updated_at, deleted_at) VALUES (9001, 'Beta Traders', 'beta', 'active', 1234, NULL, '2026-01-01', '2026-02-01', NULL), (9002, 'Alpha Stores', 'alpha', 'suspended', 98765432, '2026-12-20 02:00:00', '2026-01-01', '2026-02-01', NULL), (9003, 'Gone Ltd', 'gone', 'active', 0, NULL, '2026-01-01', '2026-02-01', '2026-03-01'), (9004, 'No Settings', 'bare', 'trial', 0, NULL, '2026-01-01', NULL, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO tenant_settings (id, tenant_id, locale_currency, updated_at) VALUES (9001, 9001, 'usd', '2026-02-01'), (9002, 9002, NULL, '2026-02-01'), (9003, 9003, 'EUR', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO users (id, tenant_id, name, email, password, status, last_login_at, deleted_at) VALUES (9001, 9002, 'Zoe', 'zoe@a.test', 'x', 'active', '2026-12-20 10:00:00', NULL), (9002, 9002, 'Amal', 'amal@a.test', 'x', 'suspended', NULL, NULL), (9003, 9002, 'Gone Quiet', 'gq@a.test', 'x', 'active', NULL, '2026-12-01'), (9004, 9002, 'Gone Busy', 'gb@a.test', 'x', 'active', '2026-12-02 10:00:00', '2026-12-10')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Central\\BusinessPulseService@scope",
+      "args": [
+        {
+          "tenant_id": 9001
+        }
+      ]
+    }
+  ]
+}

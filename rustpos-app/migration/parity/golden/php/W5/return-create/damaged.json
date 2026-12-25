@@ -1,0 +1,463 @@
+{
+    "id": "W5/return-create/damaged",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Returns\\ReturnDoc",
+                "attributes": {
+                    "return_number": "RTN-202600042",
+                    "request_key": null,
+                    "request_hash": null,
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": 61425.58,
+                    "refund_method_id": 3,
+                    "refund_amount": 61425.58,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 57
+                }
+            }
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#79\" at \"Branch#1\" via Customer Return — Restock: qty 209 → 211 (2 unit(s) in). Reference: RTN-202600042.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#79\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 211, \"quantity_before\": 209, \"quantity_change\": 2, \"reference_number\": \"RTN-202600042\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#79\" at \"Branch#1\" via Damage Write-off: qty 211 → 209 (2 unit(s) out). Reference: DMG-202600017.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#79\", \"movement_code\": \"damage\", \"movement_type\": \"Damage Write-off\", \"quantity_after\": 209, \"quantity_before\": 211, \"quantity_change\": -2, \"reference_number\": \"DMG-202600017\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.from_return",
+                    "description": "Admin User recorded a damage write-off from a customer return — estimated cost: 38670.34.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 17,
+                    "context": "{\"cost\": \"38670.34\", \"return_item_id\": 57}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#127\" at \"Branch#1\" via Customer Return — Restock: qty 171 → 172.5 (1.5 unit(s) in). Reference: RTN-202600042.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#127\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 172.5, \"quantity_before\": 171, \"quantity_change\": 1.5, \"reference_number\": \"RTN-202600042\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#127\" at \"Branch#1\" via Damage Write-off: qty 172.5 → 171 (1.5 unit(s) out). Reference: DMG-202600018.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2976,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#127\", \"movement_code\": \"damage\", \"movement_type\": \"Damage Write-off\", \"quantity_after\": 171, \"quantity_before\": 172.5, \"quantity_change\": -1.5, \"reference_number\": \"DMG-202600018\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.from_return",
+                    "description": "Admin User recorded a damage write-off from a customer return — estimated cost: 470.025.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 18,
+                    "context": "{\"cost\": \"470.025\", \"return_item_id\": 58}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4039,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#57.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 57,
+                    "context": "{\"invoice_ids\": [494]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4040,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.created",
+                    "description": "Admin User created customer return #RTN-202600042 for 61425.58.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 57,
+                    "context": "{\"total\": \"61425.58\", \"reference\": \"RTN-202600042\", \"refund_amount\": \"61425.58\", \"refund_method\": \"bank_transfer\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 79
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 127
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "damages": {
+            "inserted": [
+                {
+                    "id": 17,
+                    "tenant_id": 1,
+                    "damage_number": "DMG-202600017",
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "damage_reason_id": 1,
+                    "quantity_damaged": "2.0000",
+                    "unit_cost": "19335.170000",
+                    "total_damage_cost": "38670.34",
+                    "source_type": "return_item",
+                    "source_id": 57,
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 18,
+                    "tenant_id": 1,
+                    "damage_number": "DMG-202600018",
+                    "branch_id": 1,
+                    "product_id": 127,
+                    "stock_batch_id": 127,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "damage_reason_id": 3,
+                    "quantity_damaged": "1.5000",
+                    "unit_cost": "313.350000",
+                    "total_damage_cost": "470.03",
+                    "source_type": "return_item",
+                    "source_id": 58,
+                    "note": null,
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 10
+                    },
+                    "changes": {
+                        "next_value": [
+                            42,
+                            43
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 11
+                    },
+                    "changes": {
+                        "next_value": [
+                            17,
+                            19
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "refund_methods": {
+            "inserted": [
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "sort_order": 3
+                }
+            ]
+        },
+        "return_items": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_id": 57,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1528,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": 6,
+                    "quantity": "2.0000",
+                    "unit_price": "30263.75",
+                    "line_total": "60527.50",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "grand_total": "60527.50",
+                    "is_add_back_to_stock": 0,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "net_sales_reversal": "60525.780000",
+                    "verified_cogs_reversal": "0.000000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                },
+                {
+                    "id": 58,
+                    "tenant_id": 1,
+                    "return_id": 57,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1530,
+                    "product_id": 127,
+                    "stock_batch_id": 127,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": 8,
+                    "quantity": "1.5000",
+                    "unit_price": "598.72",
+                    "line_total": "898.08",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "grand_total": "898.08",
+                    "is_add_back_to_stock": 0,
+                    "reason_note": "torn",
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "net_sales_reversal": "898.061250",
+                    "verified_cogs_reversal": "0.000000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                }
+            ]
+        },
+        "returns": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600042",
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": "61425.58",
+                    "refund_method_id": 3,
+                    "card_machine_id": null,
+                    "refund_amount": "61425.58",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null,
+                    "request_key": null,
+                    "request_hash": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 79
+                    },
+                    "changes": {
+                        "damaged_quantity": [
+                            "0.0000",
+                            "2.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 127
+                    },
+                    "changes": {
+                        "damaged_quantity": [
+                            "0.0000",
+                            "1.5000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 57,
+                    "reference_number": "RTN-202600042",
+                    "quantity_before": "209.0000",
+                    "quantity_change": "2.0000",
+                    "quantity_after": "211.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19335.170000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "movement_type_id": 20,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 17,
+                    "reference_number": "DMG-202600017",
+                    "quantity_before": "211.0000",
+                    "quantity_change": "-2.0000",
+                    "quantity_after": "209.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19335.170000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 127,
+                    "stock_batch_id": 127,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 58,
+                    "reference_number": "RTN-202600042",
+                    "quantity_before": "171.0000",
+                    "quantity_change": "1.5000",
+                    "quantity_after": "172.5000",
+                    "unit_id": 1,
+                    "unit_cost": "313.350000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2976,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 127,
+                    "stock_batch_id": 127,
+                    "movement_type_id": 20,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 18,
+                    "reference_number": "DMG-202600018",
+                    "quantity_before": "172.5000",
+                    "quantity_change": "-1.5000",
+                    "quantity_after": "171.0000",
+                    "unit_id": 1,
+                    "unit_cost": "313.350000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

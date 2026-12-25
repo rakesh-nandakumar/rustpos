@@ -9,6 +9,7 @@
  *   php run-php.php <point-filament> record <scenario.json|dir>... [--force]
  *   php run-php.php <point-filament> check  <scenario.json|dir>...
  *   php run-php.php <point-filament> twice  <scenario.json|dir>...   determinism check
+ *   php run-php.php <point-filament> show   <scenario.json|dir>...   prints the record and writes nothing
  *   php run-php.php <point-filament> cover  <scenario.json|dir>... [--engine=pcov|xdebug]
  *       code coverage of point-filament/app, written to parity/coverage/<engine>.json
  *       (pcov: lines, fast; xdebug: lines and branches, slow). Needs ../get-coverage-tools.sh.
@@ -35,8 +36,8 @@ $root = (string) realpath($root);
 if ($mode === 'one') {
     exit(run_one($root, $args[0], $args[1], $args[2] ?? ''));
 }
-if (! in_array($mode, ['record', 'check', 'twice', 'cover'], true) || $args === []) {
-    fwrite(STDERR, "Usage: php run-php.php <point-filament> record|check|twice|cover <scenario.json|dir>... [--force] [--engine=pcov|xdebug]\n");
+if (! in_array($mode, ['record', 'check', 'twice', 'show', 'cover'], true) || $args === []) {
+    fwrite(STDERR, "Usage: php run-php.php <point-filament> record|check|twice|show|cover <scenario.json|dir>... [--force] [--engine=pcov|xdebug]\n");
     exit(64);
 }
 exit(run_many($root, $mode, $args));
@@ -90,6 +91,11 @@ function run_many(string $root, string $mode, array $args): int
             $diff = is_string($second) ? "second run: {$second}" : first_difference($first, $second);
             echo ($diff === null ? 'SAME   ' : 'DIFFERS').' '.$scenario['id'].($diff ? "  at {$diff}" : '')."\n";
             $failed += $diff === null ? 0 : 1;
+            continue;
+        }
+
+        if ($mode === 'show') {
+            echo encode($first);
             continue;
         }
 
@@ -432,6 +438,14 @@ function run_one(string $root, string $file, string $out, string $engine = ''): 
             $setup['jobs'] = array_map(count(...), Illuminate\Support\Facades\Queue::pushedJobs());
         }
 
+        if ($admin = $scenario['central'] ?? null) {
+            // The landlord's panel: its own guard, and no tenant.
+            app(App\Services\CurrentContext::class)->forgetTenant();
+            app(App\Services\CurrentContext::class)->markCentral();
+            Illuminate\Support\Facades\Auth::shouldUse('central');
+            Illuminate\Support\Facades\Auth::guard('central')->setUser(App\Models\Central\CentralAdmin::query()->where('email', $admin)->firstOrFail());
+        }
+
         start_coverage($engine, $root);
         foreach ($scenario['steps'] as $i => $step) {
             $at($step['now'] ?? null);
@@ -440,7 +454,7 @@ function run_one(string $root, string $file, string $out, string $engine = ''): 
                 $value = call_step($step['call'], $args);
                 $results[$i] = ['result' => $value];
             } catch (Throwable $e) {
-                $results[$i] = ['exception' => describe_exception($e)];
+                $results[$i] = ['exception' => describe_exception($e, $scenario['rejections'] ?? false)];
                 break;
             }
         }
@@ -463,7 +477,15 @@ function run_one(string $root, string $file, string $out, string $engine = ''): 
     $jobs = [];
     foreach (Illuminate\Support\Facades\Queue::pushedJobs() as $class => $pushed) {
         if (($count = count($pushed) - ($setup['jobs'][$class] ?? 0)) > 0) {
-            $jobs[] = ['class' => $class, 'count' => $count];
+            $job = ['class' => $class, 'count' => $count];
+            if ($class === Illuminate\Notifications\SendQueuedNotifications::class) {
+                // The panel's bell: who gets which message.
+                $job['messages'] = array_map(fn (array $push): array => [
+                    'to' => $push['job']->notifiables->modelKeys(),
+                    'data' => $push['job']->notification->toArray(),
+                ], array_slice($pushed, -$count));
+            }
+            $jobs[] = $job;
         }
     }
 
@@ -563,6 +585,11 @@ function written_files(string $storage): array
 
 function call_step(string $call, array $args): mixed
 {
+    if ($call === 'screen') {
+        require_once __DIR__.'/screen.php';
+
+        return press_screen(...$args);
+    }
     if (str_contains($call, '@')) {
         [$class, $method] = explode('@', $call, 2);
 
@@ -604,11 +631,15 @@ function resolve_arg(mixed $v, array $results): mixed
     return array_map(fn ($a) => resolve_arg($a, $results), $v);
 }
 
-function describe_exception(Throwable $e): array
+/** @param  bool  $rejections  whether a refused checkout is recorded with all it says */
+function describe_exception(Throwable $e, bool $rejections = false): array
 {
     $out = ['class' => get_class($e), 'message' => $e->getMessage()];
     if ($e instanceof Illuminate\Validation\ValidationException) {
         $out['errors'] = $e->errors();
+    }
+    if ($rejections && $e instanceof App\Exceptions\CheckoutRejected) {
+        $out += ['errors' => $e->errors, 'reason' => $e->reason, 'context' => $e->context];
     }
 
     return $out;

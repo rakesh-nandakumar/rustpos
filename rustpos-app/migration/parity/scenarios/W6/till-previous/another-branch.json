@@ -1,0 +1,29 @@
+{
+  "id": "W6/till-previous/another-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@previousClosedSession",
+      "args": [
+        1
+      ]
+    },
+    {
+      "call": "App\\Services\\PosSessionService@previousClosingBalance",
+      "args": [
+        5
+      ]
+    }
+  ]
+}

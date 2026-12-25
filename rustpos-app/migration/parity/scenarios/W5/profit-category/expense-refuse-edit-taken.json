@@ -1,0 +1,44 @@
+{
+  "id": "W5/profit-category/expense-refuse-edit-taken",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Other",
+          "code": "OTH"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$ref": "setup.1.result"
+        },
+        {
+          "name": "Rent"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+    "id": "W6/queued-sales/alert",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "needs_review",
+                        "reason_code": "stock",
+                        "error": null,
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000078",
+                        "reference": "",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": null,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "needs_review",
+                        "reason_code": "stock",
+                        "error": "No <stock>",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 2,
+                        "permission_id": 5,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 5,
+                        "permission_id": 5,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": null
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [
+        {
+            "class": "Illuminate\\Notifications\\SendQueuedNotifications",
+            "count": 10,
+            "messages": [
+                {
+                    "to": [
+                        1
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Admin User's sale T1-0077 could not be posted: unknown reason",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        2
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Admin User's sale T1-0077 could not be posted: unknown reason",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        3
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Admin User's sale T1-0077 could not be posted: unknown reason",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        4
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Admin User's sale T1-0077 could not be posted: unknown reason",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        5
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "Admin User's sale T1-0077 could not be posted: unknown reason",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        1
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "A cashier's sale 01J00000000000000000000078 could not be posted: No <stock>",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        2
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "A cashier's sale 01J00000000000000000000078 could not be posted: No <stock>",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        3
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "A cashier's sale 01J00000000000000000000078 could not be posted: No <stock>",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        4
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "A cashier's sale 01J00000000000000000000078 could not be posted: No <stock>",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                },
+                {
+                    "to": [
+                        5
+                    ],
+                    "data": {
+                        "actions": [],
+                        "body": "A cashier's sale 01J00000000000000000000078 could not be posted: No <stock>",
+                        "color": null,
+                        "duration": "persistent",
+                        "icon": "heroicon-o-exclamation-circle",
+                        "iconColor": "warning",
+                        "status": "warning",
+                        "title": "A till sale needs review",
+                        "view": null,
+                        "viewData": [],
+                        "format": "filament"
+                    }
+                }
+            ]
+        }
+    ],
+    "files": []
+}

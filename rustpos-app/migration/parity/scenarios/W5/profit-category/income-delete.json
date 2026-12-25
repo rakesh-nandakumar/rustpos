@@ -1,0 +1,30 @@
+{
+  "id": "W5/profit-category/income-delete",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\OtherIncomeCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitCategoryService@delete",
+      "args": [
+        {
+          "$ref": "setup.0.result"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "W6/pos-sale-response/bundle",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "mask": [
+    "steps.1.result.receipt.is_ta_invoice",
+    "steps.1.result.reconciliation.normal_only"
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "bundle_id": 1,
+              "name": "Breakfast Combo",
+              "quantity": 2,
+              "price": 477.94
+            },
+            {
+              "product_id": 120,
+              "quantity": 3,
+              "price": 313.65,
+              "vat_rate": 0
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 1896.83
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\PosSaleResponse::for",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "W5/return-delete/lot-sold-again",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE stock_batches SET available_quantity = 1 WHERE id = 129"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@delete",
+      "args": [
+        {
+          "$model": "App\\Models\\Returns\\ReturnDoc",
+          "where": {
+            "id": 1
+          }
+        }
+      ]
+    }
+  ]
+}

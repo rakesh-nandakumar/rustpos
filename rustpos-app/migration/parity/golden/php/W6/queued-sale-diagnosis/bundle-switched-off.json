@@ -1,0 +1,114 @@
+{
+    "id": "W6/queued-sale-diagnosis/bundle-switched-off",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "product_bundles": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "is_active": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            },
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Breakfast Combo\", \"price\": 477.94, \"quantity\": 1, \"bundle_id\": 1}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "needs_review",
+                        "reason_code": "stock",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "product_bundles": 7,
+            "queued_sales": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "cashier": {
+                    "id": 1,
+                    "name": "Admin User",
+                    "active": true
+                },
+                "session": {
+                    "id": 13,
+                    "till": "Colombo Front Counter",
+                    "state": "open",
+                    "closed_at": null
+                },
+                "lines": [
+                    {
+                        "index": 0,
+                        "kind": "bundle",
+                        "name": "Breakfast Combo",
+                        "product_id": null,
+                        "quantity": 1.0,
+                        "quoted_price": 477.94,
+                        "batch_tracked": false,
+                        "chosen_lot_id": null,
+                        "front_lot_id": null,
+                        "lots": [],
+                        "stock": null,
+                        "shortfall": 0.0,
+                        "lot_price": null,
+                        "price_delta": null,
+                        "serial_ids": [],
+                        "serials": [],
+                        "issues": [
+                            {
+                                "code": "bundle_inactive",
+                                "message": "Breakfast Combo is no longer sold."
+                            }
+                        ]
+                    }
+                ],
+                "sale_issues": [],
+                "blocking": true,
+                "shortfalls": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

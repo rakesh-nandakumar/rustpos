@@ -1,0 +1,63 @@
+{
+  "id": "screens/expense-categories/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/expense-categories",
+        "press": [
+          {
+            "mount": "create"
+          },
+          {
+            "submit": {}
+          },
+          {
+            "submit": {
+              "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "code": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "classification": "nope"
+            }
+          },
+          {
+            "submit": {
+              "name": "  Rent  ",
+              "code": " RNT ",
+              "classification": "operating"
+            }
+          },
+          {
+            "mount": "create"
+          },
+          {
+            "submit": {
+              "name": "Rent",
+              "code": "RNT",
+              "classification": "finance",
+              "is_active": false
+            }
+          },
+          {
+            "submit": {
+              "name": "Interest",
+              "code": "",
+              "classification": "finance"
+            }
+          },
+          {
+            "mount": "create"
+          },
+          {
+            "submit": {
+              "name": "Tax",
+              "classification": "income_tax"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

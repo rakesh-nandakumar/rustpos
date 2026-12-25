@@ -1,0 +1,64 @@
+{
+  "id": "W5/profit-entry/expense-refuse-attachment-type",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": false,
+          "name": "Off",
+          "code": "OFF"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "Illuminate\\Http\\Testing\\FileFactory@createWithContent",
+      "args": [
+        "notes.txt",
+        "hello"
+      ]
+    },
+    {
+      "call": "App\\Services\\ProfitEntryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\Expense",
+          "args": {}
+        },
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "25.50",
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "attachment_upload": {
+            "$ref": "0.result"
+          }
+        }
+      ]
+    }
+  ],
+  "mask": [
+    "steps.0.result"
+  ]
+}

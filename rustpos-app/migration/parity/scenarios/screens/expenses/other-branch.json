@@ -1,0 +1,133 @@
+{
+  "id": "screens/expenses/other-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "branch": 2,
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id,warehouse_id) VALUES (3,2)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,324)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,325)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,326)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,327)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,328)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expense_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9001,1,'Rent','RNT','operating',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expense_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9002,1,'Old','OLD','operating',0,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expenses (id,tenant_id,branch_id,category_id,amount,expense_date,payment_status,is_template,is_active,created_at,updated_at) VALUES (9001,1,1,9001,100,'2026-06-02','unpaid',0,1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expenses (id,tenant_id,branch_id,category_id,amount,expense_date,payment_status,is_template,is_active,created_at,updated_at) VALUES (9002,1,2,9001,100,'2026-06-02','unpaid',0,1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/expenses",
+        "press": [
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "mount": "create"
+          },
+          {
+            "submit": {
+              "category_id": 9001,
+              "branch_id": 1,
+              "amount": "10"
+            }
+          },
+          {
+            "submit": {
+              "branch_id": 2
+            }
+          },
+          {
+            "call": "unmountAction"
+          },
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "9002",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "amount": "11"
+            }
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "9002",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

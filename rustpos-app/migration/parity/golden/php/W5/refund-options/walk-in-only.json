@@ -1,0 +1,172 @@
+{
+    "id": "W5/refund-options/walk-in-only",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_walkin_only": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "code": "cash",
+                    "name": "Cash",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "card",
+                    "name": "Card",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "cheque",
+                    "name": "Cheque",
+                    "is_credit_note": false
+                }
+            ]
+        },
+        {
+            "result": {
+                "cash": "Cash",
+                "card": "Card",
+                "bank_transfer": "Bank Transfer",
+                "cheque": "Cheque"
+            }
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "cash"
+        },
+        {
+            "result": true
+        },
+        {
+            "result": null
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "Credit notes are switched off for this business — refund a tender instead."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": [
+                {
+                    "code": "cash",
+                    "name": "Cash",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "card",
+                    "name": "Card",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "is_credit_note": false
+                },
+                {
+                    "code": "cheque",
+                    "name": "Cheque",
+                    "is_credit_note": false
+                }
+            ]
+        },
+        {
+            "result": {
+                "cash": "Cash",
+                "card": "Card",
+                "bank_transfer": "Bank Transfer",
+                "cheque": "Cheque"
+            }
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "cash"
+        },
+        {
+            "result": true
+        },
+        {
+            "result": null
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "A credit note has to belong to somebody. Add a customer to this sale, or refund cash."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        },
+        {
+            "result": false
+        },
+        {
+            "result": "That refund method is not one this business accepts."
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

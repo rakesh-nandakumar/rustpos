@@ -189,7 +189,7 @@
                 <div>NOTE: {{ doc.note }}</div>
             {% endif %}
             {% if "loyalty" in shown_footer and doc.loyalty is truthy %}
-                <div style="font-size:{{ template.font_size|num - 2 }}px;">LOYALTY: {{ doc.loyalty|json_encode if doc.loyalty is array else doc.loyalty }}</div>
+                <div style="font-size:{{ template.font_size|num - 2 }}px;">LOYALTY: {{ doc.loyalty_json }}</div>
             {% endif %}
             {% if "footer_note" in shown_footer %}
                 {{ rule("=") }}

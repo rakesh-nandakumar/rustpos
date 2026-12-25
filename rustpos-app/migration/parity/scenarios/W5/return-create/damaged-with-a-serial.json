@@ -1,0 +1,29 @@
+{
+  "id": "W5/return-create/damaged-with-a-serial",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1526,
+            "product_id": 6,
+            "quantity": 1,
+            "unit_price": 62568.5,
+            "return_reason_code": "DAMAGE_WAREHOUSE"
+          }
+        ]
+      ]
+    }
+  ]
+}

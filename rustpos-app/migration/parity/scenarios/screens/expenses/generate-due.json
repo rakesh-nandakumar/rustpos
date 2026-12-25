@@ -1,0 +1,60 @@
+{
+  "id": "screens/expenses/generate-due",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expense_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9001,1,'Rent','RNT','operating',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expense_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9002,1,'Old','OLD','operating',0,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expenses (id,tenant_id,branch_id,category_id,amount,expense_date,payment_status,is_template,is_active,created_at,updated_at,recurrence,next_occurrence_date) VALUES (9001,1,1,9001,100,'2026-03-31','unpaid',1,1,'2026-06-01 09:00:00','2026-06-01 09:00:00','monthly','2026-03-31')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expenses (id,tenant_id,branch_id,category_id,amount,expense_date,payment_status,is_template,is_active,created_at,updated_at,recurrence,next_occurrence_date) VALUES (9002,1,1,9001,100,'2026-03-01','unpaid',1,0,'2026-06-01 09:00:00','2026-06-01 09:00:00','monthly','2026-03-01')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expenses (id,tenant_id,branch_id,category_id,amount,expense_date,payment_status,is_template,is_active,created_at,updated_at,recurrence,next_occurrence_date) VALUES (9003,1,1,9001,100,'2026-07-01','unpaid',1,1,'2026-06-01 09:00:00','2026-06-01 09:00:00','weekly','2026-07-01')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO expenses (id,tenant_id,branch_id,category_id,amount,expense_date,payment_status,is_template,is_active,created_at,updated_at,recurrence,next_occurrence_date) VALUES (9004,1,2,9001,100,'2026-06-01','unpaid',1,1,'2026-06-01 09:00:00','2026-06-01 09:00:00','weekly','2026-06-01')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/expenses",
+        "press": [
+          {
+            "mount": "generateDue"
+          },
+          {
+            "mount": "generateDue"
+          }
+        ]
+      }
+    }
+  ]
+}

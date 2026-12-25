@@ -1,0 +1,472 @@
+{
+    "id": "screens/expenses/edit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": "RNT",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "name": "Old",
+                        "code": "OLD",
+                        "classification": "operating",
+                        "is_active": 0,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    }
+                ]
+            },
+            "expenses": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "category_id": 9002,
+                        "amount": "100.00",
+                        "expense_date": "2026-06-02",
+                        "reference": "R1",
+                        "description": "Old rent",
+                        "payment_status": "unpaid",
+                        "payment_method_id": 5,
+                        "attachment_path": "profit-attachments/a.pdf",
+                        "is_template": 0,
+                        "is_active": 1,
+                        "recurrence": null,
+                        "next_occurrence_date": null,
+                        "template_id": null,
+                        "occurrence_date": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "category_id": 9001,
+                        "amount": "100.00",
+                        "expense_date": "2026-05-31",
+                        "reference": null,
+                        "description": null,
+                        "payment_status": "unpaid",
+                        "payment_method_id": null,
+                        "attachment_path": null,
+                        "is_template": 1,
+                        "is_active": 1,
+                        "recurrence": "monthly",
+                        "next_occurrence_date": "2026-06-30",
+                        "template_id": null,
+                        "occurrence_date": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 9003,
+            "expenses": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.id": 9001,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.branch_id": "1",
+                        "modal.0.category_id": "9002",
+                        "modal.0.amount": 100,
+                        "modal.0.expense_date": "2026-06-02",
+                        "modal.0.reference": "R1",
+                        "modal.0.description": "Old rent",
+                        "modal.0.payment_status": "unpaid",
+                        "modal.0.payment_method_id": "5",
+                        "modal.0.attachment_path": "profit-attachments/a.pdf",
+                        "modal.0.is_template": "0",
+                        "modal.0.is_active": true,
+                        "modal.0.remove_attachment": false
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.amount": "The amount field must be at least 0.01."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.amount": "-1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.branch_id": null,
+                        "modal.0.category_id": null,
+                        "modal.0.amount": null,
+                        "modal.0.expense_date": null,
+                        "modal.0.reference": null,
+                        "modal.0.description": null,
+                        "modal.0.payment_status": null,
+                        "modal.0.payment_method_id": null,
+                        "modal.0.attachment_path": null,
+                        "modal.0.is_template": null,
+                        "modal.0.is_active": null,
+                        "modal.0.remove_attachment": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "view"
+                    ],
+                    "state": {
+                        "modal.0.id": 9001,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.branch_id": "1",
+                        "modal.0.category_id": "9002",
+                        "modal.0.amount": 250,
+                        "modal.0.expense_date": "2026-06-02",
+                        "modal.0.reference": "R1",
+                        "modal.0.payment_status": "paid",
+                        "modal.0.payment_method_id": "5",
+                        "modal.0.is_template": "0",
+                        "modal.0.is_active": true,
+                        "modal.0.remove_attachment": false
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.branch_id": null,
+                        "modal.0.category_id": null,
+                        "modal.0.amount": null,
+                        "modal.0.expense_date": null,
+                        "modal.0.reference": null,
+                        "modal.0.payment_status": null,
+                        "modal.0.payment_method_id": null,
+                        "modal.0.is_template": null,
+                        "modal.0.is_active": null,
+                        "modal.0.remove_attachment": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.id": 9002,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.branch_id": "1",
+                        "modal.0.category_id": "9001",
+                        "modal.0.amount": 100,
+                        "modal.0.expense_date": "2026-05-31",
+                        "modal.0.payment_status": "unpaid",
+                        "modal.0.is_template": "1",
+                        "modal.0.is_active": true,
+                        "modal.0.recurrence": "monthly",
+                        "modal.0.next_occurrence_date": "2026-06-30",
+                        "modal.0.remove_attachment": false
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.recurrence": "The recurrence field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.recurrence": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.branch_id": null,
+                        "modal.0.category_id": null,
+                        "modal.0.amount": null,
+                        "modal.0.expense_date": null,
+                        "modal.0.payment_status": null,
+                        "modal.0.is_template": null,
+                        "modal.0.is_active": null,
+                        "modal.0.next_occurrence_date": null,
+                        "modal.0.remove_attachment": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "view"
+                    ],
+                    "state": {
+                        "modal.0.id": 9002,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.branch_id": "1",
+                        "modal.0.category_id": "9001",
+                        "modal.0.amount": 100,
+                        "modal.0.expense_date": "2026-06-01",
+                        "modal.0.payment_status": "unpaid",
+                        "modal.0.is_template": "1",
+                        "modal.0.is_active": false,
+                        "modal.0.recurrence": "weekly",
+                        "modal.0.next_occurrence_date": "2026-06-01",
+                        "modal.0.remove_attachment": false
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.branch_id": null,
+                        "modal.0.category_id": null,
+                        "modal.0.amount": null,
+                        "modal.0.expense_date": null,
+                        "modal.0.payment_status": null,
+                        "modal.0.is_template": null,
+                        "modal.0.is_active": null,
+                        "modal.0.recurrence": null,
+                        "modal.0.next_occurrence_date": null,
+                        "modal.0.remove_attachment": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense.saved",
+                    "description": "Expense - Saved on Expense#9001.",
+                    "subject_type": "App\\Models\\Finance\\Expense",
+                    "subject_id": 9001,
+                    "context": "{\"date\": \"2026-06-02\", \"amount\": \"250.00\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense.saved",
+                    "description": "Expense - Saved on Expense#9002.",
+                    "subject_type": "App\\Models\\Finance\\Expense",
+                    "subject_id": 9002,
+                    "context": "{\"date\": \"2026-06-01\", \"amount\": \"100.00\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "expense.deleted",
+                    "description": "Admin User deleted expense \"Expense#9001\".",
+                    "subject_type": "App\\Models\\Finance\\Expense",
+                    "subject_id": 9001,
+                    "context": "{\"amount\": \"250.00\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "expenses": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "amount": [
+                            "100.00",
+                            "250.00"
+                        ],
+                        "description": [
+                            "Old rent",
+                            null
+                        ],
+                        "payment_status": [
+                            "unpaid",
+                            "paid"
+                        ],
+                        "attachment_path": [
+                            "profit-attachments/a.pdf",
+                            null
+                        ],
+                        "updated_at": [
+                            "2026-06-01 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9002
+                    },
+                    "changes": {
+                        "expense_date": [
+                            "2026-05-31",
+                            "2026-06-01"
+                        ],
+                        "is_active": [
+                            1,
+                            0
+                        ],
+                        "recurrence": [
+                            "monthly",
+                            "weekly"
+                        ],
+                        "next_occurrence_date": [
+                            "2026-06-30",
+                            "2026-06-01"
+                        ],
+                        "updated_at": [
+                            "2026-06-01 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

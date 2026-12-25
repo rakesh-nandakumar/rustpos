@@ -1,0 +1,34 @@
+{
+    "id": "W5/pos-exchange/refuse-booking-an-unknown-sale",
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Database\\Eloquent\\ModelNotFoundException",
+                "message": "No query results for model [App\\Models\\Sales\\Invoice] 99999"
+            }
+        }
+    ],
+    "db": {
+        "payment_methods": {
+            "inserted": [
+                {
+                    "id": 7,
+                    "tenant_id": 1,
+                    "code": "exchange",
+                    "name": "Exchange",
+                    "requires_reference": 0,
+                    "requires_cheque_fields": 0,
+                    "fields": null,
+                    "auto_approve": 1,
+                    "sort_order": 95,
+                    "is_active": 1,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

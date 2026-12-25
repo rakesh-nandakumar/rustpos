@@ -1,0 +1,92 @@
+{
+    "id": "W6/queued-sale-fixes/not-at-the-receipt-total",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3700, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7400, \"method\": \"cash\"}]}",
+                        "snapshot": null,
+                        "expected_total": "7400.00",
+                        "status": "needs_review",
+                        "reason_code": "price_changed",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9002
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The system total 7,596.54 differs from the 7,400.00 quoted at the till.",
+                "errors": [
+                    "The system total 7,596.54 differs from the 7,400.00 quoted at the till."
+                ],
+                "reason": "price_changed",
+                "context": {
+                    "server_total": 7596.54,
+                    "expected_total": 7400.0,
+                    "lines": [
+                        {
+                            "price": 3798.27,
+                            "batch_id": 85,
+                            "deal_id": null
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "db": {
+        "queued_sales": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "error": [
+                            "Old error",
+                            "The system total 7,596.54 differs from the 7,400.00 quoted at the till."
+                        ],
+                        "updated_at": [
+                            "2026-12-24 03:59:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

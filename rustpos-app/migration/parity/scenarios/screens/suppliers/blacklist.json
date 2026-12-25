@@ -1,0 +1,19 @@
+{
+  "id": "screens/suppliers/blacklist",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/suppliers",
+        "press": [
+          { "mount": "blacklist", "context": { "recordKey": "1", "table": true } },
+          { "submit": {} },
+          { "submit": { "reason": "Late deliveries" } }
+        ]
+      }
+    }
+  ]
+}

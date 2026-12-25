@@ -122,10 +122,17 @@ impl Args {
     where
         M::Key: DeserializeOwned,
     {
-        Ok(self
-            .optional_model(index, name)
-            .await?
-            .unwrap_or_else(|| panic!("argument {index} `{name}` is null")))
+        if let Some(model) = self.optional_model(index, name).await? {
+            return Ok(model);
+        }
+
+        // PHP still holds a model whose row is gone. The function under test looks the row up again
+        // and finds nothing, as here.
+        let value = self.get(index, name);
+        assert!(!value.is_null(), "argument {index} `{name}` is null");
+        M::unscoped()
+            .find_or_fail(serde_json::from_value::<M::Key>(value["key"].clone())?)
+            .await
     }
 
     pub async fn optional_model<M: Scoped>(&self, index: usize, name: &str) -> laravel::Result<Option<M>>

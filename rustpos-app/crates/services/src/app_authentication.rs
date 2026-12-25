@@ -8,7 +8,6 @@ use std::time::Duration;
 
 use hmac::{Hmac, KeyInit, Mac};
 use laravel::db::col;
-use md5::{Digest, Md5};
 use sha1::Sha1;
 
 use crate::models::central::CentralAdmin;
@@ -22,7 +21,7 @@ const PERIOD: i64 = 30;
 
 /// `verifyCode($code, $secret, shouldPreventCodeReuse: true)`.
 pub async fn verify_code(code: &str, secret: &str) -> laravel::Result<bool> {
-    let key = format!("filament.app_authentication_codes.{}", md5(&format!("{secret}{code}")));
+    let key = format!("filament.app_authentication_codes.{}", digest::md5(&format!("{secret}{code}")));
     let used = php_cache::integer(&key).await?;
     let now = laravel::now().timestamp().as_second() / PERIOD;
     let Some(step) = matching_step(code, &decode_secret(secret)?, now, used) else {
@@ -38,7 +37,7 @@ pub async fn verify_code(code: &str, secret: &str) -> laravel::Result<bool> {
 /// `verifyRecoveryCode($recoveryCode, $user)`. A code that matches is used up.
 pub async fn verify_recovery_code(code: &str, admin: &CentralAdmin) -> laravel::Result<bool> {
     let owner = format!("{}:{}", CentralAdmin::PHP_CLASS, admin.id);
-    let lock = format!("filament.app_authentication_recovery_codes.{}", md5(&owner));
+    let lock = format!("filament.app_authentication_recovery_codes.{}", digest::md5(&owner));
 
     cache_lock::block(&lock, 10, Duration::from_secs(10), async || {
         shared::transaction(async |_| {
@@ -128,10 +127,6 @@ fn decode_secret(secret: &str) -> laravel::Result<Vec<u8>> {
     }
 
     Ok(bytes)
-}
-
-fn md5(text: &str) -> String {
-    Md5::digest(text).iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
 #[cfg(test)]

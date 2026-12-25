@@ -1,0 +1,28 @@
+{
+  "id": "W6/till-cash/nobody-signed-in",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": null,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Support\\TillCash::visibleTo",
+      "args": []
+    },
+    {
+      "call": "App\\Support\\TillCash::behindPassword",
+      "args": []
+    },
+    {
+      "call": "App\\Support\\TillCash::expectedFor",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    }
+  ]
+}

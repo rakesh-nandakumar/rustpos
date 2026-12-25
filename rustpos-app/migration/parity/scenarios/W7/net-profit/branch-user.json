@@ -1,0 +1,277 @@
+{
+  "id": "W7/net-profit/branch-user",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "E operating"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "non_operating",
+          "is_active": true,
+          "name": "E non_operating"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "finance",
+          "is_active": true,
+          "name": "E finance"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "income_tax",
+          "is_active": true,
+          "name": "E income_tax"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "E second"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\OtherIncomeCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "I operating"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\OtherIncomeCategory::create",
+      "args": [
+        {
+          "classification": "non_operating",
+          "is_active": true,
+          "name": "I non_operating"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.1.result.id"
+          },
+          "branch_id": 1,
+          "amount": "1000.10",
+          "expense_date": "2026-12-01",
+          "payment_status": "paid"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.1.result.id"
+          },
+          "branch_id": 1,
+          "amount": "0.20",
+          "expense_date": "2026-12-31",
+          "payment_status": "paid"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.5.result.id"
+          },
+          "branch_id": 2,
+          "amount": "5000.33",
+          "expense_date": "2026-12-15",
+          "payment_status": "paid"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.2.result.id"
+          },
+          "branch_id": 1,
+          "amount": "33.33",
+          "expense_date": "2026-12-02",
+          "payment_status": "paid"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.3.result.id"
+          },
+          "branch_id": 1,
+          "amount": "12.01",
+          "expense_date": "2026-11-30",
+          "payment_status": "paid"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.4.result.id"
+          },
+          "branch_id": 1,
+          "amount": "400",
+          "expense_date": "2026-12-24",
+          "payment_status": "paid"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.1.result.id"
+          },
+          "branch_id": 1,
+          "amount": "9999",
+          "expense_date": "2026-12-10",
+          "payment_status": "paid",
+          "is_template": true,
+          "recurrence": "monthly",
+          "next_occurrence_date": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\OtherIncome::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.6.result.id"
+          },
+          "branch_id": 1,
+          "amount": "250.05",
+          "income_date": "2026-12-05",
+          "payment_status": "received"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\OtherIncome::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.7.result.id"
+          },
+          "branch_id": 3,
+          "amount": "99.99",
+          "income_date": "2026-12-06",
+          "payment_status": "received"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\OtherIncome::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.6.result.id"
+          },
+          "branch_id": 1,
+          "amount": "10",
+          "income_date": "2026-01-06",
+          "payment_status": "received"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.1.result.id"
+          },
+          "branch_id": 1,
+          "amount": "5",
+          "expense_date": "2026-12-10",
+          "payment_status": "paid",
+          "deleted_at": "2026-12-11 00:00:00"
+        }
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 277, 'allow')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\NetProfitService@report",
+      "args": [
+        {
+          "range": "year"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\NetProfitService@report",
+      "args": [
+        {
+          "range": "year"
+        },
+        2
+      ]
+    },
+    {
+      "call": "App\\Services\\NetProfitService@report",
+      "args": [
+        {
+          "range": "year"
+        },
+        1
+      ]
+    }
+  ]
+}

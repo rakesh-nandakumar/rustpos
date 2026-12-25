@@ -1,0 +1,117 @@
+{
+  "id": "W6/pos-checkout/quotation-with-more-goods",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Services\\QuotationService@save",
+      "args": [
+        {
+          "branch_id": 1,
+          "customer_id": 55,
+          "items": [
+            {
+              "product_id": 85,
+              "quantity": 2,
+              "unit_price": 3500
+            },
+            {
+              "product_id": 120,
+              "quantity": "3",
+              "unit_price": "313.65"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\QuotationService@confirm",
+      "args": [
+        {
+          "$ref": "setup.0.result.id"
+        },
+        true,
+        1
+      ]
+    },
+    {
+      "call": "App\\Services\\QuotationService@sendToPos",
+      "args": [
+        {
+          "$ref": "setup.0.result.id"
+        },
+        2,
+        true
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3500,
+              "vat_rate": 18,
+              "quotation_item_id": {
+                "$query": "SELECT id FROM quotation_items WHERE quotation_id = (SELECT MAX(id) FROM quotations) AND product_id = 85"
+              }
+            },
+            {
+              "product_id": 120,
+              "quantity": 3,
+              "price": 313.65,
+              "vat_rate": 0,
+              "quotation_item_id": {
+                "$query": "SELECT id FROM quotation_items WHERE quotation_id = (SELECT MAX(id) FROM quotations) AND product_id = 120"
+              }
+            },
+            {
+              "product_id": 15,
+              "name": "Wireless Earbuds",
+              "quantity": 1,
+              "price": 6500.79,
+              "batch_id": 15
+            }
+          ],
+          "payments": [
+            {
+              "method": "cash",
+              "amount": 14441.74
+            }
+          ],
+          "customer_id": 55,
+          "quotation_id": {
+            "$ref": "setup.0.result.id"
+          }
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "W6/terminal-changes/cursor",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@cursor",
+      "args": []
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        null
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        5
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        ""
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "today"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "2026-12-24 09:30:00"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "2026-12-24 09:30:01"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "2026-12-24 04:00:00"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "2026-12-24 04:00:01"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "2026-12-10 04:00:00"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "2026-12-10 03:59:59"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        "2026-12-24 03:59:59.5"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@usableCursor",
+      "args": [
+        [
+          "2026-12-24 03:59:59"
+        ]
+      ]
+    }
+  ]
+}

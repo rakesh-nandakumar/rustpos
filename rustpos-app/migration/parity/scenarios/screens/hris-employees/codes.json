@@ -1,0 +1,55 @@
+{
+  "id": "screens/hris-employees/codes",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO employees (id,tenant_id,employee_id,first_name,is_active,created_at,updated_at,deleted_at) VALUES (9001,1,'EMP009','Nimal',1,'2026-05-01 10:00:00','2026-05-01 10:00:00',NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO employees (id,tenant_id,employee_id,first_name,is_active,created_at,updated_at,deleted_at) VALUES (9003,1,'EMP020','Gone',1,'2026-05-01 10:00:00','2026-05-01 10:00:00','2026-05-01 10:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees/create",
+        "press": [
+          {
+            "set": {
+              "data.first_name": "Kamala",
+              "data.employee_id": "EMP009"
+            },
+            "call": "createAnother"
+          },
+          {
+            "set": {
+              "data.employee_id": "EMP020"
+            },
+            "call": "createAnother"
+          },
+          {
+            "set": {
+              "data.employee_id": "EMP021"
+            },
+            "call": "createAnother"
+          },
+          {
+            "set": {
+              "data.first_name": "Sunil"
+            },
+            "call": "createAnother"
+          }
+        ]
+      }
+    }
+  ]
+}

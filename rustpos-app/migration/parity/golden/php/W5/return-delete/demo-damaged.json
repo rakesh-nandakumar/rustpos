@@ -1,0 +1,296 @@
+{
+    "id": "W5/return-delete/demo-damaged",
+    "steps": [
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Kids Pajama Set\" at \"Galle Branch\" via Return Reversal (Admin Delete): qty 115.12 → 113.12 (2 unit(s) out). Reference: RTN-202600002.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Return deletion reversal of RTN-202600002\", \"branch\": \"Galle Branch\", \"product\": \"Kids Pajama Set\", \"movement_code\": \"return_reversal\", \"movement_type\": \"Return Reversal (Admin Delete)\", \"quantity_after\": 113.12, \"quantity_before\": 115.12, \"quantity_change\": -2, \"reference_number\": \"RTN-202600002\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Kids Pajama Set\" at \"Galle Branch\" via Damage Reversal (Admin Delete): qty 113.12 → 115.12 (2 unit(s) in). Reference: RTN-202600002.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Damage reversal for deleted return RTN-202600002\", \"branch\": \"Galle Branch\", \"product\": \"Kids Pajama Set\", \"movement_code\": \"damage_reversal\", \"movement_type\": \"Damage Reversal (Admin Delete)\", \"quantity_after\": 115.12, \"quantity_before\": 113.12, \"quantity_change\": 2, \"reference_number\": \"RTN-202600002\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided_reclaimed",
+                    "description": "Credit Note - Voided Reclaimed on CreditNote#39.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 39,
+                    "context": "{\"reason\": \"Return RTN-202600002 deleted.\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.deleted",
+                    "description": "Admin User deleted customer return #?.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 2,
+                    "context": "{\"total\": \"4832.42\", \"customer\": \"Deon Kulas\", \"cn_voided\": \"CN-202600039\", \"return_number\": \"RTN-202600002\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 421
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "credit_notes": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 39
+                    },
+                    "changes": {
+                        "status_id": [
+                            23,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            "Return RTN-202600002 deleted."
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 3
+                    },
+                    "changes": {
+                        "balance": [
+                            "69169.68",
+                            "64337.26"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 24,
+                    "type": "credit_out",
+                    "amount": "4832.42",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 39,
+                    "balance_after": "64337.26",
+                    "note": "Credit note CN-202600039 voided and reclaimed.",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        },
+        "customer_loyalty_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 41
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "97208.88",
+                            "102041.30"
+                        ],
+                        "lifetime_points": [
+                            "97208.88",
+                            "102041.30"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "damages": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "loyalty_point_transactions": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 77
+                    },
+                    "changes": {
+                        "is_reversed": [
+                            0,
+                            1
+                        ],
+                        "reversed_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "returns": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-11-10 17:24:26",
+                            "2026-12-24 04:00:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 421
+                    },
+                    "changes": {
+                        "damaged_quantity": [
+                            "2.0000",
+                            "0.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 3,
+                    "product_id": 113,
+                    "stock_batch_id": null,
+                    "movement_type_id": 3,
+                    "reference_type": "App\\Models\\Returns\\ReturnDoc",
+                    "reference_id": 2,
+                    "reference_number": "RTN-202600002",
+                    "quantity_before": "115.1200",
+                    "quantity_change": "-2.0000",
+                    "quantity_after": "113.1200",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Return deletion reversal of RTN-202600002",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 3,
+                    "product_id": 113,
+                    "stock_batch_id": null,
+                    "movement_type_id": 6,
+                    "reference_type": "App\\Models\\Returns\\ReturnDoc",
+                    "reference_id": 2,
+                    "reference_number": "RTN-202600002",
+                    "quantity_before": "113.1200",
+                    "quantity_change": "2.0000",
+                    "quantity_after": "115.1200",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Damage reversal for deleted return RTN-202600002",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

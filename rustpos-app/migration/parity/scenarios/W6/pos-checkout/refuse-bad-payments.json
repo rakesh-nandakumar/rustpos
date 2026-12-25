@@ -1,0 +1,82 @@
+{
+  "id": "W6/pos-checkout/refuse-bad-payments",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\PosCheckoutService@checkout",
+      "args": [
+        {
+          "items": [
+            {
+              "product_id": 85,
+              "name": "Ball Valve 1/2in",
+              "quantity": 2,
+              "price": 3798.27,
+              "vat_rate": 18
+            }
+          ],
+          "payments": [
+            {},
+            {
+              "method": "credit",
+              "amount": 0
+            },
+            {
+              "method": "barter",
+              "amount": "x"
+            },
+            {
+              "method": "cheque",
+              "amount": 5,
+              "cheque_number": "111111111111111111111111111111111111111111111111111",
+              "cheque_bank": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "cheque_branch": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "cheque_date": "not a day",
+              "reference": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+            },
+            {
+              "method": "card",
+              "amount": 5,
+              "card_number": "12a4",
+              "card_machine_id": 0,
+              "custom_fields": "x"
+            },
+            {
+              "method": "card",
+              "amount": 5,
+              "card_number": 1234,
+              "card_machine_id": "x",
+              "cheque_number": 5,
+              "cheque_bank": 6,
+              "cheque_branch": 7,
+              "reference": 8
+            }
+          ]
+        },
+        {
+          "$new": "App\\Services\\Pos\\PosCheckoutContext",
+          "args": {
+            "user": {
+              "$model": "App\\Models\\User",
+              "where": {
+                "id": 1
+              }
+            },
+            "branchId": 1,
+            "session": {
+              "$model": "App\\Models\\Sales\\PosSession",
+              "where": {
+                "id": 13
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

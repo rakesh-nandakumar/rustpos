@@ -1,0 +1,44 @@
+{
+  "id": "W5/pos-exchange/refuse-booking-twice",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\Returns\\PosExchange@quote",
+      "args": [
+        {
+          "invoice_id": 494,
+          "lines": [
+            {
+              "invoice_item_id": 1528,
+              "quantity": 2
+            }
+          ],
+          "request_key": "k-1"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\PosExchange@book",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        1,
+        13
+      ]
+    },
+    {
+      "call": "App\\Services\\Returns\\PosExchange@book",
+      "args": [
+        {
+          "$ref": "0.result"
+        },
+        1,
+        13
+      ]
+    }
+  ]
+}

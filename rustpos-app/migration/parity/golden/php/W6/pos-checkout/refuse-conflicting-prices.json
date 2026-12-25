@@ -1,0 +1,20 @@
+{
+    "id": "W6/pos-checkout/refuse-conflicting-prices",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The same product or batch has conflicting prices in this cart.",
+                "errors": [
+                    "The same product or batch has conflicting prices in this cart."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

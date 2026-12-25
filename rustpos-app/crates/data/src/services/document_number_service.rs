@@ -49,30 +49,110 @@ use Restarts::{Monthly, Never, Yearly};
 
 /// In the order of PHP's `SOURCES`, which `resync` reports in. Kinds without a source come last.
 const PRESETS: &[Preset] = &[
-    preset("supplier_payment", "SP-{year}{seq:5}", Yearly, Some(("supplier_payments", "payment_number"))),
-    preset("invoice", "I{yy}{mm}{seq:6}", Monthly, Some(("invoices", "invoice_number"))),
-    preset("quotation", "QT-{year}{seq:6}", Yearly, Some(("quotations", "quotation_number"))),
-    preset("return", "RTN-{year}{seq:5}", Yearly, Some(("returns", "return_number"))),
-    preset("repair", "RPR-{year}{seq:5}", Yearly, Some(("repairs", "repair_number"))),
-    preset("credit_note", "CN-{year}{seq:5}", Yearly, Some(("credit_notes", "cn_number"))),
-    preset("damage", "DMG-{year}{seq:5}", Yearly, Some(("damages", "damage_number"))),
-    preset("transaction", "TRN-{seq:6}", Never, Some(("transactions", "transaction_number"))),
-    preset("claim", "CLM-{seq:6}", Never, Some(("transaction_claims", "claim_number"))),
+    preset(
+        "supplier_payment",
+        "SP-{year}{seq:5}",
+        Yearly,
+        Some(("supplier_payments", "payment_number")),
+    ),
+    preset(
+        "invoice",
+        "I{yy}{mm}{seq:6}",
+        Monthly,
+        Some(("invoices", "invoice_number")),
+    ),
+    preset(
+        "quotation",
+        "QT-{year}{seq:6}",
+        Yearly,
+        Some(("quotations", "quotation_number")),
+    ),
+    preset(
+        "return",
+        "RTN-{year}{seq:5}",
+        Yearly,
+        Some(("returns", "return_number")),
+    ),
+    preset(
+        "repair",
+        "RPR-{year}{seq:5}",
+        Yearly,
+        Some(("repairs", "repair_number")),
+    ),
+    preset(
+        "credit_note",
+        "CN-{year}{seq:5}",
+        Yearly,
+        Some(("credit_notes", "cn_number")),
+    ),
+    preset(
+        "damage",
+        "DMG-{year}{seq:5}",
+        Yearly,
+        Some(("damages", "damage_number")),
+    ),
+    preset(
+        "transaction",
+        "TRN-{seq:6}",
+        Never,
+        Some(("transactions", "transaction_number")),
+    ),
+    preset(
+        "claim",
+        "CLM-{seq:6}",
+        Never,
+        Some(("transaction_claims", "claim_number")),
+    ),
     preset("grn", "DOC-{seq:5}", Never, Some(("grns", "grn_number"))),
     // The GRN Number: typed or issued. A typed "BOOK-77" must not make the next one GRN-00078.
     Preset {
         prefix: Some("GRN-"),
         ..preset("grn_reference", "GRN-{seq:5}", Never, Some(("grns", "reference")))
     },
-    preset("return_grn", "RGRN-{year}{seq:5}", Yearly, Some(("return_grns", "return_grn_number"))),
-    preset("supplier_document", "DOC-{seq:5}", Never, Some(("supplier_documents", "document_number"))),
-    preset("purchase_order", "PO-{year}{seq:5}", Yearly, Some(("purchase_orders", "po_number"))),
-    preset("batch", "BATCH-{seq:6}", Never, Some(("stock_batches", "internal_batch_number"))),
+    preset(
+        "return_grn",
+        "RGRN-{year}{seq:5}",
+        Yearly,
+        Some(("return_grns", "return_grn_number")),
+    ),
+    preset(
+        "supplier_document",
+        "DOC-{seq:5}",
+        Never,
+        Some(("supplier_documents", "document_number")),
+    ),
+    preset(
+        "purchase_order",
+        "PO-{year}{seq:5}",
+        Yearly,
+        Some(("purchase_orders", "po_number")),
+    ),
+    preset(
+        "batch",
+        "BATCH-{seq:6}",
+        Never,
+        Some(("stock_batches", "internal_batch_number")),
+    ),
     preset("held_sale", "H-{seq:6}", Never, Some(("held_sales", "reference"))),
-    preset("sales_order", "SO-{year}{seq:5}", Yearly, Some(("sales_orders", "order_number"))),
+    preset(
+        "sales_order",
+        "SO-{year}{seq:5}",
+        Yearly,
+        Some(("sales_orders", "order_number")),
+    ),
     preset("till", "TILL-{seq:5}", Never, Some(("tills", "identifier"))),
-    preset("card_machine", "CM-{seq:4}", Never, Some(("card_machines", "identifier"))),
-    preset("card_settlement", "CMS-{year}{seq:5}", Yearly, Some(("card_machine_settlements", "settlement_number"))),
+    preset(
+        "card_machine",
+        "CM-{seq:4}",
+        Never,
+        Some(("card_machines", "identifier")),
+    ),
+    preset(
+        "card_settlement",
+        "CMS-{year}{seq:5}",
+        Yearly,
+        Some(("card_machine_settlements", "settlement_number")),
+    ),
     // Never restarts: a label stays stuck to its stock across a new year. The prefix must match
     // `BarcodeLabel::CODE_PREFIX`, by which the terminal knows a label scan.
     preset("barcode_label", "LBL-{seq:8}", Never, Some(("barcode_labels", "code"))),
@@ -122,7 +202,10 @@ pub async fn next(kind: &str) -> laravel::Result<String> {
             }
         };
         let current = row.next_value;
-        update!(row { next_value: current + 1 }).await?;
+        update!(row {
+            next_value: current + 1
+        })
+        .await?;
 
         Ok(current)
     })

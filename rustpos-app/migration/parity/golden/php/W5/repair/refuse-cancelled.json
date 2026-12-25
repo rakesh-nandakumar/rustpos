@@ -1,0 +1,50 @@
+{
+    "id": "W5/repair/refuse-cancelled",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "invoices": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 594
+                        },
+                        "changes": {
+                            "order_status_id": [
+                                8,
+                                14
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "invoices": 603
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "Illuminate\\Validation\\ValidationException",
+                "message": "Select a valid sales invoice.",
+                "errors": {
+                    "invoice_id": [
+                        "Select a valid sales invoice."
+                    ]
+                }
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

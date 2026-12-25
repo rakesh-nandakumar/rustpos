@@ -1,0 +1,51 @@
+{
+  "id": "screens/hris-employees/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/hris/employees/create",
+        "press": [
+          {
+            "set": {
+              "data.employee_id": ""
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.employee_id": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+              "data.first_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "data.middle_name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "data.date_of_birth": "2027-01-01",
+              "data.gender": "robot",
+              "data.blood_group": "Z",
+              "data.nic": "1111111111111111111111111111111"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.employee_id": "EMP009",
+              "data.first_name": "Nimal",
+              "data.middle_name": "Kumara",
+              "data.last_name": "Perera",
+              "data.date_of_birth": "1990-02-28",
+              "data.gender": "male",
+              "data.marital_status": "single",
+              "data.nic": "901234567V",
+              "data.nationality": "Sri Lankan",
+              "data.religion": "Buddhist",
+              "data.blood_group": "O+",
+              "data.is_active": false
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

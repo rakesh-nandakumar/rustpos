@@ -1,0 +1,35 @@
+{
+  "id": "W5/profit-category/income-refuse-class",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\OtherIncomeCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitCategoryService@save",
+      "args": [
+        {
+          "$new": "App\\Models\\Finance\\OtherIncomeCategory",
+          "args": {}
+        },
+        {
+          "name": "New",
+          "classification": "cash"
+        }
+      ]
+    }
+  ]
+}

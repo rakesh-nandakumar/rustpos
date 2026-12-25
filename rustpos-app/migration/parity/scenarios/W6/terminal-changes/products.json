@@ -1,0 +1,103 @@
+{
+  "id": "W6/terminal-changes/products",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET updated_at = '2026-12-24 03:59:00' WHERE id IN (85, 120)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET updated_at = '2026-12-24 03:57:00' WHERE id = 15"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE stock_batches SET updated_at = '2026-12-24 03:58:40' WHERE id = 24"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE branch_stock SET updated_at = '2026-12-24 03:58:40' WHERE product_id = 6 AND branch_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE branch_stock SET updated_at = '2026-12-24 03:58:40' WHERE product_id = 7 AND branch_id = 2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@products",
+      "args": [
+        1,
+        "2026-12-24 03:59:30",
+        []
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@products",
+      "args": [
+        1,
+        "2026-12-24 03:59:30",
+        {
+          "$ref": "0.result.seen"
+        }
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET updated_at = '2026-12-24 03:59:00', name = 'Valve / é' WHERE id = 85"
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@products",
+      "args": [
+        1,
+        "2026-12-24 03:59:30",
+        {
+          "$ref": "0.result.seen"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@products",
+      "args": [
+        2,
+        "2026-12-24 03:59:30",
+        {
+          "85": "old"
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@products",
+      "args": [
+        1,
+        "2026-12-24 04:00:00",
+        []
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@products",
+      "args": [
+        1,
+        "2026-12-24 03:58:00",
+        []
+      ]
+    }
+  ]
+}

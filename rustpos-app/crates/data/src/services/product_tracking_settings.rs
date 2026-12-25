@@ -101,16 +101,31 @@ pub const OPTIONS: [TrackingOption; 6] = [
 
 /// What a shape means as one of several on offer, by shape.
 pub const CHOICE_HINTS: [(&str, &str); 5] = [
-    (MODE_NONE, "Simple stock, one pool — no batches, serials or expiry dates."),
+    (
+        MODE_NONE,
+        "Simple stock, one pool — no batches, serials or expiry dates.",
+    ),
     (MODE_BATCH, "Tracked by batch, each with its own cost and price."),
-    (MODE_BATCH_EXPIRY, "Batches with an expiry date, sold soonest-expiry first."),
-    (MODE_BATCH_SERIAL, "Batches where every unit carries its own serial number."),
-    (MODE_BATCH_EXPIRY_SERIAL, "Batches with an expiry date and a serial number per unit."),
+    (
+        MODE_BATCH_EXPIRY,
+        "Batches with an expiry date, sold soonest-expiry first.",
+    ),
+    (
+        MODE_BATCH_SERIAL,
+        "Batches where every unit carries its own serial number.",
+    ),
+    (
+        MODE_BATCH_EXPIRY_SERIAL,
+        "Batches with an expiry date and a serial number per unit.",
+    ),
 ];
 
 /// `OPTIONS[$mode]['label']`.
 pub fn label(mode: &str) -> Option<&'static str> {
-    OPTIONS.iter().find(|option| option.mode == mode).map(|option| option.label)
+    OPTIONS
+        .iter()
+        .find(|option| option.mode == mode)
+        .map(|option| option.label)
 }
 
 /// The label of every shape, in list order.
@@ -132,7 +147,9 @@ pub async fn for_tenant(tenant: &Tenant) -> laravel::Result<String> {
     let settings = tenant.settings().await?;
     let mode = settings
         .as_ref()
-        .map_or(TenantSetting::INVENTORY_DEFAULTS.tracking_mode, |settings| settings.tracking_mode());
+        .map_or(TenantSetting::INVENTORY_DEFAULTS.tracking_mode, |settings| {
+            settings.tracking_mode()
+        });
 
     Ok(mode.to_owned())
 }
@@ -145,7 +162,9 @@ pub async fn mode() -> laravel::Result<String> {
 /// The shapes that the landlord ticked for `flexible`, in list order. None ticked means all.
 pub async fn configured_profiles() -> laravel::Result<Vec<&'static str>> {
     let settings = context::current().settings().await?;
-    let stored = settings.as_ref().and_then(|settings| settings.inventory_allowed_modes.as_deref());
+    let stored = settings
+        .as_ref()
+        .and_then(|settings| settings.inventory_allowed_modes.as_deref());
     let stored = stored.and_then(json::values).unwrap_or_default();
     let allowed: Vec<_> = PROFILES
         .into_iter()
@@ -267,7 +286,10 @@ pub async fn nearest_allowed(batch: bool, serial: bool, expiry: bool) -> laravel
     let allowed = allowed_profiles().await?;
     // The first of the nearest ones, as PHP's `<` keeps it.
     let nearest = allowed.into_iter().min_by_key(|profile| {
-        let differ = switches(profile).into_iter().zip(wanted).filter(|(is, wanted)| is != wanted);
+        let differ = switches(profile)
+            .into_iter()
+            .zip(wanted)
+            .filter(|(is, wanted)| is != wanted);
         differ.count()
     });
 

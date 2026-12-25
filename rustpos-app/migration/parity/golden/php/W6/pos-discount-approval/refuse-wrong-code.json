@@ -1,0 +1,75 @@
+{
+    "id": "W6/pos-discount-approval/refuse-wrong-code",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "discount_authorizations": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000006000009001",
+                        "code": "x",
+                        "code_hash": "f5f4d57d33e33f3a09ea302c4fc287eeddb0be3c632e7681f27debdbff69a0f2",
+                        "code_hint": "678",
+                        "branch_id": 1,
+                        "user_id": 1,
+                        "product_id": null,
+                        "max_uses": 3,
+                        "used_count": 2,
+                        "expires_at": null,
+                        "reason": null,
+                        "last_used_at": null,
+                        "revoked_at": null,
+                        "revoked_by": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            },
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 85
+                        },
+                        "changes": {
+                            "discount_limit_price": [
+                                null,
+                                "3500.00"
+                            ],
+                            "min_sale_price": [
+                                null,
+                                "3000.00"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "discount_authorizations": 9002,
+            "stock_batches": 463
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "hint": null
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "W8/business-pulse/refuses-an-inactive-admin",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "central": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE central_admins SET is_active = 0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Central\\BusinessPulseService@report",
+      "args": [
+        28,
+        "LKR",
+        false,
+        null
+      ]
+    }
+  ]
+}

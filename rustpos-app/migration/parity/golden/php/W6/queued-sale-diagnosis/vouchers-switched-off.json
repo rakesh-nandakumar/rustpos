@@ -1,0 +1,122 @@
+{
+    "id": "W6/queued-sale-diagnosis/vouchers-switched-off",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "queued_sales": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000077",
+                        "reference": "T1-0077",
+                        "branch_id": 1,
+                        "till_id": 1,
+                        "pos_session_id": 13,
+                        "user_id": 1,
+                        "sold_at": "2026-12-24 03:30:00",
+                        "received_at": "2026-12-24 03:59:00",
+                        "payload": "{\"items\": [{\"name\": \"Ball Valve 1/2in\", \"price\": 3798.27, \"quantity\": 2, \"vat_rate\": 18, \"product_id\": 85}], \"payments\": [{\"amount\": 7596.54, \"method\": \"cash\"}], \"voucher_codes\": [\"WELCOME200\"]}",
+                        "snapshot": null,
+                        "expected_total": "7596.54",
+                        "status": "needs_review",
+                        "reason_code": "voucher",
+                        "error": "Old error",
+                        "attempts": 1,
+                        "invoice_id": null,
+                        "resolved_by": null,
+                        "resolved_at": null,
+                        "resolution": null,
+                        "void_reason": null,
+                        "created_at": "2026-12-24 03:59:00",
+                        "updated_at": "2026-12-24 03:59:00"
+                    }
+                ]
+            },
+            "tenant_settings": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "pos_vouchers_enabled": [
+                                1,
+                                0
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "queued_sales": 9002,
+            "tenant_settings": 2
+        }
+    },
+    "steps": [
+        {
+            "result": {
+                "cashier": {
+                    "id": 1,
+                    "name": "Admin User",
+                    "active": true
+                },
+                "session": {
+                    "id": 13,
+                    "till": "Colombo Front Counter",
+                    "state": "open",
+                    "closed_at": null
+                },
+                "lines": [
+                    {
+                        "index": 0,
+                        "kind": "product",
+                        "name": "Ball Valve 1/2in",
+                        "product_id": 85,
+                        "quantity": 2.0,
+                        "quoted_price": 3798.27,
+                        "batch_tracked": false,
+                        "chosen_lot_id": null,
+                        "front_lot_id": 85,
+                        "lots": [
+                            {
+                                "id": 85,
+                                "label": "BATCH-000085 · Flatley Holdings",
+                                "number": "BATCH-000085",
+                                "available": 184.0,
+                                "price": 3798.27
+                            }
+                        ],
+                        "stock": 184.0,
+                        "shortfall": 0.0,
+                        "lot_price": 3798.27,
+                        "price_delta": 0.0,
+                        "serial_ids": [],
+                        "serials": [],
+                        "issues": []
+                    }
+                ],
+                "sale_issues": [
+                    {
+                        "code": "voucher_invalid",
+                        "message": "Vouchers are disabled for this workspace."
+                    }
+                ],
+                "blocking": true,
+                "shortfalls": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

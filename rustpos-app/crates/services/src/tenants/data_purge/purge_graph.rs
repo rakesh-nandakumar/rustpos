@@ -3,10 +3,11 @@
 
 use std::collections::HashMap;
 
-use laravel::db::{self, Builder, Driver, FromRow, Row, Values, col};
+use laravel::db::{self, Builder, Driver, Values, col};
 use serde_json::{Map, Value};
 
 use super::purge_config::{ANCHORED, BELONGS_TO, IMPLICIT_FOREIGN_KEYS, LABELS, LOOSE_EDGES, OWNERS, PROTECTED};
+use crate::support::raw_row::{self, TextRow};
 use crate::support::{exceptions, shared};
 use crate::tenants::table_topology;
 
@@ -315,24 +316,12 @@ impl PurgeGraph {
         let columns = self.columns(table);
         let texts: Vec<_> = columns
             .iter()
-            .map(|column| db::raw!(db::AssertSqlSafe(format!("CAST(`{table}`.`{}` AS CHAR)", column.name))))
-            .collect();
+            .map(|column| raw_row::text(&format!("`{table}`.`{}`", column.name)))
+            .collect::<laravel::Result<_>>()?;
         let rows: Vec<TextRow> = query.select(texts).get().await?;
 
         rows.into_iter()
-            .map(|TextRow(values)| {
-                let fields = columns.iter().zip(values).map(|(column, value)| {
-                    let value = match value {
-                        None => Value::Null,
-                        Some(text) if column.integer => serde_json::from_str(&text)?,
-                        Some(text) => Value::String(text),
-                    };
-
-                    Ok((column.name.clone(), value))
-                });
-
-                fields.collect()
-            })
+            .map(|row| row.named(columns.iter().map(|column| (column.name.as_str(), column.integer))))
             .collect()
     }
 }
@@ -443,13 +432,3 @@ fn anchor_column(table: &str) -> Option<&'static str> {
         .map(|(_, column)| *column)
 }
 
-struct TextRow(Vec<Option<String>>);
-
-impl FromRow for TextRow {
-    fn from_row(row: &Row) -> laravel::Result<Self> {
-        (0..row.len())
-            .map(|index| row.try_get(index))
-            .collect::<laravel::Result<_>>()
-            .map(Self)
-    }
-}

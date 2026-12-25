@@ -1,0 +1,39 @@
+{
+  "id": "W6/terminal-changes/products-of-every-table",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_suppliers (id, tenant_id, product_id, supplier_id, sale_price, max_discount, max_discount_type, updated_at) SELECT 9001, 1, 85, MIN(id), 5000, 150, 'fixed', '2026-12-24 03:59:59' FROM suppliers"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_serials (id, uuid, tenant_id, product_id, branch_id, serial_number, status_id, updated_at) VALUES (9001, 'S9001', 1, 120, 1, 'SN-1', 45, '2026-12-24 03:59:59')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE stock_batches SET updated_at = '2026-12-24 03:59:59', expiry_date = '2027-01-01' WHERE id = 85"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@products",
+      "args": [
+        1,
+        "2026-12-24 04:00:00",
+        []
+      ]
+    }
+  ]
+}

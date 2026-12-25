@@ -1,0 +1,69 @@
+{
+  "id": "W5/profit-entry/expense-edit-blank-method",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "mask": [
+    "steps.0.exception.message"
+  ],
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent",
+          "code": "RENT"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": false,
+          "name": "Off",
+          "code": "OFF"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "25.50",
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "is_template": false
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ProfitEntryService@save",
+      "args": [
+        {
+          "$ref": "setup.2.result"
+        },
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "25.50",
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "payment_method_id": ""
+        }
+      ]
+    }
+  ]
+}

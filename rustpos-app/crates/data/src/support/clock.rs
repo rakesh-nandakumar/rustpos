@@ -45,6 +45,14 @@ pub fn is_past(at: DateTime) -> bool {
     instant(at) < laravel::now().timestamp()
 }
 
+/// `$date->toIso8601String()`, such as `2026-12-24T09:30:00+05:30`.
+pub fn iso8601(at: DateTime) -> String {
+    instant(at)
+        .to_zoned_datetime(context::current().app_timezone())
+        .strftime("%Y-%m-%dT%H:%M:%S%:z")
+        .to_string()
+}
+
 /// PHP's `Y-m-d H:i:s`, as Laravel writes a datetime attribute.
 pub fn format(at: DateTime) -> String {
     at.strftime("%Y-%m-%d %H:%M:%S").to_string()

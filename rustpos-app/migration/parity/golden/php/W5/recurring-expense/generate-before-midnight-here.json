@@ -1,0 +1,139 @@
+{
+    "id": "W5/recurring-expense/generate-before-midnight-here",
+    "setup": {
+        "results": [
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\ExpenseCategory",
+                    "attributes": {
+                        "classification": "operating",
+                        "is_active": true,
+                        "name": "Rent",
+                        "code": "RENT",
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-30 20:00:00",
+                        "created_at": "2026-12-30 20:00:00",
+                        "id": 1
+                    }
+                }
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Finance\\Expense",
+                    "attributes": {
+                        "category_id": 1,
+                        "branch_id": 1,
+                        "amount": "100.00",
+                        "payment_status": "unpaid",
+                        "is_template": true,
+                        "description": "Rent",
+                        "reference": "T",
+                        "payment_method_id": 3,
+                        "expense_date": "2026-12-31",
+                        "recurrence": "weekly",
+                        "next_occurrence_date": "2026-12-31",
+                        "tenant_id": 1,
+                        "updated_at": "2026-12-30 20:00:00",
+                        "created_at": "2026-12-30 20:00:00",
+                        "id": 1
+                    }
+                }
+            }
+        ],
+        "db": {
+            "expense_categories": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "name": "Rent",
+                        "code": "RENT",
+                        "classification": "operating",
+                        "is_active": 1,
+                        "created_at": "2026-12-30 20:00:00",
+                        "updated_at": "2026-12-30 20:00:00"
+                    }
+                ]
+            },
+            "expenses": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "category_id": 1,
+                        "amount": "100.00",
+                        "expense_date": "2026-12-31",
+                        "reference": "T",
+                        "description": "Rent",
+                        "payment_status": "unpaid",
+                        "payment_method_id": 3,
+                        "attachment_path": null,
+                        "is_template": 1,
+                        "is_active": 1,
+                        "recurrence": "weekly",
+                        "next_occurrence_date": "2026-12-31",
+                        "template_id": null,
+                        "occurrence_date": null,
+                        "created_at": "2026-12-30 20:00:00",
+                        "updated_at": "2026-12-30 20:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "expense_categories": 2,
+            "expenses": 2
+        }
+    },
+    "steps": [
+        {
+            "result": 1
+        }
+    ],
+    "db": {
+        "expenses": {
+            "inserted": [
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "category_id": 1,
+                    "amount": "100.00",
+                    "expense_date": "2026-12-31",
+                    "reference": "T",
+                    "description": "Rent",
+                    "payment_status": "unpaid",
+                    "payment_method_id": 3,
+                    "attachment_path": null,
+                    "is_template": 0,
+                    "is_active": 1,
+                    "recurrence": null,
+                    "next_occurrence_date": null,
+                    "template_id": 1,
+                    "occurrence_date": "2026-12-31",
+                    "created_at": "2026-12-30 20:00:00",
+                    "updated_at": "2026-12-30 20:00:00",
+                    "deleted_at": null
+                }
+            ],
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_occurrence_date": [
+                            "2026-12-31",
+                            "2027-01-07"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

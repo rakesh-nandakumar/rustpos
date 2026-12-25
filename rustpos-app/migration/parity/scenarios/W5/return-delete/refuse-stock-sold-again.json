@@ -1,0 +1,28 @@
+{
+  "id": "W5/return-delete/refuse-stock-sold-again",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE branch_stock SET quantity = 1 WHERE branch_id = 1 AND product_id = 129"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@delete",
+      "args": [
+        {
+          "$model": "App\\Models\\Returns\\ReturnDoc",
+          "where": {
+            "id": 1
+          }
+        }
+      ]
+    }
+  ]
+}

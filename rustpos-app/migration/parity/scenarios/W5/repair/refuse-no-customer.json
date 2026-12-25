@@ -1,0 +1,20 @@
+{
+  "id": "W5/repair/refuse-no-customer",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\RepairService@createFromInvoice",
+      "args": [
+        598,
+        {
+          "$query": "SELECT id FROM invoice_items WHERE invoice_id = 598 ORDER BY id LIMIT 1"
+        },
+        "x",
+        20
+      ]
+    }
+  ]
+}

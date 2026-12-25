@@ -1,0 +1,78 @@
+{
+  "id": "screens/other-incomes/permission",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id,warehouse_id) VALUES (3,2)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,1451)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT IGNORE INTO role_permissions (role_id,permission_id) VALUES (2,319)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO other_income_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9001,1,'Commission','COM','operating',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO other_income_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9002,1,'Old',NULL,'operating',0,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO other_incomes (id,tenant_id,branch_id,category_id,amount,income_date,payment_status,created_at,updated_at) VALUES (9001,1,2,9001,100,'2026-06-02','pending','2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/other-incomes",
+        "press": [
+          {
+            "mount": "create"
+          },
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          },
+          {
+            "mount": "view",
+            "context": {
+              "recordKey": "9001",
+              "table": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

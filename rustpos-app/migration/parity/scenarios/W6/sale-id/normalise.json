@@ -1,0 +1,65 @@
+{
+  "id": "W6/sale-id/normalise",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        null
+      ]
+    },
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        ""
+      ]
+    },
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        "01J00000000000000000000001"
+      ]
+    },
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        " 01j0000000000000000000abcd "
+      ]
+    },
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        "01J0000000000000000000ABCI"
+      ]
+    },
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        "01J0000000000000000000ABCU"
+      ]
+    },
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        "01J000000000000000000001"
+      ]
+    },
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        "01J0000000000000000000000011"
+      ]
+    },
+    {
+      "call": "App\\Support\\SaleId::normalise",
+      "args": [
+        "é1J00000000000000000000001"
+      ]
+    }
+  ]
+}

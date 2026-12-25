@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "quotations", morph = "App\\Models\\Sales\\Quotation", hooks)]
+#[model(
+    connection = "shared",
+    table = "quotations",
+    morph = "App\\Models\\Sales\\Quotation",
+    hooks
+)]
 pub struct Quotation {
     pub id: u64,
     #[default]
@@ -71,7 +76,12 @@ pub struct Quotation {
 
 impl Quotation {
     pub const STATUS_SENT_TO_POS: &'static str = "sent_to_pos";
-    pub const STATUSES: &'static [(&'static str, &'static str)] = &[("draft", "Draft"), ("confirmed", "Confirmed"), ("sent_to_pos", "Sent to POS"), ("invoiced", "Invoiced")];
+    pub const STATUSES: &'static [(&'static str, &'static str)] = &[
+        ("draft", "Draft"),
+        ("confirmed", "Confirmed"),
+        ("sent_to_pos", "Sent to POS"),
+        ("invoiced", "Invoiced"),
+    ];
 }
 
 impl Scoped for Quotation {
@@ -124,4 +134,10 @@ impl Hooks for Quotation {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): isExpired() app/Models/Sales/Quotation.php:40-43
+use crate::support::clock;
+
+impl Quotation {
+    pub fn is_expired(&self) -> bool {
+        self.expires_at.is_some_and(|expires_at| expires_at <= clock::now())
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "id": "W6/pos-checkout/refuse-unlisted-without-a-name",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The items.0.name field is required when items.0.is_unlisted is true.",
+                "errors": [
+                    "The items.0.name field is required when items.0.is_unlisted is true.",
+                    "The items.1.name field is required when items.1.is_unlisted is 1.",
+                    "The items.2.name field is required when items.2.is_unlisted is 1."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

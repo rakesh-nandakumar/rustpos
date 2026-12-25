@@ -2,8 +2,9 @@
 
 use app::models::catalog::Product;
 use app::models::returns::ReturnItem;
+use app::services::stock_adjustment_service::{self, Correction};
 use app::services::{damage_service, new_lot_adjustment, stock_withdrawal_service};
-use app::support::serial_input;
+use app::support::{mixed, serial_input};
 use serde_json::{Value, json as value};
 
 use super::json;
@@ -60,4 +61,34 @@ pub async fn serials(method: &str, args: &Args) -> Option<laravel::Result<Value>
         "ids" => value!(serial_input::ids(raw)),
         _ => return None,
     }))
+}
+
+pub async fn corrections(method: &str, args: &Args) -> Option<laravel::Result<Value>> {
+    json(
+        async {
+            Ok(match method {
+                "apply" => {
+                    let data = args.get(0, "data");
+                    let correction = Correction {
+                        branch_id: mixed::id(&data["branch_id"]).unwrap_or_default(),
+                        product_id: mixed::id(&data["product_id"]).unwrap_or_default(),
+                        unit_id: mixed::id(&data["unit_id"]),
+                        stock_batch_id: mixed::id(&data["stock_batch_id"]),
+                        new_stock: mixed::float(&data["new_stock"]),
+                        adjustment_reason_id: mixed::id(&data["adjustment_reason_id"]),
+                        note: data["note"].as_str().map(str::to_owned),
+                    };
+
+                    args::model(&stock_adjustment_service::apply(&correction).await?)
+                }
+                "reverse" => {
+                    stock_adjustment_service::reverse(&args.model(0, "adjustment").await?).await?;
+
+                    Value::Null
+                }
+                method => panic!("StockAdjustmentResource has no {method}"),
+            })
+        }
+        .await,
+    )
 }

@@ -1,0 +1,25 @@
+{
+  "id": "W6/till-open/steady-float-first-time",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_steady_cash_float = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\PosSessionService@open",
+      "args": [
+        1,
+        2,
+        15000
+      ]
+    }
+  ]
+}

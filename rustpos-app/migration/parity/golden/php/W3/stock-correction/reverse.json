@@ -1,0 +1,174 @@
+{
+    "id": "W3/stock-correction/reverse",
+    "steps": [
+        {
+            "result": {
+                "$model": "App\\Models\\Inventory\\StockAdjustment",
+                "attributes": {
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "unit_id": 8,
+                    "adjustment_reason_id": 1,
+                    "stock_batch_id": 85,
+                    "before_stock": 184.0,
+                    "new_stock": 180.5,
+                    "diff": -3.5,
+                    "note": "Counted",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "tenant_id": 1,
+                    "updated_at": "2026-12-24 04:00:00",
+                    "created_at": "2026-12-24 04:00:00",
+                    "id": 32
+                }
+            }
+        },
+        {
+            "result": null
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#85\" at \"Branch#1\" via Adjustment: qty 184 → 180.5 (3.5 unit(s) out).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Counted\", \"branch\": \"Branch#1\", \"product\": \"Product#85\", \"movement_code\": \"adjustment\", \"movement_type\": \"Adjustment\", \"quantity_after\": 180.5, \"quantity_before\": 184, \"quantity_change\": -3.5, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#85\" at \"Branch#1\" via Adjustment Reversal (Admin Delete): qty 180.5 → 184 (3.5 unit(s) in).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Adjustment deletion reversal\", \"branch\": \"Branch#1\", \"product\": \"Product#85\", \"movement_code\": \"adjustment_reversal\", \"movement_type\": \"Adjustment Reversal (Admin Delete)\", \"quantity_after\": 184, \"quantity_before\": 180.5, \"quantity_change\": 3.5, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_adjustment.deleted",
+                    "description": "Admin User deleted stock adjustment.",
+                    "subject_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "subject_id": 32,
+                    "context": "{\"branch_id\": 1, \"product_id\": 85, \"diff_reversed\": \"-3.5\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 85
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_adjustments": {
+            "inserted": [
+                {
+                    "id": 32,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "stock_batch_id": 85,
+                    "unit_id": 8,
+                    "adjustment_reason_id": 1,
+                    "before_stock": "184.0000",
+                    "new_stock": "180.5000",
+                    "diff": "-3.5000",
+                    "note": "Counted",
+                    "adjusted_by": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 04:00:00",
+                    "updated_at": "2026-12-24 04:00:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 85
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 04:00:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "stock_batch_id": 85,
+                    "movement_type_id": 17,
+                    "reference_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "reference_id": 32,
+                    "reference_number": null,
+                    "quantity_before": "184.0000",
+                    "quantity_change": "-3.5000",
+                    "quantity_after": "180.5000",
+                    "unit_id": 8,
+                    "unit_cost": null,
+                    "note": "Counted",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 85,
+                    "stock_batch_id": 85,
+                    "movement_type_id": 4,
+                    "reference_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "reference_id": 32,
+                    "reference_number": null,
+                    "quantity_before": "180.5000",
+                    "quantity_change": "3.5000",
+                    "quantity_after": "184.0000",
+                    "unit_id": 8,
+                    "unit_cost": null,
+                    "note": "Adjustment deletion reversal",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 04:00:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "W6/terminal-changes/held-signature",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO held_sales (id, tenant_id, reference, branch_id, status, held_at, updated_at) VALUES (9001, 1, 'H1', 1, 'held', '2026-12-24 03:00:00', '2026-12-24 03:00:00'), (9002, 1, 'H2', 1, 'resumed', '2026-12-24 03:00:00', '2026-12-24 03:30:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@heldSignature",
+      "args": [
+        1
+      ]
+    },
+    {
+      "call": "App\\Services\\Pos\\TerminalChanges@heldSignature",
+      "args": [
+        2
+      ]
+    }
+  ]
+}

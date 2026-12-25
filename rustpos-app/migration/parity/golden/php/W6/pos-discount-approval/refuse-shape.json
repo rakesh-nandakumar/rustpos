@@ -1,0 +1,24 @@
+{
+    "id": "W6/pos-discount-approval/refuse-shape",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "The discount field must be at least 0.",
+                "errors": [
+                    "The discount field must be at least 0.",
+                    "The discount code field must be a string.",
+                    "The items.0.product_id field is required when none of items.0.bundle_id / items.0.is_unlisted are present.",
+                    "The items.0.bundle_id field is required when none of items.0.product_id / items.0.is_unlisted are present.",
+                    "The items.0.quantity field is required."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

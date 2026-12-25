@@ -1,0 +1,53 @@
+{
+  "id": "W7/gross-profit/archived-shown",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenants SET is_ta_enabled = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET is_ta_invoice = 1 WHERE id % 2 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\Auth::setUser",
+      "args": [
+        {
+          "$model": "App\\Models\\User",
+          "where": {
+            "id": 1
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Services\\CurrentContext@setTenant",
+      "args": [
+        {
+          "$model": "App\\Models\\Central\\Tenant",
+          "where": {
+            "slug": "vellix"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    }
+  ]
+}

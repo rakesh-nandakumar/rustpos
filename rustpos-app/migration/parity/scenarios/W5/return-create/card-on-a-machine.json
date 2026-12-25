@@ -1,0 +1,67 @@
+{
+  "id": "W5/return-create/card-on-a-machine",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "session": {
+    "pos_till_id": 1
+  },
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9002, 1, 'CM-9002', 'Machine 9002', 1, 1)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "card",
+          "card_machine_id": 9002
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1528,
+            "product_id": 79,
+            "quantity": 2,
+            "unit_price": 30263.75
+          }
+        ]
+      ]
+    },
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "card",
+          "card_machine_id": "9001",
+          "pos_session_id": 13
+        },
+        [
+          {
+            "invoice_id": 494,
+            "invoice_item_id": 1530,
+            "product_id": 127,
+            "quantity": 1.5,
+            "unit_price": 598.72
+          }
+        ]
+      ]
+    }
+  ]
+}

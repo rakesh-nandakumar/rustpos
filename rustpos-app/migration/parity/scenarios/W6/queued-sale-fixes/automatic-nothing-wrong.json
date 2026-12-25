@@ -1,0 +1,30 @@
+{
+  "id": "W6/queued-sale-fixes/automatic-nothing-wrong",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, expected_total, status, attempts, created_at, updated_at, payload, reason_code, error) VALUES (9001, 1, '01J00000000000000000000077', 'T1-0077', 1, 1, 13, 1, '2026-12-24 03:30:00', '2026-12-24 03:59:00', 7596.54, 'needs_review', 1, '2026-12-24 03:59:00', '2026-12-24 03:59:00', '{\"items\":[{\"product_id\":85,\"name\":\"Ball Valve 1/2in\",\"quantity\":2,\"price\":3798.27,\"vat_rate\":18}],\"payments\":[{\"method\":\"cash\",\"amount\":7596.54}]}', 'stock', 'Old error')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\QueuedSaleAutoResolver@attempt",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\QueuedSale",
+          "where": {
+            "id": 9001
+          }
+        }
+      ]
+    }
+  ]
+}

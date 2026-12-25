@@ -5,11 +5,16 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, Changes, Draft, HasMany, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "card_machines", morph = "App\\Models\\Sales\\CardMachine", hooks)]
+#[model(
+    connection = "shared",
+    table = "card_machines",
+    morph = "App\\Models\\Sales\\CardMachine",
+    hooks
+)]
 pub struct CardMachine {
     pub id: u64,
     pub tenant_id: Option<u64>,
@@ -105,13 +110,18 @@ impl Hooks for CardMachine {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Sales/CardMachine.php:40-45
-// TODO(port): activeForBranch() app/Models/Sales/CardMachine.php:66-73
-// TODO(port): scopeActive() app/Models/Sales/CardMachine.php:76-79
-// TODO(port): label() app/Models/Sales/CardMachine.php:82-85
+use laravel::db::Condition;
+
+use crate::services::document_number_service;
+use crate::support::php;
+use crate::tenancy::scope::Without;
 
 impl CardMachine {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if draft.get(Self::identifier).is_none() {
+            draft.set(Self::identifier, document_number_service::next("card_machine").await?);
+        }
+
         Ok(())
     }
 
@@ -121,5 +131,38 @@ impl CardMachine {
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    /// The machines of every branch.
+    pub async fn everywhere() -> laravel::Result<Builder<Self>> {
+        Self::scoped_without(Without {
+            branch: true,
+            ..Default::default()
+        })
+        .await
+    }
+
+    /// The machines a card can be paid on in a branch, by name. The till's branch decides, not the
+    /// branch the request is working in.
+    pub async fn active_for_branch(branch_id: u64) -> laravel::Result<Vec<Self>> {
+        Self::everywhere()
+            .await?
+            .filter(Self::branch_id.eq(branch_id))
+            .filter(Self::active())
+            .order_by(Self::name.asc())
+            .get()
+            .await
+    }
+
+    pub fn active() -> Condition {
+        Self::is_active.eq(true)
+    }
+
+    /// "Front counter (Sampath)": how a machine is named at the till and on receipts.
+    pub fn label(&self) -> String {
+        match self.provider.as_deref().filter(|provider| !php::empty(Some(provider))) {
+            Some(provider) => format!("{} ({provider})", self.name),
+            None => self.name.clone(),
+        }
     }
 }

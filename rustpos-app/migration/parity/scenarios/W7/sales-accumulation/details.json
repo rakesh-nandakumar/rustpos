@@ -1,0 +1,247 @@
+{
+  "id": "W7/sales-accumulation/details",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "App\\Models\\Finance\\ExpenseCategory::create",
+      "args": [
+        {
+          "classification": "operating",
+          "is_active": true,
+          "name": "Rent"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "25.50",
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "description": "December",
+          "reference": "R1",
+          "payment_method_id": 1
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 3,
+          "amount": "25.50",
+          "expense_date": "2026-12-20",
+          "payment_status": "unpaid",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "25.50",
+          "expense_date": "2026-05-01",
+          "payment_status": "paid",
+          "description": "Old"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "25.50",
+          "expense_date": "2026-12-20",
+          "payment_status": "paid",
+          "is_template": true,
+          "recurrence": "monthly"
+        }
+      ]
+    },
+    {
+      "call": "App\\Models\\Finance\\Expense::create",
+      "args": [
+        {
+          "category_id": {
+            "$ref": "setup.0.result.id"
+          },
+          "branch_id": 1,
+          "amount": "25.50",
+          "expense_date": "2026-12-20",
+          "payment_status": "odd",
+          "reference": "0"
+        }
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO supplier_payments (id,tenant_id,payment_number,supplier_id,branch_id,payment_method_id,amount,payment_date,settled_date,status,invoice_reference) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        [
+          1,
+          1,
+          "SP-1",
+          1,
+          1,
+          1,
+          500.25,
+          "2026-12-10",
+          "2026-12-11",
+          "paid",
+          "INV-9"
+        ]
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO supplier_payments (id,tenant_id,payment_number,supplier_id,branch_id,payment_method_id,amount,payment_date,settled_date,status) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        [
+          2,
+          1,
+          "SP-2",
+          2,
+          2,
+          1,
+          500.25,
+          "2026-12-10",
+          "2026-12-20",
+          "paid"
+        ]
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO supplier_payments (id,tenant_id,payment_number,supplier_id,branch_id,payment_method_id,amount,payment_date,settled_date,status) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        [
+          3,
+          1,
+          "SP-3",
+          1,
+          1,
+          1,
+          500.25,
+          "2026-12-10",
+          null,
+          "pending"
+        ]
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO supplier_payments (id,tenant_id,payment_number,supplier_id,branch_id,payment_method_id,amount,payment_date,settled_date,status,invoice_reference) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        [
+          4,
+          1,
+          "SP-4",
+          1,
+          1,
+          1,
+          500.25,
+          "2026-12-10",
+          "2026-12-20",
+          "paid",
+          ""
+        ]
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE suppliers SET business_name = '' WHERE id = 2"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE cash_movements SET reason_id = (SELECT MIN(id) FROM cash_movement_reasons) WHERE id % 2 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE cash_movements SET note = NULL WHERE id % 4 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE cash_movements SET created_at = '2026-12-20 08:00:00' WHERE id IN (1, 2, 3, 4)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_attributes (product_id, `key`, `value`, sort_order) SELECT id, 'Size', 'L', 2 FROM products WHERE id % 2 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_attributes (product_id, `key`, `value`, sort_order) SELECT id, 'Colour', NULL, 1 FROM products WHERE id % 4 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET unit_id = NULL WHERE id % 5 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET product_id = NULL, product_barcode = NULL WHERE id % 9 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO product_units (uuid, tenant_id, product_id, unit_id, conversion_factor) SELECT LPAD(id, 26, '0'), 1, id, (SELECT MAX(id) FROM unit_of_measures), 12 FROM products WHERE id % 3 = 0 AND base_unit_id <> (SELECT MAX(id) FROM unit_of_measures)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoice_items SET unit_id = (SELECT MAX(id) FROM unit_of_measures) WHERE id % 3 = 0"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE return_items SET invoice_item_id = NULL WHERE id % 2 = 0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@salesAccumulation",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    }
+  ]
+}

@@ -51,7 +51,7 @@ async fn run_missing(method: &str, args: &Args) -> laravel::Result<Value> {
     Ok(match method {
         // All that PHP's query object shows. Its rows are compared in [`rows`].
         "query" => {
-            missing_cost_service::query(args.to(0, "branchId")).await?;
+            let _query = missing_cost_service::query(args.to(0, "branchId")).await?;
 
             value!({ "pendingAttributes": [] })
         }

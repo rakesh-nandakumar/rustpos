@@ -1,0 +1,183 @@
+{
+  "id": "W8/business-pulse/growth-with-less-margin",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "central": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO tenants (id, name, slug, status, storage_used_bytes, storage_calculated_at, created_at, updated_at, deleted_at) VALUES (9001, 'Beta Traders', 'beta', 'active', 1234, NULL, '2026-01-01', '2026-02-01', NULL), (9002, 'Alpha Stores', 'alpha', 'suspended', 98765432, '2026-12-20 02:00:00', '2026-01-01', '2026-02-01', NULL), (9003, 'Gone Ltd', 'gone', 'active', 0, NULL, '2026-01-01', '2026-02-01', '2026-03-01'), (9004, 'No Settings', 'bare', 'trial', 0, NULL, '2026-01-01', NULL, NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO tenant_settings (id, tenant_id, locale_currency, updated_at) VALUES (9001, 9001, 'usd', '2026-02-01'), (9002, 9002, NULL, '2026-02-01'), (9003, 9003, 'EUR', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO users (id, tenant_id, name, email, password, status, last_login_at, deleted_at) VALUES (9001, 9002, 'Zoe', 'zoe@a.test', 'x', 'active', '2026-12-20 10:00:00', NULL), (9002, 9002, 'Amal', 'amal@a.test', 'x', 'suspended', NULL, NULL), (9003, 9002, 'Gone Quiet', 'gq@a.test', 'x', 'active', NULL, '2026-12-01'), (9004, 9002, 'Gone Busy', 'gb@a.test', 'x', 'active', '2026-12-02 10:00:00', '2026-12-10')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9001, 9002, '01J00000000000000000009001', 'A-9001', 'sales', 7, 15, 1000, 1000, 1000, 1000, 0, 9001, '2026-12-12 12:00:00', '2026-12-12 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9001, 9002, 9001, 'Item', 1, 1000, 1000, 1000, 400, 1000, '2026-12-12 12:00:00', '2026-12-12 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9002, 9002, '01J00000000000000000009002', 'A-9002', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-17 12:00:00', '2026-12-17 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9002, 9002, 9002, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-17 12:00:00', '2026-12-17 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9003, 9002, '01J00000000000000000009003', 'A-9003', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-18 12:00:00', '2026-12-18 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9003, 9002, 9003, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-18 12:00:00', '2026-12-18 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9004, 9002, '01J00000000000000000009004', 'A-9004', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-19 12:00:00', '2026-12-19 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9004, 9002, 9004, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-19 12:00:00', '2026-12-19 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9005, 9002, '01J00000000000000000009005', 'A-9005', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-20 12:00:00', '2026-12-20 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9005, 9002, 9005, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-20 12:00:00', '2026-12-20 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9006, 9002, '01J00000000000000000009006', 'A-9006', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-21 12:00:00', '2026-12-21 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9006, 9002, 9006, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-21 12:00:00', '2026-12-21 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9007, 9002, '01J00000000000000000009007', 'A-9007', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-22 12:00:00', '2026-12-22 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9007, 9002, 9007, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-22 12:00:00', '2026-12-22 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9008, 9002, '01J00000000000000000009008', 'A-9008', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-23 12:00:00', '2026-12-23 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9008, 9002, 9008, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-23 12:00:00', '2026-12-23 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9009, 9002, '01J00000000000000000009009', 'A-9009', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-17 12:00:00', '2026-12-17 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9009, 9002, 9009, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-17 12:00:00', '2026-12-17 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9010, 9002, '01J00000000000000000009010', 'A-9010', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-18 12:00:00', '2026-12-18 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9010, 9002, 9010, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-18 12:00:00', '2026-12-18 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9011, 9002, '01J00000000000000000009011', 'A-9011', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-19 12:00:00', '2026-12-19 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9011, 9002, 9011, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-19 12:00:00', '2026-12-19 12:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoices (id, tenant_id, uuid, invoice_number, channel, order_status_id, payment_status_id, subtotal, total, net_total, invoice_payable, balance, created_by, created_at, updated_at, deleted_at) VALUES (9012, 9002, '01J00000000000000000009012', 'A-9012', 'sales', 7, 15, 200, 200, 200, 200, 0, 9001, '2026-12-20 12:00:00', '2026-12-20 12:00:00', NULL)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO invoice_items (id, tenant_id, invoice_id, product_name, quantity, unit_price, line_total, gross_total, cogs_total, original_net_sales, created_at, updated_at) VALUES (9012, 9002, 9012, 'Item', 1, 200, 200, 200, 120, 200, '2026-12-20 12:00:00', '2026-12-20 12:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Central\\BusinessPulseService@report",
+      "args": [
+        7,
+        "LKR",
+        false,
+        9002
+      ]
+    }
+  ]
+}

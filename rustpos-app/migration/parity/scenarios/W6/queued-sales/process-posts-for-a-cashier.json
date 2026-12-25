@@ -1,0 +1,36 @@
+{
+  "id": "W6/queued-sales/process-posts-for-a-cashier",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 2,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, expected_total, status, attempts, created_at, updated_at, payload) VALUES (9001, 1, '01J00000000000000000000077', 'T1-0077', 2, 3, 26, 3, '2026-12-24 03:30:00', '2026-12-24 03:59:00', 3994.05, 'received', 0, '2026-12-24 03:59:00', '2026-12-24 03:59:00', '{\"items\":[{\"product_id\":85,\"name\":\"Ball Valve 1/2in\",\"quantity\":1,\"price\":3994.05,\"vat_rate\":18}],\"payments\":[{\"method\":\"cash\",\"amount\":3994.05}]}')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\QueuedSaleProcessor@process",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\QueuedSale",
+          "where": {
+            "id": 9001
+          }
+        }
+      ]
+    }
+  ]
+}

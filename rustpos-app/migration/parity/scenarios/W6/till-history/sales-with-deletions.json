@@ -1,0 +1,34 @@
+{
+  "id": "W6/till-history/sales-with-deletions",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE invoices SET deleted_at = NOW() WHERE id = (SELECT id FROM (SELECT MIN(id) AS id FROM invoices WHERE pos_session_id = 13 AND deleted_at IS NULL) x)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE transactions SET deleted_at = NOW() WHERE id = (SELECT id FROM (SELECT MAX(c.transaction_id) AS id FROM transaction_claims c JOIN invoices i ON i.id = c.invoice_id WHERE i.pos_session_id = 13) x)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\TillHistoryService@salesSummary",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    }
+  ]
+}

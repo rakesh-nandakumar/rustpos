@@ -1,0 +1,89 @@
+{
+  "id": "screens/other-incomes/manage",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO other_income_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9001,1,'Commission','COM','operating',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO other_income_categories (id,tenant_id,name,code,classification,is_active,created_at,updated_at) VALUES (9002,1,'Old',NULL,'operating',0,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/other-incomes",
+        "press": [
+          {
+            "mount": "create"
+          },
+          {
+            "submit": {}
+          },
+          {
+            "submit": {
+              "category_id": 9002,
+              "amount": "abc",
+              "payment_status": "paid"
+            }
+          },
+          {
+            "submit": {
+              "category_id": 9001,
+              "amount": "75.5",
+              "income_date": "2026-06-12",
+              "payment_status": "received",
+              "payment_method_id": 2,
+              "reference": "CM-1",
+              "description": "Commission"
+            }
+          },
+          {
+            "mount": "edit",
+            "context": {
+              "recordKey": "1",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "amount": "80",
+              "payment_method_id": null,
+              "reference": ""
+            }
+          },
+          {
+            "mount": "view",
+            "context": {
+              "recordKey": "1",
+              "table": true
+            }
+          },
+          {
+            "call": "unmountAction"
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "1",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "W6/queued-sale-diagnosis/lots-that-may-be-picked",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET is_batch_tracked = 1 WHERE id IN (85)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) SELECT 9001, 1, '01J00000000000009000009001', 1, 85, 'LOT-9001', 10, 10, batch_cost, 4000, 40, '2026-12-23 01:00:00' FROM stock_batches WHERE id = 85"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE tenant_settings SET pos_free_lot_selection = 1 WHERE tenant_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO queued_sales (id, tenant_id, uuid, reference, branch_id, till_id, pos_session_id, user_id, sold_at, received_at, expected_total, status, attempts, created_at, updated_at, payload, reason_code, error) VALUES (9001, 1, '01J00000000000000000000077', 'T1-0077', 1, 1, 13, 1, '2026-12-24 03:30:00', '2026-12-24 03:59:00', 7596.54, 'needs_review', 1, '2026-12-24 03:59:00', '2026-12-24 03:59:00', '{\"items\":[{\"product_id\":85,\"name\":\"Ball Valve 1/2in\",\"quantity\":2,\"price\":4000,\"vat_rate\":18,\"batch_id\":9001}],\"payments\":[{\"method\":\"cash\",\"amount\":7596.54}]}', 'stock', 'Old error')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\Pos\\QueuedSaleDiagnoser@diagnose",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\QueuedSale",
+          "where": {
+            "id": 9001
+          }
+        }
+      ]
+    }
+  ]
+}

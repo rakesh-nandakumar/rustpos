@@ -1,0 +1,20 @@
+{
+    "id": "W6/pos-checkout/refuse-cash-back-without-a-shift",
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "Cash back on an exchange comes out of the drawer, so it needs an open till shift.",
+                "errors": [
+                    "Cash back on an exchange comes out of the drawer, so it needs an open till shift."
+                ],
+                "reason": "session",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "W7/gross-profit/returns-without-verified",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE return_items SET verified_cogs_reversal = NULL, assumed_cogs_reversal = net_sales_reversal WHERE id % 2 = 0"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Services\\GrossProfitService@report",
+      "args": [
+        {
+          "range": "all"
+        }
+      ]
+    }
+  ]
+}

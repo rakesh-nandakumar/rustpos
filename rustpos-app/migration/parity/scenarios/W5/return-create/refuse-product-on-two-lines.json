@@ -1,0 +1,27 @@
+{
+  "id": "W5/return-create/refuse-product-on-two-lines",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "App\\Services\\ReturnService@create",
+      "args": [
+        {
+          "customer_id": 43,
+          "branch_id": 1,
+          "refund_method": "bank_transfer"
+        },
+        [
+          {
+            "invoice_id": 494,
+            "product_id": 6,
+            "quantity": 1,
+            "unit_price": 62568.5
+          }
+        ]
+      ]
+    }
+  ]
+}

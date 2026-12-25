@@ -1,0 +1,46 @@
+{
+    "id": "W5/return-create/refuse-request-key-of-a-cancelled-return",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "returns": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 1
+                        },
+                        "changes": {
+                            "status_id": [
+                                28,
+                                30
+                            ],
+                            "request_key": [
+                                null,
+                                "k9"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "returns": 57
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "RuntimeException",
+                "message": "This return request was already used. Start a new return."
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

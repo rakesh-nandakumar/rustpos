@@ -1,0 +1,177 @@
+{
+    "id": "W6/pos-checkout/refuse-gift-with-a-line-discount",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "vouchers": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009001",
+                        "code": "GV-1",
+                        "name": "Gift",
+                        "voucher_type_id": 2,
+                        "discount_type_id": null,
+                        "discount_value": "0.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 1,
+                        "customer_id": null,
+                        "branch_id": null,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 5,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009002",
+                        "code": "GV-2",
+                        "name": "Gift",
+                        "voucher_type_id": 2,
+                        "discount_type_id": null,
+                        "discount_value": "0.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 1,
+                        "customer_id": null,
+                        "branch_id": null,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 5,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009003",
+                        "code": "GV-3",
+                        "name": "Gift",
+                        "voucher_type_id": 2,
+                        "discount_type_id": null,
+                        "discount_value": "0.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 1,
+                        "customer_id": null,
+                        "branch_id": 2,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 5,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "uuid": "00000000000000000000009004",
+                        "code": "GV-4",
+                        "name": "Gift",
+                        "voucher_type_id": 2,
+                        "discount_type_id": null,
+                        "discount_value": "0.00",
+                        "initial_balance": null,
+                        "remaining_balance": null,
+                        "minimum_purchase": "0.00",
+                        "maximum_discount": null,
+                        "usage_limit": null,
+                        "used_count": 0,
+                        "is_partial_redemption": 0,
+                        "is_stackable": 0,
+                        "is_active": 0,
+                        "customer_id": null,
+                        "branch_id": null,
+                        "valid_from": null,
+                        "valid_until": null,
+                        "status_id": 5,
+                        "issued_by_invoice_id": null,
+                        "notes": null,
+                        "batch_reference": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "vouchers": 9005
+        }
+    },
+    "steps": [
+        {
+            "exception": {
+                "class": "App\\Exceptions\\CheckoutRejected",
+                "message": "Gift voucher GV-1 is sold at its full value, without a discount.",
+                "errors": [
+                    "Gift voucher GV-1 is sold at its full value, without a discount."
+                ],
+                "reason": "validation",
+                "context": []
+            }
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

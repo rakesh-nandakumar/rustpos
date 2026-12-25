@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, BelongsToMany, Changes, Draft, HasMany, HasOne, 
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "invoices", morph = "App\\Models\\Sales\\Invoice", hooks)]
+#[model(
+    connection = "shared",
+    table = "invoices",
+    morph = "App\\Models\\Sales\\Invoice",
+    hooks
+)]
 pub struct Invoice {
     pub id: u64,
     #[default]
@@ -167,11 +172,16 @@ impl Hooks for Invoice {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): booted() app/Models/Sales/Invoice.php:56-63
-// TODO(port): isFullyPaid() app/Models/Sales/Invoice.php:157-160
+use laravel::str;
+
+use crate::support::php;
 
 impl Invoice {
-    async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
+    async fn on_creating(draft: &mut Draft<Self>) -> laravel::Result<()> {
+        if php::empty(draft.get(Self::uuid).map(String::as_str)) {
+            draft.set(Self::uuid, str::ulid().to_string());
+        }
+
         Ok(())
     }
 
@@ -181,5 +191,9 @@ impl Invoice {
 
     async fn on_deleting(&self) -> laravel::Result<()> {
         Ok(())
+    }
+
+    pub fn is_fully_paid(&self) -> bool {
+        php::float(self.balance.clone()) <= 0.001
     }
 }

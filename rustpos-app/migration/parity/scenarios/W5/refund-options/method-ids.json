@@ -1,0 +1,89 @@
+{
+  "id": "W5/refund-options/method-ids",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO payment_methods (tenant_id, code, name, sort_order, is_active) VALUES (1, 'lanka_qr', 'Lanka QR', 1, 0)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::idOf",
+      "args": [
+        "cash"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::idOf",
+      "args": [
+        "CASH"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::idOf",
+      "args": [
+        "exchange"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::idOf",
+      "args": [
+        "bank_transfer"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "cash"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "credit_note"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "lanka_qr"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "lanka_qr"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "exchange"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "bank_transfer"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "some_newThing"
+      ]
+    },
+    {
+      "call": "App\\Models\\Returns\\RefundMethod::resolveId",
+      "args": [
+        "CARD"
+      ]
+    }
+  ]
+}

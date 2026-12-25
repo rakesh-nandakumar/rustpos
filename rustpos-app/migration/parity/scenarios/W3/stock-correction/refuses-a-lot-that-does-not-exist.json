@@ -1,0 +1,38 @@
+{
+  "id": "W3/stock-correction/refuses-a-lot-that-does-not-exist",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "branch": 1,
+  "rejections": true,
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO stock_batches (id, tenant_id, uuid, branch_id, product_id, internal_batch_number, received_quantity, available_quantity, batch_cost, sale_price, status_id, created_at) SELECT 9001, 1, '01J00000000000009000009001', 1, 85, 'LOT-9001', 10, 5, batch_cost, 4000, 40, '2026-12-23 01:00:00' FROM stock_batches WHERE id = 85"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE stock_batches SET status_id = 1 WHERE id = 9001"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Filament\\Resources\\StockAdjustmentResource::apply",
+      "args": [
+        {
+          "branch_id": 1,
+          "product_id": 85,
+          "stock_batch_id": 99999,
+          "new_stock": 180.5,
+          "adjustment_reason_id": 1,
+          "note": "Counted"
+        }
+      ]
+    }
+  ]
+}

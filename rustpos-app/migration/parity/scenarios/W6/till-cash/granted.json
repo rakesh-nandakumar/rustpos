@@ -1,0 +1,70 @@
+{
+  "id": "W6/till-cash/granted",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (1, 26, 'allow')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 26, 'allow')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "App\\Support\\TillCash::visibleTo",
+      "args": []
+    },
+    {
+      "call": "App\\Support\\TillCash::visibleTo",
+      "args": [
+        {
+          "$model": "App\\Models\\User",
+          "where": {
+            "id": 3
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\TillCash::behindPassword",
+      "args": []
+    },
+    {
+      "call": "App\\Support\\TillCash::expectedFor",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 13
+          }
+        }
+      ]
+    },
+    {
+      "call": "App\\Support\\TillCash::expectedFor",
+      "args": [
+        {
+          "$model": "App\\Models\\Sales\\PosSession",
+          "where": {
+            "id": 12
+          }
+        },
+        {
+          "$model": "App\\Models\\User",
+          "where": {
+            "id": 3
+          }
+        }
+      ]
+    }
+  ]
+}
