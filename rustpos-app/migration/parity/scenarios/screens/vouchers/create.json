@@ -1,0 +1,72 @@
+{
+  "id": "screens/vouchers/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers/create",
+        "press": [
+          {
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.voucher_type_id": "2"
+            }
+          },
+          {
+            "set": {
+              "data.voucher_type_id": "3"
+            }
+          },
+          {
+            "set": {
+              "data.code": "bad code!",
+              "data.discount_value": "-1",
+              "data.usage_limit": "0",
+              "data.valid_from": "2026-07-10",
+              "data.valid_until": "2026-07-01"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.code": "welcome200",
+              "data.discount_value": "10",
+              "data.usage_limit": "",
+              "data.valid_until": "2026-07-31"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.code": "sv-100",
+              "data.minimum_purchase": "500",
+              "data.maximum_discount": "250",
+              "data.customer_id": "7",
+              "data.branch_id": "2",
+              "data.notes": "Hand written",
+              "data.is_stackable": true
+            },
+            "call": "createAnother"
+          },
+          {
+            "set": {
+              "data.voucher_type_id": "2"
+            }
+          },
+          {
+            "set": {
+              "data.code": "GV-1",
+              "data.initial_balance": "750.5"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

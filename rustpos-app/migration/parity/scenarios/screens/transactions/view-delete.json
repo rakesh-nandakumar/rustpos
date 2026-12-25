@@ -1,0 +1,22 @@
+{
+  "id": "screens/transactions/view-delete",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/transactions/245",
+        "press": [
+          {
+            "mount": "delete"
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

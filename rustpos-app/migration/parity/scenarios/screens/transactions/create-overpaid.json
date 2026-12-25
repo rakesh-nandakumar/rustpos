@@ -1,0 +1,50 @@
+{
+  "id": "screens/transactions/create-overpaid",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/transactions/create",
+        "press": [
+          {
+            "set": {
+              "data.customer_id": "6"
+            }
+          },
+          {
+            "set": {
+              "data.payment_method_id": "1"
+            }
+          },
+          {
+            "mount": "add",
+            "context": {
+              "schemaComponent": "form.invoice_allocations"
+            }
+          },
+          {
+            "set": {
+              "data.invoice_allocations.#0.invoice_id": "224"
+            }
+          },
+          {
+            "set": {
+              "data.amount": "10",
+              "data.taken_on": "2026-06-10"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.amount": "9000"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

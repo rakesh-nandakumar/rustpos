@@ -39,11 +39,15 @@ function read(control: Control, current: Json | undefined): Json {
     return control.value;
 }
 
+/** Whether the element belongs to the screen of `root`, and not to one that is embedded in its HTML. */
+const isOwn = (element: Element, root: Element): boolean =>
+    element.closest('[data-screen]') === root.closest('[data-screen]');
+
 /** Puts the state's values into the HTML's controls. */
 export function fillModels(root: Element, store: ScreenStore): void {
     for (const element of root.querySelectorAll<Control>('input, select, textarea')) {
         const model = directive(element, 'wire:model');
-        if (!model || element === document.activeElement) continue;
+        if (!model || element === document.activeElement || !isOwn(element, root)) continue;
         const value = store.get(model.value) ?? '';
         if (element instanceof HTMLInputElement && (element.type === 'checkbox' || element.type === 'radio')) {
             element.checked = Array.isArray(value)
@@ -59,6 +63,7 @@ export function fillModels(root: Element, store: ScreenStore): void {
 
 export function listen(root: Element, store: ScreenStore): () => void {
     const call = (event: Event, name: 'wire:click' | 'wire:submit') => {
+        if (!isOwn(event.target as Element, root)) return;
         for (let at = event.target as Element | null; at && at !== root; at = at.parentElement) {
             const found = directive(at, name);
             if (!found) continue;
@@ -73,10 +78,12 @@ export function listen(root: Element, store: ScreenStore): () => void {
     };
     const input = (event: Event) => {
         const element = event.target as Control;
+        if (!isOwn(element, root)) return;
         const model = directive(element, 'wire:model');
         if (model) store.set(model.value, read(element, store.get(model.value)), liveOf(model.modifiers));
     };
     const blur = (event: Event) => {
+        if (!isOwn(event.target as Element, root)) return;
         const model = directive(event.target as Element, 'wire:model');
         if (model) store.blur(model.value, liveOf(model.modifiers));
     };

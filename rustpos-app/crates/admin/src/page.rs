@@ -71,6 +71,13 @@ pub trait Page: Send + Sync + 'static {
         Ok(Value::Null)
     }
 
+    /// The screens inside the page's view, `<livewire:quick-customer-create context="return" />`: a
+    /// key, the name among the panel's `screens`, and what its `mount` gets. The view has each where
+    /// it writes the variable with the key's name, `{{ quick_customer_create|safe }}`.
+    async fn embedded_screens(&self, cx: &Cx) -> laravel::Result<Vec<(&'static str, &'static str, Value)>> {
+        Ok(Vec::new())
+    }
+
     /// `static::canAccess()`; a resource's page also asks the resource.
     async fn can_access(&self, cx: &Cx) -> laravel::Result<bool> {
         Ok(true)

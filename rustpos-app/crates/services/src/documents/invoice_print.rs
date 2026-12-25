@@ -57,6 +57,20 @@ impl InvoicePrint {
         Ok(Self { template, custom, data })
     }
 
+    /// `invoices.print.document`: the invoice with the page around it, as the print address shows
+    /// it. `embed` keeps the print dialog shut, for the till's frame.
+    pub fn page(mut self, paper: &str, other_paper_url: &str, embed: bool) -> laravel::Result<String> {
+        self.data["custom_template"] = self.data["template"].take();
+        self.data["template"] = json!(self.template);
+        self.data["paper"] = json!(paper);
+        self.data["invoices_print_url"] = json!(other_paper_url);
+        self.data["embed"] = json!(embed);
+
+        Ok(laravel::view::view("invoices.print.document", self.data)
+            .render()?
+            .into_string())
+    }
+
     /// The invoice alone, without the page around it.
     pub fn html(self, paper: &str) -> laravel::Result<String> {
         let layout = self.layout(paper);

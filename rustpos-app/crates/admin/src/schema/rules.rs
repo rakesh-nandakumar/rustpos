@@ -802,7 +802,7 @@ fn scalar_matches(pattern: &Regex, value: &Value) -> bool {
 }
 
 /// Laravel's `email`, the RFC's syntax: `user@localhost` is an address.
-fn is_email(text: &str) -> bool {
+pub fn is_email(text: &str) -> bool {
     static ADDRESS: LazyLock<Regex> = LazyLock::new(|| {
         let atom = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~\x{80}-\x{10FFFF}-]+";
         let quoted = r#""(?:[^"\\\r\n]|\\.)*""#;

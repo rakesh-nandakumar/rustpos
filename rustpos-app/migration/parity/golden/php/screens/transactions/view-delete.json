@@ -1,0 +1,66 @@
+{
+    "id": "screens/transactions/view-delete",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Transaction deleted and invoice balances updated.",
+                            "body": null,
+                            "status": "success"
+                        },
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/transactions",
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "transactions": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 245
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-11-11 13:12:01",
+                            "2026-06-15 15:30:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

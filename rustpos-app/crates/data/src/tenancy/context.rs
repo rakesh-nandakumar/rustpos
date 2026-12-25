@@ -79,6 +79,7 @@ struct State {
     /// `session()->getId()` of a web request.
     session_id: Option<String>,
     pos_branch_id: Option<u64>,
+    pos_till_id: Option<u64>,
     /// The workspace that the request's `slug` or `tenant` query parameter names.
     requested_tenant: Option<String>,
 }
@@ -144,6 +145,7 @@ impl CurrentContext {
                 ip: Some("127.0.0.1".to_owned()),
                 session_id: None,
                 pos_branch_id: None,
+                pos_till_id: None,
                 requested_tenant: None,
             }),
             memo: Arc::default(),
@@ -426,6 +428,15 @@ impl CurrentContext {
 
     pub fn set_pos_branch_id(&self, id: Option<u64>) {
         self.state().pos_branch_id = id;
+    }
+
+    /// `session('pos_till_id')`: the till that the browser works on.
+    pub fn pos_till_id(&self) -> Option<u64> {
+        self.state().pos_till_id
+    }
+
+    pub fn set_pos_till_id(&self, id: Option<u64>) {
+        self.state().pos_till_id = id;
     }
 
     /// PHP's default timezone, which `now()` and every stored time use.

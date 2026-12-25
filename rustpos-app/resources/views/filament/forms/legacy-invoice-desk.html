@@ -15,7 +15,6 @@
 {%- set can_discount = can_discount|coalesce(false) %}
 {#- #, product, qty, price, [discount], line total, row actions. #}
 {%- set column_count = 7 if can_discount is truthy else 6 %}
-{%- set watched = array_map %}
 {%- call filament.dynamic({"component": get_field_wrapper_view, "field": field}) %}
     <div wire:ignore wire:key="legacy-desk-{{ get_id }}" class="ld-layout" data-legacy-desk
         x-on:keydown="kbKeydown($event)" x-on:focusin="kbFocusIn($event)" x-on:keydown.window="kbPageKeydown($event)"

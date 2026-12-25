@@ -1,0 +1,76 @@
+{
+  "id": "screens/vouchers/row-actions",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers",
+        "press": [
+          {
+            "mount": "void",
+            "context": {
+              "recordKey": "1",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "reason": "other"
+            }
+          },
+          {
+            "submit": {
+              "reason": "other",
+              "reason_detail": "Printed twice"
+            }
+          },
+          {
+            "mount": "void",
+            "context": {
+              "recordKey": "2",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "reason": "duplicate"
+            }
+          },
+          {
+            "mount": "void",
+            "context": {
+              "recordKey": "3",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "deactivate",
+            "context": {
+              "recordKey": "5",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "activate",
+            "context": {
+              "recordKey": "5",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

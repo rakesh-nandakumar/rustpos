@@ -408,7 +408,10 @@ export interface PageView {
     relationManagers?: (PageTabs & { content: ComponentNode[] }) | null;
     subNavigation?: { label: string; url: string; active?: boolean; icon?: string }[];
     maxContentWidth?: string | null;
+    /** The page's own view, which it shows in place of `content` and `formActions`. */
     html?: string | null;
+    /** The screens inside `html`, each where an element has its key in `data-embedded`. */
+    embedded?: ComponentNode[];
     modals?: Modal[];
 }
 

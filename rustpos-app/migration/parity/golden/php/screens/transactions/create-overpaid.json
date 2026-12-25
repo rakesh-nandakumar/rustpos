@@ -1,0 +1,400 @@
+{
+    "id": "screens/transactions/create-overpaid",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.customer_id": "6",
+                        "data.amount": 6399.61
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.payment_method_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.invoice_allocations.#0.invoice_id": "224",
+                        "data.invoice_allocations.#0.amount": 1519.12
+                    }
+                },
+                {
+                    "errors": {
+                        "data.amount": "Invoice allocations exceed the transaction amount."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.amount": "10",
+                        "data.taken_on": "2026-06-10"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/transactions/255",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.amount": "9000"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.issued_overpayment",
+                    "description": "Admin User issued a credit note of 7480.88 due to overpayment (transaction #255).",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 87,
+                    "context": "{\"amount\": \"7480.88\", \"transaction_id\": \"255\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.tier_changed",
+                    "description": "Admin User moved to loyalty tier \"Bronze\".",
+                    "subject_type": "App\\Models\\Loyalty\\CustomerLoyaltyBalance",
+                    "subject_id": 37,
+                    "context": "{\"tier\": \"Bronze\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.earned",
+                    "description": "Admin User earned 1519.12 loyalty point(s)  on invoice I2612000075.",
+                    "subject_type": "App\\Models\\Loyalty\\LoyaltyPointTransaction",
+                    "subject_id": 94,
+                    "context": "{\"points\": \"1519.12\", \"invoice\": \"I2612000075\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.allocated",
+                    "description": "Admin User allocated 1519.12 from a transaction of 9000. Remaining credit: 7480.88.",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 255,
+                    "context": "{\"amount\": \"9000\", \"allocated\": \"1519.12\", \"leftover_credit\": \"7480.88\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "credit_notes": {
+            "inserted": [
+                {
+                    "id": 87,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600087",
+                    "customer_id": 6,
+                    "return_id": null,
+                    "claimed_invoice_id": null,
+                    "status_id": 23,
+                    "amount": "7480.88",
+                    "applied_amount": null,
+                    "note": "Auto-generated from overpayment on transaction #255",
+                    "issued_at": "2026-06-15 15:30:00",
+                    "claimed_at": null,
+                    "voided_at": null,
+                    "void_reason": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 36
+                    },
+                    "changes": {
+                        "balance": [
+                            "5611.35",
+                            "13092.23"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 6,
+                    "type": "credit_in",
+                    "amount": "7480.88",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 87,
+                    "balance_after": "13092.23",
+                    "note": "Credit note CN-202600087 issued from overpayment.",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "customer_loyalty_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 37
+                    },
+                    "changes": {
+                        "tier_id": [
+                            null,
+                            1
+                        ],
+                        "points_balance": [
+                            "0.00",
+                            "1519.12"
+                        ],
+                        "lifetime_points": [
+                            "0.00",
+                            "1519.12"
+                        ],
+                        "tier_evaluated_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "next_value": [
+                            223,
+                            224
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9
+                    },
+                    "changes": {
+                        "next_value": [
+                            87,
+                            88
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoice_items": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 705
+                    },
+                    "changes": {
+                        "loyalty_points": [
+                            null,
+                            "1519.1200"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "invoices": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 224
+                    },
+                    "changes": {
+                        "payment_status_id": [
+                            15,
+                            17
+                        ],
+                        "paid_amount": [
+                            "0.00",
+                            "1519.12"
+                        ],
+                        "balance": [
+                            "1519.12",
+                            "0.00"
+                        ],
+                        "updated_at": [
+                            "2026-08-14 18:37:29",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "loyalty_point_transactions": {
+            "inserted": [
+                {
+                    "id": 94,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000008",
+                    "customer_id": 6,
+                    "program_id": 1,
+                    "invoice_id": 224,
+                    "reference_type": null,
+                    "reference_id": null,
+                    "loyalty_transaction_type_id": 2,
+                    "points": "1519.12",
+                    "balance_after": "1519.12",
+                    "expires_at": "2027-06-15",
+                    "description": "Earned on invoice I2612000075",
+                    "is_reversed": 0,
+                    "reversed_at": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "transaction_claims": {
+            "inserted": [
+                {
+                    "id": 266,
+                    "tenant_id": 1,
+                    "claim_number": "CLM-000223",
+                    "transaction_id": 255,
+                    "invoice_id": 224,
+                    "amount": "1519.12",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 255,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 6,
+                    "branch_id": 1,
+                    "payment_method_id": 1,
+                    "card_machine_id": null,
+                    "status_id": 20,
+                    "amount": "9000.00",
+                    "used_amount": "1519.12",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-10 00:00:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,131 @@
+{
+    "id": "screens/transactions/create-cheque",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.customer_id": "9",
+                        "data.amount": 19691.73
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.payment_method_id": "4"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/transactions/254",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.cheque_number": "000123",
+                        "data.cheque_bank": "BOC",
+                        "data.cheque_date": "2026-06-30"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.allocated",
+                    "description": "Admin User allocated 0 from a transaction of 19691.73. Remaining credit: 19691.73.",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 254,
+                    "context": "{\"amount\": \"19691.73\", \"allocated\": \"0\", \"leftover_credit\": \"19691.73\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 9,
+                    "branch_id": 1,
+                    "payment_method_id": 4,
+                    "card_machine_id": null,
+                    "status_id": 18,
+                    "amount": "19691.73",
+                    "used_amount": "0.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "19691.73",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 15:30:00",
+                    "cheque_number": "000123",
+                    "cheque_bank": "BOC",
+                    "cheque_branch_code": null,
+                    "cheque_date": "2026-06-30",
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

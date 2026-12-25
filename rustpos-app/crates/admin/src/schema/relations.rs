@@ -43,14 +43,17 @@ impl<'a> Link<'a> {
     /// The related model's rows, whoever they belong to.
     pub async fn everyone(&self, node: &Node) -> laravel::Result<Query> {
         self.relationship
-            .limit(&node.cx, visible(self.relation, self.model).await?)
+            .limit(
+                &node.cx,
+                visible(self.relation, self.model, &self.relationship.pivot).await?,
+            )
             .await
     }
 
     /// The rows of the record.
     async fn own(&self, node: &Node) -> laravel::Result<Option<Query>> {
         let Some(owner) = &self.owner else { return Ok(None) };
-        let query = visible(self.relation, self.model).await?;
+        let query = visible(self.relation, self.model, &self.relationship.pivot).await?;
         let condition = belonging(owner, self.relation, self.model, &self.relationship.pivot).await?;
 
         self.relationship
@@ -68,12 +71,14 @@ impl<'a> Link<'a> {
     }
 }
 
-async fn visible(relation: &Relation, model: &ModelEntry) -> laravel::Result<Query> {
+/// With pivot values, the relation's own condition is their `wherePivot`: it is asked of the pivot
+/// table ([`pivot_keys`]), since the related table has no such column.
+async fn visible(relation: &Relation, model: &ModelEntry, pivot: &Map<String, Value>) -> laravel::Result<Query> {
     let query = (model.query)(relation.without).await?;
 
     Ok(match relation.limit {
-        Some(limit) => limit(query),
-        None => query,
+        Some(limit) if pivot.is_empty() => limit(query),
+        _ => query,
     })
 }
 
@@ -209,7 +214,7 @@ async fn related(record: &Record, name: &str) -> laravel::Result<Option<(&'stati
     };
     let model = registry::model(relation.class)?;
     let condition = belonging(record, relation, model, &Map::new()).await?;
-    let query = visible(relation, model).await?.filter(condition);
+    let query = visible(relation, model, &Map::new()).await?.filter(condition);
 
     Ok(Some((relation, query.all().await?)))
 }

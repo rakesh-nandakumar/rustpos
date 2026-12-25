@@ -1,0 +1,73 @@
+{
+  "id": "screens/transactions/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/transactions/create",
+        "press": [
+          {
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.customer_id": "3"
+            }
+          },
+          {
+            "set": {
+              "data.payment_method_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.branch_id": "1",
+              "data.amount": "1000"
+            }
+          },
+          {
+            "mount": "add",
+            "context": {
+              "schemaComponent": "form.invoice_allocations"
+            }
+          },
+          {
+            "set": {
+              "data.invoice_allocations.#0.invoice_id": "26"
+            }
+          },
+          {
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.amount": "500000"
+            }
+          },
+          {
+            "mount": "add",
+            "context": {
+              "schemaComponent": "form.invoice_allocations"
+            }
+          },
+          {
+            "set": {
+              "data.invoice_allocations.#1.invoice_id": "126"
+            }
+          },
+          {
+            "set": {
+              "data.invoice_allocations.#1.amount": "250.50",
+              "data.note": "Settled at the counter",
+              "data.reference": "R-1"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

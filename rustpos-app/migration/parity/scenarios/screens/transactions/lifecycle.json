@@ -1,0 +1,68 @@
+{
+  "id": "screens/transactions/lifecycle",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/transactions",
+        "press": [
+          {
+            "mount": "approve",
+            "context": {
+              "recordKey": "251",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "revert",
+            "context": {
+              "recordKey": "251",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "reject",
+            "context": {
+              "recordKey": "251",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "reason": "Cheque bounced"
+            }
+          },
+          {
+            "mount": "revert",
+            "context": {
+              "recordKey": "248",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "reject",
+            "context": {
+              "recordKey": "250",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

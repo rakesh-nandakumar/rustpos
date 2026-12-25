@@ -9,6 +9,8 @@ use laravel::session::Session;
 use laravel::time::tz::TimeZone;
 use laravel::validation::InvalidInput;
 
+use services::pos_session_service::DEVICE_TILL_SESSION_KEY;
+
 use crate::http::central_guard;
 use crate::models::User;
 use crate::models::central::Tenant;
@@ -70,6 +72,7 @@ pub async fn identify_tenant(auth: Auth<User>, request: Request, next: Next) -> 
 pub async fn resolve_branch(session: Session, request: Request, next: Next) -> laravel::Result<Response> {
     let context = context::current();
     context.set_pos_branch_id(session.get::<u64>("pos_branch_id"));
+    context.set_pos_till_id(session.get::<u64>(DEVICE_TILL_SESSION_KEY));
     if context.check() {
         let branches: Vec<u64> = context.branches().await?.iter().map(|branch| branch.id).collect();
         let query = request.query::<BranchQuery>().await?;

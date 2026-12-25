@@ -1,0 +1,289 @@
+{
+    "id": "screens/transactions/create-card",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Front counter",
+                        "branch_id": 1,
+                        "provider": "Sampath",
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-05-01 09:00:00",
+                        "updated_at": "2026-05-01 09:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "card_machines": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.customer_id": "5",
+                        "data.amount": 4992.29
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.payment_method_id": "2"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1",
+                        "data.amount": "750"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.card_machine_id": "The card machine field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/transactions/254",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.card_machine_id": "9001"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.issued_overpayment",
+                    "description": "Admin User issued a credit note of 750 due to overpayment (transaction #254).",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 87,
+                    "context": "{\"amount\": \"750\", \"transaction_id\": \"254\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.allocated",
+                    "description": "Admin User allocated 0 from a transaction of 750. Remaining credit: 750.",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 254,
+                    "context": "{\"amount\": \"750\", \"allocated\": \"0\", \"leftover_credit\": \"750\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "card_machine_movements": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "card_machine_id": 9001,
+                    "type": "in",
+                    "source": "sale",
+                    "amount": "750.00",
+                    "transaction_id": 254,
+                    "invoice_id": null,
+                    "return_id": null,
+                    "settlement_id": null,
+                    "pos_session_id": null,
+                    "reason": null,
+                    "reference": null,
+                    "note": "Payment TRN-000211",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "credit_notes": {
+            "inserted": [
+                {
+                    "id": 87,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600087",
+                    "customer_id": 5,
+                    "return_id": null,
+                    "claimed_invoice_id": null,
+                    "status_id": 23,
+                    "amount": "750.00",
+                    "applied_amount": null,
+                    "note": "Auto-generated from overpayment on transaction #254",
+                    "issued_at": "2026-06-15 15:30:00",
+                    "claimed_at": null,
+                    "voided_at": null,
+                    "void_reason": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 37
+                    },
+                    "changes": {
+                        "balance": [
+                            "957.69",
+                            "1707.69"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 5,
+                    "type": "credit_in",
+                    "amount": "750.00",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 87,
+                    "balance_after": "1707.69",
+                    "note": "Credit note CN-202600087 issued from overpayment.",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "next_value": [
+                            211,
+                            212
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9
+                    },
+                    "changes": {
+                        "next_value": [
+                            87,
+                            88
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transactions": {
+            "inserted": [
+                {
+                    "id": 254,
+                    "tenant_id": 1,
+                    "transaction_number": "TRN-000211",
+                    "customer_id": 5,
+                    "branch_id": 1,
+                    "payment_method_id": 2,
+                    "card_machine_id": 9001,
+                    "status_id": 20,
+                    "amount": "750.00",
+                    "used_amount": "0.00",
+                    "usable_amount": "0.00",
+                    "usable_pending": "0.00",
+                    "reference": null,
+                    "note": null,
+                    "taken_on": "2026-06-15 15:30:00",
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch_code": null,
+                    "cheque_date": null,
+                    "custom_fields": null,
+                    "cheque_reminder_sent_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null,
+                    "pos_session_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

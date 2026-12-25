@@ -126,7 +126,7 @@ pub async fn product_by_code(code: &str) -> laravel::Result<Option<Product>> {
 }
 
 /// Every product on an invoice, deleted or not.
-async fn sold() -> laravel::Result<Builder<Product>> {
+pub async fn sold() -> laravel::Result<Builder<Product>> {
     let was_sold = InvoiceItem::scoped()
         .await?
         .filter(InvoiceItem::invoice.exists_where(Invoice::visible().await?))

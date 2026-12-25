@@ -2,6 +2,7 @@
 
 pub mod filters;
 pub mod label_print;
+pub mod return_flow;
 pub mod selects;
 pub mod statuses;
 pub mod till_filter;

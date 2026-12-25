@@ -13,6 +13,7 @@ pub(crate) mod tree;
 pub(crate) mod validation;
 
 pub use component::*;
+pub use rules::is_email;
 
 use serde_json::Value;
 

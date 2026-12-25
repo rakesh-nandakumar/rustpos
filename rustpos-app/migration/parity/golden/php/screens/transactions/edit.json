@@ -1,0 +1,148 @@
+{
+    "id": "screens/transactions/edit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Front counter",
+                        "branch_id": 1,
+                        "provider": "Sampath",
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-05-01 09:00:00",
+                        "updated_at": "2026-05-01 09:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "card_machines": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.amount": "The amount field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.amount": ""
+                    }
+                },
+                {
+                    "errors": {
+                        "data.amount": "The amount field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.payment_method_id": "2",
+                        "data.amount": "2100"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/transactions/253",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.card_machine_id": "9001",
+                        "data.reference": "EDIT-1"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "card_machine_movements": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "card_machine_id": 9001,
+                    "type": "in",
+                    "source": "sale",
+                    "amount": "2100.00",
+                    "transaction_id": 253,
+                    "invoice_id": null,
+                    "return_id": null,
+                    "settlement_id": null,
+                    "pos_session_id": null,
+                    "reason": null,
+                    "reference": "EDIT-1",
+                    "note": "Payment TRN-000210 taken",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "transactions": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 253
+                    },
+                    "changes": {
+                        "payment_method_id": [
+                            1,
+                            2
+                        ],
+                        "card_machine_id": [
+                            null,
+                            9001
+                        ],
+                        "amount": [
+                            "2124.85",
+                            "2100.00"
+                        ],
+                        "reference": [
+                            null,
+                            "EDIT-1"
+                        ],
+                        "taken_on": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-23 00:00:00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

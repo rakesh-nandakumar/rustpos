@@ -1,0 +1,123 @@
+{
+  "id": "screens/vouchers/bulk-create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers",
+        "press": [
+          {
+            "mount": "bulkCreate"
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.voucher_type_id": "3"
+            }
+          },
+          {
+            "set": {
+              "mountedActions.0.data.prefix": "sv",
+              "mountedActions.0.data.from": "6000",
+              "mountedActions.0.data.to": "5999"
+            }
+          },
+          {
+            "set": {
+              "mountedActions.0.data.to": "6004",
+              "mountedActions.0.data.digits": "6"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.discount_value": "15",
+              "mountedActions.0.data.minimum_purchase": "100",
+              "mountedActions.0.data.branch_id": "2",
+              "mountedActions.0.data.valid_from": "2026-07-01",
+              "mountedActions.0.data.valid_until": "2026-07-31",
+              "mountedActions.0.data.is_stackable": true,
+              "mountedActions.0.data.batch_reference": "  "
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "bulkCreate"
+          },
+          {
+            "set": {
+              "mountedActions.0.data.voucher_type_id": "3",
+              "mountedActions.0.data.from": "6003",
+              "mountedActions.0.data.to": "6008",
+              "mountedActions.0.data.prefix": "SV",
+              "mountedActions.0.data.digits": "6"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.voucher_type_id": "2"
+            }
+          },
+          {
+            "set": {
+              "mountedActions.0.data.prefix": "G",
+              "mountedActions.0.data.from": "1",
+              "mountedActions.0.data.to": "3",
+              "mountedActions.0.data.digits": "",
+              "mountedActions.0.data.initial_balance": "1000",
+              "mountedActions.0.data.is_active": false,
+              "mountedActions.0.data.batch_reference": "Book A"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "bulkCreate"
+          },
+          {
+            "set": {
+              "mountedActions.0.data.voucher_type_id": "5",
+              "mountedActions.0.data.prefix": "R",
+              "mountedActions.0.data.from": "1",
+              "mountedActions.0.data.to": "20000",
+              "mountedActions.0.data.initial_balance": "0"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.to": "2"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.initial_balance": "250",
+              "mountedActions.0.data.is_partial_redemption": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

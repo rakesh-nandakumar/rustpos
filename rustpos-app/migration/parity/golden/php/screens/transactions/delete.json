@@ -1,0 +1,93 @@
+{
+    "id": "screens/transactions/delete",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Transaction deleted and invoice balances updated.",
+                            "body": null,
+                            "status": "success"
+                        },
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "invoices": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 602
+                    },
+                    "changes": {
+                        "payment_status_id": [
+                            17,
+                            15
+                        ],
+                        "paid_amount": [
+                            "2124.85",
+                            "0.00"
+                        ],
+                        "balance": [
+                            "0.00",
+                            "2124.85"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transactions": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 253
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

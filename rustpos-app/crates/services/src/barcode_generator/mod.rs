@@ -3,8 +3,12 @@
 //! Barcodes are Code 128, because it takes the letters of a SKU such as `JWL-GEN-001`; EAN and UPC
 //! only take digits. The bars are those of picqer/php-barcode-generator, which PHP draws with.
 
+mod gd_font;
+mod labelled;
 mod png;
 mod symbols;
+
+pub use labelled::labelled;
 
 use crate::support::{exceptions, php};
 use symbols::Bar;

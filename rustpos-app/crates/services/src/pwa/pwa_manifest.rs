@@ -27,6 +27,11 @@ pub struct Pwa {
     pub description: String,
     #[env("APP_LOCALE", default = "en")]
     pub locale: String,
+    /// Comma-separated, for `assetlinks.json`.
+    #[env("PWA_ANDROID_PACKAGE_NAMES", default = "")]
+    pub android_package_names: String,
+    #[env("PWA_ANDROID_SHA256_FINGERPRINTS", default = "")]
+    pub android_fingerprints: String,
 }
 
 /// The parts of `config/tenancy.php` that a URL needs.

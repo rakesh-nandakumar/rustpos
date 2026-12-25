@@ -43,6 +43,8 @@ pub enum Visitor<'a> {
     Operator(&'a CentralAdmin),
     /// A user who chose a branch in the panel's switcher.
     UserAt(&'a User, u64),
+    /// A user whose session has these values, such as the till of the browser.
+    UserWith(&'a User, &'a Value),
 }
 
 impl<'a> From<&'a User> for Visitor<'a> {
@@ -64,6 +66,7 @@ impl Visitor<'_> {
             Self::UserAt(user, branch) => request
                 .acting_as(user)
                 .with_session(json!({ "selected_branch_id": branch })),
+            Self::UserWith(user, session) => request.acting_as(user).with_session(session.clone()),
             Self::Operator(admin) => {
                 let fingerprint = digest::keyed(admin.password.as_str());
                 request.with_session(json!({ "login_central": { "id": admin.id, "fingerprint": fingerprint } }))
@@ -228,6 +231,14 @@ impl Page<'_> {
         }
 
         inner
+    }
+
+    /// The screen inside this one that has this key.
+    pub async fn into_embedded(self, key: &str) -> Self {
+        let mut nodes = self.screen["view"]["embedded"].as_array().into_iter().flatten();
+        let node = nodes.find(|node| node["key"] == key).expect("the page has the screen");
+
+        self.inner(node).await
     }
 
     /// Opens a relation manager's tab.

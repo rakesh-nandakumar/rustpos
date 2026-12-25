@@ -1,0 +1,127 @@
+{
+    "id": "screens/vouchers/no-permission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "role_permissions": {
+                "inserted": [
+                    {
+                        "role_id": 2,
+                        "permission_id": 293
+                    },
+                    {
+                        "role_id": 2,
+                        "permission_id": 294
+                    }
+                ]
+            }
+        },
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.reason": "duplicate"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.reason": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.operation": "void",
+                        "modal.0.pick_by": "batch",
+                        "modal.0.batch_reference": "x"
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "refused": 403
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.voucher_type_id": "3",
+                        "data.discount_type_id": "2",
+                        "data.usage_limit": 1
+                    }
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The selected branch (optional) is invalid."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.code": "KANDY1",
+                        "data.branch_id": "1"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

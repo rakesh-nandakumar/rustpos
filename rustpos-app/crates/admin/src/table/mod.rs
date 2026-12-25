@@ -8,7 +8,7 @@ mod run;
 
 pub use column::*;
 pub use filter::*;
-pub use run::{containing, contains_words};
+pub use run::{containing, contains_words, load_relations};
 
 use data::tenancy::Scoped;
 use serde_json::Value;

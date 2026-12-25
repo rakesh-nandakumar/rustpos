@@ -953,6 +953,12 @@ fn found_in<'a>(
 }
 
 /// `$query->with(['salesOrder.customer', 'unit'])`: relations, and the relations of their rows.
+/// Laravel's `load([..])` for records that are already read: relations by their PHP names, with
+/// `a.b` for the relations of a relation.
+pub async fn load_relations(records: &mut [Record], paths: &[&str]) -> laravel::Result<()> {
+    load_paths(records, paths.to_vec()).await
+}
+
 fn load_paths<'a>(records: &'a mut [Record], paths: Vec<&'a str>) -> BoxFuture<'a, laravel::Result<()>> {
     Box::pin(async move {
         let Some(first) = records.first() else { return Ok(()) };

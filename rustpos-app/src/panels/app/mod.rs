@@ -3,6 +3,7 @@
 mod concerns;
 pub mod exports;
 mod pages;
+mod quick_customer_create;
 pub mod resources;
 mod support;
 mod widgets;
@@ -32,9 +33,10 @@ pub fn panel() -> Panel {
             &AuditLogResource,
             &BranchResource,
             &CardMachineResource,
+            &CartDiscountResource,
             &CreditNoteResource,
             &DamageResource,
-            &CartDiscountResource,
+            &DealResource,
             &CustomOrderResource,
             &DepartmentResource,
             &DiscountAuthorizationResource,
@@ -52,6 +54,7 @@ pub fn panel() -> Panel {
             &ProductSerialResource,
             &QuotationResource,
             &RepairResource,
+            &ReturnResource,
             &StockTransferResource,
             &BinCardResource,
             &StockAdjustmentResource,
@@ -60,6 +63,7 @@ pub fn panel() -> Panel {
             &SupplierPaymentResource,
             &SupplierResource,
             &TillResource,
+            &TransactionResource,
             &UnitOfMeasureResource,
             &UnlistedItemCodeResource,
             &LoyaltyBalanceResource,
@@ -72,7 +76,7 @@ pub fn panel() -> Panel {
         pages: vec![&pages::Dashboard],
         widgets: vec![&widgets::AccountBannerWidget, &widgets::ClockWidget],
         embedded_widgets: Vec::new(),
-        screens: Vec::new(),
+        screens: vec![&quick_customer_create::QuickCustomerCreate],
         navigation_groups: vec![
             "Point of Sale",
             "Sales",

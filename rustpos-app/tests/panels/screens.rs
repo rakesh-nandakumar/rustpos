@@ -119,8 +119,14 @@ pub fn seeds() -> Vec<String> {
         .collect()
 }
 
-/// The line with its breakpoints in one order, which doesn't matter: `span: {"lg":2,"sm":1}`.
+/// The line with its breakpoints in one order, which doesn't matter: `span: {"lg":2,"sm":1}`, and
+/// without the key of a new request, which is another one each time.
 fn in_order(line: &str) -> String {
+    if let Some((field, key)) = line.split_once(" = ")
+        && is_row_key(key.trim_matches('"'))
+    {
+        return format!("{field} = *");
+    }
     let part = |part: &str| {
         let (name, columns) = part.split_once(": {")?;
         if !["columns", "span"].contains(&name) {
@@ -289,12 +295,28 @@ impl Sheet {
             self.line("tab", tab["key"].as_str(), &props);
         }
         self.schema(&view["content"]);
-        if let Some(html) = view["html"].as_str() {
-            self.line("page html", None, &[("text", strip(html).into())]);
-        }
         if !list(&view["formActions"]).is_empty() {
             self.actions(&view["formActions"], "form action");
             self.data(&page.state()["data"], "data");
+        }
+        if let Some(html) = view["html"].as_str() {
+            // Filament draws the breadcrumbs and the heading in the same view, and the screens inside it.
+            let labels = list(&view["breadcrumbs"]).iter().map(|crumb| plain(crumb, "label"));
+            let mut text = labels
+                .chain([plain(view, "heading")])
+                .filter_map(|part| part.as_str().map(str::to_owned))
+                .collect::<Vec<_>>();
+            let mut html = html.to_owned();
+            for node in list(&view["embedded"]) {
+                let place = format!(
+                    r#"<div data-embedded="{}" wire:ignore></div>"#,
+                    node["key"].as_str().unwrap_or_default()
+                );
+                let inner = page.embedded(node).await;
+                html = html.replace(&place, inner["html"].as_str().unwrap_or_default());
+            }
+            text.push(strip(&html));
+            self.line("page html", None, &[("text", text.join(" ").into())]);
         }
         for manager in list(&view["relationManagers"]["items"]) {
             self.line("relation", plain(manager, "label").as_str(), &[]);

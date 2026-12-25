@@ -209,9 +209,11 @@ What a page's screen draws:
   "tabs": { "active": "all", "items": [{ "key": "all", "label": "All", "badge": null, "badgeColor": null, "icon": null }] },
   "content": [Node], "formActions": [Action], "stickyFormActions": false, "submit": "save",
   "relationManagers": { "active": "0", "items": [{ "key": "0", "label": "Products", "badge": null, "icon": null }], "content": [Node] },
-  "subNavigation": [{ "label": "Settings", "icon": null, "url": "…", "active": true }], "maxContentWidth": null, "html": null, "modals": [Modal]
+  "subNavigation": [{ "label": "Settings", "icon": null, "url": "…", "active": true }], "maxContentWidth": null, "html": null, "embedded": [Node], "modals": [Modal]
 }
 ```
+
+`html` is the page's own view, `Page::view()`. The browser shows it in place of `content` and `formActions`, as in Filament, but the form is still there to fill, check and save. `embedded` has the screens inside it (`Page::embedded_screens()`), each drawn into the element that has its key in `data-embedded`.
 
 `subNavigation` has the record's own pages: `Resource::record_sub_navigation()` names their routes, and each page's `navigation()` has the label and icon. They stand as tabs under the heading.
 

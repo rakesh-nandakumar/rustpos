@@ -1,7 +1,6 @@
 {# Letterhead for the A4 till reports: business on the left, report title on
     the right. The logo is skipped in the PDF ($forPdf) — DomPDF runs with
     remote fetching off, and the logo is a URL. #}
-{%- set contacts = array_map %}
 <table class="letterhead">
     <tr>
         <td>
@@ -12,8 +11,8 @@
             {% if business.address is not null %}
                 <p class="brand-sub">{{ business.address }}</p>
             {% endif %}
-            {% if contacts != [] %}
-                <p class="brand-sub">{{ contacts|implode(" · ") }}</p>
+            {% if business.contact_lines %}
+                <p class="brand-sub">{% for line in business.contact_lines %}{{ line.label }} {{ line.value }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
             {% endif %}
         </td>
         <td class="r">

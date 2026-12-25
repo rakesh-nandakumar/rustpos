@@ -1,0 +1,112 @@
+{
+  "id": "screens/vouchers/range",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO vouchers (id, tenant_id, uuid, code, name, voucher_type_id, discount_value, is_active, status_id, batch_reference, minimum_purchase, used_count, is_partial_redemption, is_stackable, created_at, updated_at) SELECT 9000 + n, 1, CONCAT('01J000000000000000000090', n), CONCAT('BK', n), 'Discount Voucher', 3, 5, 1, 62, 'Book', 0, 0, 0, 0, '2026-05-01 00:00:00', '2026-05-01 00:00:00' FROM (SELECT 1 n UNION SELECT 2 UNION SELECT 3 UNION SELECT 10) t"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers",
+        "press": [
+          {
+            "mount": "rangeUpdate"
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.operation": "deactivate",
+              "mountedActions.0.data.prefix": "bk",
+              "mountedActions.0.data.from": "2",
+              "mountedActions.0.data.to": "10"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "rangeUpdate"
+          },
+          {
+            "set": {
+              "mountedActions.0.data.operation": "deactivate",
+              "mountedActions.0.data.prefix": "BK",
+              "mountedActions.0.data.from": "2",
+              "mountedActions.0.data.to": "3"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "rangeUpdate"
+          },
+          {
+            "set": {
+              "mountedActions.0.data.operation": "activate",
+              "mountedActions.0.data.prefix": "ZZ",
+              "mountedActions.0.data.from": "1",
+              "mountedActions.0.data.to": "5"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.operation": "void",
+              "mountedActions.0.data.pick_by": "batch"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.batch_reference": "Book",
+              "mountedActions.0.data.reason": "other"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "mountedActions.0.data.reason": "duplicate"
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "rangeUpdate"
+          },
+          {
+            "set": {
+              "mountedActions.0.data.operation": "activate",
+              "mountedActions.0.data.pick_by": "batch"
+            }
+          },
+          {
+            "set": {
+              "mountedActions.0.data.batch_reference": "Book"
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

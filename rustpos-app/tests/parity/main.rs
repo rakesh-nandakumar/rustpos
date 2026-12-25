@@ -344,7 +344,12 @@ async fn play(app: &Application, scenario: &Value, setup: &Value) -> laravel::Re
 
             let context = app::tenancy::context::current();
             let principal = context.principal();
+            let mut session = scenario["session"].clone();
+            if let (Some(values), Some(branch)) = (session.as_object_mut(), scenario["branch"].as_u64()) {
+                values.insert("selected_branch_id".to_owned(), branch.into());
+            }
             let visitor = match (&principal, scenario["branch"].as_u64()) {
+                (Some(Principal::User(user)), _) if session.is_object() => Some(Visitor::UserWith(user, &session)),
                 (Some(Principal::Central(operator)), _) => Some(Visitor::Operator(operator)),
                 (Some(Principal::User(user)), Some(branch)) => Some(Visitor::UserAt(user, branch)),
                 (Some(Principal::User(user)), None) => Some(Visitor::User(user)),

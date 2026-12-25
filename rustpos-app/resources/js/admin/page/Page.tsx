@@ -1,5 +1,6 @@
 /** A resource's or custom page: header, widgets, content, form actions and relation managers. */
-import { type ReactNode, useEffect } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ActionView } from '../actions';
 import { Modals } from '../Modal';
 import { str } from '../runtime/state';
@@ -131,6 +132,13 @@ function Widget({ node }: { node: ComponentNode }): ReactNode {
     return node.screen ? <ScreenView data={node.screen} /> : null;
 }
 
+/** A screen inside the page's own HTML, at the place that the HTML keeps for it. */
+function EmbeddedInHtml({ node }: { node: ComponentNode }): ReactNode {
+    const [place, setPlace] = useState<Element | null>(null);
+    useEffect(() => setPlace(document.querySelector(`[data-embedded="${node.key}"]`)), [node.key]);
+    return place && createPortal(<Widget node={node} />, place);
+}
+
 /** The record's pages on a small screen, where the tabs are hidden. */
 function SubNavigationMenu({ items }: { items: NonNullable<PageView['subNavigation']> }) {
     return (
@@ -243,8 +251,14 @@ export function Page({ view, unsavedAlerts }: { view: PageView; unsavedAlerts?: 
                             className="fi-wi fi-header-widgets"
                         />
                         {view.tabs && <Tabs tabs={view.tabs} property="activeTab" label="Tabs" />}
-                        {view.html && <Html html={view.html} />}
-                        {view.submit ? (
+                        {view.html ? (
+                            <>
+                                <Html html={view.html} />
+                                {view.embedded?.map((node) => (
+                                    <EmbeddedInHtml key={node.key} node={node} />
+                                ))}
+                            </>
+                        ) : view.submit ? (
                             <form
                                 className="fi-sc-form"
                                 id="form"

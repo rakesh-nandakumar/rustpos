@@ -1,0 +1,87 @@
+{
+  "id": "screens/vouchers/no-permission",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO role_permissions (role_id, permission_id) SELECT 2, id FROM permissions WHERE name IN ('isms_vouchers.access', 'isms_vouchers.create')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers",
+        "press": [
+          {
+            "mount": "void",
+            "context": {
+              "recordKey": "1",
+              "table": true
+            }
+          },
+          {
+            "submit": {
+              "reason": "duplicate"
+            }
+          },
+          {
+            "mount": "deactivate",
+            "context": {
+              "recordKey": "1",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "rangeUpdate"
+          },
+          {
+            "submit": {
+              "operation": "void",
+              "pick_by": "batch",
+              "batch_reference": "x"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers/1/edit",
+        "press": [
+          {
+            "call": "save"
+          }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers/create",
+        "press": [
+          {
+            "set": {
+              "data.voucher_type_id": "3"
+            }
+          },
+          {
+            "set": {
+              "data.code": "KANDY1",
+              "data.branch_id": "1"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

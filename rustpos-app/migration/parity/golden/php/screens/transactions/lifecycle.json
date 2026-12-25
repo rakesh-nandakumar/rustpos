@@ -1,0 +1,300 @@
+{
+    "id": "screens/transactions/lifecycle",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "approve"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Transaction approved.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "revert"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "This transaction issued credit note CN-202600087 for its unallocated amount when it was confirmed. Void that credit note first, then it can be reverted.",
+                            "body": null,
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "reject"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "This transaction issued credit note CN-202600087 for its unallocated amount when it was confirmed. Void that credit note first, then it can be rejected.",
+                            "body": null,
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "revert"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Transaction moved back to pending.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "reject"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "This transaction issued credit note CN-202600037 for its unallocated amount when it was confirmed. Void that credit note first, then it can be rejected.",
+                            "body": null,
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.issued_overpayment",
+                    "description": "Admin User issued a credit note of 18385.46 due to overpayment (transaction #251).",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 87,
+                    "context": "{\"amount\": \"18385.46\", \"transaction_id\": \"251\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.approved",
+                    "description": "Admin User approved transaction Transaction#251.",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 251,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "transaction.reverted_to_pending",
+                    "description": "Admin User reverted transaction Transaction#248 to pending status.",
+                    "subject_type": "App\\Models\\Sales\\Transaction",
+                    "subject_id": 248,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "credit_notes": {
+            "inserted": [
+                {
+                    "id": 87,
+                    "tenant_id": 1,
+                    "cn_number": "CN-202600087",
+                    "customer_id": 7,
+                    "return_id": null,
+                    "claimed_invoice_id": null,
+                    "status_id": 23,
+                    "amount": "18385.46",
+                    "applied_amount": null,
+                    "note": "Auto-generated from overpayment on transaction #251",
+                    "issued_at": "2026-06-15 15:30:00",
+                    "claimed_at": null,
+                    "voided_at": null,
+                    "void_reason": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 28
+                    },
+                    "changes": {
+                        "balance": [
+                            "8997.83",
+                            "27383.29"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 7,
+                    "type": "credit_in",
+                    "amount": "18385.46",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 87,
+                    "balance_after": "27383.29",
+                    "note": "Credit note CN-202600087 issued from overpayment.",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9
+                    },
+                    "changes": {
+                        "next_value": [
+                            87,
+                            88
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "transactions": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 248
+                    },
+                    "changes": {
+                        "status_id": [
+                            21,
+                            18
+                        ],
+                        "usable_pending": [
+                            "0.00",
+                            "5078.89"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 251
+                    },
+                    "changes": {
+                        "status_id": [
+                            18,
+                            20
+                        ],
+                        "usable_pending": [
+                            "18385.46",
+                            "0.00"
+                        ],
+                        "updated_at": [
+                            "2026-10-26 12:35:26",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

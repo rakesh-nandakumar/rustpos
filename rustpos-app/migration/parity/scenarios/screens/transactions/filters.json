@@ -1,0 +1,35 @@
+{
+  "id": "screens/transactions/filters",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/transactions",
+        "press": [
+          {
+            "set": {
+              "tableFilters.status.value": "pending"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.till_id.value": "1",
+              "tableFilters.status.value": null
+            }
+          },
+          {
+            "set": {
+              "tableFilters.till_id.value": null,
+              "tableFilters.rep.value": "1",
+              "tableFilters.taken_on.from": "2026-12-01",
+              "tableSearch": "Armstrong"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+    "id": "screens/vouchers/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.voucher_type_id": "The voucher type field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.voucher_type_id": "The voucher type field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.voucher_type_id": "2",
+                        "data.initial_balance": 0,
+                        "data.is_partial_redemption": true,
+                        "data.valid_until": "2027-06-15"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.voucher_type_id": "The voucher type field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.voucher_type_id": "3",
+                        "data.discount_type_id": "2",
+                        "data.usage_limit": 1,
+                        "data.is_partial_redemption": false,
+                        "data.initial_balance": null,
+                        "data.valid_until": null
+                    }
+                },
+                {
+                    "errors": {
+                        "data.code": "The code may only use letters, numbers, -, _ and /.",
+                        "data.discount_value": "The discount value field must be at least 0.",
+                        "data.usage_limit": "The usage limit field must be at least 1.",
+                        "data.valid_until": "The valid until field must be a date after or equal to valid from."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.code": "bad code!",
+                        "data.discount_value": "-1",
+                        "data.usage_limit": "0",
+                        "data.valid_from": "2026-07-10",
+                        "data.valid_until": "2026-07-01"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.code": "The code WELCOME200 is already used by another voucher."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.code": "welcome200",
+                        "data.discount_value": "10",
+                        "data.usage_limit": "",
+                        "data.valid_until": "2026-07-31"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.discount_value": 0,
+                        "data.code": null,
+                        "data.voucher_type_id": null,
+                        "data.discount_type_id": null,
+                        "data.usage_limit": null,
+                        "data.valid_from": null,
+                        "data.valid_until": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.voucher_type_id": "2",
+                        "data.initial_balance": 0,
+                        "data.is_partial_redemption": true,
+                        "data.valid_until": "2027-06-15"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/vouchers",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.code": "GV-1",
+                        "data.initial_balance": "750.5"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.generated",
+                    "description": "Admin User generated voucher SV-100.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 15,
+                    "context": "{\"code\": \"SV-100\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.generated",
+                    "description": "Admin User generated voucher GV-1.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 16,
+                    "context": "{\"code\": \"GV-1\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "vouchers": {
+            "inserted": [
+                {
+                    "id": 15,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000007",
+                    "code": "SV-100",
+                    "name": "Discount Voucher",
+                    "voucher_type_id": 3,
+                    "discount_type_id": 2,
+                    "discount_value": "10.00",
+                    "initial_balance": null,
+                    "remaining_balance": null,
+                    "minimum_purchase": "500.00",
+                    "maximum_discount": "250.00",
+                    "usage_limit": null,
+                    "used_count": 0,
+                    "is_partial_redemption": 0,
+                    "is_stackable": 1,
+                    "is_active": 1,
+                    "customer_id": 7,
+                    "branch_id": 2,
+                    "valid_from": "2026-07-10 00:00:00",
+                    "valid_until": "2026-07-31 00:00:00",
+                    "status_id": 62,
+                    "issued_by_invoice_id": null,
+                    "notes": "Hand written",
+                    "batch_reference": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 16,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000010",
+                    "code": "GV-1",
+                    "name": "Gift Voucher",
+                    "voucher_type_id": 2,
+                    "discount_type_id": null,
+                    "discount_value": "0.00",
+                    "initial_balance": "750.50",
+                    "remaining_balance": "750.50",
+                    "minimum_purchase": "0.00",
+                    "maximum_discount": null,
+                    "usage_limit": null,
+                    "used_count": 0,
+                    "is_partial_redemption": 1,
+                    "is_stackable": 0,
+                    "is_active": 1,
+                    "customer_id": null,
+                    "branch_id": null,
+                    "valid_from": null,
+                    "valid_until": "2027-06-15 00:00:00",
+                    "status_id": 62,
+                    "issued_by_invoice_id": null,
+                    "notes": null,
+                    "batch_reference": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

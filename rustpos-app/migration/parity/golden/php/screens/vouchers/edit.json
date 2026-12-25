@@ -1,0 +1,244 @@
+{
+    "id": "screens/vouchers/edit",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/vouchers",
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/vouchers",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.code": "refund-wb7507",
+                        "data.initial_balance": "999",
+                        "data.is_active": false,
+                        "data.valid_until": "2026-12-31"
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.voucher_type_id": "5",
+                        "data.discount_value": 0,
+                        "data.initial_balance": 0,
+                        "data.minimum_purchase": 0,
+                        "data.is_partial_redemption": true,
+                        "data.discount_type_id": null,
+                        "data.valid_until": null
+                    }
+                },
+                {
+                    "errors": {
+                        "data.code": "The code WELCOME200 is already used by another voucher."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.code": "welcome200",
+                        "data.initial_balance": "300"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/vouchers",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.code": "FLAT500X"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.updated",
+                    "description": "Voucher - Updated on Voucher#1.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 1,
+                    "context": "{\"code\": \"WELCOME200\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.updated",
+                    "description": "Voucher - Updated on Voucher#11.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 11,
+                    "context": "{\"code\": \"REFUND-WB7507\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher.updated",
+                    "description": "Voucher - Updated on Voucher#2.",
+                    "subject_type": "App\\Models\\Vouchers\\Voucher",
+                    "subject_id": 2,
+                    "context": "{\"code\": \"FLAT500X\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "vouchers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "name": [
+                            "Welcome Discount",
+                            "Discount Voucher"
+                        ],
+                        "valid_until": [
+                            "2027-03-23 09:00:00",
+                            "2027-03-23 00:00:00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "code": [
+                            "FLAT500",
+                            "FLAT500X"
+                        ],
+                        "name": [
+                            "Flat 500 Off",
+                            "Refund Voucher"
+                        ],
+                        "voucher_type_id": [
+                            3,
+                            5
+                        ],
+                        "discount_type_id": [
+                            2,
+                            null
+                        ],
+                        "discount_value": [
+                            "500.00",
+                            "0.00"
+                        ],
+                        "initial_balance": [
+                            null,
+                            "300.00"
+                        ],
+                        "remaining_balance": [
+                            null,
+                            "300.00"
+                        ],
+                        "minimum_purchase": [
+                            "3000.00",
+                            "0.00"
+                        ],
+                        "is_partial_redemption": [
+                            0,
+                            1
+                        ],
+                        "valid_until": [
+                            "2027-02-23 09:00:00",
+                            null
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 11
+                    },
+                    "changes": {
+                        "name": [
+                            "Return Refund Voucher",
+                            "Refund Voucher"
+                        ],
+                        "initial_balance": [
+                            "750.00",
+                            "999.00"
+                        ],
+                        "is_active": [
+                            1,
+                            0
+                        ],
+                        "valid_until": [
+                            "2027-06-23 09:00:00",
+                            "2026-12-31 00:00:00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

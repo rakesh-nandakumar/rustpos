@@ -16,6 +16,7 @@ use crate::screen::Screen;
 use crate::table::Table;
 use crate::value::{self, State};
 
+use super::embed::embed;
 use super::host::title_case;
 use super::mounted::validate;
 use super::{tables, url};
@@ -415,14 +416,23 @@ impl PageScreen {
         })
     }
 
-    async fn html(&self, cx: &Cx) -> laravel::Result<Option<String>> {
-        let Some(view) = self.page.view() else { return Ok(None) };
+    /// The page's own view, and the screens inside it. The view only marks their places, so that it
+    /// stays the same while they change.
+    async fn html(&self, cx: &Cx) -> laravel::Result<(Option<String>, Vec<Value>)> {
+        let Some(view) = self.page.view() else {
+            return Ok((None, Vec::new()));
+        };
         let mut data = cx.snapshot();
+        let mut screens = Vec::new();
+        for (key, screen, params) in self.page.embedded_screens(cx).await? {
+            data[key.replace('-', "_")] = format!(r#"<div data-embedded="{key}" wire:ignore></div>"#).into();
+            screens.push(embed(cx, key, screen, params, false).await?);
+        }
         for (name, value) in value::entries(&self.page.view_data(cx).await?) {
             data[name] = value;
         }
 
-        super::views::render(view, &data).map(Some)
+        Ok((Some(super::views::render(view, &data)?), screens))
     }
 }
 
@@ -561,6 +571,7 @@ impl Screen for PageScreen {
     async fn render(&self, cx: &Cx) -> laravel::Result<Value> {
         let title = self.title(cx).await?;
         let heading = self.page.heading(cx).await?;
+        let (html, screens) = self.html(cx).await?;
         let mut view = json!({
             "type": "page",
             "kind": self.kind(),
@@ -584,7 +595,8 @@ impl Screen for PageScreen {
             "relationManagers": self.relation_managers(cx).await?,
             "subNavigation": self.sub_navigation(cx).await?,
             "maxContentWidth": self.page.max_content_width(),
-            "html": self.html(cx).await?,
+            "html": html,
+            "embedded": Some(screens).filter(|screens| !screens.is_empty()),
         });
         if self.kind() == PageKind::Dashboard && self.page.content(cx).await?.is_none() {
             view["content"] = self.widgets(cx, "dashboard", self.panel_widgets()?).await?.into();

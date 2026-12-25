@@ -5,7 +5,7 @@ Ticked does not yet mean checked side by side with PHP. Views and scripts have n
 
 Also required: every dropdown is searchable (done for all screens by `resources/js/searchable-select.ts`).
 
-## Home page and its cards (1 of 20)
+## Home page and its cards (2 of 20)
 
 - [x] Dashboard — `app/Filament/Pages/Dashboard.php`
 - [ ] RoleStatsOverview — `app/Filament/Resources/RoleResource/Widgets/RoleStatsOverview.php`
@@ -25,7 +25,7 @@ Also required: every dropdown is searchable (done for all screens by `resources/
 - [ ] ExpiringStockTable — `app/Livewire/ExpiringStockTable.php`
 - [ ] LowStockTable — `app/Livewire/LowStockTable.php`
 - [ ] NonMovingStockTable — `app/Livewire/NonMovingStockTable.php`
-- [ ] QuickCustomerCreate — `app/Livewire/QuickCustomerCreate.php`
+- [x] QuickCustomerCreate — `app/Livewire/QuickCustomerCreate.php`
 - [ ] ZeroStockTable — `app/Livewire/ZeroStockTable.php`
 
 ## Special pages (1 of 6)
@@ -93,16 +93,16 @@ Also required: every dropdown is searchable (done for all screens by `resources/
 - [ ] till-session-a4 — `resources/views/pos/print/till-session-a4.blade.php`
 - [ ] voucher-encashment-80 — `resources/views/pos/print/voucher-encashment-80.blade.php`
 
-## List and form screens (38 of 60)
+## List and form screens (43 of 60)
 
 - [x] ApprovalPasswordResource — `app/Filament/Resources/ApprovalPasswordResource.php`
 - [x] AuditLogResource — `app/Filament/Resources/AuditLogResource.php`
 - [x] BarcodeLabelResource — `app/Filament/Resources/BarcodeLabelResource.php`
 - [x] BinCardResource — `app/Filament/Resources/BinCardResource.php`
 - [x] BranchResource — `app/Filament/Resources/BranchResource.php`
-- [ ] CardMachineResource — `app/Filament/Resources/CardMachineResource.php`
-- [ ] MovementsRelationManager — `app/Filament/Resources/CardMachineResource/RelationManagers/MovementsRelationManager.php`
-- [ ] SettlementsRelationManager — `app/Filament/Resources/CardMachineResource/RelationManagers/SettlementsRelationManager.php`
+- [x] CardMachineResource — `app/Filament/Resources/CardMachineResource.php`
+- [x] MovementsRelationManager — `app/Filament/Resources/CardMachineResource/RelationManagers/MovementsRelationManager.php`
+- [x] SettlementsRelationManager — `app/Filament/Resources/CardMachineResource/RelationManagers/SettlementsRelationManager.php`
 - [x] CartDiscountResource — `app/Filament/Resources/CartDiscountResource.php`
 - [x] ChequeAccountResource — `app/Filament/Resources/ChequeAccountResource.php`
 - [x] ChequeResource — `app/Filament/Resources/ChequeResource.php`
@@ -133,10 +133,10 @@ Also required: every dropdown is searchable (done for all screens by `resources/
 - [x] ProfitEntryResource — `app/Filament/Resources/ProfitEntryResource.php`
 - [ ] PurchaseOrderResource — `app/Filament/Resources/PurchaseOrderResource.php`
 - [ ] QueuedSaleResource — `app/Filament/Resources/QueuedSaleResource.php`
-- [ ] QuotationResource — `app/Filament/Resources/QuotationResource.php`
+- [x] QuotationResource — `app/Filament/Resources/QuotationResource.php`
 - [x] RepairResource — `app/Filament/Resources/RepairResource.php`
 - [ ] ReturnGrnResource — `app/Filament/Resources/ReturnGrnResource.php`
-- [ ] ReturnResource — `app/Filament/Resources/ReturnResource.php`
+- [x] ReturnResource — `app/Filament/Resources/ReturnResource.php`
 - [ ] RoleResource — `app/Filament/Resources/RoleResource.php`
 - [ ] SalesOrderResource — `app/Filament/Resources/SalesOrderResource.php`
 - [x] StockAdjustmentResource — `app/Filament/Resources/StockAdjustmentResource.php`
@@ -236,7 +236,7 @@ Also required: every dropdown is searchable (done for all screens by `resources/
 | support | 45 | 45 |
 | filament-other | 3 | 29 |
 | asset | 0 | 26 |
-| controller | 2 | 26 |
+| controller | 15 | 26 |
 | view-print | 0 | 25 |
 | command | 2 | 23 |
 | exporter | 0 | 21 |

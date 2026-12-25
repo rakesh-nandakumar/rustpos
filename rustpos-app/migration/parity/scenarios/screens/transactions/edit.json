@@ -1,0 +1,43 @@
+{
+  "id": "screens/transactions/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, provider, is_active, created_by, updated_by, created_at, updated_at) VALUES (9001, 1, 'CM-9001', 'Front counter', 1, 'Sampath', 1, 1, 1, '2026-05-01 09:00:00', '2026-05-01 09:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/transactions/253/edit",
+        "press": [
+          {
+            "set": {
+              "data.amount": ""
+            },
+            "call": "save"
+          },
+          {
+            "set": {
+              "data.payment_method_id": "2",
+              "data.amount": "2100"
+            }
+          },
+          {
+            "set": {
+              "data.card_machine_id": "9001",
+              "data.reference": "EDIT-1"
+            },
+            "call": "save"
+          }
+        ]
+      }
+    }
+  ]
+}

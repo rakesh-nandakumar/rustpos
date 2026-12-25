@@ -1,0 +1,62 @@
+{
+  "id": "screens/vouchers/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers/1/edit",
+        "press": [
+          {
+            "call": "save"
+          }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers/11/edit",
+        "press": [
+          {
+            "set": {
+              "data.code": "refund-wb7507",
+              "data.initial_balance": "999",
+              "data.is_active": false,
+              "data.valid_until": "2026-12-31"
+            },
+            "call": "save"
+          }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers/2/edit",
+        "press": [
+          {
+            "set": {
+              "data.voucher_type_id": "5"
+            }
+          },
+          {
+            "set": {
+              "data.code": "welcome200",
+              "data.initial_balance": "300"
+            },
+            "call": "save"
+          },
+          {
+            "set": {
+              "data.code": "FLAT500X"
+            },
+            "call": "save"
+          }
+        ]
+      }
+    }
+  ]
+}

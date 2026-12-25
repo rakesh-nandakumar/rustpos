@@ -1,0 +1,74 @@
+{
+  "id": "screens/vouchers/bulk-actions",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/vouchers",
+        "press": [
+          {
+            "set": {
+              "selectedTableRecords": [
+                "1",
+                "2",
+                "3"
+              ]
+            }
+          },
+          {
+            "mount": "deactivateSelected",
+            "context": {
+              "table": true,
+              "bulk": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "selectedTableRecords": [
+                "1",
+                "2",
+                "5"
+              ]
+            }
+          },
+          {
+            "mount": "activateSelected",
+            "context": {
+              "table": true,
+              "bulk": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "selectedTableRecords": [
+                "3",
+                "7"
+              ]
+            }
+          },
+          {
+            "mount": "voidSelected",
+            "context": {
+              "table": true,
+              "bulk": true
+            }
+          },
+          {
+            "submit": {
+              "reason": "fraud_suspected"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

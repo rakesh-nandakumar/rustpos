@@ -30,6 +30,10 @@ function replaceHtml(root: Element, html: string): void {
     window.Alpine.morph(root, next, {
         key: (element: Element) => element.getAttribute?.('wire:key') ?? element.id,
         lookahead: false,
+        // What a script or another screen draws in there is theirs.
+        updating(element: Element, _next: Element, _childrenOnly: () => void, skip: () => void) {
+            if (element.nodeType === 1 && element.hasAttribute('wire:ignore')) skip();
+        },
     });
 }
 

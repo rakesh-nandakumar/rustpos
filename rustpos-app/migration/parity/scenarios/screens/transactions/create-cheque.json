@@ -1,0 +1,40 @@
+{
+  "id": "screens/transactions/create-cheque",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/transactions/create",
+        "press": [
+          {
+            "set": {
+              "data.customer_id": "9"
+            }
+          },
+          {
+            "set": {
+              "data.payment_method_id": "4"
+            }
+          },
+          {
+            "mount": "fill_outstanding",
+            "context": {
+              "schemaComponent": "form.amount"
+            }
+          },
+          {
+            "set": {
+              "data.cheque_number": "000123",
+              "data.cheque_bank": "BOC",
+              "data.cheque_date": "2026-06-30"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

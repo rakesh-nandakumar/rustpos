@@ -2,6 +2,7 @@
 import type { AlpineLike } from '../globals';
 import type { Json } from '../types';
 import { sidebar } from './sidebar';
+import { equal } from './state';
 import { type Commit, commitHooks, type ScreenStore } from './store';
 
 const screens = new WeakMap<Element, ScreenStore>();
@@ -20,6 +21,36 @@ export function screenOf(element: Element): ScreenStore | undefined {
 }
 
 const clone = <T>(value: T): T => (value === undefined ? value : (JSON.parse(JSON.stringify(value)) as T));
+
+/** What Alpine has read of a screen's state through `$wire`, and how often each has changed. */
+const watched = new WeakMap<ScreenStore, { values: Map<string, Json | undefined>; changes: Record<string, number> }>();
+
+/**
+ * `$wire.name`. In Livewire it's reactive: an effect or `$watch` that reads it runs again when it
+ * changes.
+ */
+function readReactively(store: ScreenStore, name: string): Json | undefined {
+    const value = store.get(name);
+    let known = watched.get(store);
+    if (!known) {
+        const values = new Map<string, Json | undefined>();
+        const changes = (window.Alpine as AlpineLike).reactive<Record<string, number>>({});
+        let count = 0;
+        store.subscribe(() => {
+            for (const [name, last] of values) {
+                const next = store.get(name);
+                if (equal(last, next)) continue;
+                values.set(name, next);
+                changes[name] = ++count;
+            }
+        });
+        known = { values, changes };
+        watched.set(store, known);
+    }
+    if (!known.values.has(name)) known.values.set(name, value);
+    void known.changes[name];
+    return value;
+}
 
 export interface Uploader {
     (file: File): Promise<string>;
@@ -101,7 +132,7 @@ function wire(element: Element): unknown {
             if (typeof property !== 'string') return undefined;
             if (property in target) return target[property];
             if (property === 'then') return undefined;
-            const value = store.get(property);
+            const value = readReactively(store, property);
             return value !== undefined ? value : (...args: Json[]) => store.call(property, args);
         },
     });
