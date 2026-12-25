@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, BelongsToMany, Changes, Draft, HasMany, HasOne, 
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "deals", morph = "App\\Models\\Promotions\\Deal", hooks)]
+#[model(
+    connection = "shared",
+    table = "deals",
+    morph = "App\\Models\\Promotions\\Deal",
+    hooks
+)]
 pub struct Deal {
     pub id: u64,
     pub tenant_id: Option<u64>,

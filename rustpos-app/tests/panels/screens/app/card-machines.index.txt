@@ -1,0 +1,27 @@
+url /vellix/app/card-machines
+title Card Machines
+heading Card Machines
+subheading
+crumb Card Machines | url: /vellix/app/card-machines
+crumb List
+page action create | label: New card machine | url: /vellix/app/card-machines/create
+table | description: Information The card terminals at your branches and what each is expected to hold: every card payment taken on it, less payments reversed, card refunds and what has been settled to the bank. Click a machine for its statement and settlements, to record a settlement or to adjust its balance. | search: Search
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column identifier | label: Identifier | sortable: true
+  column name | label: Name | sortable: true
+  column branch.name | label: Branch
+  column terminal_id | label: TID
+  column expected_balance | label: Expected balance | sortable: true
+  column last_settled_at | label: Last settled | sortable: true
+  column is_active | label: Active
+  toggleable terminal_id | label: TID
+  rows 0
+  empty | heading: No card machines yet | description: Add the bank card terminals at your counters. Until a branch has one, card payments there are taken without naming a machine.

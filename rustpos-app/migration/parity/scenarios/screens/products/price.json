@@ -1,0 +1,49 @@
+{
+  "id": "screens/products/price",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE main_categories SET department_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE sub_categories SET department_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET department_id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products/60/edit",
+        "press": [
+          {
+            "set": {
+              "data.unified_sale_price": "350",
+              "data.reorder_level": "12.5"
+            },
+            "call": "save"
+          },
+          {
+            "set": {
+              "data.is_active": false
+            },
+            "call": "save"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "screens/cart-discounts/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cart_discounts (id, tenant_id, uuid, name, is_active, starts_at, ends_at, min_cart_value, discount_type_id, discount_value, max_discount_amount, created_by, updated_by, created_at, updated_at) VALUES (9001, 1, '01J00000000000000000009001', 'Old Rule', 1, '2026-05-01 00:00:00', '2026-06-30 00:00:00', 2500.00, 1, 5.00, 300.00, 1, 1, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/cart-discounts/9001/edit",
+        "press": [
+          { "set": { "data.name": "" }, "call": "save" },
+          { "set": { "data.name": "New Rule", "data.discount_type_id": "2", "data.discount_value": "250", "data.max_discount_amount": "", "data.ends_at": "2026-08-15", "data.is_active": false }, "call": "save" }
+        ]
+      }
+    }
+  ]
+}

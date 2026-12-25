@@ -7,13 +7,36 @@
 use crate::support::exceptions;
 
 const UNITS: [&str; 20] = [
-    "", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
-    "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen",
+    "",
+    "One",
+    "Two",
+    "Three",
+    "Four",
+    "Five",
+    "Six",
+    "Seven",
+    "Eight",
+    "Nine",
+    "Ten",
+    "Eleven",
+    "Twelve",
+    "Thirteen",
+    "Fourteen",
+    "Fifteen",
+    "Sixteen",
+    "Seventeen",
+    "Eighteen",
+    "Nineteen",
 ];
 const TENS: [&str; 10] = [
     "", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety",
 ];
-const SCALES: [(u64, &str); 4] = [(1_000_000_000, "Billion"), (1_000_000, "Million"), (1_000, "Thousand"), (1, "")];
+const SCALES: [(u64, &str); 4] = [
+    (1_000_000_000, "Billion"),
+    (1_000_000, "Million"),
+    (1_000, "Thousand"),
+    (1, ""),
+];
 
 /// `amount` is a plain decimal with at most two places, such as `1250.50`.
 pub fn make(amount: &str) -> laravel::Result<String> {
@@ -40,9 +63,8 @@ pub fn make(amount: &str) -> laravel::Result<String> {
 /// `/^\d{1,12}(\.\d{1,2})?$/`, where PHP's `$` also allows one line break at the end.
 fn parse(amount: &str) -> Option<(u64, u64)> {
     let amount = amount.strip_suffix('\n').unwrap_or(amount);
-    let digits = |text: &str, max: usize| {
-        (1..=max).contains(&text.len()) && text.bytes().all(|byte| byte.is_ascii_digit())
-    };
+    let digits =
+        |text: &str, max: usize| (1..=max).contains(&text.len()) && text.bytes().all(|byte| byte.is_ascii_digit());
     let (rupees, cents) = match amount.split_once('.') {
         Some((rupees, cents)) if digits(cents, 2) => (rupees, format!("{cents:0<2}")),
         Some(_) => return None,

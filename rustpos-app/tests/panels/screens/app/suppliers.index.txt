@@ -1,0 +1,181 @@
+url /vellix/app/suppliers
+title Suppliers
+heading Suppliers
+subheading
+crumb Suppliers | url: /vellix/app/suppliers
+crumb List
+page action create | label: New supplier | url: /vellix/app/suppliers/create
+widget SupplierOverview
+  html | text: Total suppliers 18 Suppliers in this list Active suppliers 16 Currently active Owed to suppliers (debit) LKR 323,576,361.74 Current balance, not necessarily overdue Owed by suppliers (credit) LKR 0.00 Current balance in your favour
+table | description: Information Suppliers you buy from, with what you currently owe each one and their status. Search by code, name, business name or city, filter by status — active, inactive or blacklisted — or by supplier category, and sort by outstanding balance. Click a row to view details. Use the row actions to blacklist a supplier (stops new purchases while keeping their history), reinstate them, or delete and restore. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.status_id.value | label: Status | placeholder: All | live: change | options: 3 54=Active; 55=Inactive; 56=Blacklisted
+    Group
+      Select tableFilters.category.value | label: Supplier Category | placeholder: All | live: change | searchable: true
+    Group
+      Select tableFilters.outstanding_balance.value | label: Outstanding Balance | placeholder: All | live: change | options: 2 has_balance=With Outstanding Balance; no_balance=No Outstanding Balance
+    Group
+      Select tableFilters.trashed.value | label: Deleted records | placeholder: Without deleted records | live: change | options: 2 1=With deleted records; 0=Only deleted records
+    Group
+      Select tableFilters.payment_terms_id.value | label: Payment terms | placeholder: All | live: change | searchable: true | options: 6 1=Cash on Delivery; 3=Net 15 Days; 4=Net 30 Days; 5=Net 60 Days; 2=Net 7 Days; 6=Net 90 Days
+    Group
+      TextInput tableFilters.city.value | label: City | live: 500
+  column code | label: Code | sortable: true
+  column name | label: Name | sortable: true
+  column business_name | label: Business name
+  column category | label: Category | sortable: true
+  column city | label: City | sortable: true
+  column phone | label: Phone
+  column outstanding_balance | label: Outstanding balance | sortable: true
+  column status.name | label: Status
+  toggleable category | label: Category
+  toggleable city | label: City
+  toggleable fax | label: Fax / other number | hidden: true
+  toggleable paymentTerms.name | label: Payment Terms | hidden: true
+  toggleable opening_balance | label: Opening balance | hidden: true
+  toggleable deleter.name | label: Deleted by | hidden: true
+  toggleable deleted_at | label: Deleted at | hidden: true
+  rows 18
+  row 1 | url: /vellix/app/suppliers/1
+    cell code | text: SUP0001
+    cell name | text: Stamm Distributors
+    cell business_name | text: Stamm Distributors
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0815245481
+    cell outstanding_balance | text: LKR 487,412.37
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/1
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/1/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 2 | url: /vellix/app/suppliers/2
+    cell code | text: SUP0002
+    cell name | text: Terry Holdings
+    cell business_name | text: Terry Holdings
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0389192295
+    cell outstanding_balance | text: LKR 11,001,114.90
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/2
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/2/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 3 | url: /vellix/app/suppliers/3
+    cell code | text: SUP0003
+    cell name | text: Ebert Stores
+    cell business_name | text: Ebert Stores
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0380341713
+    cell outstanding_balance | text: LKR 7,895,805.28
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/3
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/3/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 4 | url: /vellix/app/suppliers/4
+    cell code | text: SUP0004
+    cell name | text: Von Stores
+    cell business_name | text: Von Stores
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0816955760
+    cell outstanding_balance | text: LKR 70,289,372.90
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/4
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/4/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 5 | url: /vellix/app/suppliers/5
+    cell code | text: SUP0005
+    cell name | text: Runolfsson Traders
+    cell business_name | text: Runolfsson Traders
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0918643071
+    cell outstanding_balance | text: LKR 956,369.38
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/5
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/5/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 6 | url: /vellix/app/suppliers/6
+    cell code | text: SUP0006
+    cell name | text: Flatley Holdings
+    cell business_name | text: Flatley Holdings
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0388833060
+    cell outstanding_balance | text: LKR 78,326,080.21
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/6
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/6/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 7 | url: /vellix/app/suppliers/7
+    cell code | text: SUP0007
+    cell name | text: Bergnaum Traders
+    cell business_name | text: Bergnaum Traders
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0810607272
+    cell outstanding_balance | text: LKR 2,719,930.05
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/7
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/7/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 8 | url: /vellix/app/suppliers/8
+    cell code | text: SUP0008
+    cell name | text: Konopelski Retail
+    cell business_name | text: Konopelski Retail
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0118316925
+    cell outstanding_balance | text: LKR 52,625,968.16
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/8
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/8/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 9 | url: /vellix/app/suppliers/9
+    cell code | text: SUP0009
+    cell name | text: Casper Distributors
+    cell business_name | text: Casper Distributors
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0910262109
+    cell outstanding_balance | text: LKR 16,182,013.27
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/9
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/9/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 10 | url: /vellix/app/suppliers/10
+    cell code | text: SUP0010
+    cell name | text: Deckow Ventures
+    cell business_name | text: Deckow Ventures
+    cell category | placeholder: —
+    cell city | placeholder: —
+    cell phone | text: 0117173916
+    cell outstanding_balance | text: LKR 7,455,158.03
+    cell status.name | text: Active | badge: true | color: green
+    row action view | label: View | icon: heroicon-solid-eye | color: gray | url: /vellix/app/suppliers/10
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/suppliers/10/edit
+    row action blacklist | label: Blacklist
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal blacklist | context: {"table":true,"recordKey":"1"}
+  heading Blacklist
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+  Textarea mountedActions.0.data.reason | label: Reason | required: true | maxLength: 500
+  data.reason = null
+modal delete | context: {"table":true,"recordKey":"1"}
+  heading Delete supplier
+  description Are you sure you would like to do this?
+  content
+  submit Delete

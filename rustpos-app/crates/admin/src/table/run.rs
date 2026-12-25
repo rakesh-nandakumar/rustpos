@@ -1,10 +1,15 @@
 //! A table's state and query: search, sort, filters, pages and selection. Filament's
 //! `InteractsWithTable` and its concerns, with the app's `LiveTableFilters` defaults.
 
+use std::collections::BTreeMap;
+
 use data::support::exceptions::{self, not_ported};
+use data::support::raw_row::{self, TextRow};
 use data::support::shared;
+use data::tenancy::Scoped;
 use data::tenancy::scope::Without;
-use laravel::db::{self, Condition, Direction, col};
+use futures_util::future::BoxFuture;
+use laravel::db::{self, Builder, Condition, Direction, col};
 use serde_json::{Map, Value, json};
 
 use super::{Column, ColumnKind, DefaultSort, Filter, FilterKind, Lookup, Table};
@@ -22,6 +27,8 @@ const PAGE_OPTIONS: [u64; 4] = [5, 10, 25, 50];
 /// Where a page of rows is, among all of them.
 pub(super) struct Paging {
     pub page: u64,
+    /// The rows on the pages before.
+    pub skipped: u64,
     /// A number, or `"all"`.
     pub per_page: Value,
     pub options: Vec<Value>,
@@ -256,7 +263,7 @@ impl Table {
         let per_page = self.per_page(cx).await?;
         let paginated = self.props.flag_or("paginated", true, cx).await?;
         let size = (paginated && per_page != "all").then(|| per_page.int().max(1).unsigned_abs());
-        let (mut records, total, page) = match &self.records {
+        let (mut records, total, page, skipped) = match &self.records {
             Some(_) => {
                 let all = self.array_records(cx).await?;
                 let total = all.len() as u64;
@@ -266,19 +273,20 @@ impl Table {
                     .into_iter()
                     .skip(skipped as usize)
                     .take(size.map_or(usize::MAX, |size| size as usize));
-                (rows.collect::<Vec<_>>(), total, page)
+                (rows.collect::<Vec<_>>(), total, page, skipped)
             }
             None => {
                 let query = self.filtered_sorted_query(cx).await?;
                 let total = query.count().await?;
                 let page = page_of(cx, total, size);
                 let skipped = size.map_or(0, |size| (page - 1) * size);
-                (query.rows(skipped, size).await?, total, page)
+                (query.rows(skipped, size).await?, total, page, skipped)
             }
         };
         self.load_with(&mut records).await?;
         let paging = Paging {
             page,
+            skipped,
             per_page,
             options,
             total,
@@ -443,24 +451,21 @@ impl Table {
             let pattern = format!("%{word}%");
             let mut any: Option<Condition> = None;
             for column in &columns {
-                let names = match &column.search {
-                    Some(Lookup::Columns(names)) => names.clone(),
-                    Some(Lookup::Query(_)) => return not_ported("Column::searchable(query:)"),
-                    _ => vec![column.name.clone()],
-                };
-                for name in names {
-                    let condition = match name.split_once('.') {
-                        Some((relation, attribute)) => {
-                            let relation = model.relation(relation)?;
-                            let related = registry::model(relation.class)?;
-                            let matches = col(format!("{}.{attribute}", related.table)).like(pattern.as_str());
-                            let rows = relation_query(relation, related)
-                                .await?
-                                .filter(correlation(relation, related, model)? & matches);
-                            rows.exists()
+                let mut conditions = Vec::new();
+                match &column.search {
+                    Some(Lookup::Columns(names)) => {
+                        for name in names {
+                            conditions.push(found_in(model, name, &pattern).await?);
                         }
-                        None => col(format!("{}.{name}", query.table())).like(pattern.as_str()),
-                    };
+                    }
+                    Some(Lookup::Query(search)) => {
+                        let rows = (model.query)(EVERY_ROW).await?;
+                        let found = search(cx.with_state(word.as_str().into()), rows).await?;
+                        conditions.push(found.contains());
+                    }
+                    _ => conditions.push(found_in(model, &column.name, &pattern).await?),
+                }
+                for condition in conditions {
                     any = Some(match any {
                         Some(known) => known | condition,
                         None => condition,
@@ -548,6 +553,20 @@ impl Table {
                 query = query.order_by(db::expr(count).order(direction));
                 continue;
             }
+            if let Some((relation, summed)) = column.sums.as_ref().filter(|_| name == column.name) {
+                let relation = model.relation(relation)?;
+                let related = registry::model(relation.class)?;
+                let sum = db::table(related.table)
+                    .select([col(format!("{}.{summed}", related.table)).sum()])
+                    .filter(correlated_rows(relation, related, model)?);
+                query = query.order_by(db::expr(sum).order(direction));
+                continue;
+            }
+            if let Some((_, sql)) = self.computed.iter().find(|(known, _)| *known == name) {
+                let value = db::raw!(db::AssertSqlSafe(format!("({sql})")));
+                query = query.order_by(db::expr(value).order(direction));
+                continue;
+            }
             query = match name.split_once('.') {
                 Some((relation, attribute)) => {
                     let relation = model.relation(relation)?;
@@ -570,26 +589,19 @@ impl Table {
 
     /// Loads what the columns and `with(..)` read next to the rows, a query for each relation,
     /// and counts what `counts(..)` and `sum(..)` ask for.
-    async fn load_with(&self, records: &mut [Record]) -> laravel::Result<()> {
+    pub(crate) async fn load_with(&self, records: &mut [Record]) -> laravel::Result<()> {
         let Some(first) = records.first() else { return Ok(()) };
         if first.class().is_empty() {
             return Ok(());
         }
         let model = registry::model(first.class())?;
-        let mut names: Vec<&str> = self.with.iter().map(String::as_str).collect();
-        for column in &self.columns {
-            if let Some((relation, _)) = column.name.split_once('.') {
-                names.push(relation);
-            }
-        }
-        names.sort_unstable();
-        names.dedup();
-        for name in names {
-            // A dot may also lead into a JSON column.
-            if let Ok(relation) = model.relation(name) {
-                load_relation(records, relation).await?;
-            }
-        }
+        self.compute(model, records).await?;
+        let of_columns = self.columns.iter().filter(|column| column.state.is_none());
+        let paths = of_columns
+            .filter_map(|column| column.name.rsplit_once('.'))
+            .map(|(relations, _)| relations)
+            .chain(self.with.iter().map(String::as_str));
+        load_paths(records, paths.collect()).await?;
         for column in &self.columns {
             if let Some((name, limit)) = &column.counts {
                 if limit.is_some() {
@@ -613,6 +625,38 @@ impl Table {
                         .clone()
                         .with_related(column.name.clone(), Related::Value(total.into()));
                 }
+            }
+        }
+
+        Ok(())
+    }
+
+    /// Asks for what `computed(..)` adds to these rows, in one query.
+    pub(crate) async fn compute(&self, model: &ModelEntry, records: &mut [Record]) -> laravel::Result<()> {
+        if self.computed.is_empty() || records.is_empty() {
+            return Ok(());
+        }
+        let key = format!("{}.{}", model.table, model.key);
+        let mut columns = vec![raw_row::text(&key)?];
+        for (_, sql) in &self.computed {
+            columns.push(raw_row::text(&format!("({sql})"))?);
+        }
+        let keys: Vec<_> = records.iter().map(|record| value::to_db(&record.key())).collect();
+        let rows: Vec<TextRow> = shared::table(model.table)
+            .filter(col(key).is_in(keys))
+            .select(columns)
+            .get()
+            .await?;
+        let mut rows: BTreeMap<String, Vec<Option<String>>> = rows
+            .into_iter()
+            .map(|mut row| (row.0.remove(0).unwrap_or_default(), row.0))
+            .collect();
+        for record in records.iter_mut() {
+            let Some(values) = rows.remove(&record.key().text()) else {
+                continue;
+            };
+            for ((name, _), value) in self.computed.iter().zip(values) {
+                *record = record.clone().with_related(name.clone(), Related::Value(value.into()));
             }
         }
 
@@ -845,6 +889,111 @@ async fn owned_rows(relation: &Relation, related: &ModelEntry, record: &Record) 
     };
 
     Ok(relation_query(relation, related).await?.filter(condition))
+}
+
+/// For conditions of a query that has the scopes itself.
+const EVERY_ROW: Without = Without {
+    tenant: true,
+    branch: true,
+    soft_deletes: true,
+};
+
+/// `TableFilters::containsWords($query, $term, $columns)`: every word of the text is in one of the
+/// columns, which may be a relation's: `customer.business_name`.
+pub async fn contains_words<M: Scoped>(
+    mut query: Builder<M>,
+    term: &str,
+    columns: &[&str],
+) -> laravel::Result<Builder<M>> {
+    let model = registry::model(M::PHP_CLASS)?;
+    for word in term.split_whitespace() {
+        let pattern = format!("%{word}%");
+        let mut any: Option<Condition> = None;
+        for column in columns {
+            let found = found_in(model, column, &pattern).await?;
+            any = Some(match any {
+                Some(known) => known | found,
+                None => found,
+            });
+        }
+        if let Some(any) = any {
+            query = query.filter(any);
+        }
+    }
+
+    Ok(query)
+}
+
+/// `whereHas('actor', fn ($q) => $q->where('email', 'like', "%{$text}%"))` for `actor.email`, and a
+/// plain `LIKE` for a column.
+pub async fn containing<M: Scoped>(query: Builder<M>, text: &str, column: &str) -> laravel::Result<Builder<M>> {
+    let model = registry::model(M::PHP_CLASS)?;
+    let found = found_in(model, column, &format!("%{text}%")).await?;
+
+    Ok(query.filter(found))
+}
+
+/// A column, or one of a relation's rows, that holds the text: `salesOrder.customer.name`.
+fn found_in<'a>(
+    model: &'static ModelEntry,
+    path: &'a str,
+    pattern: &'a str,
+) -> BoxFuture<'a, laravel::Result<Condition>> {
+    Box::pin(async move {
+        let Some((relation, rest)) = path.split_once('.') else {
+            return Ok(col(format!("{}.{path}", model.table)).like(pattern));
+        };
+        let relation = model.relation(relation)?;
+        let related = registry::model(relation.class)?;
+        let found = found_in(related, rest, pattern).await?;
+        let rows = relation_query(relation, related).await?;
+
+        Ok(rows.filter(correlation(relation, related, model)? & found).exists())
+    })
+}
+
+/// `$query->with(['salesOrder.customer', 'unit'])`: relations, and the relations of their rows.
+fn load_paths<'a>(records: &'a mut [Record], paths: Vec<&'a str>) -> BoxFuture<'a, laravel::Result<()>> {
+    Box::pin(async move {
+        let Some(first) = records.first() else { return Ok(()) };
+        let model = registry::model(first.class())?;
+        let mut names: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+        for path in paths {
+            let (name, rest) = path.split_once('.').unwrap_or((path, ""));
+            names
+                .entry(name)
+                .or_default()
+                .extend(Some(rest).filter(|rest| !rest.is_empty()));
+        }
+        for (name, rest) in names {
+            // A dot may also lead into a JSON column.
+            let Ok(relation) = model.relation(name) else { continue };
+            load_relation(records, relation).await?;
+            if rest.is_empty() {
+                continue;
+            }
+            let mut children: Vec<Record> = records
+                .iter()
+                .flat_map(|record| match record.related(name) {
+                    Some(Related::One(child)) => child.iter().cloned().collect(),
+                    Some(Related::Many(children)) => children.clone(),
+                    _ => Vec::new(),
+                })
+                .collect();
+            load_paths(&mut children, rest).await?;
+            let mut children = children.into_iter();
+            for record in records.iter_mut() {
+                let loaded = match record.related(name) {
+                    Some(Related::One(Some(_))) => Related::One(children.next()),
+                    Some(Related::Many(old)) => Related::Many(children.by_ref().take(old.len()).collect()),
+                    _ => continue,
+                };
+                *record = record.clone().with_related(name, loaded);
+            }
+        }
+
+        Ok(())
+    })
 }
 
 /// Eager loads a relation into every row.

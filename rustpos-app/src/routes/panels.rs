@@ -33,6 +33,9 @@ pub fn routes(route: &mut Router) {
         ))
         .group(|route| screens(route, &panels::app::panel()));
 
+    // The links in the bell's messages: `filament.exports.download`.
+    route.get("/filament/exports/{export}/download", panel::download_export);
+
     // Public: a token of Master Control is what lets one in.
     route
         .prefix("/{tenant}/impersonate")
@@ -68,4 +71,5 @@ fn screens(route: &mut Router, panel: &Panel) {
     route.post("/_screen", panel::update);
     route.post("/_upload", panel::upload);
     route.get("/_upload/{upload}", panel::preview);
+    route.get("/_download/{download}", panel::download);
 }

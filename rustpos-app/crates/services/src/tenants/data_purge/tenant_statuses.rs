@@ -1,4 +1,4 @@
-//! `TenantStatuses`: one tenant's statuses, read without a current tenant. The purge runs from
+//! `App\Services\Tenancy\DataPurge\TenantStatuses`: one tenant's statuses, read without a current tenant. The purge runs from
 //! Master Control, which has none.
 
 use laravel::db::{Builder, col};

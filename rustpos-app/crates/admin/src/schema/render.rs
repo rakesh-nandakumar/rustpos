@@ -1,5 +1,6 @@
 //! The component nodes of `KIT.md`, and the requests that a component answers.
 
+use std::collections::HashSet;
 use std::sync::Arc;
 
 use futures_util::future::BoxFuture;
@@ -263,6 +264,12 @@ impl Node {
                 };
                 let cx = self.cx.with_state(self.entry_state().await?);
                 let cell = cell::render(kind, &self.props, self.hooks.format.as_ref(), &cx).await?;
+                // An empty entry's placeholder is its cell's: the wrapper doesn't say it again.
+                if cell.get("placeholder").is_some()
+                    && let Some(Value::Object(props)) = node.get_mut("props")
+                {
+                    props.shift_remove("placeholder");
+                }
                 node.insert("cell".to_owned(), cell);
             }
             Kind::EmbeddedTable => {
@@ -396,6 +403,22 @@ impl Node {
     }
 
     /// Its Jinja view, with the variables that `$getState()` and its like became.
+    /// What the editors that draw their own rows show below them: the messages of the field and of
+    /// everything in it, each once.
+    fn errors_inside(&self) -> Vec<String> {
+        let inside = format!("{}.", self.path());
+        let mut messages = Vec::new();
+        for (path, of_path) in self.cx.errors() {
+            if path == self.path() || path.starts_with(&inside) {
+                messages.extend(of_path);
+            }
+        }
+        let mut seen = HashSet::new();
+        messages.retain(|message: &String| seen.insert(message.clone()));
+
+        messages
+    }
+
     async fn draw_view(&self, key: &str) -> laravel::Result<String> {
         let Some(view) = self.props.text("view", &self.cx).await? else {
             return Ok(String::new());
@@ -414,6 +437,7 @@ impl Node {
             "get_id": key,
             "operation": self.cx.operation(),
             "record": self.cx.any_record().map(|record| record.to_json()),
+            "errors": { "get_messages": { "filter_flatten_unique": self.errors_inside() } },
         });
         if self.kind.is_field() {
             let field = json!({

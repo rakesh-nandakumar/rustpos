@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "other_income_categories", morph = "App\\Models\\Finance\\OtherIncomeCategory", hooks)]
+#[model(
+    connection = "shared",
+    table = "other_income_categories",
+    morph = "App\\Models\\Finance\\OtherIncomeCategory",
+    hooks
+)]
 pub struct OtherIncomeCategory {
     pub id: u64,
     #[default]
@@ -28,7 +33,8 @@ pub struct OtherIncomeCategory {
 impl OtherIncomeCategory {
     pub const MODULE: &'static str = "isms_other_income_categories";
     pub const ENTRY: &'static str = "App\\Models\\Finance\\OtherIncome";
-    pub const CLASSIFICATIONS: &'static [(&'static str, &'static str)] = &[("operating", "Operating"), ("non_operating", "Non-operating")];
+    pub const CLASSIFICATIONS: &'static [(&'static str, &'static str)] =
+        &[("operating", "Operating"), ("non_operating", "Non-operating")];
 }
 
 impl Scoped for OtherIncomeCategory {

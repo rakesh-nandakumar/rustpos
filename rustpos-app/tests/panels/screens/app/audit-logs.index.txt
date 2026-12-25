@@ -1,0 +1,40 @@
+url /vellix/app/audit-logs
+title Audit Logs
+heading Audit Logs
+subheading
+crumb Audit Logs | url: /vellix/app/audit-logs
+crumb List
+page action export | label: Export CSV | color: gray
+table | description: Information A read-only record of the actions taken across the system — who did what, when, and from where. Entries are written automatically and cannot be edited or deleted. Search and filter by action, person, date range, subject or description, export the filtered view, and click a row for full detail. Activity performed by full admins is not shown here. | search: Search
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  bulk action export | label: Export audit logs | color: gray
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.action.values | label: Action | placeholder: All | live: change | multiple: true | options: 33 credit_note.draft_created=credit_note.draft_created; credit_note.issued=credit_note.issued; credit_note.issued_overpayment=credit_note.issued_overpayment; credit_note.voided=credit_note.voided; damage.from_return=damage.from_return; grn.confirmed=grn.confirmed; grn.created=grn.created; grn.deleted=grn.deleted; invoice.created=invoice.created; invoice.deleted=invoice.deleted; loyalty.clawback=loyalty.clawback; loyalty.earned=loyalty.earned
+    Group
+      Select tableFilters.actor_id.value | label: Actor | placeholder: All | live: change | options: 9 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.created_at.from | label: From | live: 500
+      DatePicker tableFilters.created_at.to | label: To | live: 500
+    Group
+      TextInput tableFilters.email.value | label: Email | live: 500
+    Group
+      TextInput tableFilters.description.value | label: Description | live: 500
+    Group
+      TextInput tableFilters.ip.value | label: IP | live: 500
+    Group
+      Select tableFilters.subject_type.value | label: Subject | placeholder: All | live: change | options: 17 App\Models\Customers\Customer=App\Models\Customers\Customer; App\Models\Inventory\Damage=App\Models\Inventory\Damage; App\Models\Inventory\Grn=App\Models\Inventory\Grn; App\Models\Inventory\StockAdjustment=App\Models\Inventory\StockAdjustment; App\Models\Inventory\StockTransfer=App\Models\Inventory\StockTransfer; App\Models\Loyalty\CustomerLoyaltyBalance=App\Models\Loyalty\CustomerLoyaltyBalance; App\Models\Loyalty\LoyaltyPointTransaction=App\Models\Loyalty\LoyaltyPointTransaction; App\Models\Purchasing\PurchaseOrder=App\Models\Purchasing\PurchaseOrder; App\Models\Purchasing\Supplier=App\Models\Purchasing\Supplier; App\Models\Returns\CreditNote=App\Models\Returns\CreditNote; App\Models\Returns\ReturnDoc=App\Models\Returns\ReturnDoc; App\Models\Sales\Invoice=App\Models\Sales\Invoice
+  column created_at | label: When | sortable: true
+  column actor.name | label: Actor
+  column actor.email | label: Email
+  column action | label: Action | sortable: true
+  column description | label: Description
+  column ip | label: IP
+  toggleable actor.email | label: Email
+  toggleable ip | label: IP
+  toggleable subject_type | label: Subject | hidden: true
+  rows 0
+  empty | heading: No audit events recorded | description: Actions taken across the system will appear here.

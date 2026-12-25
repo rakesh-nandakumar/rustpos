@@ -1,0 +1,23 @@
+url /admin/central-admins/create
+title Create Central Admin
+heading Create Central Admin
+subheading Creates an operator account that can sign in to this master control panel. There is no lower permission level — every admin can manage tenants and platform settings — so only grant this to people who need full access.
+crumb Central Admins | url: /admin/central-admins
+crumb Create
+TextInput data.name | label: Name | required: true | maxLength: 255
+TextInput data.email | label: Email | required: true | maxLength: 255
+TextInput data.password | label: Password | required: true | helper: Hashed immediately, never stored in plain text.
+  suffix action showPassword | label: Show password | icon: heroicon-solid-eye | color: gray
+  suffix action hidePassword | label: Hide password | icon: heroicon-solid-eye-slash | color: gray
+TextInput data.password_confirmation | label: Password confirmation | required: true
+  suffix action showPassword | label: Show password | icon: heroicon-solid-eye | color: gray
+  suffix action hidePassword | label: Hide password | icon: heroicon-solid-eye-slash | color: gray
+Toggle data.is_active | label: Active | helper: An inactive admin is blocked from signing in, without deleting the account.
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.name = null
+data.email = null
+data.password = null
+data.password_confirmation = null
+data.is_active = true

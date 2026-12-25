@@ -1,0 +1,29 @@
+{
+  "id": "screens/card-machines/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/card-machines/create",
+        "press": [
+          {
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.name": "Back counter",
+              "data.branch_id": "2",
+              "data.provider": "Commercial Bank",
+              "data.terminal_id": "TID9",
+              "data.notes": "By the door"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

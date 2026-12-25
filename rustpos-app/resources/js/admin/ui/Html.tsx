@@ -2,6 +2,7 @@
 import { type HTMLAttributes, memo, useContext, useEffect, useRef, useState } from 'react';
 import { ScreenContext } from '../runtime/context';
 import { fillModels, listen } from '../runtime/wire';
+import { withColors } from './colors';
 
 /** A script in inserted HTML doesn't run by itself. */
 function runScripts(root: Element): void {
@@ -33,13 +34,14 @@ function replaceHtml(root: Element, html: string): void {
 }
 
 export const Html = memo(function Html({
-    html,
+    html: sent,
     as: Tag = 'div',
     ...attributes
 }: HTMLAttributes<HTMLElement> & {
     html: string;
     as?: 'div' | 'span';
 }) {
+    const html = withColors(sent);
     const element = useRef<HTMLDivElement>(null);
     const store = useContext(ScreenContext);
     // React writes the first HTML and then leaves the element alone.

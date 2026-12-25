@@ -14,6 +14,18 @@ pub struct PhpApp {
     /// followed by `-cache-`. Rust deletes PHP's cache keys, so both apps must agree on it.
     #[env("PHP_CACHE_PREFIX", default = "laravel-cache-")]
     pub cache_prefix: String,
+
+    /// point-filament's `database` folder, for the tenants' data files and data migrations.
+    #[env("PHP_DATABASE_PATH", default = "../point-filament/database")]
+    pub database_path: String,
+
+    /// Whether tenants' app icons are drawn from their logos. PHP does where it has GD.
+    #[env("PWA_RENDER_ICONS", default = true)]
+    pub render_icons: bool,
+
+    /// The sealed description of the test instance's database, for copying over it.
+    #[env("PLATFORM_LINK")]
+    pub platform_link: Option<String>,
 }
 
 impl PhpApp {
@@ -105,4 +117,15 @@ fn list(text: &str) -> Vec<&str> {
         .map(str::trim)
         .filter(|item| !item.is_empty() && *item != "0")
         .collect()
+}
+
+/// What the environment decides of `config/tenant-database.php`.
+#[derive(Clone, Debug, Section)]
+pub struct TenantDatabase {
+    /// The largest database file, in megabytes.
+    #[env("TENANT_DATABASE_MAX_MB", default = 100)]
+    pub max_mb: u64,
+
+    #[env("TENANT_DATABASE_MAX_ROWS", default = 500000)]
+    pub max_rows: u64,
 }

@@ -1,0 +1,36 @@
+{
+  "id": "screens/stock-adjustments/shortfall",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE branch_stock SET quantity = 2 WHERE branch_id = 1 AND product_id = 37"] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE branch_stock SET quantity = 1 WHERE branch_id = 3 AND product_id = 92"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments/create",
+        "press": [
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "37" } },
+          { "set": { "data.stock_batch_id": "37" } },
+          { "set": { "data.adjustment_reason_id": "1", "data.new_stock": "0" }, "call": "create" }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "29", "table": true } },
+          { "submit": {} },
+          { "mount": "delete", "context": { "recordKey": "31", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

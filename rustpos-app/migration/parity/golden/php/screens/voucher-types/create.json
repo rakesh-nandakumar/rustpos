@@ -1,0 +1,207 @@
+{
+    "id": "screens/voucher-types/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.is_balance_based": false,
+                        "modal.0.default_value": 0,
+                        "modal.0.minimum_purchase": 0,
+                        "modal.0.is_partial_redemption": false,
+                        "modal.0.is_stackable": false,
+                        "modal.0.is_encashable": false,
+                        "modal.0.encashment_commission_type": "percentage",
+                        "modal.0.encashment_commission_value": 0,
+                        "modal.0.is_active": true,
+                        "modal.0.sort_order": 0
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.name": "The name field is required.",
+                        "mountedActions.0.data.discount_type_id": "The discount field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.name": "The name has already been taken.",
+                        "mountedActions.0.data.code": "The code has already been taken."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.name": "Gift Voucher",
+                        "modal.0.code": "gift",
+                        "modal.0.discount_type_id": "1",
+                        "modal.0.default_value": "10"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.code": "The code field must only contain letters, numbers, dashes, and underscores.",
+                        "mountedActions.0.data.default_value": "The discount value field must not be greater than 100."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.name": "Staff Discount",
+                        "modal.0.code": "staff!",
+                        "modal.0.default_value": "150"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.usage_limit": "The usage limit field must be at least 1."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.code": "staff",
+                        "modal.0.default_value": "15",
+                        "modal.0.maximum_discount": "500",
+                        "modal.0.usage_limit": "0",
+                        "modal.0.validity_days": "90"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.usage_limit": "The usage limit field must be at least 1."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": []
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.is_balance_based": false,
+                        "modal.0.default_value": 0,
+                        "modal.0.minimum_purchase": 0,
+                        "modal.0.is_partial_redemption": false,
+                        "modal.0.is_stackable": false,
+                        "modal.0.is_encashable": false,
+                        "modal.0.encashment_commission_type": "percentage",
+                        "modal.0.encashment_commission_value": 0,
+                        "modal.0.is_active": true,
+                        "modal.0.sort_order": 0
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.is_balance_based": null,
+                        "modal.0.default_value": null,
+                        "modal.0.minimum_purchase": null,
+                        "modal.0.is_partial_redemption": null,
+                        "modal.0.is_stackable": null,
+                        "modal.0.is_encashable": null,
+                        "modal.0.encashment_commission_type": null,
+                        "modal.0.encashment_commission_value": null,
+                        "modal.0.is_active": null,
+                        "modal.0.sort_order": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher_type.created",
+                    "description": "Voucher Type - Created on VoucherType#7.",
+                    "subject_type": "App\\Models\\Lookups\\VoucherType",
+                    "subject_id": 7,
+                    "context": "{\"name\": \"Store Credit\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "voucher_types": {
+            "inserted": [
+                {
+                    "id": 7,
+                    "tenant_id": 1,
+                    "code": "store_credit",
+                    "name": "Store Credit",
+                    "description": null,
+                    "is_balance_based": 1,
+                    "discount_type_id": null,
+                    "default_value": "2500.00",
+                    "minimum_purchase": "0.00",
+                    "maximum_discount": null,
+                    "usage_limit": null,
+                    "validity_days": 365,
+                    "is_partial_redemption": 1,
+                    "is_stackable": 0,
+                    "is_encashable": 0,
+                    "encashment_commission_type": null,
+                    "encashment_commission_value": "0.00",
+                    "is_active": 1,
+                    "sort_order": 0,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

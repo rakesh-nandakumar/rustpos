@@ -1,0 +1,76 @@
+url /vellix/app/product-bundles/6/edit
+title Edit Product Bundle
+heading Edit Product Bundle
+subheading
+crumb Product Bundles | url: /vellix/app/product-bundles
+crumb Edit
+Section | heading: Details | description: A bundle is a set of products sold together at one price. The price below is for the whole bundle - the Normal Total Rate on the Items section is what the parts would cost separately.
+  TextInput data.name | label: Name | required: true | maxLength: 150 | span: full
+  TextInput data.sku | label: SKU | maxLength: 60 | helper: The code printed on documents. Leave blank to auto-generate one.
+  TextInput data.sale_price | label: Bundle Selling Price | required: true | prefix: Rs. | helper: What the whole bundle sells at. Normal Total Rate: Rs. 0.00
+  Select data.branch_id | label: Branch (blank = all branches) | helper: Leave blank to sell the bundle at every branch; pick one to sell it only there. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  DatePicker data.starts_at | label: Starts at | helper: The first day the bundle is sold. Leave blank for no start date.
+  DatePicker data.ends_at | label: Ends at | helper: The last day the bundle is sold. Leave blank for no end date. Must be on or after the start date.
+  Toggle data.is_active | label: Is active | helper: On: the bundle is offered at checkout while it is within its dates. Off: it stays saved but is not applied at the till.
+  Textarea data.description | label: Description | maxLength: 1000 | span: full
+Section | heading: Items | description: The products that make up the bundle and how many of each. Prices shown are what each product sells for today; the Normal Total Rate is the sum of the parts at those prices.
+  Repeater data.items | label: Items | columns: 5 | span: full
+    add add | label: Add item | color: gray
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | searchable: true | options: 50 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable | span: 2
+      TextEntry data.items.*.unit_price | label: Current Selling Price | text: LKR 0.00
+      TextInput data.items.*.quantity | label: Quantity | required: true | suffix: EACH | live: change | helper: How many of this product are included in one bundle.
+      TextEntry data.items.*.subtotal | label: Subtotal (Rate Ã— Qty) | text: LKR 0.00
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | searchable: true | options: 50 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable | span: 2
+      TextEntry data.items.*.unit_price | label: Current Selling Price | text: LKR 0.00
+      TextInput data.items.*.quantity | label: Quantity | required: true | suffix: EACH | live: change | helper: How many of this product are included in one bundle.
+      TextEntry data.items.*.subtotal | label: Subtotal (Rate Ã— Qty) | text: LKR 0.00
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | searchable: true | options: 50 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable | span: 2
+      TextEntry data.items.*.unit_price | label: Current Selling Price | text: LKR 0.00
+      TextInput data.items.*.quantity | label: Quantity | required: true | suffix: EACH | live: change | helper: How many of this product are included in one bundle.
+      TextEntry data.items.*.subtotal | label: Subtotal (Rate Ã— Qty) | text: LKR 0.00
+  TextEntry data.normal_total | label: Normal Total Rate | text: LKR 0.00 | span: full
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 6
+data.tenant_id = 1
+data.uuid = "01J00000000000003000000266"
+data.name = "Toolkit Essentials"
+data.sku = "BNDL-TOOLKI"
+data.description = "Toolkit Essentials — bundled deal"
+data.sale_price = 8099.92
+data.image_url = null
+data.branch_id = null
+data.is_active = true
+data.starts_at = null
+data.ends_at = null
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null
+data.items.*.id = 12
+data.items.*.tenant_id = 1
+data.items.*.uuid = "01J00000000000003000000267"
+data.items.*.bundle_id = 6
+data.items.*.product_id = "69"
+data.items.*.quantity = 1
+data.items.*.unit_id = 1
+data.items.*.created_by = null
+data.items.*.id = 13
+data.items.*.tenant_id = 1
+data.items.*.uuid = "01J00000000000003000000268"
+data.items.*.bundle_id = 6
+data.items.*.product_id = "70"
+data.items.*.quantity = 1
+data.items.*.unit_id = 1
+data.items.*.created_by = null
+data.items.*.id = 14
+data.items.*.tenant_id = 1
+data.items.*.uuid = "01J00000000000003000000269"
+data.items.*.bundle_id = 6
+data.items.*.product_id = "73"
+data.items.*.quantity = 1
+data.items.*.unit_id = 1
+data.items.*.created_by = null

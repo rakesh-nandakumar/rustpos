@@ -1,0 +1,147 @@
+url /vellix/app/product-serials
+title Product Serials
+heading Product Serials
+subheading
+crumb Product Serials | url: /vellix/app/product-serials
+crumb List
+table | description: Information One row per serial number — each serial is a single physical item tracked from receipt to sale, return, repair or write-off. Filter by product or status, search by serial number, open a row for its history, or use row actions to mark a unit lost or damaged, write it off, or begin and complete a repair. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.serial.value | label: Serial # | placeholder: Serial number | live: 500
+    Group
+      Select tableFilters.product_id.value | label: Product id | placeholder: All | live: change | searchable: true | options: 50 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable
+    Group
+      Select tableFilters.status_id.value | label: Status | placeholder: All | live: change | searchable: true | options: 10 44=In Stock; 45=Available; 46=Reserved; 47=Sold; 48=Returned; 49=Under Repair; 50=Damaged; 51=Lost; 52=Written Off; 53=Returned to Supplier
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group | columns: {"lg":2,"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.created_at.from | label: From | live: 500
+      DatePicker tableFilters.created_at.to | label: To | live: 500
+  column serial_number | label: Serial #
+  column product.name | label: Product
+  column branch.name | label: Branch
+  column status.name | label: Status
+  rows 595
+  row 1 | url: /vellix/app/product-serials/1
+    cell serial_number | text: SN-ELEC-PHN-001-CO-166948 | badge: true | color: gray
+    cell product.name | text: Novaris X1 Smartphone
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Available | badge: true | color: green
+    row action view | label: View | url: /vellix/app/product-serials/1
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 2 | url: /vellix/app/product-serials/2
+    cell serial_number | text: SN-ELEC-PHN-001-CO-720536 | badge: true | color: gray
+    cell product.name | text: Novaris X1 Smartphone
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Available | badge: true | color: green
+    row action view | label: View | url: /vellix/app/product-serials/2
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 3 | url: /vellix/app/product-serials/3
+    cell serial_number | text: SN-ELEC-PHN-001-CO-186315 | badge: true | color: gray
+    cell product.name | text: Novaris X1 Smartphone
+    cell branch.name | placeholder: —
+    cell status.name | text: Sold | badge: true | color: blue
+    row action view | label: View | url: /vellix/app/product-serials/3
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 4 | url: /vellix/app/product-serials/4
+    cell serial_number | text: SN-ELEC-PHN-001-CO-666272 | badge: true | color: gray
+    cell product.name | text: Novaris X1 Smartphone
+    cell branch.name | placeholder: —
+    cell status.name | text: Sold | badge: true | color: blue
+    row action view | label: View | url: /vellix/app/product-serials/4
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 5 | url: /vellix/app/product-serials/5
+    cell serial_number | text: SN-ELEC-PHN-001-CO-041645 | badge: true | color: gray
+    cell product.name | text: Novaris X1 Smartphone
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Available | badge: true | color: green
+    row action view | label: View | url: /vellix/app/product-serials/5
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 6 | url: /vellix/app/product-serials/6
+    cell serial_number | text: SN-ELEC-PHN-002-CO-242833 | badge: true | color: gray
+    cell product.name | text: Novaris X2 Pro Smartphone
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Available | badge: true | color: green
+    row action view | label: View | url: /vellix/app/product-serials/6
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 7 | url: /vellix/app/product-serials/7
+    cell serial_number | text: SN-ELEC-PHN-002-CO-211984 | badge: true | color: gray
+    cell product.name | text: Novaris X2 Pro Smartphone
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Available | badge: true | color: green
+    row action view | label: View | url: /vellix/app/product-serials/7
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 8 | url: /vellix/app/product-serials/8
+    cell serial_number | text: SN-ELEC-PHN-002-CO-374445 | badge: true | color: gray
+    cell product.name | text: Novaris X2 Pro Smartphone
+    cell branch.name | placeholder: —
+    cell status.name | text: Sold | badge: true | color: blue
+    row action view | label: View | url: /vellix/app/product-serials/8
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 9 | url: /vellix/app/product-serials/9
+    cell serial_number | text: SN-ELEC-PHN-002-CO-554676 | badge: true | color: gray
+    cell product.name | text: Novaris X2 Pro Smartphone
+    cell branch.name | placeholder: —
+    cell status.name | text: Sold | badge: true | color: blue
+    row action view | label: View | url: /vellix/app/product-serials/9
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+  row 10 | url: /vellix/app/product-serials/10
+    cell serial_number | text: SN-ELEC-PHN-002-CO-461681 | badge: true | color: gray
+    cell product.name | text: Novaris X2 Pro Smartphone
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Available | badge: true | color: green
+    row action view | label: View | url: /vellix/app/product-serials/10
+    row action mark_lost | label: Mark Lost
+    row action mark_damaged | label: Mark Damaged
+    row action write_off | label: Write Off | color: danger
+    row action begin_repair | label: Begin Repair
+modal mark_lost | context: {"table":true,"recordKey":"1"}
+  heading Mark Lost
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+  Textarea mountedActions.0.data.notes | label: Notes | maxLength: 500 | helper: Optional — what happened and any details worth remembering.
+  data.notes = null
+modal mark_damaged | context: {"table":true,"recordKey":"1"}
+  heading Mark Damaged
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+  Textarea mountedActions.0.data.notes | label: Notes | maxLength: 500 | helper: Optional — what is wrong with this unit and any details worth remembering.
+  data.notes = null
+modal write_off | context: {"table":true,"recordKey":"1"}
+  heading Write Off
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+  Select mountedActions.0.data.reason | label: Reason | required: true | live: change | helper: Why this unit is being written off — recorded permanently on the serial. | options: 6 damaged=Damaged; expired=Expired; lost=Lost; stolen=Stolen; faulty=Faulty / Defective; other=Other (specify)
+  Textarea mountedActions.0.data.reason_detail | label: Details (optional) | maxLength: 500
+  data.reason = null
+  data.reason_detail = null

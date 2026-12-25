@@ -1,4 +1,4 @@
-//! `PurgePlanner`: works out, without changing anything, exactly which rows a selection deletes.
+//! `App\Services\Tenancy\DataPurge\PurgePlanner`: works out, without changing anything, exactly which rows a selection deletes.
 //!
 //! It starts from the rows that the operator picked and follows the foreign keys until nothing new
 //! turns up: what hangs off a row comes along, and so does the whole document that a row is a part

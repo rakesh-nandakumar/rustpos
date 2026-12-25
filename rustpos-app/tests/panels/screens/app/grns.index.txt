@@ -1,0 +1,136 @@
+url /vellix/app/grns
+title Grns
+heading Grns
+subheading
+crumb Grns | url: /vellix/app/grns
+crumb List
+page action create | label: New grn | url: /vellix/app/grns/create
+table | description: Information Every goods received note is listed here — what arrived, from which supplier, into which branch, and on which day. Draft notes have no effect on stock until they are confirmed. Filter by branch, GRN number or status, search by GRN number or document number, sort, export, or confirm and delete a note from its row actions. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      TextInput tableFilters.grn_number.value | label: Doc # | live: 500
+    Group
+      Select tableFilters.branch_id.value | label: Branch id | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      TextInput tableFilters.reference.value | label: GRN Number | live: 500
+    Group
+      Select tableFilters.grn_status_id.value | label: Status | placeholder: All | live: change | options: 3 2=Confirmed; 3=Deleted; 1=Draft
+    Group
+      Select tableFilters.supplier_id.value | label: Supplier | placeholder: All | live: change | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+    Group
+      Select tableFilters.created_by.value | label: Created by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+  column reference | label: GRN Number | sortable: true
+  column grn_date | label: GRN Date | sortable: true
+  column supplier.name | label: Supplier Name | sortable: true
+  column branch.name | label: Branch
+  column items_count | label: Items
+  column grnStatus.name | label: Status
+  column created_at | label: Created at | sortable: true
+  rows 81
+  row 25 | url: /vellix/app/grns/25
+    cell reference | text: PO-202600018
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Ebert Stores
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 8
+    cell grnStatus.name | text: Confirmed | badge: true | color: green
+    cell created_at | text: Dec 31, 2026 19:35:41
+    row action view | label: View | url: /vellix/app/grns/25
+    row action delete | label: Delete | color: danger
+  row 36 | url: /vellix/app/grns/36
+    cell reference | text: PO-202600035
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Flatley Holdings
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 6
+    cell grnStatus.name | text: Confirmed | badge: true | color: green
+    cell created_at | text: Dec 31, 2026 12:20:12
+    row action view | label: View | url: /vellix/app/grns/36
+    row action delete | label: Delete | color: danger
+  row 21 | url: /vellix/app/grns/21
+    cell reference | text: PO-202600014
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Konopelski Retail
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 5
+    cell grnStatus.name | text: Confirmed | badge: true | color: green
+    cell created_at | text: Dec 25, 2026 09:59:34
+    row action view | label: View | url: /vellix/app/grns/21
+    row action delete | label: Delete | color: danger
+  row 24 | url: /vellix/app/grns/24
+    cell reference | text: PO-202600017
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Konopelski Retail
+    cell branch.name | text: Kandy Branch
+    cell items_count | text: 5
+    cell grnStatus.name | text: Confirmed | badge: true | color: green
+    cell created_at | text: Dec 24, 2026 12:30:37
+    row action view | label: View | url: /vellix/app/grns/24
+    row action delete | label: Delete | color: danger
+  row 39 | url: /vellix/app/grns/39
+    cell reference | text: PO-202600038
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Hintz (Pvt) Ltd
+    cell branch.name | text: Galle Branch
+    cell items_count | text: 4
+    cell grnStatus.name | text: Confirmed | badge: true | color: green
+    cell created_at | text: Dec 24, 2026 08:28:05
+    row action view | label: View | url: /vellix/app/grns/39
+    row action delete | label: Delete | color: danger
+  row 65 | url: /vellix/app/grns/65
+    cell reference | text: GRN-00037
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Hintz (Pvt) Ltd
+    cell branch.name | text: Kandy Branch
+    cell items_count | text: 14
+    cell grnStatus.name | text: Confirmed | badge: true | color: green
+    cell created_at | text: Dec 23, 2026 14:08:40
+    row action view | label: View | url: /vellix/app/grns/65
+    row action delete | label: Delete | color: danger
+  row 81 | url: /vellix/app/grns/81
+    cell reference | text: GRN-00053
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 1
+    cell grnStatus.name | text: Deleted | badge: true | color: red
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/grns/81
+  row 20 | url: /vellix/app/grns/20
+    cell reference | text: PO-202600013
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Spencer Holdings
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 8
+    cell grnStatus.name | text: Confirmed | badge: true | color: green
+    cell created_at | text: Dec 22, 2026 16:07:35
+    row action view | label: View | url: /vellix/app/grns/20
+    row action delete | label: Delete | color: danger
+  row 44 | url: /vellix/app/grns/44
+    cell reference | text: GRN-00016
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Hintz (Pvt) Ltd
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 10
+    cell grnStatus.name | text: Draft | badge: true | color: gray
+    cell created_at | text: Dec 22, 2026 11:23:53
+    row action view | label: View | url: /vellix/app/grns/44
+    row action confirm | label: Confirm
+    row action delete | label: Delete | color: danger
+  row 73 | url: /vellix/app/grns/73
+    cell reference | text: GRN-00045
+    cell grn_date | text: Dec 23, 2026
+    cell supplier.name | text: Hintz (Pvt) Ltd
+    cell branch.name | text: Kandy Branch
+    cell items_count | text: 10
+    cell grnStatus.name | text: Confirmed | badge: true | color: green
+    cell created_at | text: Dec 22, 2026 10:57:16
+    row action view | label: View | url: /vellix/app/grns/73
+    row action delete | label: Delete | color: danger
+modal delete | context: {"table":true,"recordKey":"25"}
+  heading Delete
+  description Are you sure you would like to do this?
+  content
+  submit Confirm

@@ -250,10 +250,16 @@ final class Sheet
         if ($own) {
             $props = array_intersect_key($props, ['label' => 1]);
         }
-        if ($own || $kind === 'View' || $kind === 'ViewField' || $kind === 'ViewEntry') {
+        // A repeater that draws its rows with one of the app's views says what that view says.
+        $drawnByTheApp = $component instanceof \Filament\Forms\Components\Repeater && str_starts_with($component->getView(), 'filament.');
+        if ($own || $drawnByTheApp || $kind === 'View' || $kind === 'ViewField' || $kind === 'ViewEntry') {
             $blade = app(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::class);
             $blade->startLivewireRendering($component->getLivewire());
             $props['text'] = strip($component->toHtml());
+            // Rust's field wrapper is drawn by React, so the view's text there doesn't start with the label.
+            if ($drawnByTheApp) {
+                $props['text'] = preg_replace('/^'.preg_quote(plain($component->getLabel()), '/').' /u', '', $props['text']);
+            }
             $blade->endLivewireRendering();
         }
         if (method_exists($component, 'getOptions') && $component instanceof \Filament\Forms\Components\Field) {
@@ -262,6 +268,9 @@ final class Sheet
         $name = method_exists($component, 'getName') ? $component->getStatePath() : null;
         $this->line($kind, $name === null ? null : $this->index($name), $props + $this->layout($component));
         $this->nest(function () use ($component): void {
+            foreach (['prefix' => 'getPrefixActions', 'suffix' => 'getSuffixActions'] as $place => $method) {
+                $this->actions(method_exists($component, $method) ? $component->{$method}() : [], "{$place} action");
+            }
             foreach ($component->getChildSchemas() as $key => $schema) {
                 if ($schema instanceof Schema && $key !== 'default' && ! $component instanceof \Filament\Forms\Components\Repeater) {
                     $actions = array_filter($schema->getComponents(), fn ($one) => $one instanceof Action || $one instanceof ActionGroup);
@@ -442,8 +451,11 @@ final class Sheet
                 ]);
                 $this->actions($table->getEmptyStateActions(), 'empty action');
             }
+            $loop = new stdClass;
+            $loop->iteration = 0;
             foreach ($records as $record) {
-                $this->row($table, $page, $record, $columns);
+                $loop->iteration++;
+                $this->row($table, $page, $record, $columns, $loop);
             }
             if ($total > 0 && $table->hasSummary($page->getAllTableSummaryQuery())) {
                 $this->summary($table, $page);
@@ -462,14 +474,15 @@ final class Sheet
         }
     }
 
-    private function row(Table $table, object $page, mixed $record, array $columns): void
+    private function row(Table $table, object $page, mixed $record, array $columns, stdClass $loop): void
     {
         $this->line('row', $page->getTableRecordKey($record), ['url' => path_of($table->getRecordUrl($record)), 'action' => $table->getRecordAction($record)]);
-        $this->nest(function () use ($table, $record, $columns): void {
+        $this->nest(function () use ($table, $record, $columns, $loop): void {
             foreach ($columns as $column) {
                 for ($class = $column::class; ! str_starts_with($class, 'Filament\\'); $class = get_parent_class($class));
                 $column->clearCachedState();
                 $column->record($record);
+                $column->rowLoop($loop);
                 $this->line('cell', $column->getName(), $this->cell($column, class_basename($class)));
             }
             foreach ($table->getRecordActions() as $action) {

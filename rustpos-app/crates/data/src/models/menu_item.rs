@@ -6,9 +6,9 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, Hooks, model};
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
 #[model(connection = "shared", table = "menu_items", morph = "App\\Models\\MenuItem", hooks)]
 pub struct MenuItem {

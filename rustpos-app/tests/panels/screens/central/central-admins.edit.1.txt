@@ -1,0 +1,26 @@
+url /admin/central-admins/1/edit
+title Edit Platform Admin
+heading Edit Platform Admin
+subheading
+crumb Central Admins | url: /admin/central-admins
+crumb Platform Admin | url: /admin/central-admins/1/edit
+crumb Edit
+TextInput data.name | label: Name | required: true | maxLength: 255
+TextInput data.email | label: Email | required: true | maxLength: 255
+TextInput data.password | label: Password | helper: Leave blank to keep the current password.
+  suffix action showPassword | label: Show password | icon: heroicon-solid-eye | color: gray
+  suffix action hidePassword | label: Hide password | icon: heroicon-solid-eye-slash | color: gray
+TextInput data.password_confirmation | label: Password confirmation
+  suffix action showPassword | label: Show password | icon: heroicon-solid-eye | color: gray
+  suffix action hidePassword | label: Hide password | icon: heroicon-solid-eye-slash | color: gray
+Toggle data.is_active | label: Active | disabled: true | helper: An inactive admin is blocked from signing in, without deleting the account.
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.name = "Platform Admin"
+data.email = "admin@vellix.com"
+data.two_factor_confirmed_at = null
+data.is_active = true
+data.last_login_at = "2026-12-24 06:30:40"
+data.password = null
+data.password_confirmation = null

@@ -105,6 +105,8 @@ pub struct ModelEntry {
     /// The columns that never leave the server: `$hidden`.
     pub hidden: &'static [&'static str],
     pub casts: &'static [(&'static str, Cast)],
+    /// Date columns that Eloquent reads as times.
+    pub dates: &'static [&'static str],
     pub soft_deletes: bool,
     pub relations: &'static [Relation],
     /// The rows that the current context may see, but for the scopes left out.

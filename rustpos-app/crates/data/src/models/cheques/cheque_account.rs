@@ -7,10 +7,15 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "cheque_accounts", morph = "App\\Models\\Cheques\\ChequeAccount", hooks)]
+#[model(
+    connection = "shared",
+    table = "cheque_accounts",
+    morph = "App\\Models\\Cheques\\ChequeAccount",
+    hooks
+)]
 pub struct ChequeAccount {
     pub id: u64,
     #[default]
@@ -51,8 +56,20 @@ pub struct ChequeAccount {
 
 impl ChequeAccount {
     pub const MODULE: &'static str = "cheque_accounts";
-    pub const FIELDS: &'static [(&'static str, &'static str)] = &[("date", "Date"), ("payee", "Pay"), ("words", "Amount in words"), ("amount", "Amount (Rs.)")];
-    pub const FEEDS: &'static [(&'static str, &'static str)] = &[("cheque", "Cheque-size paper, long edge first"), ("cheque_turned", "Cheque-size paper, short edge first"), ("a4_turned_center", "A4 setting: short edge first, middle of the tray"), ("a4_turned_left", "A4 setting: short edge first, against the left guide"), ("a4_wide_center", "A4 setting: long edge first, middle of the tray"), ("a4_wide_left", "A4 setting: long edge first, against the left guide")];
+    pub const FIELDS: &'static [(&'static str, &'static str)] = &[
+        ("date", "Date"),
+        ("payee", "Pay"),
+        ("words", "Amount in words"),
+        ("amount", "Amount (Rs.)"),
+    ];
+    pub const FEEDS: &'static [(&'static str, &'static str)] = &[
+        ("cheque", "Cheque-size paper, long edge first"),
+        ("cheque_turned", "Cheque-size paper, short edge first"),
+        ("a4_turned_center", "A4 setting: short edge first, middle of the tray"),
+        ("a4_turned_left", "A4 setting: short edge first, against the left guide"),
+        ("a4_wide_center", "A4 setting: long edge first, middle of the tray"),
+        ("a4_wide_left", "A4 setting: long edge first, against the left guide"),
+    ];
 }
 
 impl Scoped for ChequeAccount {
@@ -139,12 +156,16 @@ impl ChequeAccount {
             sri_lankan_banks::short_name(&self.bank_key)
         };
 
-        [Some(self.account_number.as_str()), Some(bank), self.branch_name.as_deref()]
-            .into_iter()
-            .flatten()
-            .filter(|part| !php::empty(Some(part)))
-            .collect::<Vec<_>>()
-            .join(" · ")
+        [
+            Some(self.account_number.as_str()),
+            Some(bank),
+            self.branch_name.as_deref(),
+        ]
+        .into_iter()
+        .flatten()
+        .filter(|part| !php::empty(Some(part)))
+        .collect::<Vec<_>>()
+        .join(" · ")
     }
 
     /// The number after the last one printed, with its leading zeros. Empty when there is none.
@@ -168,7 +189,12 @@ impl ChequeAccount {
 
         Self::FIELDS
             .iter()
-            .map(|(field, _)| ((*field).to_owned(), json!({ "x": offset(field, "x"), "y": offset(field, "y") })))
+            .map(|(field, _)| {
+                (
+                    (*field).to_owned(),
+                    json!({ "x": offset(field, "x"), "y": offset(field, "y") }),
+                )
+            })
             .collect::<serde_json::Map<_, _>>()
             .into()
     }

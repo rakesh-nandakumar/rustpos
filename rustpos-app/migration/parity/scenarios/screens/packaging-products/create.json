@@ -1,0 +1,20 @@
+{
+  "id": "screens/packaging-products/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/packaging-products/create",
+        "press": [
+          { "call": "create" },
+          { "set": { "data.name": "Kraft Paper Bag", "data.sub_category_id": "12", "data.base_unit_id": "1" }, "call": "create" },
+          { "set": { "data.sub_category_id": "1", "data.main_category_id": 3, "data.description": "Brown, medium" }, "call": "createAnother" },
+          { "set": { "data.name": "Silk Ribbon", "data.sub_category_id": "3", "data.base_unit_id": "8", "data.is_active": false }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

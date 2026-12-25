@@ -21,7 +21,10 @@ const PERIOD: i64 = 30;
 
 /// `verifyCode($code, $secret, shouldPreventCodeReuse: true)`.
 pub async fn verify_code(code: &str, secret: &str) -> laravel::Result<bool> {
-    let key = format!("filament.app_authentication_codes.{}", digest::md5(&format!("{secret}{code}")));
+    let key = format!(
+        "filament.app_authentication_codes.{}",
+        digest::md5(&format!("{secret}{code}"))
+    );
     let used = php_cache::integer(&key).await?;
     let now = laravel::now().timestamp().as_second() / PERIOD;
     let Some(step) = matching_step(code, &decode_secret(secret)?, now, used) else {

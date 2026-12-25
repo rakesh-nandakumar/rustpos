@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "districts", morph = "App\\Models\\Geo\\District", hooks)]
+#[model(
+    connection = "shared",
+    table = "districts",
+    morph = "App\\Models\\Geo\\District",
+    hooks
+)]
 pub struct District {
     pub id: u64,
     pub province_id: u64,

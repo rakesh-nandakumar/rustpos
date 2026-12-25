@@ -5,8 +5,8 @@
 //! database therefore holds a local time, not an instant, and models read it as
 //! [`civil::DateTime`](laravel::time::civil::DateTime). Never store `laravel::now()` there.
 
-use laravel::time::civil::{Date, DateTime};
 use laravel::time::Timestamp;
+use laravel::time::civil::{Date, DateTime};
 use laravel::time::tz::TimeZone;
 
 use crate::tenancy::context;
@@ -20,7 +20,10 @@ pub fn now() -> DateTime {
 pub fn now_in(timezone: &TimeZone) -> DateTime {
     let now = laravel::now().with_time_zone(timezone.clone()).datetime();
 
-    now.with().subsec_nanosecond(0).build().expect("a time without a fraction is valid")
+    now.with()
+        .subsec_nanosecond(0)
+        .build()
+        .expect("a time without a fraction is valid")
 }
 
 /// PHP's `today()`.

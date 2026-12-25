@@ -1,0 +1,39 @@
+url /vellix/app/unlisted-item-codes
+title Unlisted Item Codes
+heading Unlisted Item Codes
+subheading
+crumb Unlisted Item Codes | url: /vellix/app/unlisted-item-codes
+crumb List
+page action salesReport | label: Sales report | icon: heroicon-o-chart-bar | color: gray | url: /vellix/app/reports/unlisted-item-sales
+page action fromProducts | label: Add from products | icon: heroicon-o-squares-plus | color: gray
+page action create | label: New Unlisted Item Code | url: /vellix/app/unlisted-item-codes/create
+table | description: Information Shortcut codes for unlisted items. At the POS, type a code (for example *1) in the search box and press Enter: the unlisted item is filled in with the name, unit, categories, price and discount below, and the cursor goes name → quantity → unit price → discount (in the keyboard layout, right in the bill's row). The sale keeps no stock. See what each code sold under Reports → Unlisted Item Sales. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.department_id.value | label: Department | placeholder: All | live: change | searchable: true | options: 1 1=General
+    Group
+      Select tableFilters.unit_id.value | label: Unit | placeholder: All | live: change | searchable: true | options: 8 2=Box; 1=Each; 5=Kilogram; 6=Litre; 8=Metre; 7=Millilitre; 3=Pair; 4=Set
+    Group
+      Toggle tableFilters.linked.isActive | label: Linked to a product | live: change
+  column code | label: Code | sortable: true
+  column name | label: Name | sortable: true
+  column department.name | label: Department
+  column category | label: Category
+  column unit.name | label: Unit
+  column default_price | label: Default price | sortable: true
+  column default_discount | label: Default discount
+  column product.name | label: Linked product
+  column is_active | label: Active
+  toggleable department.name | label: Department
+  toggleable product.name | label: Linked product
+  rows 0
+  empty | heading: No unlisted item codes yet | description: Add a code such as *1 for goods you sell without a product, or use "Add from products" to turn existing stand-in products into codes.
+modal fromProducts | context: {}
+  heading Add codes from products
+  description Products with a short code (up to three characters, such as *1, 2 or 3) or a code starting with *. Each one you tick becomes an unlisted item code with the product's code, name, categories and unit. A selling price of Rs 1 or less is treated as "typed at the till". The product is linked, so its past sales show under the code in the Unlisted Item Sales report.
+  content
+  submit Add codes
+  CheckboxList mountedActions.0.data.product_ids | label: Products | required: true | searchable: true
+  data.product_ids = []

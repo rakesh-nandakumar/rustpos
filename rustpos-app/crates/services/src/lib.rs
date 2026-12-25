@@ -1,3 +1,6 @@
+// A VISVAM load and a database transfer nest more futures than the compiler counts by default.
+#![recursion_limit = "256"]
+
 //! Business logic: point-filament's `app/Services`, one module per PHP class.
 //!
 //! It's a crate of its own so that a change to a screen doesn't compile it again. Services that
@@ -27,13 +30,14 @@ pub mod deal_price_check;
 pub mod deal_service;
 pub mod documents;
 pub mod loyalty_service;
+pub mod pdf;
+pub mod platform;
 pub mod pwa;
 
 mod provider;
 pub use provider::ServicesServiceProvider;
 
 pub mod batch_service;
-pub mod bell_notifications;
 pub mod cost_breakdown;
 pub mod damage_service;
 pub mod invoice_cost_service;
@@ -45,13 +49,16 @@ pub mod stock_adjustment_service;
 pub mod stock_columns;
 pub mod stock_exceptions;
 pub mod stock_movement_service;
+pub mod stock_transfer_service;
 pub mod stock_withdrawal_service;
+pub mod visvams;
 
 pub mod barcode_generator;
 pub mod barcode_slots;
 pub mod bundle_service;
 pub mod category_sku_service;
 pub mod in_house_barcodes;
+pub mod label_print;
 pub mod line_category;
 pub mod lot_pricing;
 pub mod lot_pricing_service;

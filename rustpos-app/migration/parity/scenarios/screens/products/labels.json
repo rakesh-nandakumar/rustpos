@@ -1,0 +1,45 @@
+{
+  "id": "screens/products/labels",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products",
+        "press": [
+          {
+            "mount": "printFilteredBarcodes",
+            "context": {
+              "table": true
+            }
+          },
+          {
+            "set": {
+              "mountedActions.0.data.quantity_mode": "fixed"
+            }
+          },
+          {
+            "submit": {
+              "size": "38x25",
+              "fixed_copies": "2"
+            }
+          },
+          {
+            "mount": "printBarcode",
+            "arguments": {
+              "product": 60
+            }
+          },
+          {
+            "submit": {
+              "size": "38x25",
+              "copies": "3"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

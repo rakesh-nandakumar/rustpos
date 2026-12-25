@@ -1,0 +1,37 @@
+url /vellix/app/return-grns/create
+title Create PRN
+heading Create PRN
+subheading
+crumb PRNs | url: /vellix/app/return-grns
+crumb Create
+Section | heading: Details | description: A PRN sends goods back to a supplier — the mirror of a receipt. Nothing changes in your stock until you confirm it: confirming removes the goods from the lot and credits the supplier's ledger. | columns: 2
+  Select data.branch_id | label: Branch | required: true | helper: The branch the goods are leaving — the return reduces that branch's stock. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select data.supplier_id | label: Supplier | helper: The supplier getting the goods back. Optional, but naming one credits their ledger for the returned value. | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+  TextInput data.reference | label: Reference | maxLength: 100 | helper: Your own reference for this return (supplier note number, etc.).
+  Select data.reason | label: Reason | live: change | helper: Why the goods are going back — recorded with the return and shown on reports. | options: 6 defective=Defective Batch; wrong_items=Wrong Items Delivered; excess_stock=Excess Stock; expired=Expired Goods; damaged_transit=Damaged in Transit; other=Other (specify) | span: full
+  Textarea data.note | label: Note | maxLength: 500 | span: full
+Section | heading: Items | description: One line per product going back. Each line names the lot it came from — either by picking the receipt it arrived on, or by choosing the lot directly — so confirmation removes exactly the right stock and value.
+  Repeater data.items | label: Items | columns: 2 | span: full
+    add add | label: Add item | color: gray
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | helper: What is going back — always returned in the product's own base unit. | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino | span: full
+      Select data.items.*.source_grn_item_id | label: Return against GRN item | live: change | helper: Optional — picks the batch, cost and serials from the receipt this stock arrived on. | options: 100 1=DOC-00001 · Novaris X1 Smartphone Ã— 5; 2=DOC-00001 · Novaris X2 Pro Smartphone Ã— 6; 3=DOC-00001 · Zentek Spark Smartphone Ã— 12; 4=DOC-00001 · Zentek Spark Lite Smartphone Ã— 11; 5=DOC-00001 · Orbiq Vision Smartphone Ã— 5; 6=DOC-00001 · Halcyon Nova Smartphone Ã— 9; 7=DOC-00001 · Vantix Edge Smartphone Ã— 4; 8=DOC-00001 · Vantix Edge Mini Smartphone Ã— 13; 9=DOC-00001 · Compuform Air 14 Laptop Ã— 10; 10=DOC-00001 · Compuform Ultra 15 Laptop Ã— 6; 11=DOC-00001 · Lexbook Pro 13 Laptop Ã— 12; 12=DOC-00001 · Ridgeline Workstation 16 Laptop Ã— 14 | span: full
+      TextInput data.items.*.quantity | label: Quantity | required: true | helper: How many units are going back, in the product's own unit. Confirmation removes exactly this from the lot.
+      TextInput data.items.*.available_quantity | label: Available | disabled: true | live: change
+      TextInput data.items.*.unit_cost | label: Cost at return | prefix: Rs. | helper: What you paid for these units — used to work out the credit on the supplier ledger. Blank lines contribute no value.
+      Select data.items.*.stock_batch_id | label: Lot | live: change | helper: Which consignment the returned goods came from (filled automatically when a GRN item is picked).
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.branch_id = null
+data.supplier_id = null
+data.reference = null
+data.reason = null
+data.note = null
+data.items.*.product_id = null
+data.items.*.source_grn_item_id = null
+data.items.*.quantity = null
+data.items.*.available_quantity = "0"
+data.items.*.unit_cost = null
+data.items.*.serial_numbers = []
+data.items.*.stock_batch_id = null

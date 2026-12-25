@@ -111,11 +111,58 @@ pub fn values(value: &Value) -> Option<Vec<&Value>> {
 /// and a whole float has no fraction.
 pub fn encode(value: &Value) -> String {
     let mut out = String::new();
-    write(&mut out, value);
+    write(&mut out, value, false);
     out
 }
 
-fn write(out: &mut String, value: &Value) {
+/// `json_encode()` with `JSON_UNESCAPED_UNICODE`, and with `JSON_PRESERVE_ZERO_FRACTION` when
+/// `zero_fraction`.
+pub fn encode_unicode(value: &Value, zero_fraction: bool) -> String {
+    let mut out = String::new();
+    if zero_fraction {
+        write_keeping(&mut out, value);
+    } else {
+        write(&mut out, value, true);
+    }
+    out
+}
+
+fn write_keeping(out: &mut String, value: &Value) {
+    match value {
+        Value::Number(number) if number.is_f64() => {
+            let text = super::php::float_repr(number.as_f64().unwrap_or_default());
+            out.push_str(&text);
+            if !text.contains(['.', 'e']) {
+                out.push_str(".0");
+            }
+        }
+        Value::Array(items) => {
+            out.push('[');
+            for (index, item) in items.iter().enumerate() {
+                if index > 0 {
+                    out.push(',');
+                }
+                write_keeping(out, item);
+            }
+            out.push(']');
+        }
+        Value::Object(map) if !map.is_empty() => {
+            out.push('{');
+            for (index, (key, item)) in map.iter().enumerate() {
+                if index > 0 {
+                    out.push(',');
+                }
+                write_string(out, key, true);
+                out.push(':');
+                write_keeping(out, item);
+            }
+            out.push('}');
+        }
+        other => write(out, other, true),
+    }
+}
+
+fn write(out: &mut String, value: &Value, unicode: bool) {
     match value {
         Value::Null => out.push_str("null"),
         Value::Bool(value) => out.push_str(if *value { "true" } else { "false" }),
@@ -123,14 +170,14 @@ fn write(out: &mut String, value: &Value) {
             Some(float) => out.push_str(&super::php::float_repr(float)),
             None => write!(out, "{number}").expect("writing to a string succeeds"),
         },
-        Value::String(text) => write_string(out, text),
+        Value::String(text) => write_string(out, text, unicode),
         Value::Array(items) => {
             out.push('[');
             for (index, item) in items.iter().enumerate() {
                 if index > 0 {
                     out.push(',');
                 }
-                write(out, item);
+                write(out, item, unicode);
             }
             out.push(']');
         }
@@ -141,16 +188,16 @@ fn write(out: &mut String, value: &Value) {
                 if index > 0 {
                     out.push(',');
                 }
-                write_string(out, key);
+                write_string(out, key, unicode);
                 out.push(':');
-                write(out, item);
+                write(out, item, unicode);
             }
             out.push('}');
         }
     }
 }
 
-fn write_string(out: &mut String, text: &str) {
+fn write_string(out: &mut String, text: &str, unicode: bool) {
     out.push('"');
     for character in text.chars() {
         match character {
@@ -163,6 +210,8 @@ fn write_string(out: &mut String, text: &str) {
             '\r' => out.push_str("\\r"),
             '\t' => out.push_str("\\t"),
             ' '..='~' => out.push(character),
+            // PHP escapes the two line ends of JavaScript even then.
+            '\u{7f}'.. if unicode && !matches!(character, '\u{2028}' | '\u{2029}') => out.push(character),
             _ => {
                 for unit in character.encode_utf16(&mut [0; 2]) {
                     write!(out, "\\u{unit:04x}").expect("writing to a string succeeds");

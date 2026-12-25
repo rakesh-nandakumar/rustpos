@@ -1,0 +1,174 @@
+{
+    "id": "screens/credit-notes/issue",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "issue"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Credit note issued.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "void"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Credit note voided.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.issued",
+                    "description": "Admin User issued credit note CreditNote#78.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 78,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided",
+                    "description": "Admin User voided credit note CreditNote#79.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 79,
+                    "context": "{\"reason\": \"\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "credit_notes": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 78
+                    },
+                    "changes": {
+                        "status_id": [
+                            22,
+                            23
+                        ],
+                        "issued_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ],
+                        "updated_at": [
+                            "2026-11-11 13:38:56",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 79
+                    },
+                    "changes": {
+                        "status_id": [
+                            22,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            ""
+                        ],
+                        "updated_at": [
+                            "2026-12-11 10:22:59",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 3
+                    },
+                    "changes": {
+                        "balance": [
+                            "69169.68",
+                            "70565.99"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 24,
+                    "type": "credit_in",
+                    "amount": "1396.31",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 78,
+                    "balance_after": "70565.99",
+                    "note": "Manual credit note CN-202600078 issued.",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

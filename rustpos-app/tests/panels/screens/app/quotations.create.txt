@@ -1,0 +1,24 @@
+url /vellix/app/quotations/create
+title Create Quotation
+heading Create Quotation
+subheading
+crumb Quotations | url: /vellix/app/quotations
+crumb Create
+Hidden data.revision | label: Revision | span: {"default":"hidden"}
+Section | heading: Quotation | columns: 3
+  Select data.customer_id | label: Customer | placeholder: Walk-in customer | helper: Optional. Leave empty to quote a walk-in customer. | searchable: true | options: 50 64=Ankunding Holdings; 7=Armstrong Mart; 20=Arnoldo Schulist; 49=Augustine Langworth; 67=Batz Mart; 13=Bauch (Pvt) Ltd; 37=Billy Nikolaus; 44=Blanca Jaskolski DDS; 33=Bridget Frami III; 51=Cassandre Rutherford; 71=Clemens Walsh; 18=Clotilde Marquardt
+  Select data.branch_id | label: Branch | required: true | live: change | helper: Choose the branch first. Existing quoted prices stay as entered if you change it. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  DateTimePicker data.expires_at | label: Valid until | helper: Leave empty for no expiry. It cannot be sent to the POS after this date and time.
+  Textarea data.note | label: Notes / terms | maxLength: 2000 | span: full
+Section | heading: Products | description: Scan a barcode or search by name, SKU or barcode to add a product; scanning one already on the quotation adds one more. Out-of-stock products can be quoted: the POS sale takes their stock negative. Prices exclude VAT. Saving changes to a confirmed quotation requires it to be confirmed again.
+  Repeater data.items | span: full
+    add add | label: Add to items | color: gray
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.revision = null
+data.customer_id = null
+data.branch_id = null
+data.expires_at = null
+data.note = null
+data.items = []

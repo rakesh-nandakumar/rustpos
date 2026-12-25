@@ -1,0 +1,145 @@
+url /vellix/app/suppliers/1/edit
+title Edit Supplier
+heading Edit Supplier
+subheading
+crumb Suppliers | url: /vellix/app/suppliers
+crumb Edit
+Section | description: The suppliers you buy from — who they are, how you pay them, and the credit limit that caps what you owe each one at any time. | columns: 2
+  TextInput data.name | label: Name | required: true | maxLength: 150 | span: full
+  TextInput data.code | label: Supplier Code | placeholder: Next free code, e.g. SUP0012 | maxLength: 30 | helper: Identifies this supplier on returns, reports and labels. Leave blank to give it the next free code.
+  TextInput data.business_name | label: Business name | maxLength: 200 | helper: The name the supplier trades under, if it differs from the name above.
+  TextInput data.category | label: Supplier Category | maxLength: 100 | helper: Your own grouping of suppliers, e.g. Stationery, Cosmetics or Cash. Pick one already in use or type a new one.
+  TextInput data.city | label: City | maxLength: 100 | helper: The town or city the supplier is in.
+  TextInput data.registration_number | label: Registration number | maxLength: 80 | helper: The supplier's official business registration number — shown on purchase documents.
+  TextInput data.tax_number | label: Tax number | maxLength: 80 | helper: The supplier's VAT/tax registration number — shown on purchase documents.
+  TextInput data.phone | label: Phone | placeholder: e.g. +94 77 123 4567 | maxLength: 30 | helper: International format with country code.
+  TextInput data.fax | label: Fax / other number | maxLength: 30 | helper: A second number for the supplier, such as a fax or office line.
+  TextInput data.email | label: Email | maxLength: 150
+  TextInput data.website | label: Website | maxLength: 200
+  Select data.payment_terms_id | label: Payment Terms | helper: The agreed payment window (credit days) with this supplier — e.g. Cash on Delivery, Net 7 or Net 30 days. | searchable: true | options: 6 1=Cash on Delivery; 3=Net 15 Days; 4=Net 30 Days; 5=Net 60 Days; 2=Net 7 Days; 6=Net 90 Days
+  Select data.cheque_maturity_period | label: Default cheque maturity | live: change | helper: Used to prefill the maturity date when recording a cheque payment. Leave blank to enter each date manually. | options: 6 one_week=1 week; one_month=1 month; two_months=2 months; six_months=6 months; one_year=1 year; custom=Custom period
+  TextInput data.credit_limit | label: Credit limit | prefix: Rs. | helper: The most you are prepared to owe this supplier at one time. A purchase that would take the outstanding balance over this amount is blocked. Leave 0 for no limit.
+  TextInput data.opening_balance | label: Opening balance | prefix: Rs. | helper: The initial balance. This creates a ledger entry on creation.
+  Select data.opening_balance_type | label: Opening balance type | helper: Credit = supplier owes you. Debit = you owe supplier. | options: 2 credit=Credit; debit=Debit
+  TextInput data.lead_time_days | label: Lead time | suffix: days | helper: How long this supplier usually takes to deliver. Vellix AI orders far enough ahead to cover it. Leave blank to use the workspace default.
+  Textarea data.notes | label: Notes | maxLength: 1000 | span: full
+Section | heading: Contacts | description: People at this supplier you can reach — used for purchase orders, follow-ups and payments.
+  Repeater data.contacts | label: Contacts | columns: 2 | span: full
+    add add | label: Add contact | color: gray
+    row
+      TextInput data.contacts.*.name | label: Name | required: true | maxLength: 100
+      TextInput data.contacts.*.designation | label: Designation | maxLength: 100
+      TextInput data.contacts.*.phone | label: Phone | placeholder: e.g. +94 77 123 4567 | maxLength: 30 | helper: International format with country code.
+      TextInput data.contacts.*.email | label: Email | maxLength: 150
+      Toggle data.contacts.*.is_primary | label: Is primary | helper: On: this is the main contact used for orders and messages to the supplier.
+Section | heading: Addresses | description: The supplier's addresses — billing, warehouse, head office and so on.
+  Repeater data.addresses | label: Addresses | columns: 2 | span: full
+    add add | label: Add address | color: gray
+    row
+      Select data.addresses.*.address_type_id | label: Type | required: true | searchable: true | options: 3 1=Billing; 2=Shipping; 3=Warehouse
+      TextInput data.addresses.*.street_line1 | label: Address line 1 | required: true | maxLength: 200
+      TextInput data.addresses.*.street_line2 | label: Address line 2 | maxLength: 200
+      Select data.addresses.*.city_id | label: City | searchable: true | options: 50 85=Akkaraipattu; 51=Akuressa; 23=Aluthgama; 44=Ambalangoda; 57=Ambalantota; 82=Ampara; 93=Anamaduwa; 95=Anuradhapura; 9=Avissawella; 103=Badulla; 116=Balangoda; 104=Bandarawela
+      Toggle data.addresses.*.is_primary | label: Is primary | helper: On: this is the supplier's main address, used on purchase documents.
+Section | heading: Bank Accounts | description: Where payments to this supplier go — used when settling purchase invoices.
+  Repeater data.bankAccounts | label: Bank accounts | columns: 2 | span: full
+    add add | label: Add bank account | color: gray
+    row
+      TextInput data.bankAccounts.*.bank_name | label: Bank name | required: true | maxLength: 100
+      TextInput data.bankAccounts.*.branch_name | label: Branch name | maxLength: 100
+      TextInput data.bankAccounts.*.account_number | label: Account number | required: true | maxLength: 50
+      TextInput data.bankAccounts.*.account_holder | label: Account holder | required: true | maxLength: 150
+      Toggle data.bankAccounts.*.is_primary | label: Is primary | helper: On: this is the account payments to this supplier are made to.
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.tenant_id = 1
+data.uuid = "01J00000000000003000000004"
+data.name = "Stamm Distributors"
+data.code = "SUP0001"
+data.business_name = "Stamm Distributors"
+data.category = null
+data.city = null
+data.registration_number = "PV41919"
+data.tax_number = "VAT31327351"
+data.phone = "0815245481"
+data.fax = null
+data.email = "stammdistributors@supplier.lk"
+data.website = null
+data.payment_terms_id = "2"
+data.lead_time_days = null
+data.credit_limit = 250000
+data.outstanding_balance = "487412.37"
+data.opening_balance = 0
+data.opening_balance_type = "debit"
+data.status_id = 54
+data.is_blacklisted = false
+data.blacklisted_reason = null
+data.blacklisted_at = null
+data.blacklisted_by = null
+data.notes = null
+data.department_id = null
+data.main_category_id = null
+data.sub_category_id = null
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null
+data.cheque_maturity_period = null
+data.cheque_maturity_custom_value = null
+data.cheque_maturity_custom_unit = null
+data.contacts.*.id = 1
+data.contacts.*.tenant_id = 1
+data.contacts.*.uuid = "01J00000000000003000000005"
+data.contacts.*.supplier_id = 1
+data.contacts.*.name = "Nikki Wolf IV"
+data.contacts.*.designation = "Accounts Executive"
+data.contacts.*.phone = "0784173048"
+data.contacts.*.email = "stammdistributors@supplier.lk"
+data.contacts.*.is_primary = true
+data.contacts.*.created_by = null
+data.addresses.*.id = 1
+data.addresses.*.tenant_id = 1
+data.addresses.*.uuid = "01J00000000000003000000006"
+data.addresses.*.supplier_id = 1
+data.addresses.*.address_type_id = "1"
+data.addresses.*.street_line1 = "No. 219, Samanta Views"
+data.addresses.*.street_line2 = null
+data.addresses.*.city_id = "66"
+data.addresses.*.is_primary = true
+data.addresses.*.created_by = null
+data.bankAccounts.*.id = 1
+data.bankAccounts.*.tenant_id = 1
+data.bankAccounts.*.uuid = "01J00000000000003000000007"
+data.bankAccounts.*.supplier_id = 1
+data.bankAccounts.*.bank_name = "Sampath Bank"
+data.bankAccounts.*.branch_name = "Lake Celiafurt"
+data.bankAccounts.*.account_number = "0928008106"
+data.bankAccounts.*.account_holder = "Stamm Distributors"
+data.bankAccounts.*.is_primary = true
+data.bankAccounts.*.created_by = null
+relation Products
+  table | heading: Products | description: The products bought from this supplier. A product has one supplier: if you buy the same goods from another supplier too, add them there as a separate product. Taking a product off leaves it without a supplier. | search: Search
+    header action add_products | label: Add products | icon: heroicon-o-plus
+    bulk action group | label: Bulk actions | icon: heroicon-solid-ellipsis-vertical
+      bulk action move_selected | label: Move selected to another supplier | icon: heroicon-o-arrows-right-left
+      bulk action remove_selected | label: Take selected off this supplier | icon: heroicon-o-x-mark | color: danger
+    filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+      Group
+        TextInput tableFilters.barcode.value | label: Barcode | placeholder: Scan or type a barcode | live: 250
+      Group
+        Select tableFilters.sub_category_id.value | label: Sub Category | placeholder: All | live: change | searchable: true
+      Group
+        Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    column sku | label: Code | sortable: true
+    column name | label: Name | sortable: true
+    column mainCategory.name | label: Main Category
+    column subCategory.name | label: Sub Category
+    column is_active | label: Active
+    toggleable barcode | label: Barcode | hidden: true
+    toggleable department.name | label: Department | hidden: true
+    toggleable mainCategory.name | label: Main Category
+    toggleable subCategory.name | label: Sub Category
+    toggleable is_active | label: Active
+    rows 0
+    empty | heading: No products from this supplier yet | description: Use Add products to pick them one by one or a whole category at a time, or choose this supplier on a product (Master Data → Products).

@@ -1,0 +1,37 @@
+{
+  "id": "screens/product-bundles/other-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "mask": ["db.product_bundles.inserted.*.sku"],
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO role_permissions (role_id, permission_id) SELECT 2, id FROM permissions WHERE name IN ('isms_bundles.access', 'isms_bundles.create')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/product-bundles/create",
+        "press": [
+          { "set": { "data.name": "Kandy Pack", "data.sale_price": "100", "data.branch_id": "1", "data.items.#0.product_id": "130", "data.items.#0.quantity": "1" }, "call": "create" },
+          { "set": { "data.branch_id": null }, "call": "create" }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/product-bundles",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "3", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

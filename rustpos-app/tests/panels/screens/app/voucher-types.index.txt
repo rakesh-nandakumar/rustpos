@@ -1,0 +1,166 @@
+url /vellix/app/voucher-types
+title Voucher Types
+heading Voucher Types
+subheading
+crumb
+page action create | label: New voucher type
+table | description: The kinds of voucher this business issues. Pick a type when creating a voucher (or issuing one at the till) and its defaults are filled in. A type that is in use can only be deactivated. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.is_encashable.value | label: Can be cashed out | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.is_balance_based.value | label: Balance-based | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Name | sortable: true
+  column code | label: Code
+  column is_balance_based | label: Works as
+  column default_value | label: Default
+  column validity_days | label: Valid for
+  column is_encashable | label: Cash out
+  column vouchers_count | label: Vouchers | sortable: true
+  column is_active | label: Active
+  toggleable code | label: Code
+  toggleable is_encashable | label: Cash out
+  rows 6
+  row 2 | action: edit
+    cell name | text: Gift Voucher
+    cell code | text: gift
+    cell is_balance_based | text: Balance | badge: true | color: info
+    cell default_value | text: Value 0.00
+    cell validity_days | text: 365 days
+    cell is_encashable | placeholder: —
+    cell vouchers_count | text: 3
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary
+  row 3 | action: edit
+    cell name | text: Discount Voucher
+    cell code | text: discount
+    cell is_balance_based | text: Discount | badge: true | color: success
+    cell default_value | text: 0.00 off
+    cell validity_days | placeholder: —
+    cell is_encashable | placeholder: —
+    cell vouchers_count | text: 4
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary
+  row 4 | action: edit
+    cell name | text: Promotional Voucher
+    cell code | text: promotional
+    cell is_balance_based | text: Discount | badge: true | color: success
+    cell default_value | text: 0.00 off
+    cell validity_days | placeholder: —
+    cell is_encashable | placeholder: —
+    cell vouchers_count | text: 3
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary
+  row 5 | action: edit
+    cell name | text: Refund Voucher
+    cell code | text: refund
+    cell is_balance_based | text: Balance | badge: true | color: info
+    cell default_value | text: Value 0.00
+    cell validity_days | placeholder: —
+    cell is_encashable | placeholder: —
+    cell vouchers_count | text: 2
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary
+  row 6 | action: edit
+    cell name | text: Compensation Voucher
+    cell code | text: compensation
+    cell is_balance_based | text: Balance | badge: true | color: info
+    cell default_value | text: Value 0.00
+    cell validity_days | placeholder: —
+    cell is_encashable | placeholder: —
+    cell vouchers_count | text: 2
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary
+  row 1 | action: edit
+    cell name | text: School Voucher
+    cell code | text: school
+    cell is_balance_based | text: Balance | badge: true | color: info
+    cell default_value | text: Value 0.00
+    cell validity_days | placeholder: —
+    cell is_encashable | text: No commission
+    cell vouchers_count | text: 0
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal create | context: {}
+  heading Create Voucher Type
+  description
+  content
+  submit Create
+  Section | heading: Type | columns: 2
+    TextInput mountedActions.0.data.name | label: Name | required: true | maxLength: 60
+    TextInput mountedActions.0.data.code | label: Code | maxLength: 20 | helper: Leave blank to make one from the name.
+    Toggle mountedActions.0.data.is_balance_based | label: Balance voucher (gift card style) | live: change | helper: On: the voucher holds a value the customer spends. Off: it takes an amount or a % off the bill. | span: full
+    Textarea mountedActions.0.data.description | label: Description | maxLength: 500 | span: full
+  Section | heading: Defaults for new vouchers | description: A new voucher of this type starts with these values; they can still be changed on the voucher. Changing them here never changes vouchers already issued. | columns: 3
+    Select mountedActions.0.data.discount_type_id | label: Discount | required: true | live: change | options: 2 1=Percentage; 2=Fixed Amount
+    TextInput mountedActions.0.data.default_value | label: Discount value
+    TextInput mountedActions.0.data.maximum_discount | label: Maximum discount | helper: Blank: no cap.
+    TextInput mountedActions.0.data.minimum_purchase | label: Minimum purchase | helper: 0: no minimum.
+    TextInput mountedActions.0.data.usage_limit | label: Usage limit | helper: Blank: unlimited.
+    TextInput mountedActions.0.data.validity_days | label: Valid for (days) | helper: Blank: no end date.
+    Toggle mountedActions.0.data.is_stackable | label: Can be combined with other discounts
+  Section | columns: 2
+    Toggle mountedActions.0.data.is_active | label: Active | helper: Off: no new vouchers of this type can be issued. Vouchers already issued keep working.
+    TextInput mountedActions.0.data.sort_order | label: Sort order
+  data.name = null
+  data.code = null
+  data.is_balance_based = false
+  data.description = null
+  data.discount_type_id = null
+  data.default_value = 0
+  data.maximum_discount = null
+  data.minimum_purchase = 0
+  data.usage_limit = null
+  data.validity_days = null
+  data.is_partial_redemption = false
+  data.is_stackable = false
+  data.is_encashable = false
+  data.encashment_commission_type = "percentage"
+  data.encashment_commission_value = 0
+  data.is_active = true
+  data.sort_order = 0
+modal edit | context: {"table":true,"recordKey":"2"}
+  heading Edit Gift Voucher
+  description
+  content
+  submit Save changes
+  Section | heading: Type | columns: 2
+    TextInput mountedActions.0.data.name | label: Name | required: true | maxLength: 60
+    TextInput mountedActions.0.data.code | label: Code | maxLength: 20 | helper: Leave blank to make one from the name.
+    Toggle mountedActions.0.data.is_balance_based | label: Balance voucher (gift card style) | disabled: true | live: change | helper: Vouchers of this type are already issued, so how it works cannot change. | span: full
+    Textarea mountedActions.0.data.description | label: Description | maxLength: 500 | span: full
+  Section | heading: Defaults for new vouchers | description: A new voucher of this type starts with these values; they can still be changed on the voucher. Changing them here never changes vouchers already issued. | columns: 3
+    TextInput mountedActions.0.data.default_value | label: Voucher value
+    TextInput mountedActions.0.data.minimum_purchase | label: Minimum purchase | helper: 0: no minimum.
+    TextInput mountedActions.0.data.usage_limit | label: Usage limit | helper: Blank: unlimited.
+    TextInput mountedActions.0.data.validity_days | label: Valid for (days) | helper: Blank: no end date.
+    Toggle mountedActions.0.data.is_partial_redemption | label: Can be spent a little at a time
+    Toggle mountedActions.0.data.is_stackable | label: Can be combined with other discounts
+  Section | heading: Cashing out | description: For vouchers someone else issued that the holder may bring in for cash instead of goods — a government school voucher, for one. The till pays the value less the commission from the drawer, and the business claims the full value back from the issuer. | columns: 2
+    Toggle mountedActions.0.data.is_encashable | label: Can be cashed out at the till | live: change | helper: On: a cashier with the "Cash out vouchers" permission can pay the holder cash for a voucher of this type (POS → Till → Voucher Cash). | span: full
+  Section | columns: 2
+    Toggle mountedActions.0.data.is_active | label: Active | helper: Off: no new vouchers of this type can be issued. Vouchers already issued keep working.
+    TextInput mountedActions.0.data.sort_order | label: Sort order
+  data.id = 2
+  data.tenant_id = 1
+  data.code = "gift"
+  data.name = "Gift Voucher"
+  data.description = null
+  data.is_balance_based = true
+  data.discount_type_id = null
+  data.default_value = 0
+  data.minimum_purchase = 0
+  data.maximum_discount = null
+  data.usage_limit = null
+  data.validity_days = 365
+  data.is_partial_redemption = true
+  data.is_stackable = false
+  data.is_encashable = false
+  data.encashment_commission_type = null
+  data.encashment_commission_value = 0
+  data.is_active = true
+  data.sort_order = 10
+  data.vouchers_count = 3

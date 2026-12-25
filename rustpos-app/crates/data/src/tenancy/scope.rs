@@ -2,6 +2,9 @@
 //!
 //! `Model::query()` sees every tenant. Ported code calls [`Scoped::scoped`] instead, which is
 //! PHP's `Model::query()`; `tests/scoping.rs` fails on a bare `query()` of a shared model.
+//!
+//! Also ports `App\Models\Concerns\DualBranchScoped`,
+//! `App\Models\Concerns\HasAccessibleBranchScope` and `App\Models\Concerns\NullableBranchScoped`.
 
 use laravel::db::{self, Builder, Condition, col};
 use laravel::model::Model;
@@ -163,7 +166,10 @@ async fn branches(context: &CurrentContext) -> laravel::Result<Branches> {
         return Ok(Branches::Any);
     }
     if context.is_all_branches() {
-        return Ok(context.accessible_branch_ids().await?.map_or(Branches::Any, Branches::In));
+        return Ok(context
+            .accessible_branch_ids()
+            .await?
+            .map_or(Branches::Any, Branches::In));
     }
     if context.has_unrestricted_branch_access().await? && !context.has_explicit_branch() {
         return Ok(Branches::Any);

@@ -1,0 +1,52 @@
+{
+  "id": "screens/products/list",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products",
+        "press": [
+          {
+            "set": {
+              "tableSearch": "Sardines"
+            }
+          },
+          {
+            "set": {
+              "tableSearch": ""
+            }
+          },
+          {
+            "call": "toggleProductTracking",
+            "args": [
+              60,
+              "is_batch_tracked"
+            ]
+          },
+          {
+            "call": "toggleProductTracking",
+            "args": [
+              60,
+              "is_expiry_tracked"
+            ]
+          },
+          {
+            "call": "deleteProduct",
+            "args": [
+              60
+            ]
+          },
+          {
+            "call": "restoreProduct",
+            "args": [
+              60
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

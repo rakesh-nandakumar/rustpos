@@ -1,0 +1,25 @@
+{
+  "id": "screens/administration-approval-passwords/view-only",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "nimal.perera@vellix.lk",
+  "now": "2026-06-15 05:00:00",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (6, 357, 'allow')"] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO approval_passwords (id, tenant_id, user_id, category, password_hash, set_by, created_at, updated_at) VALUES (9001, 1, 2, 'discount', 'x', 1, '2026-06-01 00:00:00', '2026-06-01 00:00:00')"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/administration/approval-passwords",
+        "press": [
+          { "mount": "createPassword" },
+          { "mount": "setTills", "context": { "recordKey": "9001", "table": true } },
+          { "mount": "changePassword", "context": { "recordKey": "9001", "table": true } },
+          { "mount": "remove", "context": { "recordKey": "9001", "table": true } }
+        ]
+      }
+    }
+  ]
+}

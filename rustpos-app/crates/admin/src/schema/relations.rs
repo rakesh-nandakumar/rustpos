@@ -136,6 +136,20 @@ async fn pivot_keys(owner: &Record, relation: &Relation, values: &Map<String, Va
 pub(crate) fn read<'a>(record: &'a Record, path: &'a str) -> BoxFuture<'a, laravel::Result<Value>> {
     Box::pin(async move {
         let (name, rest) = path.split_once('.').unwrap_or((path, ""));
+        if !rest.is_empty() {
+            match record.related(name) {
+                Some(Related::One(None)) => return Ok(Value::Null),
+                Some(Related::One(Some(row))) => return read(row, rest).await,
+                Some(Related::Many(rows)) => {
+                    let mut values = Vec::new();
+                    for row in rows {
+                        values.push(read(row, rest).await?);
+                    }
+                    return Ok(values.into());
+                }
+                _ => {}
+            }
+        }
         let known = record.related(name).is_some() || !record.get(path).is_null() || has_column(record, name);
         if known {
             return Ok(record.get(path));

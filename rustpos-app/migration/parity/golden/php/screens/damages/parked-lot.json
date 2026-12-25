@@ -1,0 +1,74 @@
+{
+    "id": "screens/damages/parked-lot",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 5
+                        },
+                        "changes": {
+                            "status_id": [
+                                40,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "stock_batches": 463
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.product_id": "5"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.stock_batch_id": "The selected lot is invalid."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.damage_reason_id": "1",
+                        "data.stock_batch_id": "5",
+                        "data.quantity_damaged": "1"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

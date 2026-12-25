@@ -28,6 +28,7 @@ impl Open {
         let width = match props.text("modalWidth", cx).await? {
             Some(width) => width,
             None if confirms => "md".to_owned(),
+            None if self.action.exporter.is_some() => "md".to_owned(),
             None => "4xl".to_owned(),
         };
         let icon = match (props.text("modalIcon", cx).await?, defaults.modal_icon) {

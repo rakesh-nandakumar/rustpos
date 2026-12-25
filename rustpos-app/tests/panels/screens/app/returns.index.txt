@@ -1,0 +1,185 @@
+url /vellix/app/returns
+title Return Docs
+heading Return Docs
+subheading
+crumb Return Docs | url: /vellix/app/returns
+crumb List
+page action create | label: New return doc | url: /vellix/app/returns/create
+table | description: Information Customer returns, raised and credited in one step. Each return shows what was taken back, how the customer was refunded (cash or credit note), and whether the goods went back to stock. Search by return number or customer, filter by status or who processed it, and click a row to view the detail. Deleting a return reverses the stock movement and the credit issued. | search: Search
+  header action export_csv | label: Export CSV | icon: heroicon-o-document
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket
+  header action export_pdf | label: Export PDF | icon: heroicon-o-arrow-down-tray
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 5 pending=Pending; approved=Approved; credited=Credited; replaced=Replaced; cancelled=Cancelled
+    Group
+      Select tableFilters.rep.value | label: Processed by | placeholder: All | live: change | options: 1 1=Admin User
+    Group
+      Select tableFilters.till_id.value | label: Till | placeholder: All | live: change | searchable: true | options: 6 1=Colombo Front Counter — Colombo City Store; 2=Colombo Mobile Sales Device — Colombo City Store; 5=Galle Front Counter — Galle Branch; 6=Galle Mobile Sales Device — Galle Branch; 3=Kandy Front Counter — Kandy Branch; 4=Kandy Mobile Sales Device — Kandy Branch
+    Group
+      Select tableFilters.customer_id.value | label: Customer | placeholder: All | live: change | searchable: true | options: 50 64=Ankunding Holdings; 7=Armstrong Mart; 20=Arnoldo Schulist; 49=Augustine Langworth; 67=Batz Mart; 13=Bauch (Pvt) Ltd; 37=Billy Nikolaus; 44=Blanca Jaskolski DDS; 33=Bridget Frami III; 51=Cassandre Rutherford; 71=Clemens Walsh; 18=Clotilde Marquardt
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.refund_method_id.value | label: Refund method | placeholder: All | live: change | searchable: true | options: 2 1=Cash; 2=Credit Note
+    Group | columns: {"lg":2,"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.created_at.from | label: From | live: 500
+      DatePicker tableFilters.created_at.to | label: To | live: 500
+  column return_number | label: Return # | sortable: true
+  column customer.business_name | label: Customer
+  column branch.name | label: Branch
+  column status.name | label: Status
+  column refundMethod.name | label: Refund
+  column total | label: Total | sortable: true
+  column refund_amount | label: Refunded | sortable: true
+  column total_items | label: Items
+  column stocked_items | label: Restocked
+  column creator.name | label: Processed by
+  column created_at | label: Created at | sortable: true
+  toggleable creator.name | label: Processed by
+  toggleable deleted_at | label: Deleted | hidden: true
+  rows 41
+  row 55 | url: /vellix/app/returns/55
+    cell return_number | text: RTN-202600040 | badge: true | color: gray
+    cell customer.business_name | text: Blanca Jaskolski DDS
+    cell branch.name | text: Galle Branch
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 956.49
+    cell refund_amount | text: LKR 956.49
+    cell total_items | text: 1
+    cell stocked_items | text: 1
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 13:10:10
+    row action view | label: View | url: /vellix/app/returns/55
+    row action delete | label: Delete | color: danger
+  row 56 | url: /vellix/app/returns/56
+    cell return_number | text: RTN-202600041 | badge: true | color: gray
+    cell customer.business_name | text: Philip Bosco V
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Cash
+    cell total | text: LKR 2,124.85
+    cell refund_amount | text: LKR 2,124.85
+    cell total_items | text: 1
+    cell stocked_items | text: 1
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+  row 44 | url: /vellix/app/returns/44
+    cell return_number | text: RTN-202600031 | badge: true | color: gray
+    cell customer.business_name | text: Makayla Shields
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 210.73
+    cell refund_amount | text: LKR 210.73
+    cell total_items | text: 1
+    cell stocked_items | text: 1
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 20, 2026 14:04:50
+    row action view | label: View | url: /vellix/app/returns/44
+    row action delete | label: Delete | color: danger
+  row 52 | url: /vellix/app/returns/52
+    cell return_number | text: RTN-202600037 | badge: true | color: gray
+    cell customer.business_name | text: Jonathan D'Amore
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 26,828.10
+    cell refund_amount | text: LKR 10,974.48
+    cell total_items | text: 1
+    cell stocked_items | text: 1
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 19, 2026 19:27:39
+    row action view | label: View | url: /vellix/app/returns/52
+    row action delete | label: Delete | color: danger
+  row 30 | url: /vellix/app/returns/30
+    cell return_number | text: RTN-202600020 | badge: true | color: gray
+    cell customer.business_name | text: Rodriguez Ventures
+    cell branch.name | text: Galle Branch
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 1,568.34
+    cell refund_amount | text: LKR 1,568.34
+    cell total_items | text: 1
+    cell stocked_items | text: 0
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 19, 2026 14:15:02
+    row action view | label: View | url: /vellix/app/returns/30
+    row action delete | label: Delete | color: danger
+  row 28 | url: /vellix/app/returns/28
+    cell return_number | text: RTN-202600018 | badge: true | color: gray
+    cell customer.business_name | text: Cassandre Rutherford
+    cell branch.name | text: Galle Branch
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 881.80
+    cell refund_amount | text: LKR 881.80
+    cell total_items | text: 1
+    cell stocked_items | text: 0
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 16, 2026 19:54:59
+    row action view | label: View | url: /vellix/app/returns/28
+    row action delete | label: Delete | color: danger
+  row 6 | url: /vellix/app/returns/6
+    cell return_number | text: RTN-202600004 | badge: true | color: gray
+    cell customer.business_name | text: Taryn Wiegand PhD
+    cell branch.name | text: Kandy Branch
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 119,956.00
+    cell refund_amount | text: LKR 104,361.72
+    cell total_items | text: 1
+    cell stocked_items | text: 1
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 11, 2026 16:41:41
+    row action view | label: View | url: /vellix/app/returns/6
+    row action delete | label: Delete | color: danger
+  row 53 | url: /vellix/app/returns/53
+    cell return_number | text: RTN-202600038 | badge: true | color: gray
+    cell customer.business_name | text: Ebert Ventures
+    cell branch.name | text: Galle Branch
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 364.91
+    cell refund_amount | text: LKR 364.91
+    cell total_items | text: 1
+    cell stocked_items | text: 0
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 9, 2026 10:33:02
+    row action view | label: View | url: /vellix/app/returns/53
+    row action delete | label: Delete | color: danger
+  row 21 | url: /vellix/app/returns/21
+    cell return_number | text: RTN-202600014 | badge: true | color: gray
+    cell customer.business_name | text: Morar Retail
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 109,193.84
+    cell refund_amount | text: LKR 109,193.84
+    cell total_items | text: 1
+    cell stocked_items | text: 1
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 4, 2026 10:37:02
+    row action view | label: View | url: /vellix/app/returns/21
+    row action delete | label: Delete | color: danger
+  row 46 | url: /vellix/app/returns/46
+    cell return_number | text: RTN-202600033 | badge: true | color: gray
+    cell customer.business_name | text: Conroy Enterprises
+    cell branch.name | text: Colombo City Store
+    cell status.name | text: Credited | badge: true | color: green
+    cell refundMethod.name | text: Credit Note
+    cell total | text: LKR 390.81
+    cell refund_amount | text: LKR 390.81
+    cell total_items | text: 1
+    cell stocked_items | text: 1
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 3, 2026 12:33:55
+    row action view | label: View | url: /vellix/app/returns/46
+    row action delete | label: Delete | color: danger
+modal delete | context: {"table":true,"recordKey":"55"}
+  heading Delete
+  description Are you sure you would like to do this?
+  content
+  submit Confirm

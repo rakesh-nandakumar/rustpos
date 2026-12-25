@@ -6,7 +6,9 @@
  *   php migration/tools/progress.php [wave]     by kind of source file, or only for one wave
  *
  * A PHP class counts as
- *   started    when a Rust file's `//!` documentation names it: `App\Services\BatchService`
+ *   started    when a Rust file's `//!` documentation names it: `App\Services\BatchService`. A file
+ *              that ports more than one class lists the others after "Also ports", up to an empty
+ *              `//!` line
  *   ported     when no TODO(port) or not_ported(..) is left in that file
  *   compared   when a parity scenario that calls it gives PHP's answer. That comes from the output
  *              of the last run, which this command saves:
@@ -34,10 +36,14 @@ foreach (['crates', 'src'] as $folder) {
     foreach (files("{$root}/{$folder}", 'rs') as $path) {
         $text = file_get_contents($path);
         $todo = substr_count($text, 'TODO(port)') + preg_match_all('/not_ported\(\s*"/', $text);
-        preg_match_all('/^\s*\/\/! .*$/m', $text, $documentation);
-        // Only the first class named: later ones are mentions, not what the file ports.
-        if (preg_match('/`(App\\\\[\w\\\\]+)/', implode("\n", $documentation[0]), $class)) {
-            $left[$class[1]] = ($left[$class[1]] ?? 0) + $todo;
+        preg_match_all('/^\s*\/\/!.*$/m', $text, $documentation);
+        $documentation = implode("\n", $documentation[0]);
+        // Of the classes named in passing only the first counts: later ones are mentions.
+        $ported = preg_match('/`(App\\\\[\w\\\\]+)/', $documentation, $class) ? [$class[1]] : [];
+        preg_match_all('/Also ports(.*?)(?=^\s*\/\/!\s*$|\z)/ms', $documentation, $also);
+        preg_match_all('/`(App\\\\[\w\\\\]+)`/', implode("\n", $also[1]), $others);
+        foreach (array_unique([...$ported, ...$others[1]]) as $name) {
+            $left[$name] = ($left[$name] ?? 0) + $todo;
         }
     }
 }

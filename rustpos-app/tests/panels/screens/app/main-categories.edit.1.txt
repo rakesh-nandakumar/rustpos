@@ -1,0 +1,25 @@
+url /vellix/app/main-categories/1/edit
+title Edit Main Category
+heading Edit Main Category
+subheading
+crumb Main Categories | url: /vellix/app/main-categories
+crumb Edit
+Section | heading: Category | description: Main categories are the second-level groups of your catalog (e.g. Groceries, Beverages). They belong to departments and are offered when adding or editing a product, so keep names short and clear.
+  Select data.department_id | label: Department | required: true | helper: The department this main category belongs to. Required for all main categories. | searchable: true | options: 1 1=General
+  TextInput data.name | label: Name | required: true | disabled: true | maxLength: 100 | helper: System category — its name is fixed.
+  Textarea data.description | label: Description | maxLength: 500 | span: full
+  Toggle data.is_active | label: Is active | helper: On: offered when picking a main category for a product. Off: existing products keep it, but it is no longer offered for new ones.
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.department_id = null
+data.tenant_id = 1
+data.name = "Packaging & Add-ons"
+data.sort_code = "PKG"
+data.description = "Chargeable packaging and add-ons sold alongside a sale — bags, gift boxes, wrapping."
+data.is_active = true
+data.is_system = true
+data.created_by = null
+data.updated_by = null
+data.deleted_by = null
+data.deleted_at = null

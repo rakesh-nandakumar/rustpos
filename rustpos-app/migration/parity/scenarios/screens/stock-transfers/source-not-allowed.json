@@ -1,0 +1,31 @@
+{
+  "id": "screens/stock-transfers/source-not-allowed",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers/create",
+        "press": [
+          {
+            "call": "stockTransferProducts",
+            "args": [
+              [
+                1
+              ],
+              1
+            ]
+          },
+          {
+            "set": {
+              "data.from_branch_id": "2",
+              "data.to_branch_id": "1"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

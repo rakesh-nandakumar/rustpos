@@ -1,0 +1,21 @@
+{
+  "id": "screens/voucher-types/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/voucher-types",
+        "press": [
+          { "mount": "edit", "context": { "recordKey": "2", "table": true } },
+          { "submit": { "name": "Gift Card", "code": "gift", "default_value": "50", "is_partial_redemption": false } },
+          { "mount": "edit", "context": { "recordKey": "1", "table": true } },
+          { "submit": { "is_encashable": true, "encashment_commission_type": "percentage", "encashment_commission_value": "150" } },
+          { "submit": { "is_encashable": true, "encashment_commission_type": "fixed", "encashment_commission_value": "25", "is_active": false } }
+        ]
+      }
+    }
+  ]
+}

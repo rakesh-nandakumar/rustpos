@@ -7,10 +7,15 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "tenant_settings", morph = "App\\Models\\Central\\TenantSetting", hooks)]
+#[model(
+    connection = "shared",
+    table = "tenant_settings",
+    morph = "App\\Models\\Central\\TenantSetting",
+    hooks
+)]
 pub struct TenantSetting {
     pub id: u64,
     pub tenant_id: u64,
@@ -136,7 +141,8 @@ pub struct TenantSetting {
 
 impl TenantSetting {
     // PHP: `POS_DEFAULTS` is a nested array; port it below.
-    pub const POS_LAYOUTS: &'static [(&'static str, &'static str)] = &[("touch", "Touchscreen"), ("keyboard", "Keyboard billing")];
+    pub const POS_LAYOUTS: &'static [(&'static str, &'static str)] =
+        &[("touch", "Touchscreen"), ("keyboard", "Keyboard billing")];
     // PHP: `SALES_ORDER_DEFAULTS` is a nested array; port it below.
     // PHP: `INVENTORY_DEFAULTS` is a nested array; port it below.
     // PHP: `AI_DEFAULTS` is a nested array; port it below.
@@ -294,7 +300,9 @@ impl TenantSetting {
 
     /// One setting by its path in the nested shape, such as `branding.logo_url`, or null.
     pub fn setting(&self, key: &str) -> Value {
-        let (section, key) = key.split_once('.').map_or((key, None), |(section, key)| (section, Some(key)));
+        let (section, key) = key
+            .split_once('.')
+            .map_or((key, None), |(section, key)| (section, Some(key)));
         let values = match section {
             "branding" => json!(self.branding_section()),
             "invoice" => json!(self.invoice_section()),
@@ -384,7 +392,9 @@ impl TenantSetting {
             unlisted_items_enabled: self.pos_unlisted_items_enabled,
             employee_commission_enabled: self.pos_employee_commission_enabled,
             employee_commission_given: self.pos_employee_commission_given,
-            employee_commission_rate: Self::commission_rate(Some(php::float(self.pos_employee_commission_rate.clone()))),
+            employee_commission_rate: Self::commission_rate(Some(php::float(
+                self.pos_employee_commission_rate.clone(),
+            ))),
             customer_display_enabled: self.pos_customer_display_enabled,
             customer_display_numpad_enabled: self.pos_customer_display_numpad_enabled,
             customer_display_media_url: self.customer_display_media_url(),
@@ -406,7 +416,10 @@ impl TenantSetting {
     }
 
     fn default_product_attributes(&self) -> Vec<DefaultAttribute> {
-        let stored = self.pos_default_product_attributes.as_ref().and_then(|stored| stored.as_array());
+        let stored = self
+            .pos_default_product_attributes
+            .as_ref()
+            .and_then(|stored| stored.as_array());
 
         stored
             .into_iter()
@@ -437,7 +450,10 @@ impl TenantSetting {
 
     pub fn inventory_section(&self) -> InventorySection {
         let defaults = Self::INVENTORY_DEFAULTS;
-        let allowed = self.inventory_allowed_modes.as_deref().and_then(|modes| php_json::values(modes));
+        let allowed = self
+            .inventory_allowed_modes
+            .as_deref()
+            .and_then(|modes| php_json::values(modes));
         let allowed: Vec<String> = allowed
             .into_iter()
             .flatten()
@@ -448,7 +464,9 @@ impl TenantSetting {
             tracking_mode: self.tracking_mode().to_owned(),
             cost_tracking_mode: self.cost_tracking_mode.clone(),
             cost_price_mode: price_settings::cost_mode(Some(&self.inventory_cost_price_mode)),
-            free_goods_allocation: grn_discount_calculator::free_goods_method(Some(&self.inventory_free_goods_allocation)),
+            free_goods_allocation: grn_discount_calculator::free_goods_method(Some(
+                &self.inventory_free_goods_allocation,
+            )),
             // A tenant that hasn't narrowed the choice offers every shape.
             allowed_modes: if allowed.is_empty() {
                 defaults.allowed_modes.iter().map(|mode| (*mode).to_owned()).collect()
@@ -493,7 +511,9 @@ impl TenantSetting {
     /// A stored cashier share as a percentage from 0 to 100. Anything that isn't a number (`None`)
     /// is the default.
     pub fn cashier_share(share: Option<f64>) -> f64 {
-        share.map_or(Self::POS_DEFAULTS.cashier_discount_share, |share| share.clamp(0.0, 100.0))
+        share.map_or(Self::POS_DEFAULTS.cashier_discount_share, |share| {
+            share.clamp(0.0, 100.0)
+        })
     }
 
     /// A stored layout as one that the terminal knows. Anything else is the default.
@@ -509,7 +529,16 @@ impl TenantSetting {
     /// from [`to_nested`](Self::to_nested). [`fill`](Self::fill) writes them.
     pub fn flatten(nested: &Map<String, Value>) -> Map<String, Value> {
         let mut flat = Map::new();
-        for section in ["branding", "invoice", "locale", "theme", "pos", "sales_order", "inventory", "ai"] {
+        for section in [
+            "branding",
+            "invoice",
+            "locale",
+            "theme",
+            "pos",
+            "sales_order",
+            "inventory",
+            "ai",
+        ] {
             for (key, value) in nested.get(section).and_then(Value::as_object).into_iter().flatten() {
                 let column = match (section, key.as_str()) {
                     ("inventory", "cost_tracking_mode") => "cost_tracking_mode".to_owned(),
@@ -639,8 +668,8 @@ fn optional_flag(_column: &str, value: &Value) -> laravel::Result<Option<bool>> 
 }
 
 fn whole(column: &str, value: &Value) -> laravel::Result<u16> {
-    let number = php_json::numeric(required(column, value)?)
-        .and_then(|number| u16::try_from(php::round(number, 0) as i64).ok());
+    let number =
+        php_json::numeric(required(column, value)?).and_then(|number| u16::try_from(php::round(number, 0) as i64).ok());
 
     number.ok_or_else(|| {
         exceptions::exception(
@@ -651,7 +680,11 @@ fn whole(column: &str, value: &Value) -> laravel::Result<u16> {
 }
 
 fn optional_whole(column: &str, value: &Value) -> laravel::Result<Option<u16>> {
-    if value.is_null() { Ok(None) } else { whole(column, value).map(Some) }
+    if value.is_null() {
+        Ok(None)
+    } else {
+        whole(column, value).map(Some)
+    }
 }
 
 fn decimal(column: &str, value: &Value) -> laravel::Result<Decimal> {

@@ -1,0 +1,66 @@
+url /vellix/app/tills
+title Tills
+heading Tills
+subheading
+crumb Tills | url: /vellix/app/tills
+crumb List
+table | description: Information The cash registers at your branches. Search by identifier or name, filter by branch or active status, and click a row to edit or delete it. New tills are created from the master account — this screen shows the ones assigned to you and lets you rename, move or close them. Export the list if you need it elsewhere. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.identifier.value | label: Identifier | live: 500
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column identifier | label: Identifier | sortable: true
+  column name | label: Name | sortable: true
+  column branch.name | label: Branch
+  column is_active | label: Is active
+  rows 6
+  row 6 | url: /vellix/app/tills/6/edit
+    cell identifier | text: GAL-TILL-02
+    cell name | text: Galle Mobile Sales Device
+    cell branch.name | text: Galle Branch
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/tills/6/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 5 | url: /vellix/app/tills/5/edit
+    cell identifier | text: GAL-TILL-01
+    cell name | text: Galle Front Counter
+    cell branch.name | text: Galle Branch
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/tills/5/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger | disabled: true | tooltip: Close this till session before deleting the till.
+  row 4 | url: /vellix/app/tills/4/edit
+    cell identifier | text: KAN-TILL-02
+    cell name | text: Kandy Mobile Sales Device
+    cell branch.name | text: Kandy Branch
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/tills/4/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 3 | url: /vellix/app/tills/3/edit
+    cell identifier | text: KAN-TILL-01
+    cell name | text: Kandy Front Counter
+    cell branch.name | text: Kandy Branch
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/tills/3/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger | disabled: true | tooltip: Close this till session before deleting the till.
+  row 2 | url: /vellix/app/tills/2/edit
+    cell identifier | text: COL-TILL-02
+    cell name | text: Colombo Mobile Sales Device
+    cell branch.name | text: Colombo City Store
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/tills/2/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 1 | url: /vellix/app/tills/1/edit
+    cell identifier | text: COL-TILL-01
+    cell name | text: Colombo Front Counter
+    cell branch.name | text: Colombo City Store
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/tills/1/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger | disabled: true | tooltip: Close this till session before deleting the till.
+modal delete | context: {"table":true,"recordKey":"6"}
+  heading Delete till
+  description Are you sure you would like to do this?
+  content
+  submit Delete

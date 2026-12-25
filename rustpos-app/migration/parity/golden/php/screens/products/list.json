@@ -1,0 +1,173 @@
+{
+    "id": "screens/products/list",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Batch tracking enabled",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Expiry tracking disabled",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Product deleted",
+                            "body": "It no longer appears in the catalog or new-sale pickers. Use the \"Deleted\" filter to recover it.",
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Product restored",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.updated",
+                    "description": "Admin User updated product \"Canned Sardines 155g\". Changed: is_batch_tracked.",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 60,
+                    "context": "{\"code\": \"GRO-CAN-005\", \"name\": \"Canned Sardines 155g\", \"changed\": [\"is_batch_tracked\"], \"changes\": {\"is_batch_tracked\": {\"to\": true, \"from\": false}}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.updated",
+                    "description": "Admin User updated product \"Canned Sardines 155g\". Changed: is_expiry_tracked.",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 60,
+                    "context": "{\"code\": \"GRO-CAN-005\", \"name\": \"Canned Sardines 155g\", \"changed\": [\"is_expiry_tracked\"], \"changes\": {\"is_expiry_tracked\": {\"to\": false, \"from\": true}}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.deleted",
+                    "description": "Admin User deleted product \"Canned Sardines 155g\\\" (SKU: GRO-CAN-005).",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 60,
+                    "context": "{\"code\": \"GRO-CAN-005\", \"name\": \"Canned Sardines 155g\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.restored",
+                    "description": "Admin User restored Product#60 \"Canned Sardines 155g\". It is available for use again.",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 60,
+                    "context": "{\"code\": \"GRO-CAN-005\", \"name\": \"Canned Sardines 155g\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "products": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 60
+                    },
+                    "changes": {
+                        "barcode": [
+                            null,
+                            "GRO-CAN-005"
+                        ],
+                        "is_batch_tracked": [
+                            0,
+                            1
+                        ],
+                        "is_expiry_tracked": [
+                            1,
+                            0
+                        ],
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

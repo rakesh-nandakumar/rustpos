@@ -1,0 +1,18 @@
+{
+  "id": "screens/loyalty-balances/adjust-valid",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/loyalty-balances",
+        "press": [
+          { "mount": "adjust_loyalty_points", "context": { "recordKey": "8", "table": true } },
+          { "submit": { "points": "-50", "description": "Goodwill credit after complaint" } }
+        ]
+      }
+    }
+  ]
+}

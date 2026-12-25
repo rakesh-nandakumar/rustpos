@@ -7,10 +7,15 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "grn_items", morph = "App\\Models\\Inventory\\GrnItem", hooks)]
+#[model(
+    connection = "shared",
+    table = "grn_items",
+    morph = "App\\Models\\Inventory\\GrnItem",
+    hooks
+)]
 pub struct GrnItem {
     pub id: u64,
     #[default]

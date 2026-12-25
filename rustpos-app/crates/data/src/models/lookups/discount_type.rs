@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "discount_types", morph = "App\\Models\\Lookups\\DiscountType", hooks)]
+#[model(
+    connection = "shared",
+    table = "discount_types",
+    morph = "App\\Models\\Lookups\\DiscountType",
+    hooks
+)]
 pub struct DiscountType {
     pub id: u64,
     #[default]
@@ -64,10 +69,18 @@ use crate::support::text;
 
 impl DiscountType {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(text::eq("discount_types.code", code)?).first().await
+        Self::scoped()
+            .await?
+            .filter(text::eq("discount_types.code", code)?)
+            .first()
+            .await
     }
 
     pub async fn id_of(code: &str) -> laravel::Result<Option<u64>> {
-        Self::scoped().await?.filter(text::eq("discount_types.code", code)?).value(Self::id).await
+        Self::scoped()
+            .await?
+            .filter(text::eq("discount_types.code", code)?)
+            .value(Self::id)
+            .await
     }
 }

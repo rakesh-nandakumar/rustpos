@@ -1,0 +1,30 @@
+{
+  "id": "screens/stock-batches/pricing",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-batches",
+        "press": [
+          { "mount": "editPricing", "context": { "recordKey": "1", "table": true } },
+          { "submit": { "sale_price": "", "batch_cost": "-1" } },
+          { "submit": { "sale_price": "0", "batch_cost": "" } },
+          { "submit": { "sale_price": "150000.50", "batch_cost": "98000.123456" } }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-batches/462",
+        "press": [
+          { "mount": "editPricing" },
+          { "submit": { "sale_price": "175.25", "batch_cost": "0" } }
+        ]
+      }
+    }
+  ]
+}

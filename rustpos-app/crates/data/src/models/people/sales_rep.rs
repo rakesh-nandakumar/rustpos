@@ -5,11 +5,16 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::time::civil::{Date, DateTime};
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "sales_reps", morph = "App\\Models\\People\\SalesRep", hooks)]
+#[model(
+    connection = "shared",
+    table = "sales_reps",
+    morph = "App\\Models\\People\\SalesRep",
+    hooks
+)]
 pub struct SalesRep {
     pub id: u64,
     #[default]

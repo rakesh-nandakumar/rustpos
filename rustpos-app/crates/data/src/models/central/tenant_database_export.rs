@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{Changes, Draft, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "tenant_database_exports", morph = "App\\Models\\Central\\TenantDatabaseExport", hooks)]
+#[model(
+    connection = "shared",
+    table = "tenant_database_exports",
+    morph = "App\\Models\\Central\\TenantDatabaseExport",
+    hooks
+)]
 pub struct TenantDatabaseExport {
     pub id: String,
     pub tenant_id: u64,
@@ -64,4 +69,9 @@ impl Hooks for TenantDatabaseExport {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): isFinished() app/Models/Central/TenantDatabaseExport.php:20-23
+impl TenantDatabaseExport {
+    /// `isFinished()`: nothing more will happen to it.
+    pub fn is_finished(&self) -> bool {
+        matches!(self.status.as_str(), "completed" | "cancelled" | "failed")
+    }
+}

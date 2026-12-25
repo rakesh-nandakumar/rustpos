@@ -7,8 +7,8 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
 #[model(connection = "shared", table = "grns", morph = "App\\Models\\Inventory\\Grn", hooks)]
 pub struct Grn {

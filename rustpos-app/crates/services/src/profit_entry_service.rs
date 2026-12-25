@@ -1,4 +1,6 @@
 //! `App\Services\ProfitEntryService`: saving and deleting expenses and other income.
+//!
+//! Also ports `App\Models\Finance\ProfitEntry`.
 
 use data::models::Branch;
 use data::models::finance::{Expense, OtherIncome};

@@ -1,0 +1,22 @@
+url /admin/custom-invoice-templates
+title Custom Invoice Templates
+heading Custom Invoice Templates
+subheading
+crumb Custom Invoice Templates | url: /admin/custom-invoice-templates
+crumb List
+table | search: Search
+  header action create | label: New Template | icon: heroicon-o-plus | url: /admin/custom-invoice-templates/create
+  bulk action group | label: Bulk actions | icon: heroicon-solid-ellipsis-vertical
+    bulk action delete | label: Delete selected | icon: heroicon-solid-trash | color: danger
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Checkbox tableFilters.active.isActive | label: Active | live: change
+    Group
+      Select tableFilters.is_default.value | label: Default template | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Template Name
+  column description | label: Description
+  column is_default | label: Default
+  column is_active | label: Active
+  column created_at | label: Created | sortable: true
+  rows 0
+  empty | heading: No custom invoice templates | description: Create a custom invoice template to get started.

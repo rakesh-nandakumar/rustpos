@@ -3,8 +3,9 @@
 //! changes what a key holds, it deletes the key, so that PHP asks too.
 
 use laravel::db::{col, values};
+use serde_json::Value;
 
-use super::shared;
+use super::{serialized, shared};
 use crate::config::PhpApp;
 
 /// `Cache::forget($key)`. In a transaction the key goes when the transaction commits, as in PHP.
@@ -63,6 +64,35 @@ pub async fn put_integer(key: &str, value: i64, seconds: i64) -> laravel::Result
             values! {
                 key: prefixed(key),
                 value: serialize(value),
+                expiration: now() + seconds,
+            },
+            ["key"],
+            ["value", "expiration"],
+        )
+        .await?;
+
+    Ok(())
+}
+
+/// `Cache::get($key)` of a text, number, boolean or array.
+pub async fn value(key: &str) -> laravel::Result<Option<Value>> {
+    let text = shared::table("cache")
+        .filter(col("key").eq(prefixed(key)))
+        .filter(col("expiration").gt(now()))
+        .select(["value"])
+        .first::<(String,)>()
+        .await?;
+
+    Ok(text.and_then(|(text,)| serialized::parse(&text)))
+}
+
+/// `Cache::put($key, $value, $seconds)` of a text, number, boolean or array.
+pub async fn put_value(key: &str, value: &Value, seconds: i64) -> laravel::Result<()> {
+    shared::table("cache")
+        .upsert(
+            values! {
+                key: prefixed(key),
+                value: serialized::write(value),
                 expiration: now() + seconds,
             },
             ["key"],

@@ -1,0 +1,91 @@
+url /vellix/app/main-categories
+title Main Categories
+heading Main Categories
+subheading
+crumb Main Categories | url: /vellix/app/main-categories
+crumb List
+page action create | label: New main category | url: /vellix/app/main-categories/create
+table | description: Information Every second-level group of your catalog, e.g. Groceries or Beverages within a department. Categories are created here and then offered when adding or editing a product. Search by name, filter by Active, click a row to edit, or delete one you no longer need - existing products keep it, it is just no longer offered for new ones. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.is_system.value | label: System | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.trashed.value | label: Deleted records | placeholder: Without deleted records | live: change | options: 2 1=With deleted records; 0=Only deleted records
+    Group
+      Select tableFilters.department_id.value | label: Department | placeholder: All | live: change | searchable: true | options: 1 1=General
+  column department.name | label: Department
+  column name | label: Name | sortable: true
+  column sort_code | label: Code
+  column sub_categories_count | label: Sub-categories
+  column products_count | label: Products
+  column is_system | label: System
+  column is_active | label: Active
+  toggleable deleter.name | label: Deleted by | hidden: true
+  toggleable deleted_at | label: Deleted at | hidden: true
+  rows 6
+  row 6 | url: /vellix/app/main-categories/6/edit
+    cell department.name
+    cell name | text: Cafe & Bakery
+    cell sort_code | text: CAFE | badge: true
+    cell sub_categories_count | text: 4
+    cell products_count | text: 21
+    cell is_system | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/main-categories/6/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 5 | url: /vellix/app/main-categories/5/edit
+    cell department.name
+    cell name | text: Fashion & Footwear
+    cell sort_code | text: FASH | badge: true
+    cell sub_categories_count | text: 4
+    cell products_count | text: 19
+    cell is_system | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/main-categories/5/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 4 | url: /vellix/app/main-categories/4/edit
+    cell department.name
+    cell name | text: Hardware & Tools
+    cell sort_code | text: HW | badge: true
+    cell sub_categories_count | text: 5
+    cell products_count | text: 31
+    cell is_system | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/main-categories/4/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 3 | url: /vellix/app/main-categories/3/edit
+    cell department.name
+    cell name | text: Groceries & FMCG
+    cell sort_code | text: GRO | badge: true
+    cell sub_categories_count | text: 5
+    cell products_count | text: 32
+    cell is_system | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/main-categories/3/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 2 | url: /vellix/app/main-categories/2/edit
+    cell department.name
+    cell name | text: Electronics
+    cell sort_code | text: ELEC | badge: true
+    cell sub_categories_count | text: 4
+    cell products_count | text: 36
+    cell is_system | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/main-categories/2/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 1 | url: /vellix/app/main-categories/1/edit
+    cell department.name
+    cell name | text: Packaging & Add-ons
+    cell sort_code | text: PKG | badge: true
+    cell sub_categories_count | text: 4
+    cell products_count | text: 15
+    cell is_system | icons: heroicon-o-check-circle/success
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/main-categories/1/edit
+modal delete | context: {"table":true,"recordKey":"6"}
+  heading Delete main category
+  description Are you sure you would like to do this?
+  content
+  submit Delete

@@ -113,11 +113,15 @@ async fn run(snapshot: Snapshot, updates: Map<String, Value>, calls: Vec<Call>) 
     if is_new {
         screen.mount(&cx).await?;
     }
-    if let Err(error) = live.apply(updates, calls).await {
-        keep_errors(&cx, error)?;
-    }
+    let draws = match live.apply(updates, calls).await {
+        Ok(draws) => draws,
+        Err(error) => {
+            keep_errors(&cx, error)?;
+            true
+        }
+    };
 
-    live.screen_node(&snapshot.screen).await
+    live.screen_node(&snapshot.screen, draws).await
 }
 
 /// The messages of a `ValidationException` go next to the fields. `Halt` and `Cancel` only stop.
@@ -136,7 +140,8 @@ fn keep_errors(cx: &Cx, error: laravel::Error) -> laravel::Result<()> {
 }
 
 impl Live<'_> {
-    async fn apply(&self, updates: Map<String, Value>, calls: Vec<Call>) -> laravel::Result<()> {
+    /// Whether the screen must be drawn again.
+    async fn apply(&self, updates: Map<String, Value>, calls: Vec<Call>) -> laravel::Result<bool> {
         let paths: Vec<String> = updates.keys().cloned().collect();
         // Livewire sets every property first, so that each hook sees all the new values.
         for (path, value) in updates {
@@ -146,12 +151,17 @@ impl Live<'_> {
         for path in &paths {
             self.updated(path).await?;
         }
+        let mut draws = calls.is_empty() || !paths.is_empty();
         for call in calls {
-            let returned = self.call(&call.method, &call.arguments).await?;
+            let mut returned = self.call(&call.method, &call.arguments).await?;
+            match self.cx.take_answer() {
+                Some(answer) => returned = answer,
+                None => draws = true,
+            }
             self.cx.effects().returns.push(returned);
         }
 
-        Ok(())
+        Ok(draws)
     }
 
     /// The browser may change a screen's public properties, but not which record it's about, nor
@@ -217,11 +227,12 @@ impl Live<'_> {
         Ok(Value::Null)
     }
 
-    /// The `Screen` of `KIT.md`. One that sends the browser elsewhere isn't drawn, as in Livewire.
-    async fn screen_node(&self, name: &str) -> laravel::Result<Value> {
+    /// The `Screen` of `KIT.md`. One that sends the browser elsewhere isn't drawn, as in Livewire, nor
+    /// is one whose methods only answered.
+    async fn screen_node(&self, name: &str, draws: bool) -> laravel::Result<Value> {
         let cx = &self.cx;
         let mut view = Value::Null;
-        if cx.effects().redirect.is_none() {
+        if draws && cx.effects().redirect.is_none() {
             view = self.screen.render(cx).await?;
             if view.is_object() {
                 view["modals"] = self.modals().await?.into();

@@ -1,0 +1,60 @@
+url /vellix/app/suppliers/create
+title Create Supplier
+heading Create Supplier
+subheading
+crumb Suppliers | url: /vellix/app/suppliers
+crumb Create
+Section | description: The suppliers you buy from — who they are, how you pay them, and the credit limit that caps what you owe each one at any time. | columns: 2
+  TextInput data.name | label: Name | required: true | maxLength: 150 | span: full
+  TextInput data.code | label: Supplier Code | placeholder: Next free code, e.g. SUP0012 | maxLength: 30 | helper: Identifies this supplier on returns, reports and labels. Leave blank to give it the next free code.
+  TextInput data.business_name | label: Business name | maxLength: 200 | helper: The name the supplier trades under, if it differs from the name above.
+  TextInput data.category | label: Supplier Category | maxLength: 100 | helper: Your own grouping of suppliers, e.g. Stationery, Cosmetics or Cash. Pick one already in use or type a new one.
+  TextInput data.city | label: City | maxLength: 100 | helper: The town or city the supplier is in.
+  TextInput data.registration_number | label: Registration number | maxLength: 80 | helper: The supplier's official business registration number — shown on purchase documents.
+  TextInput data.tax_number | label: Tax number | maxLength: 80 | helper: The supplier's VAT/tax registration number — shown on purchase documents.
+  TextInput data.phone | label: Phone | placeholder: e.g. +94 77 123 4567 | maxLength: 30 | helper: International format with country code.
+  TextInput data.fax | label: Fax / other number | maxLength: 30 | helper: A second number for the supplier, such as a fax or office line.
+  TextInput data.email | label: Email | maxLength: 150
+  TextInput data.website | label: Website | maxLength: 200
+  Select data.payment_terms_id | label: Payment Terms | helper: The agreed payment window (credit days) with this supplier — e.g. Cash on Delivery, Net 7 or Net 30 days. | searchable: true | options: 6 1=Cash on Delivery; 3=Net 15 Days; 4=Net 30 Days; 5=Net 60 Days; 2=Net 7 Days; 6=Net 90 Days
+  Select data.cheque_maturity_period | label: Default cheque maturity | live: change | helper: Used to prefill the maturity date when recording a cheque payment. Leave blank to enter each date manually. | options: 6 one_week=1 week; one_month=1 month; two_months=2 months; six_months=6 months; one_year=1 year; custom=Custom period
+  TextInput data.credit_limit | label: Credit limit | prefix: Rs. | helper: The most you are prepared to owe this supplier at one time. A purchase that would take the outstanding balance over this amount is blocked. Leave 0 for no limit.
+  TextInput data.opening_balance | label: Opening balance | prefix: Rs. | helper: The initial balance. This creates a ledger entry on creation.
+  Select data.opening_balance_type | label: Opening balance type | helper: Credit = supplier owes you. Debit = you owe supplier. | options: 2 credit=Credit; debit=Debit
+  TextInput data.lead_time_days | label: Lead time | suffix: days | helper: How long this supplier usually takes to deliver. Vellix AI orders far enough ahead to cover it. Leave blank to use the workspace default.
+  Textarea data.notes | label: Notes | maxLength: 1000 | span: full
+Section | heading: Contacts | description: People at this supplier you can reach — used for purchase orders, follow-ups and payments.
+  Repeater data.contacts | label: Contacts | columns: 2 | span: full
+    add add | label: Add contact | color: gray
+Section | heading: Addresses | description: The supplier's addresses — billing, warehouse, head office and so on.
+  Repeater data.addresses | label: Addresses | columns: 2 | span: full
+    add add | label: Add address | color: gray
+Section | heading: Bank Accounts | description: Where payments to this supplier go — used when settling purchase invoices.
+  Repeater data.bankAccounts | label: Bank accounts | columns: 2 | span: full
+    add add | label: Add bank account | color: gray
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.name = null
+data.code = null
+data.business_name = null
+data.category = null
+data.city = null
+data.registration_number = null
+data.tax_number = null
+data.phone = null
+data.fax = null
+data.email = null
+data.website = null
+data.payment_terms_id = null
+data.cheque_maturity_period = null
+data.cheque_maturity_custom_value = null
+data.cheque_maturity_custom_unit = null
+data.credit_limit = 0
+data.opening_balance = 0
+data.opening_balance_type = "debit"
+data.lead_time_days = null
+data.notes = null
+data.contacts = []
+data.addresses = []
+data.bankAccounts = []

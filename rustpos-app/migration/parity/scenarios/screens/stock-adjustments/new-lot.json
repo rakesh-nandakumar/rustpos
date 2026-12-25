@@ -1,0 +1,35 @@
+{
+  "id": "screens/stock-adjustments/new-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE products SET is_batch_tracked = 1, is_expiry_tracked = 1 WHERE id = 29"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments/create",
+        "press": [
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "29" } },
+          { "set": { "data.new_lot": true } },
+          { "call": "create" },
+          { "set": { "data.new_stock": "0", "data.new_lot_sale_price": "0", "data.new_lot_cost": "-5" }, "call": "create" },
+          { "set": { "data.adjustment_reason_id": "3", "data.new_stock": "4", "data.new_lot_sale_price": "199000", "data.new_lot_cost": "150000", "data.new_lot_expiry_date": "2027-03-31", "data.new_lot_manufacture_date": "2026-01-15" }, "call": "create" }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "32", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

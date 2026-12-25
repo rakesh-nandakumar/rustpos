@@ -1,0 +1,40 @@
+{
+  "id": "screens/stock-transfers/list",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers",
+        "press": [
+          {
+            "set": {
+              "tableFilters.transfer_type.value": "internal"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.from_branch_id.value": "3"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.to_branch_id.value": "2"
+            }
+          },
+          {
+            "call": "removeTableFilters"
+          },
+          {
+            "call": "sortTable",
+            "args": [
+              "created_at"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

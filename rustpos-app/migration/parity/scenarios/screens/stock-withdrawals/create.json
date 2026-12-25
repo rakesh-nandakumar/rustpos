@@ -1,0 +1,25 @@
+{
+  "id": "screens/stock-withdrawals/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-withdrawals/create",
+        "press": [
+          { "call": "create" },
+          { "set": { "data.branch_id": "1", "data.recipient_user_id": "7", "data.reason": "donation", "data.note": "For the school fair" } },
+          { "set": { "data.items.#0.product_id": "1" } },
+          { "set": { "data.items.#0.stock_batch_id": "1", "data.items.#0.quantity": "900" }, "call": "create" },
+          { "set": { "data.items.#0.quantity": "1.00001" }, "call": "create" },
+          { "set": { "data.items.#0.quantity": "0" }, "call": "create" },
+          { "mount": "add", "context": { "schemaComponent": "form.items" } },
+          { "set": { "data.items.#0.quantity": "2", "data.items.#1.product_id": "100" } },
+          { "set": { "data.items.#1.stock_batch_id": "100", "data.items.#1.quantity": "3.5" }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

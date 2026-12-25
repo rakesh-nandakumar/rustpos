@@ -1,0 +1,91 @@
+url /vellix/app/invoices/1/edit
+title Edit I2612000001
+heading Edit I2612000001
+subheading
+crumb Invoices | url: /vellix/app/invoices
+crumb I2612000001 | url: /vellix/app/invoices/1
+crumb Edit
+Section | columns: 2
+  TextInput data.discount | label: Discount | prefix: Rs.
+  Textarea data.note | label: Note | maxLength: 500 | span: full
+Section | heading: Items
+  Repeater data.items | label: Items | columns: 3 | span: full
+    add add | label: Add to items | color: gray
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino | span: full
+      Hidden data.items.*.id | label: Id | span: {"default":"hidden"}
+      TextInput data.items.*.quantity | label: Quantity | required: true | suffix: EACH
+      TextInput data.items.*.unit_price | label: Unit price | required: true | prefix: Rs. | helper: Reset to the lot price on save.
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino | span: full
+      Hidden data.items.*.id | label: Id | span: {"default":"hidden"}
+      TextInput data.items.*.quantity | label: Quantity | required: true | suffix: EACH
+      TextInput data.items.*.unit_price | label: Unit price | required: true | prefix: Rs. | helper: Reset to the lot price on save.
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino | span: full
+      Hidden data.items.*.id | label: Id | span: {"default":"hidden"}
+      TextInput data.items.*.quantity | label: Quantity | required: true | suffix: EACH
+      TextInput data.items.*.unit_price | label: Unit price | required: true | prefix: Rs. | helper: Reset to the lot price on save.
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino | span: full
+      Hidden data.items.*.id | label: Id | span: {"default":"hidden"}
+      TextInput data.items.*.quantity | label: Quantity | required: true | suffix: EACH
+      TextInput data.items.*.unit_price | label: Unit price | required: true | prefix: Rs. | helper: Reset to the lot price on save.
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.tenant_id = 1
+data.uuid = "01J00000000000003000001780"
+data.invoice_number = "I2612000001"
+data.physical_reference = null
+data.offline_reference = null
+data.offline_sold_at = null
+data.branch_id = 1
+data.customer_id = 55
+data.delivery_address_id = null
+data.till_id = null
+data.pos_session_id = null
+data.amended_from_invoice_id = null
+data.sales_rep_id = null
+data.channel = "sales"
+data.is_legacy = false
+data.order_status_id = 8
+data.payment_status_id = 15
+data.subtotal = "38187.25"
+data.vat_total = "0.00"
+data.total = "38187.25"
+data.discount = 500
+data.cart_discount_amount = "0.00"
+data.cart_discount_name = null
+data.net_total = "37687.25"
+data.invoice_payable = "37687.25"
+data.paid_amount = "0.00"
+data.tendered_amount = null
+data.change_amount = null
+data.balance = "37687.25"
+data.note = null
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null
+data.is_ta_invoice = false
+data.items.*.id = 1
+data.items.*.product_id = "62"
+data.items.*.quantity = 5
+data.items.*.unit_price = 702.04
+data.items.*.vat_rate = 0
+data.items.*.id = 2
+data.items.*.product_id = "101"
+data.items.*.quantity = 2
+data.items.*.unit_price = 3686.44
+data.items.*.vat_rate = 0
+data.items.*.id = 3
+data.items.*.product_id = "130"
+data.items.*.quantity = 4
+data.items.*.unit_price = 239.46
+data.items.*.vat_rate = 0
+data.items.*.id = 4
+data.items.*.product_id = "77"
+data.items.*.quantity = 1
+data.items.*.unit_price = 26346.33
+data.items.*.vat_rate = 0

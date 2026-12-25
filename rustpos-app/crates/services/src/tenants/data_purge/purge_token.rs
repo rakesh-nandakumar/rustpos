@@ -1,4 +1,4 @@
-//! `PurgeToken`: the encrypted receipt that a preview gives the operator, and that a request to
+//! `App\Services\Tenancy\DataPurge\PurgeToken`: the encrypted receipt that a preview gives the operator, and that a request to
 //! delete or restore must bring. It names the tenant, the operator and exactly what was previewed,
 //! and the server refuses it too soon after the preview, and too late.
 

@@ -1,0 +1,146 @@
+{
+    "id": "screens/stock-transfers/create-refused",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.from_branch_id": "The from Branch field is required.",
+                        "data.to_branch_id": "The to Branch field is required.",
+                        "data.reason_id": "The reason field is required.",
+                        "data.items": "Add at least one product to the stock transfer."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.from_branch_id": "The from Branch field is required.",
+                        "data.to_branch_id": "The to Branch field is required.",
+                        "data.reason_id": "The reason field is required.",
+                        "data.items": "Add at least one product to the stock transfer."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.reason_id": "4"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.to_branch_id": "The to Branch field and from Branch must be different.",
+                        "data.items": "Add at least one product to the stock transfer.",
+                        "data.note": "The describe the reason (required) field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.from_branch_id": "1",
+                        "data.to_branch_id": "1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items": "Add each product only once. Change its quantity or serial selection instead."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.to_branch_id": "2",
+                        "data.items.a.product_id": 1,
+                        "data.items.a.stock_batch_id": 1,
+                        "data.items.a.quantity": 1,
+                        "data.items.b.product_id": 1,
+                        "data.items.b.stock_batch_id": 1,
+                        "data.items.b.quantity": 1,
+                        "data.note": "why"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.0.product_id": "Choose an active product."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.a.product_id": 999999,
+                        "data.items.a.stock_batch_id": null,
+                        "data.items.b.product_id": null,
+                        "data.items.b.stock_batch_id": null,
+                        "data.items.b.quantity": null
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.0.stock_batch_id": "Choose an active lot at the source branch."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.a.product_id": 4,
+                        "data.items.a.stock_batch_id": 357
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.0.quantity": "Quantity must be between 0.01 and 1,000,000."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.a.stock_batch_id": "4",
+                        "data.items.a.quantity": "0"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.0.quantity": "Quantity must be between 0.01 and 1,000,000."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.a.stock_batch_id": 4,
+                        "data.items.a.quantity": 1000001
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.0.serial_ids": "Every picked serial must be available at the source branch."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.a.product_id": 1,
+                        "data.items.a.serial_ids.0": "1",
+                        "data.items.a.serial_ids.1": "386",
+                        "data.items.a.quantity": 1,
+                        "data.items.a.stock_batch_id": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

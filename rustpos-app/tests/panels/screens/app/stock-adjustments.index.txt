@@ -1,0 +1,124 @@
+url /vellix/app/stock-adjustments
+title Stock Adjustments
+heading Stock Adjustments
+subheading
+crumb Stock Adjustments | url: /vellix/app/stock-adjustments
+crumb List
+page action create | label: New stock adjustment | url: /vellix/app/stock-adjustments/create
+table | description: Information Every stock count correction is listed here — what the count was, what it is now and the difference, for the lot and branch it was corrected on. Adjustments are point-in-time records: delete one and the correction is reversed. Filter by branch or date, search by product, or export. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.branch_id.value | label: Branch id | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      DatePicker tableFilters.date_from.date_from | label: Date from | live: 500
+    Group
+      DatePicker tableFilters.date_to.date_to | label: Date to | live: 500
+    Group
+      Select tableFilters.product_id.value | label: Product | placeholder: All | live: change | searchable: true
+    Group
+      Select tableFilters.reason_id.value | label: Reason | placeholder: All | live: change | searchable: true | options: 5 3=Found Stock; 5=Other; 1=Physical Count Error; 4=Supplier Correction; 2=Theft
+    Group
+      Select tableFilters.adjusted_by.value | label: Adjusted by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+  column branch.name | label: Branch
+  column product.name | label: Product
+  column reason.name | label: Reason
+  column before_stock | label: Before stock
+  column new_stock | label: New stock
+  column diff | label: Diff
+  column created_at | label: Created at | sortable: true
+  rows 30
+  row 17
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Men's Formal Shoes
+    cell reason.name | text: Other
+    cell before_stock | text: 207 PAIR
+    cell new_stock | text: 213.21 PAIR
+    cell diff | text: 6.21 PAIR | color: success
+    cell created_at | text: Dec 21, 2026 12:12:29
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 26
+    cell branch.name | text: Colombo City Store
+    cell product.name | text: Vegetable Wrap
+    cell reason.name | text: Physical Count Error
+    cell before_stock | text: 53 EACH
+    cell new_stock | text: 55.65 EACH
+    cell diff | text: 2.65 EACH | color: success
+    cell created_at | text: Dec 18, 2026 13:27:22
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 19
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Men's Polo Shirt
+    cell reason.name | text: Other
+    cell before_stock | text: 122 EACH
+    cell new_stock | text: 129.32 EACH
+    cell diff | text: 7.32 EACH | color: success
+    cell created_at | text: Dec 18, 2026 09:19:45
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 16
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Power Bank 10000mAh
+    cell reason.name | text: Found Stock
+    cell before_stock | text: 103 EACH
+    cell new_stock | text: 106.09 EACH
+    cell diff | text: 3.09 EACH | color: success
+    cell created_at | text: Dec 14, 2026 19:21:29
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 21
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Vacuum Cleaner Upright
+    cell reason.name | text: Other
+    cell before_stock | text: 113 EACH
+    cell new_stock | text: 123.17 EACH
+    cell diff | text: 10.17 EACH | color: success
+    cell created_at | text: Dec 14, 2026 19:15:04
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 20
+    cell branch.name | text: Colombo City Store
+    cell product.name | text: Primer Sealer 4L
+    cell reason.name | text: Theft
+    cell before_stock | text: 90 EACH
+    cell new_stock | text: 97.2 EACH
+    cell diff | text: 7.2 EACH | color: success
+    cell created_at | text: Dec 14, 2026 08:20:19
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 23
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Mineral Water 1.5L
+    cell reason.name | text: Found Stock
+    cell before_stock | text: 79 EACH
+    cell new_stock | text: 74.26 EACH
+    cell diff | text: -4.74 EACH | color: danger
+    cell created_at | text: Dec 13, 2026 13:26:10
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 25
+    cell branch.name | text: Kandy Branch
+    cell product.name | text: Corrugated Carton — Large
+    cell reason.name | text: Supplier Correction
+    cell before_stock | text: 247 EACH
+    cell new_stock | text: 256.88 EACH
+    cell diff | text: 9.88 EACH | color: success
+    cell created_at | text: Dec 12, 2026 09:34:37
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 5
+    cell branch.name | text: Colombo City Store
+    cell product.name | text: Cheese Slices 200g
+    cell reason.name | text: Other
+    cell before_stock | text: 264 EACH
+    cell new_stock | text: 277.2 EACH
+    cell diff | text: 13.2 EACH | color: success
+    cell created_at | text: Dec 10, 2026 16:25:53
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 1
+    cell branch.name | text: Colombo City Store
+    cell product.name | text: Green Gram 1kg
+    cell reason.name | text: Physical Count Error
+    cell before_stock | text: 108 KG
+    cell new_stock | text: 99.36 KG
+    cell diff | text: -8.64 KG | color: danger
+    cell created_at | text: Dec 5, 2026 18:16:12
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal delete | context: {"table":true,"recordKey":"17"}
+  heading Delete stock adjustment
+  description Are you sure you would like to do this?
+  content
+  submit Delete

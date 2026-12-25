@@ -1,0 +1,24 @@
+url /vellix/app/barcode-labels/create
+title Create Barcode Label
+heading Create Barcode Label
+subheading
+crumb Barcode Labels | url: /vellix/app/barcode-labels
+crumb Create
+Section | heading: What the label stands for | description: Everything picked here is baked into the barcode, so scanning it at the till asks nothing. | columns: 2
+  Select data.branch_id | label: Branch | required: true | live: change | helper: The label prints against this branch's stock, and only its tills honour it. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select data.product_id | label: Product | required: true | live: change | helper: The product this label is stuck to. The lot, serial number and quantity below all belong to this product. | searchable: true | options: 50 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable
+Section | heading: How much one scan adds | description: One unit unless you say otherwise — this is where a 250 g label, a 6-pack or a full box gets its own barcode. | columns: 2
+  TextInput data.quantity | label: Quantity per scan | required: true
+  TextInput data.label_name | label: Printed name | maxLength: 150 | helper: Optional — overrides the product name on the label itself. The till still shows the product. | span: full
+  Textarea data.note | label: Note | maxLength: 500 | helper: For your own records only — it never appears on the printed label. | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.branch_id = null
+data.product_id = null
+data.stock_batch_id = null
+data.product_serial_id = null
+data.unified_sale_price = null
+data.quantity = 1
+data.label_name = null
+data.note = null

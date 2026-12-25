@@ -19,7 +19,7 @@ export function Component({ node }: { node: ComponentNode }): ReactNode {
 }
 
 /** Whether the browser's own condition hides it. */
-function useHiddenJs(node: ComponentNode): boolean {
+export function useHiddenJs(node: ComponentNode): boolean {
     const store = useStore();
     const container = useContext(ContainerPath);
     const { visibleJs, hiddenJs } = node.props ?? {};

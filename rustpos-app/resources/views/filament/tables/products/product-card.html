@@ -29,12 +29,11 @@ Only for "visvams" tenant #}
         {%- set price_range_label = price_min|number_format(2) ~ " – " ~ price_max|number_format(2) %}
     {%- endif %}
 {%- endif %}
-{#- This card's position in the list - search, filters and sort included -
+{#- row_number: this card's position in the list - search, filters and sort included -
 continuing across pages: the last card of a 25-per-page page 2 is 50,
 and the final card of the list is how many products match. It is the
 arithmetic of Filament's own TextColumn::rowIndex(), which a card can't
 use because the whole row is this one view. "All" has no page offset. #}
-{%- set row_number = none if row_loop is null else row_loop.iteration|num + (per_page|int * (get_livewire_get_table_page|int - 1) if per_page is numeric else 0) %}
 {#- Which of the three quick tracking switches may be flipped: Master Control
 → Inventory decides which tracking types this workspace offers, and a
 switch that would leave the product on one it does not (or that would do

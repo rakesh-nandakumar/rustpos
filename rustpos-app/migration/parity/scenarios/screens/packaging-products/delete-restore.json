@@ -1,0 +1,47 @@
+{
+  "id": "screens/packaging-products/delete-restore",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/packaging-products",
+        "press": [
+          {
+            "set": {
+              "tableFilters.name.value": "Carton",
+              "tableFilters.sub_category_id.value": "4"
+            }
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "154",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "set": {
+              "tableFilters.trashed.value": "0"
+            }
+          },
+          {
+            "mount": "restore",
+            "context": {
+              "recordKey": "154",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

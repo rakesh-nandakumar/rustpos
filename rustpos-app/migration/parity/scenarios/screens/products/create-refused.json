@@ -1,0 +1,67 @@
+{
+  "id": "screens/products/create-refused",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE main_categories SET department_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE sub_categories SET department_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET department_id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products/create",
+        "press": [
+          {
+            "set": {
+              "data.department_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.main_category_id": "3"
+            }
+          },
+          {
+            "set": {
+              "data.sub_category_id": "12"
+            }
+          },
+          {
+            "set": {
+              "data.base_unit_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.name": "Bad",
+              "data.barcode": "not valid *",
+              "data.reorder_level": "-1",
+              "data.markup_percentage": "abc",
+              "data.opening_stock.items.#0.quantity": "0",
+              "data.opening_stock.items.#0.sale_price": "-5"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

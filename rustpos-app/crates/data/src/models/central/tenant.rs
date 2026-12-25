@@ -7,11 +7,16 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "tenants", morph = "App\\Models\\Central\\Tenant", hooks)]
+#[model(
+    connection = "shared",
+    table = "tenants",
+    morph = "App\\Models\\Central\\Tenant",
+    hooks
+)]
 pub struct Tenant {
     pub id: u64,
     pub name: String,
@@ -230,7 +235,9 @@ impl Tenant {
         // The scheme and port that the request came in on.
         let root = laravel::url::to("/");
         let (scheme, host) = root.trim_end_matches('/').split_once("://").unwrap_or(("http", ""));
-        let port = host.rsplit_once(':').map_or(String::new(), |(_, port)| format!(":{port}"));
+        let port = host
+            .rsplit_once(':')
+            .map_or(String::new(), |(_, port)| format!(":{port}"));
 
         format!("{scheme}://{}.{}{port}{path}", self.slug, tenancy.app_domain)
     }
@@ -238,10 +245,18 @@ impl Tenant {
     /// Puts the tenant's archived invoices in quarantine: every account counts as a TA user, and
     /// the archived pages are hidden. The accounts' own flags stay as they are.
     pub async fn quarantine_ta(&mut self) -> laravel::Result<()> {
-        update!(self { is_ta_quarantined: true, ta_quarantined_at: clock::now() }).await
+        update!(self {
+            is_ta_quarantined: true,
+            ta_quarantined_at: clock::now()
+        })
+        .await
     }
 
     pub async fn release_ta_quarantine(&mut self) -> laravel::Result<()> {
-        update!(self { is_ta_quarantined: false, ta_quarantined_at: None::<DateTime> }).await
+        update!(self {
+            is_ta_quarantined: false,
+            ta_quarantined_at: None::<DateTime>
+        })
+        .await
     }
 }

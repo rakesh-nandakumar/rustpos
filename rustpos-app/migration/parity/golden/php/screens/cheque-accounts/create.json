@@ -1,0 +1,205 @@
+{
+    "id": "screens/cheque-accounts/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.century_printed": false,
+                        "modal.0.is_active": true
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.bank_key": "The bank field is required.",
+                        "mountedActions.0.data.account_number": "The account number field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.bank_name": "The name of the bank field is required.",
+                        "mountedActions.0.data.account_number": "The account number field must not be greater than 40 characters.",
+                        "mountedActions.0.data.last_cheque_number": "The last cheque number used field must be between 1 and 12 digits."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.bank_key": "other",
+                        "modal.0.account_number": "12345678901234567890123456789012345678901",
+                        "modal.0.last_cheque_number": "abc"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.bank_name": "The name of the bank field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.bank_name": "",
+                        "modal.0.account_number": "0012-88",
+                        "modal.0.last_cheque_number": "100"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.bank_key": null,
+                        "modal.0.bank_name": null,
+                        "modal.0.account_number": null,
+                        "modal.0.last_cheque_number": null,
+                        "modal.0.century_printed": null,
+                        "modal.0.is_active": null
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "create"
+                    ],
+                    "state": {
+                        "modal.0.century_printed": false,
+                        "modal.0.is_active": true
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.century_printed": null,
+                        "modal.0.is_active": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cheque_account.created",
+                    "description": "Cheque Account - Created on ChequeAccount#1.",
+                    "subject_type": "App\\Models\\Cheques\\ChequeAccount",
+                    "subject_id": 1,
+                    "context": "{\"account\": \"0012-88 · Sampath Co-op · Colombo\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cheque_account.created",
+                    "description": "Cheque Account - Created on ChequeAccount#2.",
+                    "subject_type": "App\\Models\\Cheques\\ChequeAccount",
+                    "subject_id": 2,
+                    "context": "{\"account\": \"0099-01 · BOC\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "cheque_accounts": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "bank_key": "other",
+                    "bank_name": "Sampath Co-op",
+                    "branch_name": "Colombo",
+                    "account_number": "0012-88",
+                    "account_name": "Vellix Global",
+                    "seal_text": "For VELLIX GLOBAL",
+                    "last_cheque_number": "100",
+                    "century_printed": 0,
+                    "feed": "cheque",
+                    "offset_x": "0.0",
+                    "offset_y": "0.0",
+                    "field_offsets": null,
+                    "is_active": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "bank_key": "boc",
+                    "bank_name": "Bank of Ceylon",
+                    "branch_name": null,
+                    "account_number": "0099-01",
+                    "account_name": null,
+                    "seal_text": null,
+                    "last_cheque_number": null,
+                    "century_printed": 1,
+                    "feed": "cheque",
+                    "offset_x": "0.0",
+                    "offset_y": "0.0",
+                    "field_offsets": null,
+                    "is_active": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

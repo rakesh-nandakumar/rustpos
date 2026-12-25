@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "card_machine_settlements", morph = "App\\Models\\Sales\\CardMachineSettlement", hooks)]
+#[model(
+    connection = "shared",
+    table = "card_machine_settlements",
+    morph = "App\\Models\\Sales\\CardMachineSettlement",
+    hooks
+)]
 pub struct CardMachineSettlement {
     pub id: u64,
     pub tenant_id: Option<u64>,

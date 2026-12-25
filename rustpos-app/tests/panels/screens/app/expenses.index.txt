@@ -1,0 +1,63 @@
+url /vellix/app/expenses
+title Expenses
+heading Expenses
+subheading
+crumb
+page action create | label: New expense
+page action generateDue | label: Generate due entries
+table | search: Search
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.category_id.value | label: Category | placeholder: All | live: change
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.payment_status.value | label: Payment status | placeholder: All | live: change | options: 2 unpaid=Unpaid; paid=Paid
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.date.from | label: From | live: 500
+      DatePicker tableFilters.date.to | label: To | live: 500
+    Group
+      Select tableFilters.is_template.value | label: Type | placeholder: All | live: change | options: 2 0=Entries; 1=Recurring templates
+    Group | columns: {"lg":2,"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      TextInput tableFilters.amount_range.from | label: Amount from | live: 500
+      TextInput tableFilters.amount_range.to | label: Amount to | live: 500
+  column expense_date | label: Date | sortable: true
+  column category.name | label: Category
+  column branch.name | label: Branch
+  column amount | label: Amount | sortable: true
+  column payment_status | label: Payment status
+  column reference | label: Reference
+  column description | label: Description
+  column is_template | label: Type
+  column next_occurrence_date | label: Next occurrence
+  rows 0
+  empty | heading: No expenses
+modal create | context: {}
+  heading Create Expense
+  description
+  content
+  submit Create
+  Select mountedActions.0.data.category_id | label: Category | required: true | searchable: true
+  Select mountedActions.0.data.branch_id | label: Branch | required: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  TextInput mountedActions.0.data.amount | label: Amount | required: true | prefix: Rs. | helper: Amount excluding VAT. Stock purchases, owner withdrawals, loan principal and internal transfers use their existing workflows.
+  DatePicker mountedActions.0.data.expense_date | label: Expense date | required: true
+  TextInput mountedActions.0.data.reference | label: Reference | maxLength: 100
+  Select mountedActions.0.data.payment_status | label: Payment status | required: true | options: 2 unpaid=Unpaid; paid=Paid
+  Select mountedActions.0.data.payment_method_id | label: Payment method | searchable: true | options: 4 1=Cash; 2=Card; 3=Bank Transfer; 4=Cheque
+  Textarea mountedActions.0.data.description | label: Description | maxLength: 2000 | span: full
+  FileUpload mountedActions.0.data.attachment_upload | label: Attachment
+  Select mountedActions.0.data.is_template | label: Expense type | required: true | live: change | helper: A recurring template generates individual dated entries through today. Future entries are generated daily. The template itself is excluded from profit. | options: 2 0=One-time entry; 1=Recurring template
+  data.category_id = null
+  data.branch_id = null
+  data.amount = null
+  data.expense_date = "2026-06-15"
+  data.reference = null
+  data.payment_status = "unpaid"
+  data.payment_method_id = null
+  data.description = null
+  data.attachment_upload = []
+  data.remove_attachment = false
+  data.is_template = "0"
+  data.recurrence = null
+  data.is_active = true

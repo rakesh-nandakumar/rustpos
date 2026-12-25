@@ -6,12 +6,18 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
+use crate::support::clock;
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "held_sales", morph = "App\\Models\\Sales\\HeldSale", hooks)]
+#[model(
+    connection = "shared",
+    table = "held_sales",
+    morph = "App\\Models\\Sales\\HeldSale",
+    hooks
+)]
 pub struct HeldSale {
     pub id: u64,
     pub tenant_id: Option<u64>,
@@ -103,4 +109,21 @@ impl Hooks for HeldSale {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): getDurationAttribute() app/Models/Sales/HeldSale.php:82-93
+impl HeldSale {
+    /// `duration`: how long the bill was held, as "1h 2m 3s". PHP leaves whole days out.
+    pub fn duration(&self) -> Option<String> {
+        let seconds = (clock::timestamp(self.ended_at?) - clock::timestamp(self.held_at)).unsigned_abs() % 86_400;
+        let parts = [(seconds / 3600, "h"), (seconds / 60 % 60, "m"), (seconds % 60, "s")];
+        let parts: Vec<String> = parts
+            .iter()
+            .filter(|(count, _)| *count > 0)
+            .map(|(count, unit)| format!("{count}{unit}"))
+            .collect();
+
+        Some(if parts.is_empty() {
+            "0s".to_owned()
+        } else {
+            parts.join(" ")
+        })
+    }
+}

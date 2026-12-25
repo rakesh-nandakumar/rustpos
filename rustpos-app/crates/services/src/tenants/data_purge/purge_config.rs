@@ -987,7 +987,26 @@ pub const CATEGORIES: &[Category] = &[
     },
 ];
 
-/// `config("tenancy-purge.categories.{$key}")`.
+/// Categories that no operator is offered: a data task selects them itself.
+const INTERNAL: &[Category] = &[Category {
+    key: "visvams_refresh_products",
+    module: "catalog",
+    label: "Products (VISVAM catalogue refresh)",
+    description: "Every product except the system Packaging & Add-ons ones. Categories and unlisted item codes are kept.",
+    master: true,
+    quick_select: false,
+    roots: &["products"],
+    keeps_system_categories: true,
+    zeroes_stock: false,
+    filters: &[],
+}];
+
+/// `config("tenancy-purge.categories.{$key}")`, the internal ones included.
 pub fn category(key: &str) -> Option<&'static Category> {
+    CATEGORIES.iter().chain(INTERNAL).find(|category| category.key == key)
+}
+
+/// One that an operator may pick.
+pub fn offered(key: &str) -> Option<&'static Category> {
     CATEGORIES.iter().find(|category| category.key == key)
 }

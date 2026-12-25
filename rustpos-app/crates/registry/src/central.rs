@@ -13,7 +13,11 @@ impl Fields for CentralAdmin {
     const FILLABLE: &'static [&'static str] = &["name", "email", "password", "is_active", "last_login_at"];
     const HASHED: &'static [&'static str] = &["password"];
 
-    fn set(columns: &mut Assignments<data::models::central::CentralAdmin>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::central::CentralAdmin>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::central::CentralAdmin as Row;
 
         match name {
@@ -36,11 +40,23 @@ pub(crate) const CENTRAL_ADMIN: ModelEntry = ModelEntry {
     table: "central_admins",
     key: "id",
     fillable: CentralAdmin::FILLABLE,
-    hidden: &["password", "two_factor_secret", "two_factor_recovery_codes", "remember_token"],
+    hidden: &[
+        "password",
+        "two_factor_secret",
+        "two_factor_recovery_codes",
+        "remember_token",
+    ],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::central::CentralAdmin::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::central::CentralAdmin::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<CentralAdmin>,
     update: kit::update::<CentralAdmin>,
     force_create: kit::force_create::<CentralAdmin>,
@@ -55,10 +71,31 @@ struct CustomInvoiceTemplate;
 impl Fields for CustomInvoiceTemplate {
     type Model = data::models::central::CustomInvoiceTemplate;
 
-    const FILLABLE: &'static [&'static str] = &["name", "description", "sections", "item_columns", "header_fields", "footer_fields", "header_background", "header_text_color", "font_family", "font_size", "show_divider_lines", "divider_style", "layout", "paper_size", "is_default", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "name",
+        "description",
+        "sections",
+        "item_columns",
+        "header_fields",
+        "footer_fields",
+        "header_background",
+        "header_text_color",
+        "font_family",
+        "font_size",
+        "show_divider_lines",
+        "divider_style",
+        "layout",
+        "paper_size",
+        "is_default",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::central::CustomInvoiceTemplate>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::central::CustomInvoiceTemplate>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::central::CustomInvoiceTemplate as Row;
 
         match name {
@@ -99,9 +136,16 @@ pub(crate) const CUSTOM_INVOICE_TEMPLATE: ModelEntry = ModelEntry {
         ("footer_fields", Cast::Array),
         ("layout", Cast::Array),
     ],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::central::CustomInvoiceTemplate::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::central::CustomInvoiceTemplate::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<CustomInvoiceTemplate>,
     update: kit::update::<CustomInvoiceTemplate>,
     force_create: kit::force_create::<CustomInvoiceTemplate>,
@@ -116,10 +160,21 @@ struct InvoiceTemplate;
 impl Fields for InvoiceTemplate {
     type Model = data::models::central::InvoiceTemplate;
 
-    const FILLABLE: &'static [&'static str] = &["name", "description", "template_html", "template_css", "is_default", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "name",
+        "description",
+        "template_html",
+        "template_css",
+        "is_default",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::central::InvoiceTemplate>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::central::InvoiceTemplate>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::central::InvoiceTemplate as Row;
 
         match name {
@@ -144,9 +199,16 @@ pub(crate) const INVOICE_TEMPLATE: ModelEntry = ModelEntry {
     fillable: InvoiceTemplate::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::central::InvoiceTemplate::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::central::InvoiceTemplate::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<InvoiceTemplate>,
     update: kit::update::<InvoiceTemplate>,
     force_create: kit::force_create::<InvoiceTemplate>,
@@ -164,7 +226,11 @@ impl Fields for StorageSetting {
     const FILLABLE: &'static [&'static str] = &["id", "config", "quota_bytes", "created_at", "updated_at"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::central::StorageSetting>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::central::StorageSetting>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::central::StorageSetting as Row;
 
         match name {
@@ -185,9 +251,16 @@ pub(crate) const STORAGE_SETTING: ModelEntry = ModelEntry {
     fillable: StorageSetting::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::central::StorageSetting::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::central::StorageSetting::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<StorageSetting>,
     update: kit::update::<StorageSetting>,
     force_create: kit::force_create::<StorageSetting>,
@@ -202,7 +275,21 @@ struct Tenant;
 impl Fields for Tenant {
     type Model = data::models::central::Tenant;
 
-    const FILLABLE: &'static [&'static str] = &["name", "slug", "status", "plan_id", "trial_ends_at", "storage_used_bytes", "storage_files_count", "storage_calculated_at", "is_ta_enabled", "ta_percentage", "ta_daily_thresholds", "is_ta_quarantined", "ta_quarantined_at"];
+    const FILLABLE: &'static [&'static str] = &[
+        "name",
+        "slug",
+        "status",
+        "plan_id",
+        "trial_ends_at",
+        "storage_used_bytes",
+        "storage_files_count",
+        "storage_calculated_at",
+        "is_ta_enabled",
+        "ta_percentage",
+        "ta_daily_thresholds",
+        "is_ta_quarantined",
+        "ta_quarantined_at",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
     fn set(columns: &mut Assignments<data::models::central::Tenant>, name: &str, value: &Value) -> laravel::Result<()> {
@@ -237,73 +324,136 @@ pub(crate) const TENANT: ModelEntry = ModelEntry {
     key: "id",
     fillable: Tenant::FILLABLE,
     hidden: &[],
-    casts: &[
-        ("ta_daily_thresholds", Cast::Array),
-    ],
+    casts: &[("ta_daily_thresholds", Cast::Array)],
+    dates: &[],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "settingsRow",
-            kind: RelationKind::HasOne { foreign_key: "tenant_id", local_key: "id" },
+            kind: RelationKind::HasOne {
+                foreign_key: "tenant_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Central\\TenantSetting",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "branches",
-            kind: RelationKind::HasMany { foreign_key: "tenant_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "tenant_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "users",
-            kind: RelationKind::HasMany { foreign_key: "tenant_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "tenant_id",
+                local_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "roles",
-            kind: RelationKind::HasMany { foreign_key: "tenant_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "tenant_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Role",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tills",
-            kind: RelationKind::HasMany { foreign_key: "tenant_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "tenant_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Sales\\Till",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "cardMachines",
-            kind: RelationKind::HasMany { foreign_key: "tenant_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "tenant_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Sales\\CardMachine",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "paymentMethods",
-            kind: RelationKind::HasMany { foreign_key: "tenant_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "tenant_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Lookups\\PaymentMethod",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "auditLogs",
-            kind: RelationKind::HasMany { foreign_key: "tenant_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "tenant_id",
+                local_key: "id",
+            },
             class: "App\\Models\\AuditLog",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "entitlements",
-            kind: RelationKind::BelongsToMany { pivot: "tenant_permissions", foreign_key: "tenant_id", related_key: "permission_id" },
+            kind: RelationKind::BelongsToMany {
+                pivot: "tenant_permissions",
+                foreign_key: "tenant_id",
+                related_key: "permission_id",
+            },
             class: "App\\Models\\Permission",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
     query: |without| Box::pin(async move { Ok(data::models::central::Tenant::scoped_without(without).await?.into()) }),
@@ -321,10 +471,32 @@ struct TenantDataPurge;
 impl Fields for TenantDataPurge {
     type Model = data::models::central::TenantDataPurge;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "tenant_id", "central_admin_id", "status", "selections", "summary", "fingerprint", "note", "continue_numbering", "total_rows", "backup_path", "backup_bytes", "backup_sha256", "expires_at", "restored_at", "restored_by", "restore_summary"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "tenant_id",
+        "central_admin_id",
+        "status",
+        "selections",
+        "summary",
+        "fingerprint",
+        "note",
+        "continue_numbering",
+        "total_rows",
+        "backup_path",
+        "backup_bytes",
+        "backup_sha256",
+        "expires_at",
+        "restored_at",
+        "restored_by",
+        "restore_summary",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::central::TenantDataPurge>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::central::TenantDataPurge>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::central::TenantDataPurge as Row;
 
         match name {
@@ -364,31 +536,59 @@ pub(crate) const TENANT_DATA_PURGE: ModelEntry = ModelEntry {
         ("summary", Cast::Array),
         ("restore_summary", Cast::Array),
     ],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "centralAdmin",
-            kind: RelationKind::BelongsTo { foreign_key: "central_admin_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "central_admin_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\CentralAdmin",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "restoredBy",
-            kind: RelationKind::BelongsTo { foreign_key: "restored_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "restored_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\CentralAdmin",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::central::TenantDataPurge::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::central::TenantDataPurge::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<TenantDataPurge>,
     update: kit::update::<TenantDataPurge>,
     force_create: kit::force_create::<TenantDataPurge>,
@@ -403,10 +603,29 @@ struct TenantDatabaseBackup;
 impl Fields for TenantDatabaseBackup {
     type Model = data::models::central::TenantDatabaseBackup;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "tenant_id", "tenant_name", "tenant_slug", "central_admin_id", "reason", "status", "source_name", "path", "bytes", "sha256", "summary", "created_at", "updated_at"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "tenant_id",
+        "tenant_name",
+        "tenant_slug",
+        "central_admin_id",
+        "reason",
+        "status",
+        "source_name",
+        "path",
+        "bytes",
+        "sha256",
+        "summary",
+        "created_at",
+        "updated_at",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::central::TenantDatabaseBackup>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::central::TenantDatabaseBackup>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::central::TenantDatabaseBackup as Row;
 
         match name {
@@ -436,27 +655,46 @@ pub(crate) const TENANT_DATABASE_BACKUP: ModelEntry = ModelEntry {
     key: "id",
     fillable: TenantDatabaseBackup::FILLABLE,
     hidden: &[],
-    casts: &[
-        ("summary", Cast::Array),
-    ],
+    casts: &[("summary", Cast::Array)],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "operator",
-            kind: RelationKind::BelongsTo { foreign_key: "central_admin_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "central_admin_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\CentralAdmin",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::central::TenantDatabaseBackup::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::central::TenantDatabaseBackup::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<TenantDatabaseBackup>,
     update: kit::update::<TenantDatabaseBackup>,
     force_create: kit::force_create::<TenantDatabaseBackup>,
@@ -471,10 +709,31 @@ struct TenantDatabaseExport;
 impl Fields for TenantDatabaseExport {
     type Model = data::models::central::TenantDatabaseExport;
 
-    const FILLABLE: &'static [&'static str] = &["id", "tenant_id", "central_admin_id", "backup_id", "status", "stage", "processed_rows", "total_rows", "bytes", "cancel_requested", "error", "started_at", "heartbeat_at", "finished_at", "created_at", "updated_at"];
+    const FILLABLE: &'static [&'static str] = &[
+        "id",
+        "tenant_id",
+        "central_admin_id",
+        "backup_id",
+        "status",
+        "stage",
+        "processed_rows",
+        "total_rows",
+        "bytes",
+        "cancel_requested",
+        "error",
+        "started_at",
+        "heartbeat_at",
+        "finished_at",
+        "created_at",
+        "updated_at",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::central::TenantDatabaseExport>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::central::TenantDatabaseExport>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::central::TenantDatabaseExport as Row;
 
         match name {
@@ -506,9 +765,16 @@ pub(crate) const TENANT_DATABASE_EXPORT: ModelEntry = ModelEntry {
     fillable: TenantDatabaseExport::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::central::TenantDatabaseExport::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::central::TenantDatabaseExport::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<TenantDatabaseExport>,
     update: kit::update::<TenantDatabaseExport>,
     force_create: kit::force_create::<TenantDatabaseExport>,
@@ -523,10 +789,91 @@ struct TenantSetting;
 impl Fields for TenantSetting {
     type Model = data::models::central::TenantSetting;
 
-    const FILLABLE: &'static [&'static str] = &["tenant_id", "branding_app_name", "branding_logo_url", "branding_login_heading", "branding_login_subtitle", "branding_panel_color", "branding_logo_backdrop", "locale_currency", "locale_currency_symbol", "locale_locale", "locale_timezone", "pos_walkin_only", "pos_amend_window_minutes", "pos_allow_amend", "theme_primary", "theme_secondary", "theme_background", "theme_foreground", "theme_radius", "theme_font_family", "theme_preset", "theme_font_body", "theme_font_heading", "theme_scale", "invoice_business_name", "invoice_business_logo", "invoice_business_address", "invoice_business_phone", "invoice_business_email", "invoice_business_website", "invoice_business_registration_no", "invoice_tax_registration_no", "invoice_tin", "invoice_business_description", "invoice_branches", "pos_loyalty_enabled", "pos_vouchers_enabled", "pos_unlisted_items_enabled", "sales_order_deadline_warning_days", "sales_order_auto_invoice", "sales_order_whatsapp_target", "invoice_vat_enabled", "pos_customer_display_enabled", "pos_customer_display_numpad_enabled", "pos_customer_display_media_url", "inventory_tracking_mode", "ai_recommendations_enabled", "ai_default_lead_time_days", "ai_safety_stock_days", "ai_order_cover_days", "ai_velocity_window_days", "ai_slow_moving_days", "inventory_allowed_modes", "pos_free_lot_selection", "pos_default_layout", "pos_default_layout_set_at", "pos_checkout_keypad", "invoice_note", "invoice_template", "pos_employee_commission_enabled", "pos_show_discount_details", "cost_tracking_mode", "pos_allow_negative_stock", "inventory_cost_price_mode", "inventory_free_goods_allocation", "pos_discount_limits_enabled", "pos_cashier_discount_share", "pos_employee_commission_rate", "pos_approval_passwords_enabled", "pos_line_amount_changes_quantity", "pos_show_extended_close_report", "pos_steady_cash_float", "pos_require_cash_received_confirmation", "pos_default_product_attributes", "pos_employee_commission_given", "pos_credit_sales_enabled"];
+    const FILLABLE: &'static [&'static str] = &[
+        "tenant_id",
+        "branding_app_name",
+        "branding_logo_url",
+        "branding_login_heading",
+        "branding_login_subtitle",
+        "branding_panel_color",
+        "branding_logo_backdrop",
+        "locale_currency",
+        "locale_currency_symbol",
+        "locale_locale",
+        "locale_timezone",
+        "pos_walkin_only",
+        "pos_amend_window_minutes",
+        "pos_allow_amend",
+        "theme_primary",
+        "theme_secondary",
+        "theme_background",
+        "theme_foreground",
+        "theme_radius",
+        "theme_font_family",
+        "theme_preset",
+        "theme_font_body",
+        "theme_font_heading",
+        "theme_scale",
+        "invoice_business_name",
+        "invoice_business_logo",
+        "invoice_business_address",
+        "invoice_business_phone",
+        "invoice_business_email",
+        "invoice_business_website",
+        "invoice_business_registration_no",
+        "invoice_tax_registration_no",
+        "invoice_tin",
+        "invoice_business_description",
+        "invoice_branches",
+        "pos_loyalty_enabled",
+        "pos_vouchers_enabled",
+        "pos_unlisted_items_enabled",
+        "sales_order_deadline_warning_days",
+        "sales_order_auto_invoice",
+        "sales_order_whatsapp_target",
+        "invoice_vat_enabled",
+        "pos_customer_display_enabled",
+        "pos_customer_display_numpad_enabled",
+        "pos_customer_display_media_url",
+        "inventory_tracking_mode",
+        "ai_recommendations_enabled",
+        "ai_default_lead_time_days",
+        "ai_safety_stock_days",
+        "ai_order_cover_days",
+        "ai_velocity_window_days",
+        "ai_slow_moving_days",
+        "inventory_allowed_modes",
+        "pos_free_lot_selection",
+        "pos_default_layout",
+        "pos_default_layout_set_at",
+        "pos_checkout_keypad",
+        "invoice_note",
+        "invoice_template",
+        "pos_employee_commission_enabled",
+        "pos_show_discount_details",
+        "cost_tracking_mode",
+        "pos_allow_negative_stock",
+        "inventory_cost_price_mode",
+        "inventory_free_goods_allocation",
+        "pos_discount_limits_enabled",
+        "pos_cashier_discount_share",
+        "pos_employee_commission_rate",
+        "pos_approval_passwords_enabled",
+        "pos_line_amount_changes_quantity",
+        "pos_show_extended_close_report",
+        "pos_steady_cash_float",
+        "pos_require_cash_received_confirmation",
+        "pos_default_product_attributes",
+        "pos_employee_commission_given",
+        "pos_credit_sales_enabled",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::central::TenantSetting>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::central::TenantSetting>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::central::TenantSetting as Row;
 
         match name {
@@ -607,7 +954,9 @@ impl Fields for TenantSetting {
             "pos_line_amount_changes_quantity" => kit::set(columns, Row::pos_line_amount_changes_quantity, value),
             "pos_show_extended_close_report" => kit::set(columns, Row::pos_show_extended_close_report, value),
             "pos_steady_cash_float" => kit::set(columns, Row::pos_steady_cash_float, value),
-            "pos_require_cash_received_confirmation" => kit::set(columns, Row::pos_require_cash_received_confirmation, value),
+            "pos_require_cash_received_confirmation" => {
+                kit::set(columns, Row::pos_require_cash_received_confirmation, value)
+            }
             "pos_default_product_attributes" => kit::set(columns, Row::pos_default_product_attributes, value),
             "pos_employee_commission_given" => kit::set(columns, Row::pos_employee_commission_given, value),
             "pos_credit_sales_enabled" => kit::set(columns, Row::pos_credit_sales_enabled, value),
@@ -629,17 +978,29 @@ pub(crate) const TENANT_SETTING: ModelEntry = ModelEntry {
         ("pos_employee_commission_rate", Cast::Float),
         ("pos_default_product_attributes", Cast::Array),
     ],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::central::TenantSetting::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::central::TenantSetting::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<TenantSetting>,
     update: kit::update::<TenantSetting>,
     force_create: kit::force_create::<TenantSetting>,

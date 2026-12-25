@@ -136,7 +136,6 @@ impl ActionKind {
                 label: Some("Export :plural"),
                 heading: Some("Export :Plural"),
                 submit: Some("Export"),
-                success: Some("Export started"),
                 color: Some("gray"),
                 icon: Some("arrow-down-tray"),
                 shows_icon: ShowsIcon::InGroups,

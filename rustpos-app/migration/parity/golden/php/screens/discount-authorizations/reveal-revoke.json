@@ -1,0 +1,343 @@
+{
+    "id": "screens/discount-authorizations/reveal-revoke",
+    "setup": {
+        "results": [
+            {
+                "result": [
+                    {
+                        "$model": "App\\Models\\Promotions\\DiscountAuthorization",
+                        "attributes": {
+                            "code": "eyJpdiI6IjZjMzRNd21Qakc3ZWlicEFWL1d0K0E9PSIsInZhbHVlIjoib2dSV2owMk9kemNzZ1VTcTY3cVFCZz09IiwibWFjIjoiMTVjZGI1YjYwNmI3OGE5NTQxNzI0Y2YwMzQxMDg5YWYxYzk4ODQyMDZkNGJlMjY3MTZlMjZkZTA1OWZiZDVjYiIsInRhZyI6IiJ9",
+                            "code_hash": "e0becafbb85c2de7becf47cb5315fb4dd95fb4a95dbcdff2e3d758780c7b9a39",
+                            "code_hint": "891",
+                            "branch_id": 2,
+                            "user_id": 3,
+                            "product_id": 1,
+                            "max_uses": 2,
+                            "used_count": 0,
+                            "expires_at": null,
+                            "reason": "Loyal customer",
+                            "created_by": 1,
+                            "updated_by": 1,
+                            "tenant_id": 1,
+                            "uuid": "01J00000000000000000000003",
+                            "updated_at": "2026-06-15 05:00:00",
+                            "created_at": "2026-06-15 05:00:00",
+                            "id": 1
+                        },
+                        "relations": {
+                            "branch": {
+                                "$model": "App\\Models\\Branch",
+                                "attributes": {
+                                    "id": 2,
+                                    "tenant_id": 1,
+                                    "name": "Kandy Branch",
+                                    "phone": "0812234567",
+                                    "email": "kandy.branch@vellix.lk",
+                                    "address": "No. 11, Main Street",
+                                    "city": "Kandy",
+                                    "country": "Sri Lanka",
+                                    "manager_user_id": 3,
+                                    "is_active": 1,
+                                    "created_by": 1,
+                                    "updated_by": 1,
+                                    "deleted_by": null,
+                                    "created_at": "2026-12-23 09:00:00",
+                                    "updated_at": "2026-12-23 09:00:00",
+                                    "deleted_at": null
+                                }
+                            },
+                            "cashier": {
+                                "$model": "App\\Models\\User",
+                                "attributes": {
+                                    "id": 3,
+                                    "tenant_id": 1,
+                                    "name": "Kandy Branch Manager",
+                                    "email": "kandy.branch.manager@vellix.lk",
+                                    "phone": null,
+                                    "profile_image": null,
+                                    "status": "active",
+                                    "last_login_at": null,
+                                    "last_login_ip": null,
+                                    "failed_login_count": 0,
+                                    "locked_until": null,
+                                    "must_change_password": 0,
+                                    "password_changed_at": "2026-12-23 09:00:00",
+                                    "two_factor_email_enabled": 0,
+                                    "pin_hash": null,
+                                    "otp_hash": null,
+                                    "otp_expires_at": null,
+                                    "otp_attempts": 0,
+                                    "last_otp_sent_at": null,
+                                    "password_reset_otp_hash": null,
+                                    "password_reset_otp_expires_at": null,
+                                    "role_id": 2,
+                                    "is_all_branches": 0,
+                                    "created_by": 1,
+                                    "updated_by": 1,
+                                    "email_verified_at": "2026-12-23 09:00:00",
+                                    "dismissed_cheque_alert_ids": null,
+                                    "password": "$2y$12$GUTIubABb2KhbGsntVS5Ku/J6fYaMvlZsmHNX0yZhspwfuVPxy3D6",
+                                    "two_factor_secret": null,
+                                    "two_factor_recovery_codes": null,
+                                    "two_factor_confirmed_at": null,
+                                    "remember_token": null,
+                                    "created_at": "2026-12-23 09:00:00",
+                                    "updated_at": "2026-12-23 09:00:00",
+                                    "deleted_at": null,
+                                    "is_ta_user": 0
+                                }
+                            },
+                            "product": {
+                                "$model": "App\\Models\\Catalog\\Product",
+                                "attributes": {
+                                    "id": 1,
+                                    "tenant_id": 1,
+                                    "uuid": "01J00000000000003000000076",
+                                    "name": "Novaris X1 Smartphone",
+                                    "description": null,
+                                    "sku": "ELEC-PHN-001",
+                                    "barcode": null,
+                                    "image_url": null,
+                                    "vat_rate": "18.00",
+                                    "markup_percentage": null,
+                                    "default_supplier_price": null,
+                                    "default_selling_price": null,
+                                    "label_price": null,
+                                    "max_discount": null,
+                                    "max_discount_type": "fixed",
+                                    "main_category_id": 2,
+                                    "sub_category_id": 5,
+                                    "supplier_id": null,
+                                    "base_unit_id": 1,
+                                    "is_active": 1,
+                                    "is_batch_tracked": 0,
+                                    "is_serial_tracked": 0,
+                                    "is_expiry_tracked": 0,
+                                    "reorder_level": null,
+                                    "reorder_quantity": null,
+                                    "created_by": 1,
+                                    "updated_by": 1,
+                                    "deleted_by": null,
+                                    "created_at": "2026-12-23 09:00:00",
+                                    "updated_at": "2026-12-23 09:00:00",
+                                    "deleted_at": null,
+                                    "department_id": null
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 1,
+                        "action": "discount_code.generated",
+                        "description": "Admin User generated a discount authorization code ending 891 for: Loyal customer.",
+                        "subject_type": "App\\Models\\Promotions\\DiscountAuthorization",
+                        "subject_id": 1,
+                        "context": "{\"uses\": \"0 of 2\", \"branch\": \"Kandy Branch\", \"reason\": \"Loyal customer\", \"cashier\": \"Kandy Branch Manager\", \"product\": \"Novaris X1 Smartphone\", \"code_hint\": \"891\", \"expires_at\": null}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 05:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "discount_authorization_uses": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "discount_authorization_id": 1,
+                        "invoice_id": 1,
+                        "branch_id": 2,
+                        "used_by": 3,
+                        "used_at": "2026-06-14 11:20:00",
+                        "below_limit_total": "45.50",
+                        "details": "[{\"limit\": 95, \"charged\": 82.5, \"minimum\": 80, \"product\": \"Rice\", \"selling\": 100, \"quantity\": 2}, {\"bill_discount\": 10}]",
+                        "created_at": "2026-06-14 11:20:00",
+                        "updated_at": "2026-06-14 11:20:00"
+                    }
+                ]
+            },
+            "discount_authorizations": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "uuid": "01J00000000000000000000003",
+                        "code": "eyJpdiI6IjZjMzRNd21Qakc3ZWlicEFWL1d0K0E9PSIsInZhbHVlIjoib2dSV2owMk9kemNzZ1VTcTY3cVFCZz09IiwibWFjIjoiMTVjZGI1YjYwNmI3OGE5NTQxNzI0Y2YwMzQxMDg5YWYxYzk4ODQyMDZkNGJlMjY3MTZlMjZkZTA1OWZiZDVjYiIsInRhZyI6IiJ9",
+                        "code_hash": "e0becafbb85c2de7becf47cb5315fb4dd95fb4a95dbcdff2e3d758780c7b9a39",
+                        "code_hint": "891",
+                        "branch_id": 2,
+                        "user_id": 3,
+                        "product_id": 1,
+                        "max_uses": 2,
+                        "used_count": 1,
+                        "expires_at": null,
+                        "reason": "Loyal customer",
+                        "last_used_at": null,
+                        "revoked_at": null,
+                        "revoked_by": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "created_at": "2026-06-15 05:00:00",
+                        "updated_at": "2026-06-15 05:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "audit_logs": 4034,
+            "discount_authorization_uses": 9002,
+            "discount_authorizations": 2
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Discount authorization code",
+                            "body": "9029 7891",
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "uses"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "revoke"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Code cancelled.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "discount_code.revealed",
+                    "description": "Admin User viewed the discount authorization code ending 891.",
+                    "subject_type": "App\\Models\\Promotions\\DiscountAuthorization",
+                    "subject_id": 1,
+                    "context": "{\"uses\": \"1 of 2\", \"branch\": \"Kandy Branch\", \"cashier\": \"Kandy Branch Manager\", \"product\": \"Novaris X1 Smartphone\", \"code_hint\": \"891\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "discount_code.revoked",
+                    "description": "Admin User cancelled the discount authorization code ending 891. Reason: Issued by mistake.",
+                    "subject_type": "App\\Models\\Promotions\\DiscountAuthorization",
+                    "subject_id": 1,
+                    "context": "{\"uses\": \"1 of 2\", \"branch\": \"Kandy Branch\", \"reason\": \"Issued by mistake\", \"cashier\": \"Kandy Branch Manager\", \"product\": \"Novaris X1 Smartphone\", \"code_hint\": \"891\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "discount_authorizations": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "revoked_at": [
+                            null,
+                            "2026-06-15 10:30:00"
+                        ],
+                        "revoked_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-06-15 05:00:00",
+                            "2026-06-15 10:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

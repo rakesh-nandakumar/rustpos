@@ -1,0 +1,173 @@
+{
+    "id": "screens/supplier-payments/create-paid",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.supplier_id": "6",
+                        "data.branch_id": "1",
+                        "data.amount": "5000",
+                        "data.payment_method_id": "3",
+                        "data.status": "paid",
+                        "data.settled_date": "2026-06-15"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.reference": "The transaction / receipt reference field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.settled_date": "The paid / clearance date field must be a date before or equal to 2026-06-15 00:00:00."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.settled_date": "2026-06-20",
+                        "data.reference": "TT-99"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/supplier-payments",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.settled_date": "2026-06-15",
+                        "data.notes": "First part"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.created",
+                    "description": "Recorded supplier payment SP-202600001.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 1,
+                    "context": "{\"after\": {\"id\": 1, \"notes\": \"First part\", \"payee\": null, \"amount\": \"5000.00\", \"grn_id\": null, \"status\": \"paid\", \"bank_name\": null, \"branch_id\": 1, \"reference\": \"TT-99\", \"tenant_id\": 1, \"created_at\": \"2026-06-15T10:00:00.000000Z\", \"created_by\": 1, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": null, \"cheque_date\": null, \"supplier_id\": 6, \"bank_account\": null, \"payment_date\": \"2026-06-14T18:30:00.000000Z\", \"settled_date\": \"2026-06-14T18:30:00.000000Z\", \"cheque_branch\": null, \"cheque_number\": null, \"custom_fields\": [], \"status_reason\": null, \"payment_number\": \"SP-202600001\", \"active_cheque_key\": null, \"invoice_reference\": null, \"payment_method_id\": 3}, \"before\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "supplier_payment:2026",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "supplier_ledgers": {
+            "inserted": [
+                {
+                    "id": 76,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000006",
+                    "supplier_id": 6,
+                    "reference_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "reference_id": 1,
+                    "reference_number": null,
+                    "ledger_entry_type_id": 2,
+                    "amount": "5000.00",
+                    "balance_after": "78321080.21",
+                    "note": "Payment: SP-202600001 (TT-99)",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "supplier_payments": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "supplier_id": 6,
+                    "grn_id": null,
+                    "payment_method_id": 3,
+                    "payment_number": "SP-202600001",
+                    "amount": "5000.00",
+                    "payment_date": "2026-06-15",
+                    "status": "paid",
+                    "settled_date": "2026-06-15",
+                    "reference": "TT-99",
+                    "invoice_reference": null,
+                    "payee": null,
+                    "bank_name": null,
+                    "bank_account": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch": null,
+                    "cheque_date": null,
+                    "active_cheque_key": null,
+                    "status_reason": null,
+                    "notes": "First part",
+                    "custom_fields": "[]",
+                    "attachment_path": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "suppliers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 6
+                    },
+                    "changes": {
+                        "outstanding_balance": [
+                            "78326080.21",
+                            "78321080.21"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

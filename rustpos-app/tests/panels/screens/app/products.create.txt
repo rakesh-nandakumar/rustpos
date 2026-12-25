@@ -1,0 +1,89 @@
+url /vellix/app/products/create
+title Create Product
+heading Create Product
+subheading
+crumb Products | url: /vellix/app/products
+crumb Create
+Section | heading: Details | description: The product's identity, category and how its stock is tracked. The tracking flags start from the base unit and are yours to change - what you save here is what stock, pricing and sales use. | columns: 2 | span: full
+  TextInput data.name | label: Name | required: true | maxLength: 200 | span: full
+  Select data.supplier_id | label: Supplier | live: change | helper: Optional. The one supplier this product is bought from. If you buy the same goods from another supplier as well, add them as a separate product for that supplier. | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+  Select data.department_id | label: Department | required: true | live: change | helper: The highest-level group this product belongs to. You can create one here; picking it filters the main categories shown below. | searchable: true | options: 1 1=General
+    suffix action createOption | label: Create | icon: heroicon-solid-plus | color: gray
+  Select data.main_category_id | label: Main Category | required: true | disabled: true | live: change | helper: The top-level group this product belongs to. Only active main categories are offered; you can create a new one right here. | searchable: true | options: 5 6=Cafe & Bakery; 2=Electronics; 5=Fashion & Footwear; 3=Groceries & FMCG; 4=Hardware & Tools
+  Select data.sub_category_id | label: Sub Category | disabled: true | live: change | helper: The group within the main category, e.g. Beverages > Cold drinks. You can create one here. Picking it can pre-fill the base unit and tracking settings. Required when the main category has sub categories. | searchable: true
+  Select data.base_unit_id | label: Base Unit | required: true | live: change | helper: How this product is counted, weighed or measured (e.g. PCS, KG, BOX). Choosing it pre-fills the tracking toggles below - a starting point you can change. | searchable: true | options: 8 2=Box; 1=Each; 5=Kilogram; 6=Litre; 8=Metre; 7=Millilitre; 3=Pair; 4=Set
+  Toggle data.is_active | label: Is active | helper: On: the product can be sold and appears in sale lists. Off: it stays here with its stock, but cannot be sold or picked for new sales until switched back on.
+  Toggle data.is_batch_tracked | label: Batch-tracked | live: change | helper: Prefilled from the base unit, then yours to change - what you save here is what applies. On: stock is tracked per batch/lot with individual batch numbers, manufacture/expiry dates, and batch-specific pricing. Off: stock is a single unified pool with one editable selling price, overwritten on each GRN.
+  Toggle data.is_serial_tracked | label: Serial-tracked | live: change | helper: Prefilled from the base unit, then yours to change. On: every unit received on a GRN must carry its own serial number before the receipt can be confirmed. Only available for batch-tracked products — a serial number is a fact about one item inside a lot, so it cannot exist without one.
+  Toggle data.is_expiry_tracked | label: Expiry-tracked | live: change | helper: On: every GRN line must carry an expiry date, and barcode-driven sales take stock FEFO (soonest expiry first). Off: no expiry field on GRNs, stock sells FIFO (oldest receipt first).
+  TextInput data.barcode | label: Barcode | maxLength: 100 | helper: The code scanned at the till: scan the one printed on the product, if it has one. Left blank, it gets the code shown - the next in the series this category (and supplier) already uses, or its SKU when there is none yet. Free codes shows each supplier's slot in a series and the codes still free in it. No two products share a barcode. | span: full
+    suffix action freeCodes | label: Free codes | icon: heroicon-o-magnifying-glass | color: gray
+Section | heading: Pricing & lots | description: Edit Cost Price and Selling Price for each lot in the table, or add a new lot with its stock, then save the product - everything here is saved with it. A new lot is recorded as a stock adjustment. Unified stock shares pricing within each branch. Existing sales keep their original costs. | columns: 2 | span: full
+  TextInput data.label_price | label: Label price | prefix: Rs. | helper: Printed on this product’s barcode label when Show price on label is enabled. This does not change the selling price. Leave blank to use the current selling price.
+  Hidden data.lot_rows | label: Lot rows | span: {"default":"hidden"}
+  Hidden data.new_lots | label: New lots | span: {"default":"hidden"}
+  TextInput data.markup_percentage | label: Markup Percentage | suffix: % | live: blur | helper: The default markup percentage applied to the cost price to calculate the selling price. Used as a reference when setting prices on GRNs.
+Section | heading: Opening stock | description: Add stock already on hand while creating this product. Saving receives it immediately, with the same costs, selling prices and tracking details as a confirmed GRN. With a Supplier chosen under Details, it is received from that supplier and recorded against their account, just like a GRN from them. | span: full
+  Toggle data.add_opening_stock | label: Add opening stock | helper: On by default. Enter the opening quantity and prices below, or switch it off to create this product without stock.
+  Group | columns: 2 | span: full
+    Select data.opening_stock.branch_id | label: Branch | required: true | helper: The branch holding this opening stock. | searchable: true | options: 3 1=Colombo City Store; 2=Kandy Branch; 3=Galle Branch
+    TextInput data.opening_stock.reference | label: Reference | maxLength: 100 | helper: Leave blank to generate a reference.
+    Textarea data.opening_stock.note | label: Note | maxLength: 500
+    Repeater data.opening_stock.items | label: Opening lots | columns: 2 | span: full
+      add add | label: Add opening lot | color: gray
+      row
+        TextInput data.opening_stock.items.*.quantity | label: Quantity | required: true | live: blur | helper: Quantity already on hand, in the product's base unit.
+        TextInput data.opening_stock.items.*.unit_cost | label: Cost Price | prefix: Rs. | helper: Cost per unit. Leave blank if unknown.
+        TextInput data.opening_stock.items.*.sale_price | label: Selling Price | required: true | prefix: Rs. | helper: Selling price per unit for this stock.
+        TextInput data.opening_stock.items.*.batch_cost | label: Batch Cost | prefix: Rs. | helper: Optional cost per unit for this lot; overrides Cost Price for stock valuation.
+Section | heading: Replenishment & Vellix AI | description: Powered by Vellix AI. Analyses your sales history, stock levels, demand trends and purchasing patterns to recommend what to order and how much. The reorder level also flags this product on the dashboard and Inventory report when branch stock falls to it. | columns: 2
+  TextInput data.reorder_level | label: Reorder level | helper: When stock at a branch falls to this level or below, the product is flagged as low stock and Vellix AI always includes it in order recommendations — regardless of sales history.
+  TextInput data.reorder_quantity | label: Reorder quantity | helper: Optional — how much to order once it hits the reorder level. Leave blank and Vellix AI calculates it from sales velocity and the supplier's lead time instead.
+Section | heading: Image & description | description: The photo shown at the till and in listings, plus the description.
+  FileUpload data.image_upload | label: Image | helper: JPEG, PNG, GIF or WEBP, up to 10MB. Shown at the till and in listings. | span: full
+  Textarea data.description | label: Description | span: full
+Section | heading: Attributes | description: Free-form extra details about this product, e.g. colour, size or brand, saved as name/value pairs. | span: full
+  Repeater data.attributes | label: Attributes | columns: 2 | span: full
+    add add | label: Add attribute | color: gray
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.name = null
+data.supplier_id = null
+data.department_id = null
+data.main_category_id = null
+data.sub_category_id = null
+data.base_unit_id = null
+data.is_active = true
+data.tracking_profile = "none"
+data.is_batch_tracked = true
+data.is_serial_tracked = false
+data.is_expiry_tracked = false
+data.barcode = null
+data.label_price = null
+data.unified_sale_price = null
+data.lot_rows = null
+data.new_lots = null
+data.vat_rate = 0
+data.markup_percentage = null
+data.default_supplier_price = null
+data.default_selling_price = null
+data.max_discount_type = "fixed"
+data.max_discount = null
+data.add_opening_stock = true
+data.opening_stock.branch_id = null
+data.opening_stock.reference = null
+data.opening_stock.note = null
+data.opening_stock.items.*.quantity = null
+data.opening_stock.items.*.unit_cost = null
+data.opening_stock.items.*.sale_price = null
+data.opening_stock.items.*.expiry_date = null
+data.opening_stock.items.*.manufacture_date = null
+data.opening_stock.items.*.batch_cost = null
+data.opening_stock.items.*.serial_numbers = []
+data.reorder_level = null
+data.reorder_quantity = null
+data.image_upload = []
+data.remove_image = false
+data.description = null
+data.attributes = []

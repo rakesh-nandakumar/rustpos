@@ -1,4 +1,4 @@
-//! `DataRestoreService`: puts the rows of a purge back. The tenant usually went on working since,
+//! `App\Services\Tenancy\DataPurge\DataRestoreService`: puts the rows of a purge back. The tenant usually went on working since,
 //! so every row is fitted to how things are now:
 //!
 //! - a document number that was given out again becomes the next free one;

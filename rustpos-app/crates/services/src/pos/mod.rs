@@ -23,7 +23,11 @@ use crate::support::exceptions::Exception;
 /// that isn't found too.
 pub fn refusal(error: &laravel::Error) -> Option<String> {
     let rejected = error.downcast_ref::<CheckoutRejected>().map(ToString::to_string);
-    let stock = || error.downcast_ref::<InsufficientStockException>().map(ToString::to_string);
+    let stock = || {
+        error
+            .downcast_ref::<InsufficientStockException>()
+            .map(ToString::to_string)
+    };
     let reference = || error.downcast_ref::<StockReferenceException>().map(ToString::to_string);
     let missing = || error.downcast_ref::<ModelNotFound>().map(ToString::to_string);
     let other = || {
@@ -33,7 +37,11 @@ pub fn refusal(error: &laravel::Error) -> Option<String> {
             .map(|exception| exception.message.clone())
     };
 
-    rejected.or_else(stock).or_else(reference).or_else(missing).or_else(other)
+    rejected
+        .or_else(stock)
+        .or_else(reference)
+        .or_else(missing)
+        .or_else(other)
 }
 
 /// For `map_err`: files a refusal of another service under `reason`, with its own message.

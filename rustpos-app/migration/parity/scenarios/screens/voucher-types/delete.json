@@ -1,0 +1,27 @@
+{
+  "id": "screens/voucher-types/delete",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO voucher_types (id,tenant_id,code,name,is_balance_based,default_value,minimum_purchase,is_partial_redemption,is_stackable,is_encashable,encashment_commission_value,is_active,sort_order,created_at,updated_at) VALUES (9001,1,'spare','Spare Voucher',1,0,0,0,0,0,0,1,50,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/voucher-types",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "2", "table": true } },
+          { "mount": "delete", "context": { "recordKey": "9001", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

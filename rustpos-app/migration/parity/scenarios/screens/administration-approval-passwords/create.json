@@ -1,0 +1,25 @@
+{
+  "id": "screens/administration-approval-passwords/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 05:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/administration/approval-passwords",
+        "press": [
+          { "mount": "createPassword" },
+          { "submit": { "category": null, "password": "12a", "password_confirmation": "34" } },
+          { "submit": { "user_id": "2", "category": "discount", "till_ids": ["1", "99"], "password": "12345", "password_confirmation": "12345" } },
+          { "submit": { "till_ids": ["1", "2"], "password": "1234", "password_confirmation": "1234" } },
+          { "mount": "createPassword" },
+          { "submit": { "user_id": "2", "password": "5678", "password_confirmation": "5678" } },
+          { "submit": { "user_id": "3", "password": "1234", "password_confirmation": "1234" } },
+          { "submit": { "category": "administrator", "till_ids": [] } }
+        ]
+      }
+    }
+  ]
+}

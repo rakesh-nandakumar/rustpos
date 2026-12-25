@@ -6,10 +6,15 @@ use laravel::model::{Changes, Draft, Hooks, model};
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "custom_invoice_templates", morph = "App\\Models\\Central\\CustomInvoiceTemplate", hooks)]
+#[model(
+    connection = "shared",
+    table = "custom_invoice_templates",
+    morph = "App\\Models\\Central\\CustomInvoiceTemplate",
+    hooks
+)]
 pub struct CustomInvoiceTemplate {
     pub id: u64,
     pub name: String,
@@ -71,10 +76,291 @@ impl Hooks for CustomInvoiceTemplate {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): defaultSections() app/Models/Central/CustomInvoiceTemplate.php:41-53
-// TODO(port): defaultItemColumns() app/Models/Central/CustomInvoiceTemplate.php:58-68
-// TODO(port): defaultHeaderFields() app/Models/Central/CustomInvoiceTemplate.php:73-86
-// TODO(port): defaultFooterFields() app/Models/Central/CustomInvoiceTemplate.php:91-98
-// TODO(port): defaultLayout() app/Models/Central/CustomInvoiceTemplate.php:104-229
-// TODO(port): availableVariables() app/Models/Central/CustomInvoiceTemplate.php:234-302
-// TODO(port): paperSizeOptions() app/Models/Central/CustomInvoiceTemplate.php:307-313
+use serde_json::{Value, json};
+
+impl CustomInvoiceTemplate {
+    /// The sections of a new template.
+    pub fn default_sections() -> Value {
+        json!([
+            { "id": "header", "visible": true, "order": 1 },
+            { "id": "meta", "visible": true, "order": 2 },
+            { "id": "customer", "visible": true, "order": 3 },
+            { "id": "items", "visible": true, "order": 4 },
+            { "id": "totals", "visible": true, "order": 5 },
+            { "id": "payments", "visible": true, "order": 6 },
+            { "id": "status", "visible": true, "order": 7 },
+            { "id": "footer", "visible": true, "order": 8 },
+        ])
+    }
+
+    /// The columns of the items table of a new template.
+    pub fn default_item_columns() -> Value {
+        json!({
+            "name": { "visible": true, "label": "Item" },
+            "sku": { "visible": false, "label": "SKU" },
+            "quantity": { "visible": true, "label": "Qty" },
+            "unit_price": { "visible": true, "label": "Price" },
+            "discount": { "visible": true, "label": "Disc" },
+            "total": { "visible": true, "label": "Total" },
+        })
+    }
+
+    /// What the header of a new template shows.
+    pub fn default_header_fields() -> Value {
+        json!({
+            "logo": { "visible": true },
+            "business_name": { "visible": true },
+            "description": { "visible": false },
+            "address": { "visible": true },
+            "phone": { "visible": true },
+            "email": { "visible": true },
+            "website": { "visible": false },
+            "branches": { "visible": true },
+            "registration": { "visible": true },
+        })
+    }
+
+    /// What the footer of a new template shows.
+    pub fn default_footer_fields() -> Value {
+        json!({
+            "note": { "visible": true },
+            "loyalty": { "visible": false },
+            "footer_note": { "visible": true },
+        })
+    }
+
+    /// The drag-and-drop layout that a new template starts with, in millimetres: 72 are printable on
+    /// a `thermal80` roll.
+    pub fn default_layout(paper_size: &str) -> Value {
+        let width = if paper_size == "a4" { 210 } else { 72 };
+
+        json!([
+            {
+                "id": "el_title",
+                "type": "text",
+                "variable": null,
+                "content": "INVOICE",
+                "x": width / 2 - 20,
+                "y": 4,
+                "width": 40,
+                "height": 8,
+                "style": {
+                    "fontFamily": "Courier New",
+                    "fontSize": 14,
+                    "fontWeight": "bold",
+                    "color": "#000000",
+                    "textAlign": "center",
+                },
+            },
+            {
+                "id": "el_business_name",
+                "type": "variable",
+                "variable": "business_name",
+                "content": null,
+                "x": 2,
+                "y": 14,
+                "width": width - 4,
+                "height": 6,
+                "style": {
+                    "fontFamily": "Courier New",
+                    "fontSize": 11,
+                    "fontWeight": "bold",
+                    "color": "#000000",
+                    "textAlign": "left",
+                },
+            },
+            {
+                "id": "el_invoice_no",
+                "type": "variable",
+                "variable": "invoice_number",
+                "content": null,
+                "x": 2,
+                "y": 22,
+                "width": width - 4,
+                "height": 5,
+                "style": {
+                    "fontFamily": "Courier New",
+                    "fontSize": 10,
+                    "fontWeight": "normal",
+                    "color": "#000000",
+                    "textAlign": "left",
+                },
+            },
+            {
+                "id": "el_invoice_date",
+                "type": "variable",
+                "variable": "invoice_date",
+                "content": null,
+                "x": 2,
+                "y": 28,
+                "width": width - 4,
+                "height": 5,
+                "style": {
+                    "fontFamily": "Courier New",
+                    "fontSize": 10,
+                    "fontWeight": "normal",
+                    "color": "#000000",
+                    "textAlign": "left",
+                },
+            },
+            {
+                "id": "el_customer",
+                "type": "variable",
+                "variable": "customer_name",
+                "content": null,
+                "x": 2,
+                "y": 36,
+                "width": width - 4,
+                "height": 5,
+                "style": {
+                    "fontFamily": "Courier New",
+                    "fontSize": 10,
+                    "fontWeight": "normal",
+                    "color": "#000000",
+                    "textAlign": "left",
+                },
+            },
+            {
+                "id": "el_items",
+                "type": "items_table",
+                "variable": null,
+                "content": null,
+                "x": 2,
+                "y": 44,
+                "width": width - 4,
+                "height": 60,
+                "style": {
+                    "fontFamily": "Courier New",
+                    "fontSize": 9,
+                    "fontWeight": "normal",
+                    "color": "#000000",
+                    "textAlign": "left",
+                },
+            },
+            {
+                "id": "el_total",
+                "type": "variable",
+                "variable": "total",
+                "content": null,
+                "x": 2,
+                "y": 108,
+                "width": width - 4,
+                "height": 6,
+                "style": {
+                    "fontFamily": "Courier New",
+                    "fontSize": 11,
+                    "fontWeight": "bold",
+                    "color": "#000000",
+                    "textAlign": "left",
+                },
+            },
+        ])
+    }
+
+    /// Everything that can be dragged onto a template, by group.
+    pub fn available_variables() -> Value {
+        json!([
+            {
+                "id": "business",
+                "label": "Business",
+                "variables": [
+                    { "id": "business_name", "label": "Business Name", "preview": "Acme Trading" },
+                    {
+                        "id": "business_description",
+                        "label": "Description",
+                        "preview": "General merchandise",
+                    },
+                    {
+                        "id": "business_address",
+                        "label": "Address",
+                        "preview": "123 Main Street, Colombo",
+                    },
+                    { "id": "business_phone", "label": "Phone", "preview": "+94 77 123 4567" },
+                    { "id": "business_email", "label": "Email", "preview": "info@acme.lk" },
+                    { "id": "business_website", "label": "Website", "preview": "www.acme.lk" },
+                    {
+                        "id": "business_registration_no",
+                        "label": "Registration No",
+                        "preview": "PV 12345",
+                    },
+                    {
+                        "id": "tax_registration_no",
+                        "label": "VAT / Tax Reg. No",
+                        "preview": "123456789",
+                    },
+                    { "id": "tin", "label": "TIN", "preview": "TIN-98765" },
+                    { "id": "logo", "label": "Logo (image)", "preview": "Business logo" },
+                ],
+            },
+            {
+                "id": "invoice",
+                "label": "Invoice",
+                "variables": [
+                    { "id": "invoice_number", "label": "Invoice Number", "preview": "INV-001234" },
+                    { "id": "invoice_date", "label": "Invoice Date", "preview": "19 Nov 2026" },
+                    { "id": "physical_reference", "label": "Book Reference", "preview": "BK-001" },
+                    {
+                        "id": "invoice_title",
+                        "label": "Document Title",
+                        "preview": "Invoice / Tax Invoice",
+                    },
+                    { "id": "barcode", "label": "Barcode", "preview": "Barcode image" },
+                ],
+            },
+            {
+                "id": "customer",
+                "label": "Customer",
+                "variables": [
+                    { "id": "customer_name", "label": "Customer Name", "preview": "John Doe" },
+                    {
+                        "id": "customer_address",
+                        "label": "Address",
+                        "preview": "456 High Street, Kandy",
+                    },
+                    { "id": "customer_phone", "label": "Phone", "preview": "+94 71 234 5678" },
+                    { "id": "customer_email", "label": "Email", "preview": "john@example.com" },
+                    { "id": "customer_nic", "label": "NIC", "preview": "123456789V" },
+                    {
+                        "id": "customer_delivery_address",
+                        "label": "Delivery Address",
+                        "preview": "Same as above",
+                    },
+                ],
+            },
+            {
+                "id": "meta",
+                "label": "Sale Details",
+                "variables": [
+                    { "id": "branch", "label": "Branch", "preview": "Fort Branch" },
+                    { "id": "till", "label": "Till", "preview": "Till 1" },
+                    { "id": "rep", "label": "Sales Rep", "preview": "Agent Smith" },
+                    { "id": "channel", "label": "Channel", "preview": "POS" },
+                ],
+            },
+            {
+                "id": "totals",
+                "label": "Totals",
+                "variables": [
+                    { "id": "subtotal", "label": "Subtotal", "preview": "Rs. 1,000.00" },
+                    { "id": "line_discount", "label": "Line Discount", "preview": "-Rs. 50.00" },
+                    {
+                        "id": "invoice_discount",
+                        "label": "Invoice Discount",
+                        "preview": "-Rs. 25.00",
+                    },
+                    { "id": "vat", "label": "VAT", "preview": "Rs. 150.00" },
+                    { "id": "total", "label": "Total Payable", "preview": "Rs. 1,075.00" },
+                    { "id": "paid", "label": "Paid Amount", "preview": "Rs. 1,075.00" },
+                    { "id": "balance", "label": "Balance Due", "preview": "Rs. 0.00" },
+                    { "id": "tendered", "label": "Tendered", "preview": "Rs. 1,100.00" },
+                    { "id": "change", "label": "Change", "preview": "Rs. 25.00" },
+                ],
+            },
+        ])
+    }
+
+    /// The paper sizes and their labels.
+    pub fn paper_size_options() -> Value {
+        json!({ "thermal80": "80 mm Thermal Roll", "a4": "A4 Sheet" })
+    }
+}

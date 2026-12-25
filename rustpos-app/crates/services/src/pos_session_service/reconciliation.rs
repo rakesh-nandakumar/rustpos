@@ -13,8 +13,8 @@ use crate::models::lookups::{CashMovementReason, PaymentMethod};
 use crate::models::sales::{CashMovement, Invoice, InvoiceSettlement, PosSession, QueuedSale};
 use crate::models::{CancelledCart, User};
 use crate::support::{clock, lazy, php, shared};
-use crate::tenancy::scope::Without;
 use crate::tenancy::Scoped;
+use crate::tenancy::scope::Without;
 
 /// The figures of a shift. Those that tell how much cash the drawer holds are `None` for someone
 /// who may not see it (see [`crate::till_cash::redact`]).
@@ -190,7 +190,14 @@ pub async fn reconciliation(session: &PosSession, sync: Option<SyncSummary>) -> 
 
 /// Every voucher used on the shift: those taken off its sales, and those cashed out at the till.
 pub async fn voucher_summary(session: &PosSession) -> laravel::Result<VoucherSummary> {
-    type Applied = (String, Option<String>, String, Decimal, Option<Decimal>, Option<DateTime>);
+    type Applied = (
+        String,
+        Option<String>,
+        String,
+        Decimal,
+        Option<Decimal>,
+        Option<DateTime>,
+    );
     let applied: Vec<Applied> = shared::table("voucher_redemptions as r")
         .join("invoices as i", col("i.id").eq(col("r.invoice_id")))
         .join("vouchers as v", col("v.id").eq(col("r.voucher_id")))
@@ -222,7 +229,15 @@ pub async fn voucher_summary(session: &PosSession) -> laravel::Result<VoucherSum
         })
         .collect();
 
-    type Encashed = (String, Option<String>, Decimal, Decimal, Decimal, Option<String>, Option<DateTime>);
+    type Encashed = (
+        String,
+        Option<String>,
+        Decimal,
+        Decimal,
+        Decimal,
+        Option<String>,
+        Option<DateTime>,
+    );
     let encashed: Vec<Encashed> = shared::table("voucher_encashments as e")
         .join("vouchers as v", col("v.id").eq(col("e.voucher_id")))
         .left_join("voucher_types as t", col("t.id").eq(col("v.voucher_type_id")))
@@ -242,15 +257,17 @@ pub async fn voucher_summary(session: &PosSession) -> laravel::Result<VoucherSum
         .await?;
     let voucher_encashments: Vec<EncashedVoucher> = encashed
         .into_iter()
-        .map(|(code, r#type, value, commission, payout, holder, at)| EncashedVoucher {
-            code,
-            r#type,
-            face_value: money(php::float(value)),
-            commission: money(php::float(commission)),
-            payout: Some(money(php::float(payout))),
-            holder,
-            time: at.map(time_of_day),
-        })
+        .map(
+            |(code, r#type, value, commission, payout, holder, at)| EncashedVoucher {
+                code,
+                r#type,
+                face_value: money(php::float(value)),
+                commission: money(php::float(commission)),
+                payout: Some(money(php::float(payout))),
+                holder,
+                time: at.map(time_of_day),
+            },
+        )
         .collect();
 
     Ok(VoucherSummary {
@@ -384,12 +401,16 @@ async fn invoice_totals(session: &PosSession) -> laravel::Result<InvoiceTotals> 
         .first()
         .await?;
 
-    Ok(totals.map_or_else(InvoiceTotals::default, |(sales, paid, balance, cart_discount)| InvoiceTotals {
-        sales: php::float(sales),
-        paid: php::float(paid),
-        balance: php::float(balance),
-        cart_discount: php::float(cart_discount),
-    }))
+    Ok(
+        totals.map_or_else(InvoiceTotals::default, |(sales, paid, balance, cart_discount)| {
+            InvoiceTotals {
+                sales: php::float(sales),
+                paid: php::float(paid),
+                balance: php::float(balance),
+                cart_discount: php::float(cart_discount),
+            }
+        }),
+    )
 }
 
 #[derive(Default)]
@@ -412,11 +433,13 @@ async fn item_totals(session: &PosSession) -> laravel::Result<ItemTotals> {
         .first()
         .await?;
 
-    Ok(totals.map_or_else(ItemTotals::default, |(gross, discount, points)| ItemTotals {
-        gross: php::float(gross),
-        discount: php::float(discount),
-        loyalty_points: php::float(points),
-    }))
+    Ok(
+        totals.map_or_else(ItemTotals::default, |(gross, discount, points)| ItemTotals {
+            gross: php::float(gross),
+            discount: php::float(discount),
+            loyalty_points: php::float(points),
+        }),
+    )
 }
 
 /// The advances on orders whose cash went into this drawer.

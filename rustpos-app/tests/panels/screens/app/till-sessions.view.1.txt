@@ -1,0 +1,37 @@
+url /vellix/app/till-sessions/1
+title View Till Session
+heading View Till Session
+subheading
+crumb Till Sessions | url: /vellix/app/till-sessions
+crumb View
+page action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/1/print/thermal80 | newTab: true
+page action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/1/print/a4 | newTab: true
+page action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/1/pdf
+Section | columns: 3
+  TextEntry till.name | label: Till | placeholder: — | text: Colombo Front Counter
+  TextEntry branch.name | label: Branch | placeholder: — | text: Colombo City Store
+  TextEntry state | label: Status | text: Closed | badge: true | color: success
+  TextEntry openedBy.name | label: Opened by | placeholder: — | text: Admin User
+  TextEntry opened_at | label: Opened at | text: 26 Jun 2026, 08:11
+  TextEntry duration | label: Duration | placeholder: — | text: 11h 0m
+  TextEntry closedBy.name | label: Closed by | placeholder: Still open | text: Admin User
+  TextEntry closed_at | label: Closed at | placeholder: Still open | text: 26 Jun 2026, 19:11
+  TextEntry invoice_total_count | label: Invoices | text: 0
+  TextEntry close_note | label: Reason for variance / close note | text: Counting Difference | span: full
+Grid | columns: 2
+  Section | heading: Cash reconciliation | description: As recorded when the till was closed.
+    TextEntry rec_opening | label: Opening float | text: LKR 15,000.00
+    TextEntry rec_sales | label: Cash sales | text: LKR 0.00
+    TextEntry rec_refunds | label: Cash refunds | text: -LKR 0.00
+    TextEntry rec_in | label: Manual cash in | text: LKR 0.00
+    TextEntry rec_out | label: Manual cash out | text: -LKR 12,391.69
+    TextEntry rec_expected | label: Expected in drawer | text: LKR 2,608.31
+    TextEntry rec_counted | label: Counted (actual) | text: LKR 25,691.58
+    TextEntry rec_variance | label: Variance | helper: Overage: more cash than expected | text: LKR 23,083.27 | color: warning
+  Section | heading: Sales on this shift | description: Every tender. Only the cash part goes through the drawer.
+    TextEntry sales_count | label: Invoices | text: 0
+    TextEntry sales_total | label: Total sales | text: LKR 0.00
+Section | heading: Vouchers | description: Every voucher code applied to this shift's sales, and the vouchers cashed out from its drawer.
+  ViewEntry vouchers | text: Time Code Type Invoice Amount Balance left No vouchers were applied on this shift. | span: full
+Section | heading: Activity: opened to closed | description: Every movement through the drawer in order, with the cash that should be in the till after each one.
+  ViewEntry activity | text: Time Activity Details By In Out Drawer 26 Jun, 08:11:00 Till opened Opening float counted into the drawer Admin User 15,000.00 26 Jun, 10:11:00 Cash out Petty cash withdrawal Admin User -2,618.80 12,381.20 26 Jun, 11:11:00 Cash out Supplier cash payment Admin User -6,318.86 6,062.34 26 Jun, 11:11:00 Cash out Change float top-up Admin User -3,454.03 2,608.31 26 Jun, 19:11:00 Till closed Counted 25,691.58 · over by 23,083.27 · Counting Difference Admin User 25,691.58 | span: full

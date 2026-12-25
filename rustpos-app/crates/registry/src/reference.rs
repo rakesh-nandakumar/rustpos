@@ -12,7 +12,11 @@ impl Fields for Currency {
     const FILLABLE: &'static [&'static str] = &["code", "name", "symbol", "decimal_digits", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::reference::Currency>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::reference::Currency>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::reference::Currency as Row;
 
         match name {
@@ -36,9 +40,12 @@ pub(crate) const CURRENCY: ModelEntry = ModelEntry {
     fillable: Currency::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::reference::Currency::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move { Ok(data::models::reference::Currency::scoped_without(without).await?.into()) })
+    },
     create: kit::create::<Currency>,
     update: kit::update::<Currency>,
     force_create: kit::force_create::<Currency>,
@@ -56,7 +63,11 @@ impl Fields for Locale {
     const FILLABLE: &'static [&'static str] = &["code", "name", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::reference::Locale>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::reference::Locale>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::reference::Locale as Row;
 
         match name {
@@ -78,9 +89,12 @@ pub(crate) const LOCALE: ModelEntry = ModelEntry {
     fillable: Locale::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::reference::Locale::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move { Ok(data::models::reference::Locale::scoped_without(without).await?.into()) })
+    },
     create: kit::create::<Locale>,
     update: kit::update::<Locale>,
     force_create: kit::force_create::<Locale>,

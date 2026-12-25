@@ -1,0 +1,21 @@
+{
+  "id": "screens/stock-batches/recall",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-batches",
+        "press": [
+          { "mount": "recall", "context": { "recordKey": "4", "table": true } },
+          { "submit": {} },
+          { "submit": { "reason": "quality_issue", "reason_detail": "Screen flicker" } },
+          { "mount": "deactivate", "context": { "recordKey": "4", "table": true } },
+          { "mount": "recall", "context": { "recordKey": "4", "table": true } }
+        ]
+      }
+    }
+  ]
+}

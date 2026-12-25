@@ -1,0 +1,145 @@
+{
+    "id": "screens/product-bundles/other-branch",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "role_permissions": {
+                "inserted": [
+                    {
+                        "role_id": 2,
+                        "permission_id": 310
+                    },
+                    {
+                        "role_id": 2,
+                        "permission_id": 311
+                    }
+                ]
+            }
+        },
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.branch_id": "The selected branch (blank = all branches) is invalid."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Kandy Pack",
+                        "data.sale_price": "100",
+                        "data.branch_id": "1",
+                        "data.items.#0.product_id": "130",
+                        "data.items.#0.quantity": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/product-bundles",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": null
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "product_bundle.created",
+                    "description": "Kandy Branch Manager created product bundle \"Kandy Pack\".",
+                    "subject_type": "App\\Models\\Catalog\\ProductBundle",
+                    "subject_id": 7,
+                    "context": "{\"name\": \"Kandy Pack\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "bundle_items": {
+            "inserted": [
+                {
+                    "id": 15,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000009",
+                    "bundle_id": 7,
+                    "product_id": 130,
+                    "quantity": "1.0000",
+                    "unit_id": 1,
+                    "created_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": null
+                }
+            ]
+        },
+        "product_bundles": {
+            "inserted": [
+                {
+                    "id": 7,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000008",
+                    "name": "Kandy Pack",
+                    "sku": "<masked>",
+                    "description": null,
+                    "sale_price": "100.00",
+                    "image_url": null,
+                    "branch_id": null,
+                    "is_active": 1,
+                    "starts_at": null,
+                    "ends_at": null,
+                    "created_by": 3,
+                    "updated_by": 3,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

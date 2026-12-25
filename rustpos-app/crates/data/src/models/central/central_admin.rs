@@ -7,10 +7,15 @@ use laravel::hash::PasswordHash;
 use laravel::model::{Changes, Draft, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "central_admins", morph = "App\\Models\\Central\\CentralAdmin", hooks)]
+#[model(
+    connection = "shared",
+    table = "central_admins",
+    morph = "App\\Models\\Central\\CentralAdmin",
+    hooks
+)]
 #[derive(Authenticatable)]
 pub struct CentralAdmin {
     pub id: u64,
@@ -135,7 +140,10 @@ impl CentralAdmin {
     pub async fn save_app_authentication_recovery_codes(&mut self, codes: Option<&[String]>) -> laravel::Result<()> {
         let codes = encrypted::replace_list(self.two_factor_recovery_codes.as_deref(), codes)?;
 
-        update!(self { two_factor_recovery_codes: codes }).await
+        update!(self {
+            two_factor_recovery_codes: codes
+        })
+        .await
     }
 }
 

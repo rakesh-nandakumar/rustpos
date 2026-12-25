@@ -1,0 +1,23 @@
+url /vellix/app/tills/1/edit
+title Edit Till
+heading Edit Till
+subheading
+crumb Tills | url: /vellix/app/tills
+crumb Edit
+Section | heading: Till | description: A till is the registered cash register a cashier signs in to at the counter. Every sale, return and cash movement made there is recorded against it, so the day's takings can be balanced.
+  TextInput data.identifier | label: Identifier | disabled: true | placeholder: Generated automatically | helper: A short code that identifies this till on receipts and in reports. Assigned automatically when the till is created.
+  TextInput data.name | label: Name | required: true | maxLength: 100
+  Select data.branch_id | label: Branch | helper: The branch this till sits in. It defines which branch's stock and sales the till works with. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Toggle data.is_active | label: Is active | helper: ON: cashiers can log in to this till. OFF: the till is closed — nobody can sign in to it until it is switched back on.
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.tenant_id = 1
+data.identifier = "COL-TILL-01"
+data.name = "Colombo Front Counter"
+data.branch_id = "1"
+data.is_active = true
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null

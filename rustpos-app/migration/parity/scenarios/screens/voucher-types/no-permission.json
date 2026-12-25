@@ -1,0 +1,19 @@
+{
+  "id": "screens/voucher-types/no-permission",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "branch": 2,
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/voucher-types",
+        "press": [
+          { "mount": "create" },
+          { "mount": "edit", "context": { "recordKey": "2", "table": true } }
+        ]
+      }
+    }
+  ]
+}

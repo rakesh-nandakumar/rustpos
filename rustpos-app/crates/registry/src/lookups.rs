@@ -13,7 +13,11 @@ impl Fields for AdjustmentReason {
     const FILLABLE: &'static [&'static str] = &["code", "name", "sort_order", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::AdjustmentReason>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::AdjustmentReason>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::AdjustmentReason as Row;
 
         match name {
@@ -37,17 +41,29 @@ pub(crate) const ADJUSTMENT_REASON: ModelEntry = ModelEntry {
     fillable: AdjustmentReason::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::AdjustmentReason::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::AdjustmentReason::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<AdjustmentReason>,
     update: kit::update::<AdjustmentReason>,
     force_create: kit::force_create::<AdjustmentReason>,
@@ -65,7 +81,11 @@ impl Fields for CashMovementReason {
     const FILLABLE: &'static [&'static str] = &["code", "name", "requires_note", "sort_order", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::CashMovementReason>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::CashMovementReason>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::CashMovementReason as Row;
 
         match name {
@@ -90,17 +110,29 @@ pub(crate) const CASH_MOVEMENT_REASON: ModelEntry = ModelEntry {
     fillable: CashMovementReason::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::CashMovementReason::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::CashMovementReason::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<CashMovementReason>,
     update: kit::update::<CashMovementReason>,
     force_create: kit::force_create::<CashMovementReason>,
@@ -118,7 +150,11 @@ impl Fields for DamageReason {
     const FILLABLE: &'static [&'static str] = &["code", "name", "sort_order", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::DamageReason>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::DamageReason>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::DamageReason as Row;
 
         match name {
@@ -142,17 +178,29 @@ pub(crate) const DAMAGE_REASON: ModelEntry = ModelEntry {
     fillable: DamageReason::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::DamageReason::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::DamageReason::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<DamageReason>,
     update: kit::update::<DamageReason>,
     force_create: kit::force_create::<DamageReason>,
@@ -170,7 +218,11 @@ impl Fields for DiscountType {
     const FILLABLE: &'static [&'static str] = &["code", "name", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::DiscountType>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::DiscountType>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::DiscountType as Row;
 
         match name {
@@ -193,17 +245,29 @@ pub(crate) const DISCOUNT_TYPE: ModelEntry = ModelEntry {
     fillable: DiscountType::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::DiscountType::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::DiscountType::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<DiscountType>,
     update: kit::update::<DiscountType>,
     force_create: kit::force_create::<DiscountType>,
@@ -221,7 +285,11 @@ impl Fields for DocumentSequence {
     const FILLABLE: &'static [&'static str] = &["sequence_key", "next_value"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::DocumentSequence>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::DocumentSequence>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::DocumentSequence as Row;
 
         match name {
@@ -243,17 +311,29 @@ pub(crate) const DOCUMENT_SEQUENCE: ModelEntry = ModelEntry {
     fillable: DocumentSequence::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::DocumentSequence::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::DocumentSequence::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<DocumentSequence>,
     update: kit::update::<DocumentSequence>,
     force_create: kit::force_create::<DocumentSequence>,
@@ -271,7 +351,11 @@ impl Fields for GrnStatus {
     const FILLABLE: &'static [&'static str] = &["code", "name", "color", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::GrnStatus>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::GrnStatus>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::GrnStatus as Row;
 
         match name {
@@ -293,9 +377,12 @@ pub(crate) const GRN_STATUS: ModelEntry = ModelEntry {
     fillable: GrnStatus::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::GrnStatus::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move { Ok(data::models::lookups::GrnStatus::scoped_without(without).await?.into()) })
+    },
     create: kit::create::<GrnStatus>,
     update: kit::update::<GrnStatus>,
     force_create: kit::force_create::<GrnStatus>,
@@ -313,7 +400,11 @@ impl Fields for InvoiceReversalReason {
     const FILLABLE: &'static [&'static str] = &["code", "name", "requires_note", "sort_order", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::InvoiceReversalReason>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::InvoiceReversalReason>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::InvoiceReversalReason as Row;
 
         match name {
@@ -338,17 +429,29 @@ pub(crate) const INVOICE_REVERSAL_REASON: ModelEntry = ModelEntry {
     fillable: InvoiceReversalReason::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::InvoiceReversalReason::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::InvoiceReversalReason::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<InvoiceReversalReason>,
     update: kit::update::<InvoiceReversalReason>,
     force_create: kit::force_create::<InvoiceReversalReason>,
@@ -366,7 +469,11 @@ impl Fields for LedgerEntryType {
     const FILLABLE: &'static [&'static str] = &["code", "name", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::LedgerEntryType>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::LedgerEntryType>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::LedgerEntryType as Row;
 
         match name {
@@ -389,17 +496,29 @@ pub(crate) const LEDGER_ENTRY_TYPE: ModelEntry = ModelEntry {
     fillable: LedgerEntryType::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::LedgerEntryType::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::LedgerEntryType::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<LedgerEntryType>,
     update: kit::update::<LedgerEntryType>,
     force_create: kit::force_create::<LedgerEntryType>,
@@ -417,7 +536,11 @@ impl Fields for LoyaltyTransactionType {
     const FILLABLE: &'static [&'static str] = &["code", "name", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::LoyaltyTransactionType>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::LoyaltyTransactionType>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::LoyaltyTransactionType as Row;
 
         match name {
@@ -440,17 +563,29 @@ pub(crate) const LOYALTY_TRANSACTION_TYPE: ModelEntry = ModelEntry {
     fillable: LoyaltyTransactionType::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::LoyaltyTransactionType::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::LoyaltyTransactionType::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<LoyaltyTransactionType>,
     update: kit::update::<LoyaltyTransactionType>,
     force_create: kit::force_create::<LoyaltyTransactionType>,
@@ -468,7 +603,11 @@ impl Fields for MovementType {
     const FILLABLE: &'static [&'static str] = &["code", "name", "direction", "sort_order", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::MovementType>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::MovementType>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::MovementType as Row;
 
         match name {
@@ -493,17 +632,29 @@ pub(crate) const MOVEMENT_TYPE: ModelEntry = ModelEntry {
     fillable: MovementType::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::MovementType::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::MovementType::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<MovementType>,
     update: kit::update::<MovementType>,
     force_create: kit::force_create::<MovementType>,
@@ -518,10 +669,23 @@ struct PaymentMethod;
 impl Fields for PaymentMethod {
     type Model = data::models::lookups::PaymentMethod;
 
-    const FILLABLE: &'static [&'static str] = &["code", "name", "requires_reference", "requires_cheque_fields", "fields", "auto_approve", "sort_order", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "code",
+        "name",
+        "requires_reference",
+        "requires_cheque_fields",
+        "fields",
+        "auto_approve",
+        "sort_order",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::PaymentMethod>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::PaymentMethod>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::PaymentMethod as Row;
 
         match name {
@@ -548,20 +712,30 @@ pub(crate) const PAYMENT_METHOD: ModelEntry = ModelEntry {
     key: "id",
     fillable: PaymentMethod::FILLABLE,
     hidden: &[],
-    casts: &[
-        ("fields", Cast::Array),
-    ],
+    casts: &[("fields", Cast::Array)],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::PaymentMethod::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::PaymentMethod::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<PaymentMethod>,
     update: kit::update::<PaymentMethod>,
     force_create: kit::force_create::<PaymentMethod>,
@@ -579,7 +753,11 @@ impl Fields for PaymentTerm {
     const FILLABLE: &'static [&'static str] = &["code", "name", "net_days", "sort_order", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::PaymentTerm>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::PaymentTerm>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::PaymentTerm as Row;
 
         match name {
@@ -604,17 +782,29 @@ pub(crate) const PAYMENT_TERM: ModelEntry = ModelEntry {
     fillable: PaymentTerm::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::PaymentTerm::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::PaymentTerm::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<PaymentTerm>,
     update: kit::update::<PaymentTerm>,
     force_create: kit::force_create::<PaymentTerm>,
@@ -632,7 +822,11 @@ impl Fields for ReturnGrnStatus {
     const FILLABLE: &'static [&'static str] = &["code", "name", "color", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::ReturnGrnStatus>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::ReturnGrnStatus>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::ReturnGrnStatus as Row;
 
         match name {
@@ -653,9 +847,16 @@ pub(crate) const RETURN_GRN_STATUS: ModelEntry = ModelEntry {
     fillable: ReturnGrnStatus::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::ReturnGrnStatus::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::ReturnGrnStatus::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ReturnGrnStatus>,
     update: kit::update::<ReturnGrnStatus>,
     force_create: kit::force_create::<ReturnGrnStatus>,
@@ -670,10 +871,21 @@ struct ReturnReason;
 impl Fields for ReturnReason {
     type Model = data::models::lookups::ReturnReason;
 
-    const FILLABLE: &'static [&'static str] = &["code", "name", "triggers_damage", "requires_note", "sort_order", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "code",
+        "name",
+        "triggers_damage",
+        "requires_note",
+        "sort_order",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::ReturnReason>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::ReturnReason>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::ReturnReason as Row;
 
         match name {
@@ -699,17 +911,29 @@ pub(crate) const RETURN_REASON: ModelEntry = ModelEntry {
     fillable: ReturnReason::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::ReturnReason::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::ReturnReason::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ReturnReason>,
     update: kit::update::<ReturnReason>,
     force_create: kit::force_create::<ReturnReason>,
@@ -753,16 +977,22 @@ pub(crate) const STATUS: ModelEntry = ModelEntry {
     fillable: Status::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
     query: |without| Box::pin(async move { Ok(data::models::lookups::Status::scoped_without(without).await?.into()) }),
     create: kit::create::<Status>,
     update: kit::update::<Status>,
@@ -781,7 +1011,11 @@ impl Fields for StockTransferReason {
     const FILLABLE: &'static [&'static str] = &["code", "name", "sort_order", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::StockTransferReason>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::StockTransferReason>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::StockTransferReason as Row;
 
         match name {
@@ -805,17 +1039,29 @@ pub(crate) const STOCK_TRANSFER_REASON: ModelEntry = ModelEntry {
     fillable: StockTransferReason::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::StockTransferReason::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::StockTransferReason::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<StockTransferReason>,
     update: kit::update::<StockTransferReason>,
     force_create: kit::force_create::<StockTransferReason>,
@@ -833,7 +1079,11 @@ impl Fields for SupplierAddressType {
     const FILLABLE: &'static [&'static str] = &["code", "name", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::SupplierAddressType>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::SupplierAddressType>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::SupplierAddressType as Row;
 
         match name {
@@ -856,17 +1106,29 @@ pub(crate) const SUPPLIER_ADDRESS_TYPE: ModelEntry = ModelEntry {
     fillable: SupplierAddressType::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::SupplierAddressType::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::SupplierAddressType::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<SupplierAddressType>,
     update: kit::update::<SupplierAddressType>,
     force_create: kit::force_create::<SupplierAddressType>,
@@ -881,10 +1143,24 @@ struct UnitOfMeasure;
 impl Fields for UnitOfMeasure {
     type Model = data::models::lookups::UnitOfMeasure;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "code", "name", "is_fractional", "default_is_batch_tracked", "default_is_serial_tracked", "default_is_expiry_tracked", "sort_order", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "code",
+        "name",
+        "is_fractional",
+        "default_is_batch_tracked",
+        "default_is_serial_tracked",
+        "default_is_expiry_tracked",
+        "sort_order",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::UnitOfMeasure>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::UnitOfMeasure>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::UnitOfMeasure as Row;
 
         match name {
@@ -917,52 +1193,101 @@ pub(crate) const UNIT_OF_MEASURE: ModelEntry = ModelEntry {
     fillable: UnitOfMeasure::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "products",
-            kind: RelationKind::HasMany { foreign_key: "base_unit_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "base_unit_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "productUnits",
-            kind: RelationKind::HasMany { foreign_key: "unit_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "unit_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\ProductUnit",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::UnitOfMeasure::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::UnitOfMeasure::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<UnitOfMeasure>,
     update: kit::update::<UnitOfMeasure>,
     force_create: kit::force_create::<UnitOfMeasure>,
@@ -977,10 +1302,32 @@ struct VoucherType;
 impl Fields for VoucherType {
     type Model = data::models::lookups::VoucherType;
 
-    const FILLABLE: &'static [&'static str] = &["code", "name", "description", "is_balance_based", "discount_type_id", "default_value", "minimum_purchase", "maximum_discount", "usage_limit", "validity_days", "is_partial_redemption", "is_stackable", "is_encashable", "encashment_commission_type", "encashment_commission_value", "is_active", "sort_order"];
+    const FILLABLE: &'static [&'static str] = &[
+        "code",
+        "name",
+        "description",
+        "is_balance_based",
+        "discount_type_id",
+        "default_value",
+        "minimum_purchase",
+        "maximum_discount",
+        "usage_limit",
+        "validity_days",
+        "is_partial_redemption",
+        "is_stackable",
+        "is_encashable",
+        "encashment_commission_type",
+        "encashment_commission_value",
+        "is_active",
+        "sort_order",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::lookups::VoucherType>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::lookups::VoucherType>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::lookups::VoucherType as Row;
 
         match name {
@@ -1017,31 +1364,59 @@ pub(crate) const VOUCHER_TYPE: ModelEntry = ModelEntry {
     fillable: VoucherType::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "discountType",
-            kind: RelationKind::BelongsTo { foreign_key: "discount_type_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "discount_type_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\DiscountType",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "vouchers",
-            kind: RelationKind::HasMany { foreign_key: "voucher_type_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "voucher_type_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Vouchers\\Voucher",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::lookups::VoucherType::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::lookups::VoucherType::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<VoucherType>,
     update: kit::update::<VoucherType>,
     force_create: kit::force_create::<VoucherType>,

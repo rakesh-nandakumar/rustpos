@@ -1,0 +1,34 @@
+{
+  "id": "screens/stock-transfers/delete-not-in-stock",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE branch_stock SET quantity = 1 WHERE product_id = 60 AND branch_id = 2"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers",
+        "press": [
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "15",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+url /vellix/app/packaging-products
+title Packaging & Add-ons
+heading Packaging & Add-ons
+subheading
+crumb Packaging & Add-ons | url: /vellix/app/packaging-products
+crumb List
+page action create | label: New packaging item | url: /vellix/app/packaging-products/create
+table | description: Information Every packaging and add-on item (bags, boxes, wrapping) in your catalog. Items are added here or when sold at the till. Search by SKU or name, filter by Type or Active, click a row to edit, delete or restore it, and export the filtered list to Excel, CSV or PDF. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.name.value | label: Name | live: 500
+    Group
+      Select tableFilters.sub_category_id.value | label: Type | placeholder: All | live: change | options: 4 2=Gift Boxes; 3=Gift Packing; 4=Other Add-ons; 1=Shopping Bags
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.trashed.value | label: Deleted records | placeholder: Without deleted records | live: change | options: 2 1=With deleted records; 0=Only deleted records
+  column sku | label: SKU | sortable: true
+  column name | label: Name | sortable: true
+  column subCategory.name | label: Type
+  column is_active | label: Active
+  toggleable deleter.name | label: Deleted by | hidden: true
+  toggleable deleted_at | label: Deleted at | hidden: true
+  rows 15
+  row 154 | url: /vellix/app/packaging-products/154/edit
+    cell sku | text: PKG-OTHR-003 | badge: true | color: gray
+    cell name | text: Corrugated Carton — Large
+    cell subCategory.name | text: Other Add-ons
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/154/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 153 | url: /vellix/app/packaging-products/153/edit
+    cell sku | text: PKG-OTHR-002 | badge: true | color: gray
+    cell name | text: Corrugated Carton — Small
+    cell subCategory.name | text: Other Add-ons
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/153/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 152 | url: /vellix/app/packaging-products/152/edit
+    cell sku | text: PKG-OTHR-001 | badge: true | color: gray
+    cell name | text: Bubble Wrap Roll (per m)
+    cell subCategory.name | text: Other Add-ons
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/152/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 151 | url: /vellix/app/packaging-products/151/edit
+    cell sku | text: PKG-GIFTPACK-004 | badge: true | color: gray
+    cell name | text: Greeting Card
+    cell subCategory.name | text: Gift Packing
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/151/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 150 | url: /vellix/app/packaging-products/150/edit
+    cell sku | text: PKG-GIFTPACK-003 | badge: true | color: gray
+    cell name | text: Ribbon & Bow Set
+    cell subCategory.name | text: Gift Packing
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/150/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 149 | url: /vellix/app/packaging-products/149/edit
+    cell sku | text: PKG-GIFTPACK-002 | badge: true | color: gray
+    cell name | text: Gift Wrapping Service
+    cell subCategory.name | text: Gift Packing
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/149/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 148 | url: /vellix/app/packaging-products/148/edit
+    cell sku | text: PKG-GIFTPACK-001 | badge: true | color: gray
+    cell name | text: Gift Wrapping Paper Sheet
+    cell subCategory.name | text: Gift Packing
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/148/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 147 | url: /vellix/app/packaging-products/147/edit
+    cell sku | text: PKG-GIFTBOX-004 | badge: true | color: gray
+    cell name | text: Hard Gift Box
+    cell subCategory.name | text: Gift Boxes
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/147/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 146 | url: /vellix/app/packaging-products/146/edit
+    cell sku | text: PKG-GIFTBOX-003 | badge: true | color: gray
+    cell name | text: Large Gift Box
+    cell subCategory.name | text: Gift Boxes
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/146/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 145 | url: /vellix/app/packaging-products/145/edit
+    cell sku | text: PKG-GIFTBOX-002 | badge: true | color: gray
+    cell name | text: Medium Gift Box
+    cell subCategory.name | text: Gift Boxes
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/packaging-products/145/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal delete | context: {"table":true,"recordKey":"154"}
+  heading Delete packaging item
+  description Are you sure you would like to do this?
+  content
+  submit Delete

@@ -42,7 +42,10 @@ fn print(output: &mut Output<'_>, state: &State<'_, '_>, value: &Value) -> Resul
     match value.kind() {
         ValueKind::Undefined => return Err(Error::from(ErrorKind::UndefinedError)),
         ValueKind::Seq | ValueKind::Map => {
-            return Err(Error::new(ErrorKind::BadSerialization, "a list has no text: PHP can't print it either"));
+            return Err(Error::new(
+                ErrorKind::BadSerialization,
+                "a list has no text: PHP can't print it either",
+            ));
         }
         _ => {}
     }

@@ -1,0 +1,13 @@
+{
+  "id": "screens/tills/no-access",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "head.office.auditor@vellix.lk",
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/tills",
+    "press": [
+      { "mount": "delete", "context": { "recordKey": "2", "table": true } },
+      { "submit": {} }
+    ]
+  } }]
+}

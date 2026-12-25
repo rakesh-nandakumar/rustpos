@@ -1,0 +1,345 @@
+{
+    "id": "screens/damages/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.product_id": "The product field is required.",
+                        "data.damage_reason_id": "The reason field is required.",
+                        "data.quantity_damaged": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.product_id": "The product field is required.",
+                        "data.damage_reason_id": "The reason field is required.",
+                        "data.quantity_damaged": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.product_id": "The product field is required.",
+                        "data.damage_reason_id": "The reason field is required.",
+                        "data.quantity_damaged": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.product_id": "5"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.product_id": "The product field is required.",
+                        "data.damage_reason_id": "The reason field is required.",
+                        "data.quantity_damaged": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.damage_reason_id": "6"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.stock_batch_id": "The lot field is required.",
+                        "data.quantity_damaged": "The quantity field is required.",
+                        "data.note": "The describe the reason (required) field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.quantity_damaged": "The quantity field must be at least 0.01.",
+                        "data.unit_cost": "The unit cost field must be at least 0.",
+                        "data.note": "The describe the reason (required) field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.stock_batch_id": "5",
+                        "data.quantity_damaged": "0",
+                        "data.unit_cost": "-2"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/damages",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.quantity_damaged": "2.5",
+                        "data.unit_cost": "",
+                        "data.note": "Fell off the shelf"
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "This damage originated from a customer return. Delete the return instead.",
+                            "body": null,
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#5\" at \"Branch#1\" via Damage Write-off: qty 11 → 8.5 (2.5 unit(s) out). Reference: DMG-202600017.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Fell off the shelf\", \"branch\": \"Branch#1\", \"product\": \"Product#5\", \"movement_code\": \"damage\", \"movement_type\": \"Damage Write-off\", \"quantity_after\": 8.5, \"quantity_before\": 11, \"quantity_change\": -2.5, \"reference_number\": \"DMG-202600017\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.recorded",
+                    "description": "Admin User recorded stock damage #DMG-202600017 — estimated cost: 360757.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 17,
+                    "context": "{\"cost\": \"360757\", \"reference\": \"DMG-202600017\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#5\" at \"Branch#1\" via Damage Reversal (Admin Delete): qty 8.5 → 11 (2.5 unit(s) in). Reference: DMG-202600017.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Damage deletion reversal\", \"branch\": \"Branch#1\", \"product\": \"Product#5\", \"movement_code\": \"damage_reversal\", \"movement_type\": \"Damage Reversal (Admin Delete)\", \"quantity_after\": 11, \"quantity_before\": 8.5, \"quantity_change\": 2.5, \"reference_number\": \"DMG-202600017\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "damage.deleted",
+                    "description": "Admin User deleted damage record #?.",
+                    "subject_type": "App\\Models\\Inventory\\Damage",
+                    "subject_id": 17,
+                    "context": "{\"damage_number\": \"DMG-202600017\", \"quantity_reversed\": \"2.5000\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 5
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "damages": {
+            "inserted": [
+                {
+                    "id": 17,
+                    "tenant_id": 1,
+                    "damage_number": "DMG-202600017",
+                    "branch_id": 1,
+                    "product_id": 5,
+                    "stock_batch_id": 5,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "damage_reason_id": 6,
+                    "quantity_damaged": "2.5000",
+                    "unit_cost": "144302.800000",
+                    "total_damage_cost": "360757.00",
+                    "source_type": "manual",
+                    "source_id": null,
+                    "note": "Fell off the shelf",
+                    "recorded_by": 1,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": 1,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 11
+                    },
+                    "changes": {
+                        "next_value": [
+                            17,
+                            18
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 5
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 5,
+                    "stock_batch_id": 5,
+                    "movement_type_id": 20,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 17,
+                    "reference_number": "DMG-202600017",
+                    "quantity_before": "11.0000",
+                    "quantity_change": "-2.5000",
+                    "quantity_after": "8.5000",
+                    "unit_id": 1,
+                    "unit_cost": "144302.800000",
+                    "note": "Fell off the shelf",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 5,
+                    "stock_batch_id": 5,
+                    "movement_type_id": 6,
+                    "reference_type": "App\\Models\\Inventory\\Damage",
+                    "reference_id": 17,
+                    "reference_number": "DMG-202600017",
+                    "quantity_before": "8.5000",
+                    "quantity_change": "2.5000",
+                    "quantity_after": "11.0000",
+                    "unit_id": 1,
+                    "unit_cost": "144302.800000",
+                    "note": "Damage deletion reversal",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

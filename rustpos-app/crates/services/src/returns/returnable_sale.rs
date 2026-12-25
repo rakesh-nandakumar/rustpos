@@ -18,8 +18,8 @@ use crate::models::lookups::{Status, UnitOfMeasure};
 use crate::models::returns::{RefundMethod, ReturnDoc, ReturnItem};
 use crate::models::sales::{Invoice, InvoiceItem};
 use crate::support::{clock, lazy, php, text};
-use crate::tenancy::scope::Without;
 use crate::tenancy::Scoped;
+use crate::tenancy::scope::Without;
 
 /// A line of a sale, and what is left of it to return.
 #[derive(Clone, Debug, PartialEq, Serialize)]

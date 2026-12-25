@@ -1,0 +1,31 @@
+url /vellix/app/loyalty-programs
+title Loyalty Programs
+heading Loyalty Programs
+subheading
+crumb Loyalty Programs | url: /vellix/app/loyalty-programs
+crumb List
+page action create | label: New loyalty program | url: /vellix/app/loyalty-programs/create
+table | description: Information Every loyalty program set up here is shown in this list with its earn and redemption rates and tier count. Programs are created and edited only in this screen; customers earn and spend points at checkout while a program is active. Search by name, sort by any column, and click a row to edit its settings or tiers. | search: Search
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Name | sortable: true
+  column base_earn_rate | label: Earn rate
+  column redemption_rate | label: Redemption rate
+  column minimum_purchase_to_earn | label: Minimum purchase to earn
+  column minimum_points_to_redeem | label: Minimum points to redeem
+  column points_validity_days | label: Validity (days)
+  column tiers_count | label: Tiers
+  column is_active | label: Is active
+  rows 1
+  row 1 | url: /vellix/app/loyalty-programs/1/edit
+    cell name | text: Standard Rewards
+    cell base_earn_rate | text: 1.0000
+    cell redemption_rate | text: 100.0000
+    cell minimum_purchase_to_earn | text: LKR 0.00
+    cell minimum_points_to_redeem | text: 100.00
+    cell points_validity_days | text: 365
+    cell tiers_count | text: 3
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/loyalty-programs/1/edit

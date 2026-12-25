@@ -1,0 +1,113 @@
+url /admin/custom-invoice-templates/create
+title Create Custom Invoice Template
+heading Create Custom Invoice Template
+subheading
+crumb Custom Invoice Templates | url: /admin/custom-invoice-templates
+crumb Create
+Section | heading: Template Information | columns: 2
+  TextInput data.name | label: Template Name | required: true | maxLength: 255
+  TextInput data.description | label: Description
+  Toggle data.is_default | label: Set as Tenant Default
+  Toggle data.is_active | label: Active
+Section | heading: Section Order & Visibility | description: Drag to reorder sections, toggle visibility
+  Repeater data.sections | label: Sections
+    add add | label: Add to sections | color: gray
+    row
+      Select data.sections.*.id | label: Section | required: true | options: 8 header=Header (Logo, Business Info); meta=Meta (Invoice #, Date, Branch); customer=Customer Details; items=Items Table; totals=Totals Breakdown; payments=Payments; status=Status Stamp; footer=Footer (Registration, Note)
+      Toggle data.sections.*.visible | label: Visible
+      TextInput data.sections.*.order | label: Order
+    row
+      Select data.sections.*.id | label: Section | required: true | options: 8 header=Header (Logo, Business Info); meta=Meta (Invoice #, Date, Branch); customer=Customer Details; items=Items Table; totals=Totals Breakdown; payments=Payments; status=Status Stamp; footer=Footer (Registration, Note)
+      Toggle data.sections.*.visible | label: Visible
+      TextInput data.sections.*.order | label: Order
+    row
+      Select data.sections.*.id | label: Section | required: true | options: 8 header=Header (Logo, Business Info); meta=Meta (Invoice #, Date, Branch); customer=Customer Details; items=Items Table; totals=Totals Breakdown; payments=Payments; status=Status Stamp; footer=Footer (Registration, Note)
+      Toggle data.sections.*.visible | label: Visible
+      TextInput data.sections.*.order | label: Order
+    row
+      Select data.sections.*.id | label: Section | required: true | options: 8 header=Header (Logo, Business Info); meta=Meta (Invoice #, Date, Branch); customer=Customer Details; items=Items Table; totals=Totals Breakdown; payments=Payments; status=Status Stamp; footer=Footer (Registration, Note)
+      Toggle data.sections.*.visible | label: Visible
+      TextInput data.sections.*.order | label: Order
+    row
+      Select data.sections.*.id | label: Section | required: true | options: 8 header=Header (Logo, Business Info); meta=Meta (Invoice #, Date, Branch); customer=Customer Details; items=Items Table; totals=Totals Breakdown; payments=Payments; status=Status Stamp; footer=Footer (Registration, Note)
+      Toggle data.sections.*.visible | label: Visible
+      TextInput data.sections.*.order | label: Order
+    row
+      Select data.sections.*.id | label: Section | required: true | options: 8 header=Header (Logo, Business Info); meta=Meta (Invoice #, Date, Branch); customer=Customer Details; items=Items Table; totals=Totals Breakdown; payments=Payments; status=Status Stamp; footer=Footer (Registration, Note)
+      Toggle data.sections.*.visible | label: Visible
+      TextInput data.sections.*.order | label: Order
+    row
+      Select data.sections.*.id | label: Section | required: true | options: 8 header=Header (Logo, Business Info); meta=Meta (Invoice #, Date, Branch); customer=Customer Details; items=Items Table; totals=Totals Breakdown; payments=Payments; status=Status Stamp; footer=Footer (Registration, Note)
+      Toggle data.sections.*.visible | label: Visible
+      TextInput data.sections.*.order | label: Order
+    row
+      Select data.sections.*.id | label: Section | required: true | options: 8 header=Header (Logo, Business Info); meta=Meta (Invoice #, Date, Branch); customer=Customer Details; items=Items Table; totals=Totals Breakdown; payments=Payments; status=Status Stamp; footer=Footer (Registration, Note)
+      Toggle data.sections.*.visible | label: Visible
+      TextInput data.sections.*.order | label: Order
+Section | heading: Item Columns | description: Choose which columns to show in the items table
+  CheckboxList data.item_columns | label: Visible Columns | options: 6 name=Item Name; sku=SKU; quantity=Quantity; unit_price=Unit Price; discount=Discount; total=Total
+Section | heading: Header Fields | description: Choose which fields to show in the header
+  CheckboxList data.header_fields | label: Visible Fields | options: 9 logo=Logo; business_name=Business Name; description=Description; address=Address; phone=Phone; email=Email; website=Website; branches=Branches; registration=Registration Numbers
+Section | heading: Footer Fields | description: Choose which fields to show in the footer
+  CheckboxList data.footer_fields | label: Visible Fields | options: 3 note=Invoice Note; loyalty=Loyalty Info; footer_note=Footer Note
+Section | heading: Styling | description: Customize the thermal print appearance
+  Grid | columns: 2
+    ColorPicker data.header_background | label: Header Background
+    ColorPicker data.header_text_color | label: Header Text Color
+  Grid | columns: 2
+    Select data.font_family | label: Font Family | options: 3 Courier New=Courier New (Monospace); Arial=Arial (Sans-serif); Times New Roman=Times New Roman (Serif)
+    TextInput data.font_size | label: Font Size (px)
+  Grid | columns: 2
+    Toggle data.show_divider_lines | label: Show Divider Lines
+    Select data.divider_style | label: Divider Style | options: 2 ==Double (=); -=Single (-)
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.name = null
+data.description = null
+data.is_default = false
+data.is_active = true
+data.sections.*.id = "header"
+data.sections.*.visible = true
+data.sections.*.order = 1
+data.sections.*.id = "meta"
+data.sections.*.visible = true
+data.sections.*.order = 2
+data.sections.*.id = "customer"
+data.sections.*.visible = true
+data.sections.*.order = 3
+data.sections.*.id = "items"
+data.sections.*.visible = true
+data.sections.*.order = 4
+data.sections.*.id = "totals"
+data.sections.*.visible = true
+data.sections.*.order = 5
+data.sections.*.id = "payments"
+data.sections.*.visible = true
+data.sections.*.order = 6
+data.sections.*.id = "status"
+data.sections.*.visible = true
+data.sections.*.order = 7
+data.sections.*.id = "footer"
+data.sections.*.visible = true
+data.sections.*.order = 8
+data.item_columns.0 = "name"
+data.item_columns.1 = "quantity"
+data.item_columns.2 = "unit_price"
+data.item_columns.3 = "discount"
+data.item_columns.4 = "total"
+data.header_fields.0 = "logo"
+data.header_fields.1 = "business_name"
+data.header_fields.2 = "address"
+data.header_fields.3 = "phone"
+data.header_fields.4 = "email"
+data.header_fields.5 = "branches"
+data.header_fields.6 = "registration"
+data.footer_fields.0 = "note"
+data.footer_fields.1 = "footer_note"
+data.header_background = "#111"
+data.header_text_color = "#fff"
+data.font_family = "Courier New"
+data.font_size = 11
+data.show_divider_lines = true
+data.divider_style = "="

@@ -1,0 +1,44 @@
+url /vellix/app/supplier-payments/create
+title Create Supply Payment
+heading Create Supply Payment
+subheading
+crumb Supply Payments | url: /vellix/app/supplier-payments
+crumb Create
+Section | heading: Payment record | description: Keep a reference of payments made to suppliers, including advances and part payments. This register does not move till cash or change supplier ledger balances. | columns: 2 | span: full
+  Select data.supplier_id | label: Supplier | required: true | live: change | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+  Select data.branch_id | label: Branch | required: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  TextInput data.amount | label: Amount | required: true | prefix: Rs.
+  DatePicker data.payment_date | label: Payment / issue date | required: true | live: change
+  Select data.payment_method_id | label: Payment method | required: true | live: change | searchable: true | options: 4 1=Cash; 2=Card; 3=Bank Transfer; 4=Cheque
+  Select data.status | label: Status | required: true | live: change | options: 3 pending=Pending / cheque issued; paid=Paid / cleared; cancelled=Cancelled / stopped
+  TextInput data.reference | label: Transaction / receipt reference | maxLength: 200
+  TextInput data.invoice_reference | label: Supplier invoice / purchase reference | maxLength: 200 | helper: Invoice numbers, GRN or purchase order covered by this payment.
+  TextInput data.payee | label: Payee / received by | maxLength: 150
+  TextInput data.bank_name | label: Paying bank | maxLength: 100
+  TextInput data.bank_account | label: Paying account reference | maxLength: 100 | helper: Account name or last four digits only. Do not enter full card details.
+Section | heading: Evidence and notes | columns: 2 | span: full
+  FileUpload data.attachment_upload | label: Receipt / bank advice / cheque copy
+  Textarea data.notes | label: Notes | maxLength: 5000 | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.supplier_id = null
+data.branch_id = null
+data.amount = null
+data.payment_date = "2026-06-15"
+data.payment_method_id = null
+data.status = "pending"
+data.settled_date = null
+data.reference = null
+data.invoice_reference = null
+data.payee = null
+data.bank_name = null
+data.bank_account = null
+data.status_reason = null
+data.cheque_number = null
+data.cheque_bank = null
+data.cheque_branch = null
+data.cheque_date = null
+data.attachment_upload = []
+data.remove_attachment = false
+data.notes = null

@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "statuses", morph = "App\\Models\\Lookups\\Status", hooks)]
+#[model(
+    connection = "shared",
+    table = "statuses",
+    morph = "App\\Models\\Lookups\\Status",
+    hooks
+)]
 pub struct Status {
     pub id: u64,
     #[default]

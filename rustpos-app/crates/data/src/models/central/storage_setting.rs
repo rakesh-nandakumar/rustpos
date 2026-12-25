@@ -52,13 +52,12 @@ impl Hooks for StorageSetting {
 
 // @end-generated: everything below is hand-written and kept.
 
-// TODO(port): hasUnreadableConfig() app/Models/Central/StorageSetting.php:87-90
-// TODO(port): writeConfig() app/Models/Central/StorageSetting.php:101-133
-
 use laravel::crypt;
+use laravel::db::values;
 use serde_json::Value;
 
-use crate::support::{php, serialized};
+use crate::services::storage::storage_config;
+use crate::support::{clock, php, serialized, shared};
 
 impl StorageSetting {
     /// The only row, or `None` when nobody ever saved one.
@@ -73,5 +72,43 @@ impl StorageSetting {
         let config = serialized::parse(&crypt::decrypt_string(raw).ok()?)?;
 
         (config.is_object() || config.is_array()).then_some(config)
+    }
+
+    /// Whether something is saved that this `APP_KEY` can't read: the settings screen then asks for
+    /// the credentials again.
+    pub fn has_unreadable_config(&self) -> bool {
+        self.config.as_deref().is_some_and(|raw| !php::blank(Some(raw))) && self.decoded_config().is_none()
+    }
+
+    /// Saves the credentials, encrypted as PHP's `Crypt::encrypt()` does it, so that either app
+    /// reads them. It writes past the model: a value that can't be read any more can still be
+    /// replaced.
+    pub async fn write_config(config: Option<&Value>, quota_bytes: Option<u64>) -> laravel::Result<Self> {
+        let payload = config
+            .map(|config| crypt::encrypt_string(&serialized::write(config)))
+            .transpose()?;
+        let now = clock::now();
+
+        let id = match Self::current().await? {
+            Some(row) => {
+                shared::table("storage_settings")
+                    .filter(Self::id.eq(row.id))
+                    .update(values! { config: payload, quota_bytes: quota_bytes, updated_at: now })
+                    .await?;
+
+                row.id
+            }
+            None => {
+                let row = values! { config: payload, quota_bytes: quota_bytes, created_at: now, updated_at: now };
+
+                shared::table("storage_settings")
+                    .insert_get_id(row, "id")
+                    .await?
+                    .unsigned_abs()
+            }
+        };
+        storage_config::flush();
+
+        Self::unscoped().filter(Self::id.eq(id)).first_or_fail().await
     }
 }

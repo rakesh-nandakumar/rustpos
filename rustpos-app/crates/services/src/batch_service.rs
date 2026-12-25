@@ -344,18 +344,29 @@ pub async fn find_counterpart(batch: &StockBatch, branch_id: u64) -> laravel::Re
         .await
 }
 
+/// Fails unless a lot has the units that a transfer takes out of it.
+pub fn check_transfer(batch: &StockBatch, quantity: f64) -> laravel::Result<()> {
+    if quantity <= available(batch) + 0.0001 {
+        return Ok(());
+    }
+
+    Err(exceptions::invalid_argument(format!(
+        "Cannot transfer {}: only {} available in batch {}.",
+        php::float_to_string(quantity),
+        batch.available_quantity.with_scale(4),
+        batch.internal_batch_number,
+    )))
+}
+
+/// `$batch->increment('available_quantity', $quantity)`: units that never really left.
+pub async fn put_back(batch: &mut StockBatch, quantity: f64) -> laravel::Result<()> {
+    add(batch, Quantity::Available, quantity).await
+}
+
 /// Moves part of a lot to another branch, into the matching lot there or a new one, and returns
 /// that lot.
 pub async fn transfer_portion(batch: &mut StockBatch, quantity: f64, to_branch_id: u64) -> laravel::Result<StockBatch> {
-    if quantity > available(batch) + 0.0001 {
-        return Err(exceptions::invalid_argument(format!(
-            "Cannot transfer {}: only {} available in batch {}.",
-            php::float_to_string(quantity),
-            batch.available_quantity.with_scale(4),
-            batch.internal_batch_number,
-        )));
-    }
-
+    check_transfer(batch, quantity)?;
     normalize_pool_cost(batch).await?;
     batch.refresh().await?;
     add(batch, Quantity::Available, -quantity).await?;

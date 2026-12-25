@@ -1,0 +1,44 @@
+url /vellix/app/transactions/253
+title View TRN-000210
+heading View TRN-000210
+subheading
+crumb Transactions | url: /vellix/app/transactions
+crumb TRN-000210 | url: /vellix/app/transactions/253
+crumb View
+page action edit | label: Edit | color: primary | url: /vellix/app/transactions/253/edit
+page action reject | label: Reject | icon: heroicon-o-x-circle | color: danger
+page action delete | label: Delete | color: danger
+Section | columns: 3
+  TextEntry transaction_number | label: Transaction # | text: TRN-000210
+  TextEntry customer.business_name | label: Customer | placeholder: — | text: Philip Bosco V
+  TextEntry branch.name | label: Branch | placeholder: — | text: Colombo City Store
+  TextEntry method.name | label: Method | placeholder: — | text: Cash
+  TextEntry status.name | label: Status | text: Utilized | badge: true | color: purple
+  TextEntry amount | label: Amount | text: LKR 2,124.85
+  TextEntry usable_amount | label: Owed | text: LKR 0.00
+  TextEntry used_amount | label: Used | text: LKR 2,124.85
+  TextEntry usable_pending | label: Pending | text: LKR 0.00
+  TextEntry taken_on | label: Taken on | placeholder: — | text: Dec 23, 2026 09:00:00
+  TextEntry reference | label: Reference | placeholder: —
+  TextEntry creator.name | label: Recorded by | placeholder: — | text: Admin User
+  TextEntry created_at | label: Created at | text: Dec 23, 2026 09:00:00
+Section | heading: Settlements
+  RepeatableEntry claims | label: Claims | columns: 5 | span: full
+    row
+      TextEntry claims.0.claim_number | label: Claim # | text: CLM-000222
+      TextEntry claims.0.invoice.invoice_number | label: Invoice | placeholder: — | text: I2612000205
+      TextEntry claims.0.invoice.net_total | label: Invoiced total | placeholder: — | text: LKR 2,124.85
+      TextEntry claims.0.amount | label: Net paid | text: LKR 2,124.85
+      TextEntry claims.0.created_at | label: Date | text: Dec 23, 2026 09:00:00
+modal reject | context: {}
+  heading Reject
+  description Mark this payment as rejected (e.g. cheque bounced). It will NOT count towards any invoice paid amount.
+  content
+  submit Confirm
+  TextInput mountedActions.0.data.reason | label: Reason | maxLength: 255
+  data.reason = null
+modal delete | context: {}
+  heading Delete TRN-000210
+  description Are you sure you would like to do this?
+  content
+  submit Delete

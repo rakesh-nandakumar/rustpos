@@ -1,0 +1,356 @@
+{
+    "id": "screens/stock-adjustments/new-lot",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "products": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 29
+                        },
+                        "changes": {
+                            "is_batch_tracked": [
+                                0,
+                                1
+                            ],
+                            "is_expiry_tracked": [
+                                0,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "products": 155
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.product_id": "29"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.new_lot": true
+                    }
+                },
+                {
+                    "errors": {
+                        "data.adjustment_reason_id": "The reason field is required.",
+                        "data.new_stock": "The quantity in the new lot field is required.",
+                        "data.new_lot_sale_price": "The selling Price field is required.",
+                        "data.new_lot_expiry_date": "The expiry date field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.adjustment_reason_id": "The reason field is required.",
+                        "data.new_stock": "The quantity in the new lot field must be at least 0.0001.",
+                        "data.new_lot_sale_price": "The selling Price field must be at least 0.01.",
+                        "data.new_lot_cost": "The cost Price field must be at least 0.",
+                        "data.new_lot_expiry_date": "The expiry date field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.new_stock": "0",
+                        "data.new_lot_sale_price": "0",
+                        "data.new_lot_cost": "-5"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/stock-adjustments",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.adjustment_reason_id": "3",
+                        "data.new_stock": "4",
+                        "data.new_lot_sale_price": "199000",
+                        "data.new_lot_cost": "150000",
+                        "data.new_lot_expiry_date": "2027-03-31",
+                        "data.new_lot_manufacture_date": "2026-01-15"
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#29\" at \"Branch#1\" via Adjustment: qty 77 → 81 (4 unit(s) in).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"New lot added\", \"branch\": \"Branch#1\", \"product\": \"Product#29\", \"movement_code\": \"adjustment\", \"movement_type\": \"Adjustment\", \"quantity_after\": 81, \"quantity_before\": 77, \"quantity_change\": 4, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.added_by_adjustment",
+                    "description": "Batch - Added By Adjustment on StockBatch#463.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 463,
+                    "context": "{\"diff\": 4, \"note\": \"New lot added\", \"new_lot\": \"BATCH-000463\", \"product\": \"Blender 600W\", \"branch_id\": 1, \"new_stock\": 4, \"before_stock\": 0}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_adjustment.created",
+                    "description": "Admin User created stock adjustment for \"Blender 600W\" at \"Colombo City Store\" (reason: Found Stock): stock 0.0000 → 4.0000.",
+                    "subject_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "subject_id": 32,
+                    "context": "{\"diff\": \"4.0000\", \"note\": \"New lot added\", \"branch\": \"Colombo City Store\", \"reason\": \"Found Stock\", \"product\": \"Blender 600W\", \"new_stock\": \"4.0000\", \"before_stock\": \"0.0000\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#29\" at \"Branch#1\" via Adjustment Reversal (Admin Delete): qty 81 → 77 (4 unit(s) out).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Adjustment deletion reversal\", \"branch\": \"Branch#1\", \"product\": \"Product#29\", \"movement_code\": \"adjustment_reversal\", \"movement_type\": \"Adjustment Reversal (Admin Delete)\", \"quantity_after\": 77, \"quantity_before\": 81, \"quantity_change\": -4, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_adjustment.deleted",
+                    "description": "Admin User deleted stock adjustment.",
+                    "subject_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "subject_id": 32,
+                    "context": "{\"branch_id\": 1, \"product_id\": 29, \"diff_reversed\": \"4\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 29
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 6
+                    },
+                    "changes": {
+                        "next_value": [
+                            463,
+                            464
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_adjustments": {
+            "inserted": [
+                {
+                    "id": 32,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 29,
+                    "stock_batch_id": 463,
+                    "unit_id": 1,
+                    "adjustment_reason_id": 3,
+                    "before_stock": "0.0000",
+                    "new_stock": "4.0000",
+                    "diff": "4.0000",
+                    "note": "New lot added",
+                    "adjusted_by": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": 1,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "stock_batches": {
+            "inserted": [
+                {
+                    "id": 463,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000006",
+                    "branch_id": 1,
+                    "product_id": 29,
+                    "internal_batch_number": "BATCH-000463",
+                    "manufacture_date": "2026-01-15",
+                    "expiry_date": "2027-03-31",
+                    "received_quantity": "4.0000",
+                    "available_quantity": "0.0000",
+                    "reserved_quantity": "0.0000",
+                    "damaged_quantity": "0.0000",
+                    "batch_cost": "150000.000000",
+                    "sale_price": "199000.00",
+                    "grn_item_id": null,
+                    "grn_id": null,
+                    "status_id": 40,
+                    "notes": "New lot added",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null,
+                    "discount_limit_price": null,
+                    "min_sale_price": null
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 29,
+                    "stock_batch_id": 463,
+                    "movement_type_id": 17,
+                    "reference_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "reference_id": 32,
+                    "reference_number": null,
+                    "quantity_before": "77.0000",
+                    "quantity_change": "4.0000",
+                    "quantity_after": "81.0000",
+                    "unit_id": 1,
+                    "unit_cost": "150000.000000",
+                    "note": "New lot added",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 29,
+                    "stock_batch_id": 463,
+                    "movement_type_id": 4,
+                    "reference_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "reference_id": 32,
+                    "reference_number": null,
+                    "quantity_before": "81.0000",
+                    "quantity_change": "-4.0000",
+                    "quantity_after": "77.0000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Adjustment deletion reversal",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

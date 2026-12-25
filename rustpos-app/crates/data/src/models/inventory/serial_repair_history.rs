@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "serial_repair_history", morph = "App\\Models\\Inventory\\SerialRepairHistory", hooks)]
+#[model(
+    connection = "shared",
+    table = "serial_repair_history",
+    morph = "App\\Models\\Inventory\\SerialRepairHistory",
+    hooks
+)]
 pub struct SerialRepairHistory {
     pub id: u64,
     #[default]

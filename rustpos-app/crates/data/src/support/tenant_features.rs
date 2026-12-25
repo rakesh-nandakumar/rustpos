@@ -139,7 +139,12 @@ pub fn values_for(settings: Option<&TenantSetting>) -> Vec<(&'static str, bool)>
     };
 
     ALL.iter()
-        .map(|feature| (feature.key, php_json::truthy(&sections[feature.section][feature.setting])))
+        .map(|feature| {
+            (
+                feature.key,
+                php_json::truthy(&sections[feature.section][feature.setting]),
+            )
+        })
         .collect()
 }
 

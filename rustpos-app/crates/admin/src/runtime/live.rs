@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 
 use crate::action::{Action, ActionKind};
 use crate::cx::{Cancel, Cx, Halt};
+use crate::export;
 use crate::page::PageKind;
 use crate::record::Record;
 use crate::registry;
@@ -214,7 +215,10 @@ impl Live<'_> {
         let cx = open.form_cx(&self.cx).within(&path);
         let schema = match &open.action.form {
             Some(form) => Some(Schema::components(form.get(&cx).await?)),
-            None => default_form(open.action.kind, &cx).await?,
+            None => match open.action.exporter {
+                Some(exporter) => Some(Schema::components(export::form(exporter).await?)),
+                None => default_form(open.action.kind, &cx).await?,
+            },
         };
         let Some(mut schema) = schema.filter(|schema| !schema.components.is_empty()) else {
             return Ok(None);

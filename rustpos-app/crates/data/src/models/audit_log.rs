@@ -6,9 +6,9 @@ use laravel::model::{BelongsTo, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
 #[model(connection = "shared", table = "audit_logs", morph = "App\\Models\\AuditLog", hooks)]
 pub struct AuditLog {

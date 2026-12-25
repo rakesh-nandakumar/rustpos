@@ -1,0 +1,474 @@
+{
+    "id": "screens/supplier-payments/list",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "supplier_payments": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "supplier_id": 3,
+                        "grn_id": null,
+                        "payment_method_id": 1,
+                        "payment_number": "SPAY-TEST-1",
+                        "amount": "750.00",
+                        "payment_date": "2026-06-01",
+                        "status": "paid",
+                        "settled_date": "2026-06-01",
+                        "reference": null,
+                        "invoice_reference": null,
+                        "payee": null,
+                        "bank_name": null,
+                        "bank_account": null,
+                        "cheque_number": null,
+                        "cheque_bank": null,
+                        "cheque_branch": null,
+                        "cheque_date": null,
+                        "active_cheque_key": null,
+                        "status_reason": null,
+                        "notes": null,
+                        "custom_fields": null,
+                        "attachment_path": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-01 10:00:00",
+                        "updated_at": "2026-06-01 10:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "branch_id": 1,
+                        "supplier_id": 5,
+                        "grn_id": null,
+                        "payment_method_id": 4,
+                        "payment_number": "SPAY-TEST-2",
+                        "amount": "1200.00",
+                        "payment_date": "2026-06-05",
+                        "status": "pending",
+                        "settled_date": null,
+                        "reference": null,
+                        "invoice_reference": null,
+                        "payee": null,
+                        "bank_name": null,
+                        "bank_account": null,
+                        "cheque_number": "C-1",
+                        "cheque_bank": "BOC",
+                        "cheque_branch": null,
+                        "cheque_date": "2026-06-12",
+                        "active_cheque_key": "abc",
+                        "status_reason": null,
+                        "notes": null,
+                        "custom_fields": null,
+                        "attachment_path": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-05 10:00:00",
+                        "updated_at": "2026-06-05 10:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "supplier_payments": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "view"
+                    ],
+                    "state": {
+                        "modal.0.id": 9002,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.branch_id": 1,
+                        "modal.0.supplier_id": 5,
+                        "modal.0.payment_method_id": 4,
+                        "modal.0.payment_number": "SPAY-TEST-2",
+                        "modal.0.amount": "1200.00",
+                        "modal.0.payment_date": "2026-06-04 18:30:00",
+                        "modal.0.status": "pending",
+                        "modal.0.cheque_number": "C-1",
+                        "modal.0.cheque_bank": "BOC",
+                        "modal.0.cheque_date": "2026-06-11 18:30:00",
+                        "modal.0.active_cheque_key": "abc",
+                        "modal.0.created_by": 1,
+                        "modal.0.updated_by": 1
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.branch_id": null,
+                        "modal.0.supplier_id": null,
+                        "modal.0.payment_method_id": null,
+                        "modal.0.payment_number": null,
+                        "modal.0.amount": null,
+                        "modal.0.payment_date": null,
+                        "modal.0.status": null,
+                        "modal.0.cheque_number": null,
+                        "modal.0.cheque_bank": null,
+                        "modal.0.cheque_date": null,
+                        "modal.0.active_cheque_key": null,
+                        "modal.0.created_by": null,
+                        "modal.0.updated_by": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.id": 9002,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.branch_id": "1",
+                        "modal.0.supplier_id": "5",
+                        "modal.0.payment_method_id": "4",
+                        "modal.0.payment_number": "SPAY-TEST-2",
+                        "modal.0.amount": 1200,
+                        "modal.0.payment_date": "2026-06-05",
+                        "modal.0.status": "pending",
+                        "modal.0.cheque_number": "C-1",
+                        "modal.0.cheque_bank": "BOC",
+                        "modal.0.cheque_date": "2026-06-12",
+                        "modal.0.active_cheque_key": "abc",
+                        "modal.0.created_by": 1,
+                        "modal.0.updated_by": 1,
+                        "modal.0.remove_attachment": false
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.status_reason": "The bounce / cancellation reason field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.status": "bounced"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.branch_id": null,
+                        "modal.0.supplier_id": null,
+                        "modal.0.payment_method_id": null,
+                        "modal.0.payment_number": null,
+                        "modal.0.amount": null,
+                        "modal.0.payment_date": null,
+                        "modal.0.status": null,
+                        "modal.0.cheque_number": null,
+                        "modal.0.cheque_bank": null,
+                        "modal.0.cheque_date": null,
+                        "modal.0.active_cheque_key": null,
+                        "modal.0.created_by": null,
+                        "modal.0.updated_by": null,
+                        "modal.0.remove_attachment": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.id": 9001,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.branch_id": "1",
+                        "modal.0.supplier_id": "3",
+                        "modal.0.payment_method_id": "1",
+                        "modal.0.payment_number": "SPAY-TEST-1",
+                        "modal.0.amount": 750,
+                        "modal.0.payment_date": "2026-06-01",
+                        "modal.0.status": "paid",
+                        "modal.0.settled_date": "2026-06-01",
+                        "modal.0.created_by": 1,
+                        "modal.0.updated_by": 1,
+                        "modal.0.remove_attachment": false
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.branch_id": null,
+                        "modal.0.supplier_id": null,
+                        "modal.0.payment_method_id": null,
+                        "modal.0.payment_number": null,
+                        "modal.0.amount": null,
+                        "modal.0.payment_date": null,
+                        "modal.0.status": null,
+                        "modal.0.settled_date": null,
+                        "modal.0.created_by": null,
+                        "modal.0.updated_by": null,
+                        "modal.0.remove_attachment": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.updated",
+                    "description": "Updated supplier payment SPAY-TEST-2.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 9002,
+                    "context": "{\"after\": {\"id\": 9002, \"notes\": null, \"payee\": null, \"amount\": \"1300.00\", \"grn_id\": null, \"status\": \"bounced\", \"bank_name\": null, \"branch_id\": 1, \"reference\": null, \"tenant_id\": 1, \"created_at\": \"2026-06-05T04:30:00.000000Z\", \"created_by\": 1, \"deleted_at\": null, \"deleted_by\": null, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": \"BOC\", \"cheque_date\": \"2026-06-11T18:30:00.000000Z\", \"supplier_id\": 5, \"bank_account\": null, \"payment_date\": \"2026-06-04T18:30:00.000000Z\", \"settled_date\": null, \"cheque_branch\": null, \"cheque_number\": \"C-1\", \"custom_fields\": [], \"status_reason\": \"No funds\", \"payment_number\": \"SPAY-TEST-2\", \"attachment_path\": null, \"active_cheque_key\": \"800ac686b967f8fc15009c3d8ffe15190487258fc745007f015d4f06545bfd5e\", \"invoice_reference\": null, \"payment_method_id\": 4}, \"before\": {\"id\": 9002, \"notes\": null, \"payee\": null, \"amount\": \"1200.00\", \"grn_id\": null, \"status\": \"pending\", \"bank_name\": null, \"branch_id\": 1, \"reference\": null, \"tenant_id\": 1, \"created_at\": \"2026-06-05T04:30:00.000000Z\", \"created_by\": 1, \"deleted_at\": null, \"deleted_by\": null, \"updated_at\": \"2026-06-05T04:30:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": \"BOC\", \"cheque_date\": \"2026-06-11T18:30:00.000000Z\", \"supplier_id\": 5, \"bank_account\": null, \"payment_date\": \"2026-06-04T18:30:00.000000Z\", \"settled_date\": null, \"cheque_branch\": null, \"cheque_number\": \"C-1\", \"custom_fields\": null, \"status_reason\": null, \"payment_number\": \"SPAY-TEST-2\", \"attachment_path\": null, \"active_cheque_key\": \"abc\", \"invoice_reference\": null, \"payment_method_id\": 4}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.updated",
+                    "description": "Updated supplier payment SPAY-TEST-1.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 9001,
+                    "context": "{\"after\": {\"id\": 9001, \"notes\": null, \"payee\": null, \"amount\": \"800.00\", \"grn_id\": null, \"status\": \"paid\", \"bank_name\": null, \"branch_id\": 1, \"reference\": \"R-1\", \"tenant_id\": 1, \"created_at\": \"2026-06-01T04:30:00.000000Z\", \"created_by\": 1, \"deleted_at\": null, \"deleted_by\": null, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": null, \"cheque_date\": null, \"supplier_id\": 3, \"bank_account\": null, \"payment_date\": \"2026-05-31T18:30:00.000000Z\", \"settled_date\": \"2026-05-31T18:30:00.000000Z\", \"cheque_branch\": null, \"cheque_number\": null, \"custom_fields\": [], \"status_reason\": null, \"payment_number\": \"SPAY-TEST-1\", \"attachment_path\": null, \"active_cheque_key\": null, \"invoice_reference\": null, \"payment_method_id\": 1}, \"before\": {\"id\": 9001, \"notes\": null, \"payee\": null, \"amount\": \"750.00\", \"grn_id\": null, \"status\": \"paid\", \"bank_name\": null, \"branch_id\": 1, \"reference\": null, \"tenant_id\": 1, \"created_at\": \"2026-06-01T04:30:00.000000Z\", \"created_by\": 1, \"deleted_at\": null, \"deleted_by\": null, \"updated_at\": \"2026-06-01T04:30:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": null, \"cheque_date\": null, \"supplier_id\": 3, \"bank_account\": null, \"payment_date\": \"2026-05-31T18:30:00.000000Z\", \"settled_date\": \"2026-05-31T18:30:00.000000Z\", \"cheque_branch\": null, \"cheque_number\": null, \"custom_fields\": null, \"status_reason\": null, \"payment_number\": \"SPAY-TEST-1\", \"attachment_path\": null, \"active_cheque_key\": null, \"invoice_reference\": null, \"payment_method_id\": 1}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.deleted",
+                    "description": "Deleted supplier payment SPAY-TEST-1.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 9001,
+                    "context": "{\"before\": {\"id\": 9001, \"notes\": null, \"payee\": null, \"amount\": \"800.00\", \"grn_id\": null, \"status\": \"paid\", \"bank_name\": null, \"branch_id\": 1, \"reference\": \"R-1\", \"tenant_id\": 1, \"created_at\": \"2026-06-01T04:30:00.000000Z\", \"created_by\": 1, \"deleted_at\": null, \"deleted_by\": null, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": null, \"cheque_date\": null, \"supplier_id\": 3, \"bank_account\": null, \"payment_date\": \"2026-05-31T18:30:00.000000Z\", \"settled_date\": \"2026-05-31T18:30:00.000000Z\", \"cheque_branch\": null, \"cheque_number\": null, \"custom_fields\": [], \"status_reason\": null, \"payment_number\": \"SPAY-TEST-1\", \"attachment_path\": null, \"active_cheque_key\": null, \"invoice_reference\": null, \"payment_method_id\": 1}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "supplier_ledgers": {
+            "inserted": [
+                {
+                    "id": 76,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000015",
+                    "supplier_id": 3,
+                    "reference_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "reference_id": 9001,
+                    "reference_number": null,
+                    "ledger_entry_type_id": 1,
+                    "amount": "750.00",
+                    "balance_after": "7896555.28",
+                    "note": "Reversal of payment SPAY-TEST-1.",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 77,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000016",
+                    "supplier_id": 3,
+                    "reference_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "reference_id": 9001,
+                    "reference_number": null,
+                    "ledger_entry_type_id": 2,
+                    "amount": "800.00",
+                    "balance_after": "7895755.28",
+                    "note": "Payment: SPAY-TEST-1 (R-1)",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 78,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000020",
+                    "supplier_id": 3,
+                    "reference_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "reference_id": 9001,
+                    "reference_number": null,
+                    "ledger_entry_type_id": 1,
+                    "amount": "800.00",
+                    "balance_after": "7896555.28",
+                    "note": "Reversal of deleted payment SPAY-TEST-1.",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "supplier_payments": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "amount": [
+                            "750.00",
+                            "800.00"
+                        ],
+                        "reference": [
+                            null,
+                            "R-1"
+                        ],
+                        "custom_fields": [
+                            null,
+                            "[]"
+                        ],
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-06-01 10:00:00",
+                            "2026-06-15 15:30:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 9002
+                    },
+                    "changes": {
+                        "amount": [
+                            "1200.00",
+                            "1300.00"
+                        ],
+                        "status": [
+                            "pending",
+                            "bounced"
+                        ],
+                        "active_cheque_key": [
+                            "abc",
+                            "800ac686b967f8fc15009c3d8ffe15190487258fc745007f015d4f06545bfd5e"
+                        ],
+                        "status_reason": [
+                            null,
+                            "No funds"
+                        ],
+                        "custom_fields": [
+                            null,
+                            "[]"
+                        ],
+                        "updated_at": [
+                            "2026-06-05 10:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "suppliers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 3
+                    },
+                    "changes": {
+                        "outstanding_balance": [
+                            "7895805.28",
+                            "7896555.28"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

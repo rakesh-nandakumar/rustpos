@@ -1,0 +1,34 @@
+{
+  "id": "screens/stock-adjustments/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments/create",
+        "press": [
+          { "call": "create" },
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "29" } },
+          { "call": "create" },
+          { "set": { "data.stock_batch_id": "29" } },
+          { "set": { "data.adjustment_reason_id": "1", "data.new_stock": "-1" }, "call": "create" },
+          { "set": { "data.new_stock": "1000001" }, "call": "create" },
+          { "set": { "data.new_stock": "8.5" }, "call": "create" }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "32", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

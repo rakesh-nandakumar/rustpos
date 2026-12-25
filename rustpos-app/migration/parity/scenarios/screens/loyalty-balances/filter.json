@@ -1,0 +1,21 @@
+{
+  "id": "screens/loyalty-balances/filter",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/loyalty-balances",
+        "press": [
+          { "set": { "tableFilters.points_balance.from": "1000" } },
+          { "set": { "tableFilters.points_balance.to": "250000" } },
+          { "set": { "tableFilters.tier_id.value": "3" } },
+          { "set": { "tableFilters.customer.value": "Conroy" } },
+          { "call": "sortTable", "args": ["lifetime_points"] }
+        ]
+      }
+    }
+  ]
+}

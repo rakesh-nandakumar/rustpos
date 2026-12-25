@@ -48,6 +48,7 @@ tracing.workspace = true
 
 [dev-dependencies]
 sha1 = "0.11"
+flate2 = "1"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]
@@ -55,3 +56,10 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
+
+# Without this, a page of PDF takes seconds.
+[profile.dev.package.ironpress]
+opt-level = 2
+
+[profile.test.package.ironpress]
+opt-level = 2

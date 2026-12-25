@@ -1,0 +1,18 @@
+{
+  "id": "screens/product-bundles/remove-row",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/product-bundles/6/edit",
+        "press": [
+          { "mount": "delete", "context": { "schemaComponent": "form.items" }, "arguments": { "item": "record-12" } },
+          { "call": "save" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+    "id": "screens/products/edit",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.name": "The name field is required.",
+                        "data.department_id": "The department field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": ""
+                    }
+                },
+                {
+                    "errors": {
+                        "data.name": "The name field is required.",
+                        "data.department_id": "The department field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Canned Sardines 155 g",
+                        "data.department_id": "1",
+                        "data.main_category_id": null
+                    }
+                },
+                {
+                    "errors": {
+                        "data.name": "The name field is required.",
+                        "data.department_id": "The department field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.main_category_id": "3",
+                        "data.sub_category_id": null
+                    }
+                },
+                {
+                    "errors": {
+                        "data.name": "The name field is required.",
+                        "data.department_id": "The department field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.sub_category_id": "12",
+                        "data.is_batch_tracked": true
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "2 lots repriced",
+                            "body": null,
+                            "status": "success"
+                        },
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.lot_rows.l60.cost": "230.500000",
+                        "data.lot_rows.l60.price": "360.00",
+                        "data.lot_rows.l214.price": "335.00"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.unified_sale_price": "350"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.pricing_updated",
+                    "description": "Batch - Pricing Updated on StockBatch#60.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 60,
+                    "context": "{\"after\": {\"batch_cost\": \"230.5\", \"sale_price\": \"360\"}, \"before\": {\"batch_cost\": \"225.960000\", \"sale_price\": \"357.50\", \"min_sale_price\": null, \"discount_limit_price\": null}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.pricing_updated",
+                    "description": "Batch - Pricing Updated on StockBatch#214.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 214,
+                    "context": "{\"after\": {\"batch_cost\": \"225.960000\", \"sale_price\": \"335\"}, \"before\": {\"batch_cost\": \"225.960000\", \"sale_price\": \"327.14\", \"min_sale_price\": null, \"discount_limit_price\": null}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.updated",
+                    "description": "Admin User updated product \"Canned Sardines 155 g\". Changed: name.",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 60,
+                    "context": "{\"code\": \"GRO-CAN-005\", \"name\": \"Canned Sardines 155 g\", \"changed\": [\"name\"], \"changes\": {\"name\": {\"to\": \"Canned Sardines 155 g\", \"from\": \"Canned Sardines 155g\"}}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.updated",
+                    "description": "Admin User updated product \"Canned Sardines 155 g\".",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 60,
+                    "context": "{\"code\": \"GRO-CAN-005\", \"name\": \"Canned Sardines 155 g\", \"changed\": [], \"changes\": []}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "products": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 60
+                    },
+                    "changes": {
+                        "name": [
+                            "Canned Sardines 155g",
+                            "Canned Sardines 155 g"
+                        ],
+                        "is_batch_tracked": [
+                            0,
+                            1
+                        ],
+                        "is_expiry_tracked": [
+                            1,
+                            0
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ],
+                        "department_id": [
+                            null,
+                            1
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 60
+                    },
+                    "changes": {
+                        "batch_cost": [
+                            "225.960000",
+                            "230.500000"
+                        ],
+                        "sale_price": [
+                            "357.50",
+                            "360.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 214
+                    },
+                    "changes": {
+                        "sale_price": [
+                            "327.14",
+                            "335.00"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,4 +1,4 @@
-//! `PurgePlan`: which rows a selection deletes, which ones it unlinks, and what to warn about.
+//! `App\Services\Tenancy\DataPurge\PurgePlan`: which rows a selection deletes, which ones it unlinks, and what to warn about.
 //! Nothing has changed when there is one.
 
 use std::collections::BTreeMap;

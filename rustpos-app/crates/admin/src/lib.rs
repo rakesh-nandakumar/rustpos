@@ -4,7 +4,9 @@
 
 pub mod action;
 pub mod cx;
+pub mod download;
 pub mod dynamic;
+pub mod export;
 pub mod format;
 pub mod notification;
 pub mod page;
@@ -32,6 +34,7 @@ pub mod prelude {
 
     pub use crate::action::*;
     pub use crate::cx::Cx;
+    pub use crate::export::{ExportColumn, Exporter};
     pub use crate::notification::Notification;
     pub use crate::page::{ListTab, Page, PageKind, Plain, RelationManager};
     pub use crate::query::Query;

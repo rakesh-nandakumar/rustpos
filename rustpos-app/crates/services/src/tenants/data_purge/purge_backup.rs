@@ -1,4 +1,4 @@
-//! `PurgeBackup`: the deleted rows, in a private gzipped file with one JSON object per line, in
+//! `App\Services\Tenancy\DataPurge\PurgeBackup`: the deleted rows, in a private gzipped file with one JSON object per line, in
 //! this order. PHP's restore reads the files of this one, and the other way round.
 //!
 //! ```text

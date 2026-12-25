@@ -1,0 +1,26 @@
+{
+  "id": "screens/stock-transfers/delete-without-a-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers",
+        "press": [
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "7",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

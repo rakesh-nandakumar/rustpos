@@ -1,0 +1,32 @@
+{
+  "id": "screens/stock-transfers/php-cannot-save",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers/create",
+        "press": [
+          {
+            "set": {
+              "data.from_branch_id": "1",
+              "data.to_branch_id": "2",
+              "data.reason_id": "2",
+              "data.items": {
+                "a": {
+                  "product_id": 4,
+                  "stock_batch_id": 4,
+                  "serial_ids": [],
+                  "quantity": 2
+                }
+              }
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

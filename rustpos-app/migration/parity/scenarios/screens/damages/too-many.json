@@ -1,0 +1,19 @@
+{
+  "id": "screens/damages/too-many",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/damages/create",
+        "press": [
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "5" } },
+          { "set": { "data.stock_batch_id": "5", "data.damage_reason_id": "2", "data.quantity_damaged": "500" }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

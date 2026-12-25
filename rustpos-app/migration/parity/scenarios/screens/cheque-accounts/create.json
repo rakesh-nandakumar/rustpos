@@ -1,0 +1,31 @@
+{
+  "id": "screens/cheque-accounts/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/cheque-accounts",
+        "press": [
+          { "mount": "create" },
+          { "submit": {} },
+          { "submit": { "bank_key": "other", "account_number": "12345678901234567890123456789012345678901", "last_cheque_number": "abc" } },
+          { "submit": { "bank_key": "other", "bank_name": "", "account_number": "0012-88", "last_cheque_number": "100" } },
+          { "submit": { "bank_key": "other", "bank_name": "Sampath Co-op", "account_number": "0012-88", "branch_name": "Colombo", "account_name": "Vellix Global", "last_cheque_number": "100", "seal_text": "For VELLIX GLOBAL", "century_printed": true, "is_active": true } }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/cheque-accounts",
+        "press": [
+          { "mount": "create" },
+          { "submit": { "bank_key": "boc", "account_number": "0099-01" } }
+        ]
+      }
+    }
+  ]
+}

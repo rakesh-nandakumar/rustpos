@@ -1,0 +1,33 @@
+url /vellix/app/sale-sync-issues
+title Sale Sync Issues
+heading Sale Sync Issues
+subheading
+crumb Sale Sync Issues | url: /vellix/app/sale-sync-issues
+crumb List
+table | description: Information A till can ring a sale up and send it to the server a moment later, for example while the connection is down. The server stores every such sale first, so none is ever lost, then tries to post it. A sale it cannot post (another till sold the last unit, a price changed, the shift was closed) waits here. The customer has already left with the goods and receipt, so open the sale and fix the books to match what happened at the till: pick the lot it really came from, add missing stock, honour the price the customer paid, or cancel it with a reason. | search: Search
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 5 needs_review=Needs review; resolved=Resolved; voided=Cancelled; posted=Posted on its own; received=Waiting to post
+    Group
+      Select tableFilters.cashier_id.value | label: Cashier | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+    Group
+      Select tableFilters.till_id.value | label: Till | placeholder: All | live: change | searchable: true | options: 6 1=Colombo Front Counter; 2=Colombo Mobile Sales Device; 5=Galle Front Counter; 6=Galle Mobile Sales Device; 3=Kandy Front Counter; 4=Kandy Mobile Sales Device
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group | columns: {"lg":2,"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.sold_at.from | label: From | live: 500
+      DatePicker tableFilters.sold_at.to | label: To | live: 500
+  indicator Status: Needs review
+  column reference | label: Receipt ref
+  column status | label: Status
+  column reason_code | label: Why
+  column expected_total | label: Total quoted | sortable: true
+  column cashier.name | label: Cashier
+  column till.name | label: Till
+  column sold_at | label: Sold | sortable: true
+  column error | label: What happened
+  toggleable invoice.invoice_number | label: Invoice | hidden: true
+  toggleable attempts | label: Attempts | hidden: true
+  rows 0
+  empty | heading: Nothing needs review | description: Every till sale that reached the server was posted. A sale the server cannot post waits here for a manager.

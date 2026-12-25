@@ -1,0 +1,31 @@
+url /vellix/app/other-income-categories
+title Other Income Categories
+heading Other Income Categories
+subheading
+crumb
+page action create | label: New other income category
+table | description: Add, view, edit, or deactivate categories. Unused categories can be deleted; categories referenced by saved entries must be deactivated instead. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.classification.value | label: Classification | placeholder: All | live: change | options: 2 operating=Operating; non_operating=Non-operating
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Name | sortable: true
+  column code | label: Code
+  column classification | label: Classification
+  column is_active | label: Active
+  rows 0
+  empty | heading: No other income categories
+modal create | context: {}
+  heading Create Other Income Category
+  description
+  content
+  submit Create
+  TextInput mountedActions.0.data.name | label: Name | required: true | maxLength: 100
+  TextInput mountedActions.0.data.code | label: Code | maxLength: 30
+  Select mountedActions.0.data.classification | label: Classification | required: true | options: 2 operating=Operating; non_operating=Non-operating
+  Toggle mountedActions.0.data.is_active | label: Active | helper: Deactivate a category to stop using it on new entries while keeping past records intact.
+  data.name = null
+  data.code = null
+  data.classification = null
+  data.is_active = true

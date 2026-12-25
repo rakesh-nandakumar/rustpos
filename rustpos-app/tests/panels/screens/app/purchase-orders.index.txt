@@ -1,0 +1,111 @@
+url /vellix/app/purchase-orders
+title Purchase Orders
+heading Purchase Orders
+subheading
+crumb Purchase Orders | url: /vellix/app/purchase-orders
+crumb List
+page action create | label: New purchase order | url: /vellix/app/purchase-orders/create
+table | description: Information Purchase orders sent to your suppliers. A Draft is not yet reviewed — confirm it first (double-check the quantities, especially any filled in by Vellix AI); Confirmed orders can then be sent; Send opens a pre-filled WhatsApp message to the supplier; Received means the goods have arrived; Cancelled stops the order. Search by PO number or supplier, filter by supplier or status, and click a row to view the detail. Use the row actions to confirm, send or cancel an order. | search: Search
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.po_number.value | label: PO # | placeholder: Purchase order number | live: 500
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.supplier_id.value | label: Supplier id | placeholder: All | live: change | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+    Group
+      Select tableFilters.status_id.value | label: Status | placeholder: All | live: change | options: 6 57=Draft; 2=Confirmed; 58=Sent; 59=Partial; 60=Received; 61=Cancelled
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.created_by.value | label: Created by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+  column po_number | label: PO # | sortable: true
+  column supplier.name | label: Supplier | sortable: true
+  column branch.name | label: Branch
+  column items_count | label: Items
+  column status.name | label: Status
+  column created_at | label: Created at | sortable: true
+  rows 46
+  row 46 | url: /vellix/app/purchase-orders/46
+    cell po_number | text: PO-202600046 | badge: true | color: gray
+    cell supplier.name | text: Bergnaum Traders
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 1
+    cell status.name | text: Cancelled | badge: true | color: red
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/purchase-orders/46
+  row 18 | url: /vellix/app/purchase-orders/18
+    cell po_number | text: PO-202600018 | badge: true | color: gray
+    cell supplier.name | text: Ebert Stores
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 8
+    cell status.name | text: Received | badge: true | color: green
+    cell created_at | text: Dec 22, 2026 19:35:41
+    row action view | label: View | url: /vellix/app/purchase-orders/18
+  row 35 | url: /vellix/app/purchase-orders/35
+    cell po_number | text: PO-202600035 | badge: true | color: gray
+    cell supplier.name | text: Flatley Holdings
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 6
+    cell status.name | text: Received | badge: true | color: green
+    cell created_at | text: Dec 21, 2026 12:20:12
+    row action view | label: View | url: /vellix/app/purchase-orders/35
+  row 38 | url: /vellix/app/purchase-orders/38
+    cell po_number | text: PO-202600038 | badge: true | color: gray
+    cell supplier.name | text: Hintz (Pvt) Ltd
+    cell branch.name | text: Galle Branch
+    cell items_count | text: 4
+    cell status.name | text: Received | badge: true | color: green
+    cell created_at | text: Dec 21, 2026 08:28:05
+    row action view | label: View | url: /vellix/app/purchase-orders/38
+  row 5 | url: /vellix/app/purchase-orders/5
+    cell po_number | text: PO-202600005 | badge: true | color: gray
+    cell supplier.name | text: Stamm Distributors
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 3
+    cell status.name | text: Cancelled | badge: true | color: red
+    cell created_at | text: Dec 20, 2026 15:17:35
+    row action view | label: View | url: /vellix/app/purchase-orders/5
+  row 17 | url: /vellix/app/purchase-orders/17
+    cell po_number | text: PO-202600017 | badge: true | color: gray
+    cell supplier.name | text: Konopelski Retail
+    cell branch.name | text: Kandy Branch
+    cell items_count | text: 5
+    cell status.name | text: Received | badge: true | color: green
+    cell created_at | text: Dec 17, 2026 12:30:37
+    row action view | label: View | url: /vellix/app/purchase-orders/17
+  row 3 | url: /vellix/app/purchase-orders/3
+    cell po_number | text: PO-202600003 | badge: true | color: gray
+    cell supplier.name | text: Ebert Stores
+    cell branch.name | text: Kandy Branch
+    cell items_count | text: 4
+    cell status.name | text: Sent | badge: true | color: blue
+    cell created_at | text: Dec 16, 2026 14:28:26
+    row action view | label: View | url: /vellix/app/purchase-orders/3
+    row action cancel | label: Cancel
+  row 14 | url: /vellix/app/purchase-orders/14
+    cell po_number | text: PO-202600014 | badge: true | color: gray
+    cell supplier.name | text: Konopelski Retail
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 5
+    cell status.name | text: Received | badge: true | color: green
+    cell created_at | text: Dec 16, 2026 09:59:34
+    row action view | label: View | url: /vellix/app/purchase-orders/14
+  row 13 | url: /vellix/app/purchase-orders/13
+    cell po_number | text: PO-202600013 | badge: true | color: gray
+    cell supplier.name | text: Spencer Holdings
+    cell branch.name | text: Colombo City Store
+    cell items_count | text: 8
+    cell status.name | text: Received | badge: true | color: green
+    cell created_at | text: Dec 15, 2026 16:07:35
+    row action view | label: View | url: /vellix/app/purchase-orders/13
+  row 23 | url: /vellix/app/purchase-orders/23
+    cell po_number | text: PO-202600023 | badge: true | color: gray
+    cell supplier.name | text: Von Stores
+    cell branch.name | text: Kandy Branch
+    cell items_count | text: 8
+    cell status.name | text: Sent | badge: true | color: blue
+    cell created_at | text: Dec 13, 2026 15:05:24
+    row action view | label: View | url: /vellix/app/purchase-orders/23
+    row action cancel | label: Cancel

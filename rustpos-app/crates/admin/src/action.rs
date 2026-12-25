@@ -5,6 +5,7 @@ use serde_json::Value;
 
 use crate::cx::Cx;
 use crate::dynamic::{Hook, IntoDynamic, hook};
+use crate::export::Exporter;
 use crate::props::{Props, dynamic, flags, setters};
 use crate::record::Record;
 use crate::schema::{Children, IntoChildren};
@@ -53,8 +54,8 @@ pub struct Action {
     pub form: Option<Children>,
     /// The actions of a group.
     pub actions: Vec<Action>,
-    /// The exporter's name in the panel.
-    pub exporter: Option<&'static str>,
+    /// What an export action exports.
+    pub exporter: Option<&'static dyn Exporter>,
 }
 
 macro_rules! kinds {
@@ -221,10 +222,10 @@ impl Action {
         self
     }
 
-    /// The exporter's name in the panel.
+    /// `->exporter(ProductExporter::class)`.
     #[must_use]
-    pub fn exporter(mut self, name: &'static str) -> Self {
-        self.exporter = Some(name);
+    pub fn exporter(mut self, exporter: &'static dyn Exporter) -> Self {
+        self.exporter = Some(exporter);
         self
     }
 

@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "product_units", morph = "App\\Models\\Catalog\\ProductUnit", hooks)]
+#[model(
+    connection = "shared",
+    table = "product_units",
+    morph = "App\\Models\\Catalog\\ProductUnit",
+    hooks
+)]
 pub struct ProductUnit {
     pub id: u64,
     #[default]

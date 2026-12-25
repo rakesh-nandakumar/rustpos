@@ -1,0 +1,28 @@
+{
+  "id": "screens/stock-withdrawals/serial",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE products SET is_serial_tracked = 1 WHERE id = 1"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-withdrawals/create",
+        "press": [
+          { "set": { "data.branch_id": "1", "data.recipient_user_id": "2", "data.reason": "internal_consumption" } },
+          { "set": { "data.items.#0.product_id": "1" } },
+          { "set": { "data.items.#0.stock_batch_id": "1" }, "call": "create" },
+          { "set": { "data.items.#0.product_serial_id": "1", "data.items.#0.quantity": "2" }, "call": "create" },
+          { "set": { "data.items.#0.quantity": "1" }, "call": "create" }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": { "url": "/vellix/app/stock-withdrawals", "press": [ { "call": "sortTable", "args": ["id"] } ] }
+    }
+  ]
+}

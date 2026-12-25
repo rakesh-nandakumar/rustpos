@@ -1,0 +1,22 @@
+url /vellix/app/sub-categories/create
+title Create Sub Category
+heading Create Sub Category
+subheading
+crumb Sub Categories | url: /vellix/app/sub-categories
+crumb Create
+Section | heading: Sub Category | description: Sub categories refine a main category (e.g. Beverages > Cold drinks) and are offered when adding or editing a product.
+  Select data.department_id | label: Department | required: true | live: change | helper: The highest-level group this sub category belongs to. Picking a department filters the main categories shown below. | searchable: true | options: 1 1=General
+  Select data.main_category_id | label: Main Category | required: true | disabled: true | helper: The top-level group this sub category belongs to. Only active main categories are offered; you can create a new one right here. | searchable: true
+  TextInput data.name | label: Name | required: true | maxLength: 100
+  Select data.default_base_unit_id | label: Default Base Unit | helper: A convenience only: when a product is filed under this sub category, its Base Unit and tracking flags are pre-filled. The product form can override them, and stock and pricing always use the product's own settings. | searchable: true | options: 8 2=Box; 1=Each; 5=Kilogram; 6=Litre; 8=Metre; 7=Millilitre; 3=Pair; 4=Set
+  Textarea data.description | label: Description | maxLength: 500 | span: full
+  Toggle data.is_active | label: Is active | helper: On: offered when picking a sub category for a product. Off: existing products keep it, but it is no longer offered for new ones.
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.department_id = null
+data.main_category_id = null
+data.name = null
+data.default_base_unit_id = null
+data.description = null
+data.is_active = true

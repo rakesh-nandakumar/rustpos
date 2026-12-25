@@ -7,11 +7,16 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "stock_transfers", morph = "App\\Models\\Inventory\\StockTransfer", hooks)]
+#[model(
+    connection = "shared",
+    table = "stock_transfers",
+    morph = "App\\Models\\Inventory\\StockTransfer",
+    hooks
+)]
 pub struct StockTransfer {
     pub id: u64,
     #[default]
@@ -122,11 +127,14 @@ impl Hooks for StockTransfer {
 
 // @end-generated: everything below is hand-written and kept.
 
-use crate::models::Branch;
+use laravel::db::Condition;
 
-/// PHP also reads `direction` and `received_at`, but the table has neither column, so both are
-/// always null: `isOutward()`, `isInward()` and `isReceived()` are never true, and the `saving` hook
-/// that clears `from_branch_id` of an inward external transfer never does anything.
+use crate::models::Branch;
+use crate::tenancy::scope::Without;
+
+/// PHP also reads `direction` and `received_at`, but the table has neither column. The columns that it
+/// has tell the direction: stock from outside has no source branch, and what's received from another
+/// branch became a lot of its own.
 impl StockTransfer {
     pub fn is_internal(&self) -> bool {
         self.transfer_type == "internal"
@@ -136,19 +144,44 @@ impl StockTransfer {
         self.transfer_type == "external"
     }
 
-    /// `$transfer->source_name`.
-    pub async fn source_name(&self) -> laravel::Result<String> {
-        name(
-            self.is_internal(),
-            self.from_branch_id,
-            self.from_external_name.as_deref(),
-        )
-        .await
+    pub fn is_inward(&self) -> bool {
+        match self.is_external() {
+            true => self.from_branch_id.is_none(),
+            false => self.destination_stock_batch_id.is_some(),
+        }
     }
 
-    /// `$transfer->destination_name`.
+    /// The rows for which [`is_inward`](Self::is_inward) is true.
+    pub fn inward() -> Condition {
+        let from_outside = Self::transfer_type.eq("external") & Self::from_branch_id.is_null();
+
+        from_outside | (Self::transfer_type.eq("internal") & Self::destination_stock_batch_id.is_not_null())
+    }
+
+    /// `$transfer->direction`, as far as the row tells: serials sent to another branch and serials
+    /// received from one look the same.
+    pub fn direction(&self) -> Option<&'static str> {
+        match (self.is_inward(), self.is_external()) {
+            (true, _) => Some("inward"),
+            (false, true) => Some("outward"),
+            (false, false) => None,
+        }
+    }
+
+    /// `$transfer->source_name`, also when the branch isn't one of the user's own.
+    pub async fn source_name(&self) -> laravel::Result<String> {
+        match self.is_external() && self.is_inward() {
+            true => Ok(self.from_external_name.clone().unwrap_or_else(|| "-".into())),
+            false => branch_name(self.from_branch_id).await,
+        }
+    }
+
+    /// `$transfer->destination_name`, also when the branch isn't one of the user's own.
     pub async fn destination_name(&self) -> laravel::Result<String> {
-        name(self.is_internal(), self.to_branch_id, self.to_external_name.as_deref()).await
+        match self.is_external() && !self.is_inward() {
+            true => Ok(self.to_external_name.clone().unwrap_or_else(|| "-".into())),
+            false => branch_name(self.to_branch_id).await,
+        }
     }
 
     async fn on_creating(_draft: &mut Draft<Self>) -> laravel::Result<()> {
@@ -164,10 +197,18 @@ impl StockTransfer {
     }
 }
 
-async fn name(internal: bool, branch_id: Option<u64>, external_name: Option<&str>) -> laravel::Result<String> {
-    let name = match branch_id {
-        _ if !internal => external_name.map(str::to_owned),
-        Some(id) => Branch::with_trashed().await?.find(id).await?.map(|branch| branch.name),
+async fn branch_name(id: Option<u64>) -> laravel::Result<String> {
+    let anywhere = Without {
+        branch: true,
+        soft_deletes: true,
+        ..Without::default()
+    };
+    let name = match id {
+        Some(id) => Branch::scoped_without(anywhere)
+            .await?
+            .find(id)
+            .await?
+            .map(|branch| branch.name),
         None => None,
     };
 

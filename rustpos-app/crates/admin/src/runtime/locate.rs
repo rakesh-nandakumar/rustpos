@@ -68,6 +68,11 @@ pub(crate) fn page_name(page: &dyn Page) -> &'static str {
     }
 }
 
+/// The page alone, for what doesn't depend on its address.
+pub(crate) fn screen_of(page: &'static dyn Page) -> Box<dyn Screen> {
+    located(page, page_name(page), "").screen
+}
+
 fn located(page: &'static dyn Page, name: &str, path: &'static str) -> Located {
     Located {
         screen: Box::new(PageScreen {

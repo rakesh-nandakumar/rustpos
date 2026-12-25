@@ -1,0 +1,18 @@
+url /vellix/app/credit-notes/create
+title Create Credit Note
+heading Create Credit Note
+subheading
+crumb Credit Notes | url: /vellix/app/credit-notes
+crumb Create
+Section | description: A credit note is money your business owes a customer — from a return, or given by hand. A Draft note is saved but not yet usable; Issue it to make it available to spend against the customer's invoices. | columns: 3
+  Select data.customer_id | label: Customer | required: true | helper: The customer the note is issued to. Only they can spend it against their own invoices. | searchable: true | options: 50 64=Ankunding Holdings; 7=Armstrong Mart; 20=Arnoldo Schulist; 49=Augustine Langworth; 67=Batz Mart; 13=Bauch (Pvt) Ltd; 37=Billy Nikolaus; 44=Blanca Jaskolski DDS; 33=Bridget Frami III; 51=Cassandre Rutherford; 71=Clemens Walsh; 18=Clotilde Marquardt
+  TextInput data.amount | label: Amount | required: true | prefix: Rs. | helper: The face value of the note. As the customer spends it, the note is drawn down — the Remaining column shows what is still usable.
+  Select data.status_code | label: Status | required: true | helper: Draft: saved but not yet usable. Issued: the customer can spend it. Claimed and Voided are reached through the row actions, never picked by hand. | options: 2 draft=Draft; issued=Issued
+  Textarea data.note | label: Note | maxLength: 1000 | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.customer_id = null
+data.amount = null
+data.status_code = "draft"
+data.note = null

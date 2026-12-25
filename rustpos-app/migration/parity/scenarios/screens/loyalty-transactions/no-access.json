@@ -1,0 +1,18 @@
+{
+  "id": "screens/loyalty-transactions/no-access",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "branch": 2,
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/loyalty-transactions",
+        "press": [
+          { "mount": "exportCsv" }
+        ]
+      }
+    }
+  ]
+}

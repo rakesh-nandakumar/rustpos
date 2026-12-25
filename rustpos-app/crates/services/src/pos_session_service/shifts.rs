@@ -59,9 +59,11 @@ pub async fn open(
         let (reason, note) = (tidy(reason), tidy(note));
         if let Some(suggested) = suggested.filter(|suggested| php::round(opening_balance - suggested, 2) != 0.0) {
             if reason.is_none() && note.is_none() {
-                return Err(exceptions::runtime(
-                    different_opening(suggested, is_steady, till_cash::normal_only(None).await?),
-                ));
+                return Err(exceptions::runtime(different_opening(
+                    suggested,
+                    is_steady,
+                    till_cash::normal_only(None).await?,
+                )));
             }
             if reason_options::is_other(reason) && note.is_none() {
                 return Err(exceptions::runtime(
@@ -101,13 +103,19 @@ pub async fn open(
 
 /// What was counted when the till's last shift closed.
 pub async fn previous_closing_balance(till_id: u64) -> laravel::Result<Option<f64>> {
-    Ok(previous_closed_session(till_id).await?.as_ref().and_then(closing_balance))
+    Ok(previous_closed_session(till_id)
+        .await?
+        .as_ref()
+        .and_then(closing_balance))
 }
 
 /// What the "Open till" dialog suggests on a steady cash float: the amount that the till's last
 /// closed shift was opened with.
 pub async fn suggested_opening_balance(till_id: u64) -> laravel::Result<Option<f64>> {
-    Ok(previous_closed_session(till_id).await?.as_ref().map(steady_opening_balance))
+    Ok(previous_closed_session(till_id)
+        .await?
+        .as_ref()
+        .map(steady_opening_balance))
 }
 
 /// The amount that a shift was opened with.
@@ -231,7 +239,12 @@ async fn lock(session_id: u64) -> laravel::Result<PosSession> {
 }
 
 /// The note to store for a count, or a refusal when the count differs and nobody said why.
-fn closing_note(counted: f64, expected: f64, count: Count<'_>, shows_expected: bool) -> laravel::Result<Option<String>> {
+fn closing_note(
+    counted: f64,
+    expected: f64,
+    count: Count<'_>,
+    shows_expected: bool,
+) -> laravel::Result<Option<String>> {
     let (reason, note) = (tidy(count.reason), tidy(count.note));
     let variance = php::round(counted - expected, 2);
 
@@ -264,7 +277,9 @@ fn different_opening(suggested: f64, is_steady: bool, hides_cash: bool) -> Strin
         return "Provide a reason for the different opening balance.".to_owned();
     }
     if is_steady {
-        return format!("This till was last opened with {suggested}. Give a reason for opening it with a different amount.");
+        return format!(
+            "This till was last opened with {suggested}. Give a reason for opening it with a different amount."
+        );
     }
 
     format!(

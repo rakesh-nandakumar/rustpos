@@ -1,0 +1,28 @@
+url /vellix/app/cart-discounts/create
+title Create Cart Discount
+heading Create Cart Discount
+subheading
+crumb Cart Discounts | url: /vellix/app/cart-discounts
+crumb Create
+Section | heading: Details | description: A cart discount rewards the whole basket: when the cart total crosses the minimum, the discount is applied automatically at checkout — the cashier does nothing. | columns: 3
+  TextInput data.name | label: Name | required: true | maxLength: 150 | span: full
+  TextInput data.min_cart_value | label: Minimum cart value | required: true | prefix: Rs. | helper: The cart must reach at least this much (net subtotal + VAT) before the discount applies.
+  Select data.discount_type_id | label: Discount type | required: true | live: change | helper: Percentage takes a % of the whole cart. Fixed takes the same flat amount off the cart regardless of its size. | searchable: true | options: 2 2=Fixed Amount; 1=Percentage
+  TextInput data.discount_value | label: Discount | required: true | helper: Flat amount taken off the whole cart (not per unit), e.g. Rs. 100 off the bill.
+  TextInput data.max_discount_amount | label: Maximum discount | placeholder: No limit | prefix: Rs. | helper: Optional ceiling — a percentage rule never takes more than this off a cart.
+  Toggle data.is_active | label: Is active | helper: On: this rule is offered to shoppers right now. Off: the rule is paused and does nothing, but its settings are kept for later.
+  DatePicker data.starts_at | label: Starts at | helper: Optional. The rule begins on this day; leave blank for no start date.
+  DatePicker data.ends_at | label: Ends at | helper: Optional. The rule stops applying after this day; leave blank for no end date.
+  Textarea data.description | label: Description | maxLength: 1000 | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.name = null
+data.min_cart_value = null
+data.discount_type_id = null
+data.discount_value = null
+data.max_discount_amount = null
+data.is_active = true
+data.starts_at = null
+data.ends_at = null
+data.description = null

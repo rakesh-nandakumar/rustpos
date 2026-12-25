@@ -1,0 +1,20 @@
+{
+  "id": "screens/stock-adjustments/serial-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments/create",
+        "press": [
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "1" } },
+          { "set": { "data.stock_batch_id": "1" } },
+          { "set": { "data.adjustment_reason_id": "2", "data.new_stock": "3" }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

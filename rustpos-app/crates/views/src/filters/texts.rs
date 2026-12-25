@@ -19,7 +19,12 @@ const SPACE: &str = " \n\r\t\u{b}\0";
 
 pub fn add(environment: &mut Environment<'_>) {
     environment.add_filter("trim", |value: &Value, letters: Option<&str>| {
-        text(value).trim_matches(among(letters)).to_owned()
+        let trimmed = text(value).trim_matches(among(letters)).to_owned();
+        // A slot stays HTML.
+        match value.is_safe() {
+            true => Value::from_safe_string(trimmed),
+            false => Value::from(trimmed),
+        }
     });
     environment.add_filter("ltrim", |value: &Value, letters: Option<&str>| {
         text(value).trim_start_matches(among(letters)).to_owned()
@@ -54,7 +59,10 @@ pub fn add(environment: &mut Environment<'_>) {
     environment.add_filter("plural", plural);
 
     environment.add_filter("md5", |value: &Value| {
-        Md5::digest(text(value)).iter().map(|byte| format!("{byte:02x}")).collect::<String>()
+        Md5::digest(text(value))
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect::<String>()
     });
     environment.add_filter("base64_encode", |value: &Value| {
         base64::engine::general_purpose::STANDARD.encode(text(value))
@@ -110,7 +118,11 @@ fn substr(value: &Value, from: i64, length: Option<i64>) -> String {
         None => count,
     };
 
-    letters.get(start as usize..end as usize).unwrap_or_default().iter().collect()
+    letters
+        .get(start as usize..end as usize)
+        .unwrap_or_default()
+        .iter()
+        .collect()
 }
 
 /// `str_pad($text, $length, $with, $side)`, where the side is PHP's constant: 0 left, 1 right, 2 both.
@@ -131,12 +143,19 @@ fn str_pad(value: &Value, length: usize, with: Option<&str>, side: Option<u8>) -
 fn str_replace(value: &Value, from: &Value, to: &Value) -> Result<String, Error> {
     let text_of = text(value);
     if from.kind() != ValueKind::Seq {
-        return Ok(if text(from).is_empty() { text_of } else { text_of.replace(&text(from), &text(to)) });
+        return Ok(if text(from).is_empty() {
+            text_of
+        } else {
+            text_of.replace(&text(from), &text(to))
+        });
     }
     let mut to_list = (to.kind() == ValueKind::Seq).then(|| to.values()).transpose()?;
     let mut out = text_of;
     for part in from.values()? {
-        let with = to_list.as_mut().map_or_else(|| text(to), |list| list.next().map_or_else(String::new, |with| text(&with)));
+        let with = to_list.as_mut().map_or_else(
+            || text(to),
+            |list| list.next().map_or_else(String::new, |with| text(&with)),
+        );
         if !text(&part).is_empty() {
             out = out.replace(&text(&part), &with);
         }
@@ -165,9 +184,15 @@ pub fn pattern(regex: &str) -> Result<Arc<Regex>, Error> {
     }
     let invalid = |detail: String| Error::new(ErrorKind::InvalidOperation, format!("{regex} is no pattern: {detail}"));
     let end = regex.rfind('/').filter(|end| *end > 0 && regex.starts_with('/'));
-    let (body, flags) = end.map(|end| (&regex[1..end], &regex[end + 1..])).ok_or_else(|| invalid("no slashes".into()))?;
+    let (body, flags) = end
+        .map(|end| (&regex[1..end], &regex[end + 1..]))
+        .ok_or_else(|| invalid("no slashes".into()))?;
     let flags = flags.replace('u', "");
-    let source = if flags.is_empty() { body.to_owned() } else { format!("(?{flags}){body}") };
+    let source = if flags.is_empty() {
+        body.to_owned()
+    } else {
+        format!("(?{flags}){body}")
+    };
     let compiled = Arc::new(Regex::new(&source.replace("\\/", "/")).map_err(|error| invalid(error.to_string()))?);
     read.insert(regex.to_owned(), Arc::clone(&compiled));
 
@@ -181,7 +206,9 @@ fn plural(value: &Value, count: Option<Value>) -> String {
     if count.abs() == 1 || word.is_empty() {
         return word;
     }
-    let before_y = word.strip_suffix('y').filter(|stem| !stem.ends_with(['a', 'e', 'i', 'o', 'u']));
+    let before_y = word
+        .strip_suffix('y')
+        .filter(|stem| !stem.ends_with(['a', 'e', 'i', 'o', 'u']));
 
     match before_y {
         Some(stem) => format!("{stem}ies"),

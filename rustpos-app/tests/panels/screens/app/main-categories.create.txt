@@ -1,0 +1,18 @@
+url /vellix/app/main-categories/create
+title Create Main Category
+heading Create Main Category
+subheading
+crumb Main Categories | url: /vellix/app/main-categories
+crumb Create
+Section | heading: Category | description: Main categories are the second-level groups of your catalog (e.g. Groceries, Beverages). They belong to departments and are offered when adding or editing a product, so keep names short and clear.
+  Select data.department_id | label: Department | required: true | helper: The department this main category belongs to. Required for all main categories. | searchable: true | options: 1 1=General
+  TextInput data.name | label: Name | required: true | maxLength: 100 | helper: Shown when picking a main category for a product.
+  Textarea data.description | label: Description | maxLength: 500 | span: full
+  Toggle data.is_active | label: Is active | helper: On: offered when picking a main category for a product. Off: existing products keep it, but it is no longer offered for new ones.
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.department_id = null
+data.name = null
+data.description = null
+data.is_active = true

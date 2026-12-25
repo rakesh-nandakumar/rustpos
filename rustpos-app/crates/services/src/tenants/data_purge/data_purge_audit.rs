@@ -1,4 +1,4 @@
-//! `DataPurgeAudit`: writes what an operator did into the tenant's audit log. An operator isn't
+//! `App\Services\Tenancy\DataPurge\DataPurgeAudit`: writes what an operator did into the tenant's audit log. An operator isn't
 //! one of the tenant's users, so the entry holds their email instead.
 
 use std::sync::Arc;

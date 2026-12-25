@@ -1,0 +1,25 @@
+url /vellix/app/cart-discounts
+title Cart Discounts
+heading Cart Discounts
+subheading
+crumb Cart Discounts | url: /vellix/app/cart-discounts
+crumb List
+page action create | label: New cart discount | url: /vellix/app/cart-discounts/create
+table | description: Information Every spend-and-save rule created here is shown in this list, live and paused alike. Rules are only ever created or edited in this screen; they are applied automatically to checkouts that cross the minimum cart value. Search by name, sort by any column, filter by Active, click a row to edit, or delete a rule you no longer need. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.validity.value | label: Running | placeholder: All | live: change | options: 3 now=Running now; upcoming=Starts later; ended=Has ended
+    Group
+      Select tableFilters.discount_type_id.value | label: Discount type | placeholder: All | live: change | options: 2 2=Fixed Amount; 1=Percentage
+  column name | label: Name | sortable: true
+  column min_cart_value | label: Min. cart | sortable: true
+  column discountType.name | label: Discount type
+  column discount_value | label: Discount
+  column max_discount_amount | label: Max. discount
+  column starts_at | label: Starts at
+  column ends_at | label: Ends at
+  column is_active | label: Active
+  rows 0
+  empty | heading: No cart discounts yet | description: A rule that discounts the whole basket will appear here.

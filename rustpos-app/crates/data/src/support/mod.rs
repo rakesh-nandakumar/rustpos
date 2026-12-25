@@ -2,6 +2,7 @@
 
 pub mod ascii;
 pub mod cache_lock;
+pub mod catalogue_taxonomy;
 pub mod cheque;
 pub mod clock;
 pub mod deals;
@@ -28,6 +29,7 @@ pub mod serialized;
 pub mod settings;
 pub mod shared;
 pub mod stored_image;
+pub mod tenant_data_migrations;
 pub mod tenant_features;
 pub mod text;
 pub mod whats_app;

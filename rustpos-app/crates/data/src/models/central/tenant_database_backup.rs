@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "tenant_database_backups", morph = "App\\Models\\Central\\TenantDatabaseBackup", hooks)]
+#[model(
+    connection = "shared",
+    table = "tenant_database_backups",
+    morph = "App\\Models\\Central\\TenantDatabaseBackup",
+    hooks
+)]
 pub struct TenantDatabaseBackup {
     pub id: u64,
     pub uuid: String,

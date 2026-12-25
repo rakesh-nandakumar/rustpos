@@ -10,7 +10,7 @@ import { colorClasses } from '../ui/colors';
 import { Html } from '../ui/Html';
 import { Icon } from '../ui/Icon';
 import { grid, Section } from '../ui/layout';
-import { Cells, Inline, Schema } from './Schema';
+import { Cells, Component, Inline, Schema, useHiddenJs } from './Schema';
 
 type Layout = ComponentType<{ node: ComponentNode }>;
 
@@ -46,6 +46,55 @@ function GridComponent({ node }: { node: ComponentNode }) {
     return (
         <div {...(node.props?.extraAttributes as object)}>
             <Schema nodes={node.children} columns={node.props?.columns} />
+        </div>
+    );
+}
+
+function Fieldset({ node }: { node: ComponentNode }) {
+    const { columns, contained, extraAttributes, hiddenLabel, label } = node.props ?? {};
+
+    return (
+        <fieldset
+            {...(extraAttributes as object)}
+            className={cn(
+                'fi-fieldset fi-sc-fieldset',
+                hiddenLabel && 'fi-fieldset-label-hidden',
+                contained === false && 'fi-fieldset-not-contained',
+            )}
+        >
+            {label && <legend>{label}</legend>}
+            <Schema nodes={node.children} columns={columns} />
+        </fieldset>
+    );
+}
+
+function Flex({ node }: { node: ComponentNode }) {
+    const { alignment, dense, extraAttributes, from, verticalAlignment } = node.props ?? {};
+
+    return (
+        <div
+            {...(extraAttributes as object)}
+            className={cn(
+                'fi-sc-flex',
+                dense && 'fi-dense',
+                `fi-from-${from ?? 'default'}`,
+                verticalAlignment && `fi-vertical-align-${verticalAlignment}`,
+                alignment && `fi-align-${alignment}`,
+            )}
+        >
+            {node.children?.map((child) => (
+                <FlexItem key={child.key} node={child} />
+            ))}
+        </div>
+    );
+}
+
+function FlexItem({ node }: { node: ComponentNode }) {
+    const hidden = useHiddenJs(node);
+
+    return (
+        <div className={cn(node.props?.grow !== false && 'fi-growable', hidden && 'fi-hidden')}>
+            <Component node={node} />
         </div>
     );
 }
@@ -187,6 +236,8 @@ function FormComponent({ node }: { node: ComponentNode }) {
 export const layouts: Partial<Record<Kind, Layout>> = {
     Actions: ActionsComponent,
     Callout,
+    Fieldset,
+    Flex,
     Form: FormComponent,
     Grid: GridComponent,
     Group: GridComponent,

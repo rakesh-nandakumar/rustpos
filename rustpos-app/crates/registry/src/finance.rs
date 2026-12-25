@@ -10,10 +10,33 @@ struct Expense;
 impl Fields for Expense {
     type Model = data::models::finance::Expense;
 
-    const FILLABLE: &'static [&'static str] = &["branch_id", "category_id", "amount", "expense_date", "reference", "description", "payment_status", "payment_method_id", "attachment_path", "is_template", "is_active", "recurrence", "next_occurrence_date", "template_id", "occurrence_date", "created_at", "updated_at", "deleted_at"];
+    const FILLABLE: &'static [&'static str] = &[
+        "branch_id",
+        "category_id",
+        "amount",
+        "expense_date",
+        "reference",
+        "description",
+        "payment_status",
+        "payment_method_id",
+        "attachment_path",
+        "is_template",
+        "is_active",
+        "recurrence",
+        "next_occurrence_date",
+        "template_id",
+        "occurrence_date",
+        "created_at",
+        "updated_at",
+        "deleted_at",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::finance::Expense>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::finance::Expense>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::finance::Expense as Row;
 
         match name {
@@ -49,35 +72,64 @@ pub(crate) const EXPENSE: ModelEntry = ModelEntry {
     fillable: Expense::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["expense_date", "next_occurrence_date", "occurrence_date"],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "category",
-            kind: RelationKind::BelongsTo { foreign_key: "category_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "category_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Finance\\ExpenseCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "paymentMethod",
-            kind: RelationKind::BelongsTo { foreign_key: "payment_method_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "payment_method_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\PaymentMethod",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "branch",
-            kind: RelationKind::BelongsTo { foreign_key: "branch_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "branch_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
     ],
     query: |without| Box::pin(async move { Ok(data::models::finance::Expense::scoped_without(without).await?.into()) }),
@@ -98,7 +150,11 @@ impl Fields for ExpenseCategory {
     const FILLABLE: &'static [&'static str] = &["name", "code", "classification", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::finance::ExpenseCategory>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::finance::ExpenseCategory>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::finance::ExpenseCategory as Row;
 
         match name {
@@ -122,17 +178,29 @@ pub(crate) const EXPENSE_CATEGORY: ModelEntry = ModelEntry {
     fillable: ExpenseCategory::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::finance::ExpenseCategory::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::finance::ExpenseCategory::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ExpenseCategory>,
     update: kit::update::<ExpenseCategory>,
     force_create: kit::force_create::<ExpenseCategory>,
@@ -147,10 +215,27 @@ struct OtherIncome;
 impl Fields for OtherIncome {
     type Model = data::models::finance::OtherIncome;
 
-    const FILLABLE: &'static [&'static str] = &["branch_id", "category_id", "amount", "income_date", "reference", "description", "payment_status", "payment_method_id", "attachment_path", "created_at", "updated_at", "deleted_at"];
+    const FILLABLE: &'static [&'static str] = &[
+        "branch_id",
+        "category_id",
+        "amount",
+        "income_date",
+        "reference",
+        "description",
+        "payment_status",
+        "payment_method_id",
+        "attachment_path",
+        "created_at",
+        "updated_at",
+        "deleted_at",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::finance::OtherIncome>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::finance::OtherIncome>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::finance::OtherIncome as Row;
 
         match name {
@@ -180,38 +265,73 @@ pub(crate) const OTHER_INCOME: ModelEntry = ModelEntry {
     fillable: OtherIncome::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["income_date"],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "category",
-            kind: RelationKind::BelongsTo { foreign_key: "category_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "category_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Finance\\OtherIncomeCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "paymentMethod",
-            kind: RelationKind::BelongsTo { foreign_key: "payment_method_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "payment_method_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\PaymentMethod",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "branch",
-            kind: RelationKind::BelongsTo { foreign_key: "branch_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "branch_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::finance::OtherIncome::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::finance::OtherIncome::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<OtherIncome>,
     update: kit::update::<OtherIncome>,
     force_create: kit::force_create::<OtherIncome>,
@@ -229,7 +349,11 @@ impl Fields for OtherIncomeCategory {
     const FILLABLE: &'static [&'static str] = &["name", "code", "classification", "is_active"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::finance::OtherIncomeCategory>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::finance::OtherIncomeCategory>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::finance::OtherIncomeCategory as Row;
 
         match name {
@@ -253,17 +377,29 @@ pub(crate) const OTHER_INCOME_CATEGORY: ModelEntry = ModelEntry {
     fillable: OtherIncomeCategory::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::finance::OtherIncomeCategory::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::finance::OtherIncomeCategory::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<OtherIncomeCategory>,
     update: kit::update::<OtherIncomeCategory>,
     force_create: kit::force_create::<OtherIncomeCategory>,

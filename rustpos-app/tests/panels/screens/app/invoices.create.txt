@@ -1,0 +1,40 @@
+url /vellix/app/invoices/create
+title Create Invoice
+heading Create Invoice
+subheading
+crumb Invoices | url: /vellix/app/invoices
+crumb Create
+Section | heading: Order | description: Who the invoice is for, which branch sold the goods, and any discount on the whole bill. The invoice is the document that records the sale. | columns: 3
+  Select data.customer_id | label: Customer | required: true | helper: Search by name, phone or NIC — or add a new customer with the + button. | searchable: true | options: 50 64=Ankunding Holdings; 7=Armstrong Mart; 20=Arnoldo Schulist; 49=Augustine Langworth; 67=Batz Mart; 13=Bauch (Pvt) Ltd; 37=Billy Nikolaus; 44=Blanca Jaskolski DDS; 33=Bridget Frami III; 51=Cassandre Rutherford; 71=Clemens Walsh; 18=Clotilde Marquardt
+  Select data.branch_id | label: Branch | required: true | helper: The branch that sold the goods — stock is deducted and the sale is reported there. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  TextInput data.discount | label: Order discount | prefix: Rs. | helper: A set amount off the whole invoice, on top of any line discounts.
+  Textarea data.note | label: Note | maxLength: 500 | span: full
+Section | heading: Items | description: The goods being sold — one line per product. Prices are re-checked against the catalog when the invoice is saved.
+  Repeater data.items | label: Items | columns: 3 | span: full
+    add add | label: Add item | color: gray
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino | span: full
+      TextInput data.items.*.quantity | label: Quantity | required: true
+      TextInput data.items.*.unit_price | label: Unit price | required: true | prefix: Rs. | helper: Repriced from the catalog on save.
+Section | heading: Payments | description: How the customer is paying — add one entry per payment method. A payment can never exceed the invoice total. | collapsed: true
+  Repeater data.payments | label: Payments | columns: 2 | span: full
+    add add | label: Add payment | color: gray
+Section | heading: Credit, vouchers & loyalty | description: Ways to reduce the bill without changing the items — the customer's credit notes, vouchers and loyalty points. | collapsed: true | columns: 3
+  Select data.credit_note_ids | label: Apply credit notes | multiple: true | helper: Money the customer is owed from a previous return, applied to this bill. Only notes belonging to the selected customer are offered. | searchable: true | options: 82 1=CN-202600001 — Rs. 217.87; 2=CN-202600002 — Rs. 2,023.87; 3=CN-202600003 — Rs. 64,337.26; 4=CN-202600004 — Rs. 1,197.28; 5=CN-202600005 — Rs. 3,326.47; 6=CN-202600006 — Rs. 5,517.19; 7=CN-202600007 — Rs. 379.03; 8=CN-202600008 — Rs. 942.13; 9=CN-202600009 — Rs. 659.87; 10=CN-202600010 — Rs. 1,502.63; 11=CN-202600011 — Rs. 577.08; 12=CN-202600012 — Rs. 601.39
+  TextInput data.voucher_codes | label: Voucher codes | maxLength: 255 | helper: Voucher codes the customer wants to use on this bill — separate multiple with commas.
+  TextInput data.redeem_points | label: Redeem loyalty points | helper: Loyalty points the customer is spending on this bill — they come off the customer's balance and reduce the total.
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.customer_id = null
+data.branch_id = null
+data.discount = 0
+data.note = null
+data.items.*.product_id = null
+data.items.*.quantity = 1
+data.items.*.unit_price = null
+data.items.*.vat_rate = 0
+data.payments = []
+data.credit_note_ids = []
+data.voucher_codes = null
+data.redeem_points = 0

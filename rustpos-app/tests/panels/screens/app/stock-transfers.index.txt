@@ -1,0 +1,135 @@
+url /vellix/app/stock-transfers
+title Stock Transfers
+heading Stock Transfers
+subheading
+crumb Stock Transfers | url: /vellix/app/stock-transfers
+crumb List
+page action create | label: New stock transfer | url: /vellix/app/stock-transfers/create
+table | description: Information Every transfer between branches is listed here — which product and lot moved, in what quantity, for what reason. Delete a transfer and both branches are put back exactly as before. Filter by source branch, search by product, or export. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.direction.value | label: Direction | placeholder: All | live: change | options: 2 outward=Outward; inward=Inward
+    Group
+      Select tableFilters.transfer_type.value | label: Transfer Type | placeholder: All | live: change | options: 2 internal=Internal; external=External
+    Group
+      Select tableFilters.from_branch_id.value | label: From Branch | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.to_branch_id.value | label: To branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.product_id.value | label: Product | placeholder: All | live: change | searchable: true
+  column direction | label: Direction
+  column transfer_type | label: Type
+  column source_name | label: From
+  column destination_name | label: To
+  column product.name | label: Product
+  column quantity | label: Quantity
+  column reason.name | label: Reason
+  column created_at | label: Created at | sortable: true
+  rows 25
+  row 7
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Galle Branch
+    cell destination_name | text: Colombo City Store
+    cell product.name | text: Enamel Paint 1L
+    cell quantity | text: 10.64 EACH
+    cell reason.name | text: Branch Replenishment
+    cell created_at | text: Dec 23, 2026 10:10:50
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 1
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Galle Branch
+    cell destination_name | text: Colombo City Store
+    cell product.name | text: Energy Drink 250ml
+    cell quantity | text: 10.37 EACH
+    cell reason.name | text: Branch Replenishment
+    cell created_at | text: Dec 19, 2026 09:37:27
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 23
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Galle Branch
+    cell destination_name | text: Kandy Branch
+    cell product.name | text: Spirit Level 60cm
+    cell quantity | text: 22.11 EACH
+    cell reason.name | text: Other
+    cell created_at | text: Dec 15, 2026 19:42:28
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 24
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Galle Branch
+    cell destination_name | text: Colombo City Store
+    cell product.name | text: Utility Knife
+    cell quantity | text: 18.62 EACH
+    cell reason.name | text: Branch Replenishment
+    cell created_at | text: Dec 14, 2026 19:25:57
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 16
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Colombo City Store
+    cell destination_name | text: Galle Branch
+    cell product.name | text: Large Shopping Bag
+    cell quantity | text: 71.55 EACH
+    cell reason.name | text: Other
+    cell created_at | text: Dec 13, 2026 16:49:08
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 21
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Colombo City Store
+    cell destination_name | text: Galle Branch
+    cell product.name | text: Hair Dryer 1800W
+    cell quantity | text: 16.2 EACH
+    cell reason.name | text: Other
+    cell created_at | text: Dec 10, 2026 17:20:40
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 11
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Colombo City Store
+    cell destination_name | text: Kandy Branch
+    cell product.name | text: Wood Varnish 1L
+    cell quantity | text: 16 EACH
+    cell reason.name | text: Branch Replenishment
+    cell created_at | text: Dec 5, 2026 09:50:58
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 22
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Galle Branch
+    cell destination_name | text: Colombo City Store
+    cell product.name | text: Canned Baked Beans 400g
+    cell quantity | text: 39 EACH
+    cell reason.name | text: Other
+    cell created_at | text: Nov 29, 2026 19:45:15
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 9
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Galle Branch
+    cell destination_name | text: Colombo City Store
+    cell product.name | text: Men's Cargo Shorts
+    cell quantity | text: 9.25 EACH
+    cell reason.name | text: Internal Transfer
+    cell created_at | text: Nov 24, 2026 19:16:09
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 6
+    cell direction
+    cell transfer_type | text: Internal | badge: true | color: info
+    cell source_name | text: Kandy Branch
+    cell destination_name | text: Colombo City Store
+    cell product.name | text: Circuit Breaker 20A
+    cell quantity | text: 34.58 EACH
+    cell reason.name | text: Other
+    cell created_at | text: Nov 24, 2026 19:11:33
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal delete | context: {"table":true,"recordKey":"7"}
+  heading Delete stock transfer
+  description Are you sure you would like to do this?
+  content
+  submit Delete

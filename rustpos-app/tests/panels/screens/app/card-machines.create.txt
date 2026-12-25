@@ -1,0 +1,28 @@
+url /vellix/app/card-machines/create
+title Create Card Machine
+heading Create Card Machine
+subheading
+crumb Card Machines | url: /vellix/app/card-machines
+crumb Create
+Section | heading: Card machine | description: A card machine is a bank card terminal at the counter. Once a branch has one, every card payment at its tills names the machine it was taken on, so each machine's takings can be checked against what the bank settles. | columns: 2
+  TextInput data.identifier | label: Identifier | disabled: true | placeholder: Generated automatically | helper: A short code for this machine in reports. Assigned when the machine is saved.
+  TextInput data.name | label: Name | required: true | placeholder: Front counter | maxLength: 100 | helper: What the cashier sees when asked which machine a card was paid on.
+  Select data.branch_id | label: Branch | required: true | helper: The branch whose tills use this machine. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  TextInput data.provider | label: Bank / provider | placeholder: Commercial Bank | maxLength: 100
+  TextInput data.terminal_id | label: Terminal ID (TID) | maxLength: 50 | helper: Printed on every slip — matches a settlement to this machine.
+  TextInput data.merchant_id | label: Merchant ID (MID) | maxLength: 50
+  Textarea data.notes | label: Notes | maxLength: 500 | span: full
+  Toggle data.is_active | label: Active | helper: ON: cashiers can pick this machine for a card payment. OFF: it is no longer offered; its balance and history stay.
+  Toggle data.is_ta_machine | label: Archive machine | helper: ON: a POS sale paid on this machine is automatically added to Archived Invoices and left out of normal invoice lists and reports.
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.identifier = null
+data.name = null
+data.branch_id = null
+data.provider = null
+data.terminal_id = null
+data.merchant_id = null
+data.notes = null
+data.is_active = true
+data.is_ta_machine = false

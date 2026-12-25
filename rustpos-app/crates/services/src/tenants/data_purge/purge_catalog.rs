@@ -1,4 +1,6 @@
-//! `PurgeCatalog`: what an operator can pick, and the check of what they picked.
+//! `App\Services\Tenancy\DataPurge\PurgeCatalog`: what an operator can pick, and the check of what they picked.
+//!
+//! Also ports `App\Services\Tenancy\DataPurge\PurgeSeedScopes`.
 
 use std::collections::{BTreeMap, HashSet};
 
@@ -214,7 +216,7 @@ pub async fn normalize(input: &Value, tenant_id: u64) -> laravel::Result<Vec<Sel
     let mut seen = HashSet::new();
     let mut selections = Vec::with_capacity(items.len());
     for (index, item) in items {
-        let category = item["key"].as_str().and_then(purge_config::category);
+        let category = item["key"].as_str().and_then(purge_config::offered);
         let Some(category) = category else {
             return Err(exceptions::invalid(
                 format!("selections.{index}.key"),

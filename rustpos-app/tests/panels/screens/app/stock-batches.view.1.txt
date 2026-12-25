@@ -1,0 +1,45 @@
+url /vellix/app/stock-batches/1
+title View Stock Batch
+heading View Stock Batch
+subheading
+crumb Stock Batches | url: /vellix/app/stock-batches
+crumb View
+page action editPricing | label: Edit pricing
+Section | columns: 3
+  TextEntry internal_batch_number | label: Internal batch number | text: BATCH-000001
+  TextEntry product.name | label: Name | text: Novaris X1 Smartphone
+  TextEntry branch.name | label: Name | text: Colombo City Store
+  TextEntry batch_cost | label: Cost Price | text: 98,554.380000
+  TextEntry sale_price | label: Selling Price | text: 156,435.53
+  TextEntry available_quantity | label: Available quantity | text: 7 EACH
+  TextEntry expiry_date | label: Expiry date | placeholder: —
+  TextEntry status.name | label: Name | text: Active | badge: true | color: green
+Section | heading: Movement History
+  RepeatableEntry movements | label: Movements | columns: 3 | span: full
+    row
+      TextEntry movements.0.movementType.name | label: Type | text: Purchase (GRN)
+      TextEntry movements.0.quantity_change | label: Quantity change | text: 4 EACH
+      TextEntry movements.0.created_at | label: Created at | text: Nov 20, 2026 08:52:44
+    row
+      TextEntry movements.1.movementType.name | label: Type | text: Sale
+      TextEntry movements.1.quantity_change | label: Quantity change | text: -1 EACH
+      TextEntry movements.1.created_at | label: Created at | text: Aug 14, 2026 19:09:16
+    row
+      TextEntry movements.2.movementType.name | label: Type | text: Sale
+      TextEntry movements.2.quantity_change | label: Quantity change | text: -1 EACH
+      TextEntry movements.2.created_at | label: Created at | text: Aug 1, 2026 10:16:07
+    row
+      TextEntry movements.3.movementType.name | label: Type | text: Purchase (GRN)
+      TextEntry movements.3.quantity_change | label: Quantity change | text: 5 EACH
+      TextEntry movements.3.created_at | label: Created at | text: Jun 23, 2026 09:00:00
+modal editPricing | context: {}
+  heading Edit pricing
+  description Updates inventory pricing and future sales costs. Existing invoice costs, confirmed GRNs and supplier balances are preserved.
+  content
+  submit Submit
+  TextInput mountedActions.0.data.batch_cost | label: Cost Price | helper: Leave blank for unknown cost. Enter 0 for verified zero cost.
+  TextInput mountedActions.0.data.sale_price | label: Selling Price | required: true
+  data.batch_cost = 98554.38
+  data.sale_price = 156435.53
+  data.discount_limit_price = null
+  data.min_sale_price = null

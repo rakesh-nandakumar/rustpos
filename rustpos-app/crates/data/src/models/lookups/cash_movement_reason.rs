@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, Changes, Draft, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "cash_movement_reasons", morph = "App\\Models\\Lookups\\CashMovementReason", hooks)]
+#[model(
+    connection = "shared",
+    table = "cash_movement_reasons",
+    morph = "App\\Models\\Lookups\\CashMovementReason",
+    hooks
+)]
 pub struct CashMovementReason {
     pub id: u64,
     pub tenant_id: Option<u64>,
@@ -75,6 +80,10 @@ use crate::support::text;
 
 impl CashMovementReason {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(text::eq("cash_movement_reasons.code", code)?).first().await
+        Self::scoped()
+            .await?
+            .filter(text::eq("cash_movement_reasons.code", code)?)
+            .first()
+            .await
     }
 }

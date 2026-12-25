@@ -1,0 +1,37 @@
+url /admin/tenants/1/database
+title Database — Vellix Global
+heading Database — Vellix Global
+subheading
+crumb Tenants | url: /admin/tenants
+crumb Vellix Global | url: /admin/tenants/1/edit
+crumb Database — Vellix Global
+page action exportDatabase | label: Export database | icon: heroicon-o-arrow-down-tray
+page action importDatabase | label: Import database | icon: heroicon-o-arrow-up-tray | color: warning
+page action migrateToTestServer | label: Migrate to test server | icon: heroicon-o-server-stack | color: danger
+page action backups | label: Database Backups | url: /admin/tenant-database-backups?filters%5Btenant_id%5D%5Bvalue%5D=1
+page html | text: Settings Entitlements Data Database Tenants Vellix Global Database — Vellix Global Database — Vellix Global Export database Import database Migrate to test server Database Backups Settings Entitlements Data Database Portable business database Export all database records and settings for Vellix Global. The SQL contains business tables without a tenant ID column and can be imported into another live or test workspace using the same application schema. Import replaces the destination’s data, users, permissions and settings. Its business name, workspace address and live/test relationship stay the same. The previous database is saved first in Database Backups, including when a replacement fails. Download that SQL and import it here to restore a previous version. Files contain confidential business data, password hashes and MFA secrets. Uploaded images and documents are stored separately and are not bundled. Managed file references use portable paths and are assigned to the destination’s own storage directory on import. Copy the original uploaded files into that directory separately so images and documents are available. Database IDs are assigned afresh on import; public identifiers are renewed when they conflict with another workspace. Existing sessions are signed out. Device tokens are invalidated, and passkeys already used by another workspace must be registered again. Passwords and authenticator MFA are transferred.
+modal exportDatabase | context: {}
+  heading Export business database
+  description Prepare a private SQL backup in the background. You can follow progress, continue working, or cancel while it runs. The file contains confidential business and authentication data. Uploaded images and documents are not bundled.
+  content
+  submit Start export
+modal importDatabase | context: {}
+  heading Replace this business database
+  description This replaces all business data, users, access rules and settings. The destination name, address and live/test identity stay the same. A downloadable backup is saved first. Users must sign in again; imported passwords and MFA apply. Device tokens are invalidated and conflicting passkeys require registration again.
+  content
+  submit Validate, back up & replace
+  FileUpload mountedActions.0.data.database_file | label: Business database (.sql) | required: true | live: change | helper: Use an unchanged Master Control SQL export from the same application schema. Includes all business database rows and settings. Uploaded images/documents are separate files and are not bundled. This file contains confidential data, password hashes and MFA secrets.
+  Textarea mountedActions.0.data.database_preview | label: Selected database | disabled: true | span: full
+  TextInput mountedActions.0.data.confirm_name | label: Type the destination business name | required: true
+  Toggle mountedActions.0.data.confirm_replace | label: I understand this replaces the entire business database | required: true
+  data.database_file = []
+  data.database_preview = null
+  data.confirm_name = null
+  data.confirm_replace = false
+modal migrateToTestServer | context: {}
+  heading Migrate Vellix Global to the test server?
+  description This tenant's data in the test server database (leomclxr_vellix_point_test) — its business records, users, access rules and settings — is permanently deleted and replaced by a copy of its live data. Every other tenant on the test server, and the test server's own settings, permissions and Master Control admins, stay exactly as they are. Live is only read, never changed. This tenant's users sign in to the test server again afterwards. Uploaded images and documents are not copied.
+  content { if (seconds > 0) seconds-- $store.confirmCountdown = seconds if (seconds 0" x-text="`Confirm unlocks in ${seconds}…`"> You can confirm now.
+  submit Replace on test server
+  Toggle mountedActions.0.data.confirm_wipe | label: I understand this tenant's data on the test server is replaced | required: true
+  data.confirm_wipe = false

@@ -3,6 +3,9 @@
 //!
 //! Hooks run for writes of one model. A write through a query fills nothing in, as in Eloquent,
 //! except that Eloquent's bulk `update` sets `updated_at`: use [`touch`] there.
+//!
+//! Also ports `App\Models\Concerns\Auditable`, `App\Models\Concerns\BelongsToTenant` and
+//! `App\Models\Concerns\BranchScoped`.
 
 use laravel::db::{IntoExpr, Values};
 use laravel::model::{Changes, Column, Draft};

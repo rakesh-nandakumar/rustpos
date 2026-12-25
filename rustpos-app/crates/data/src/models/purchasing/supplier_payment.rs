@@ -7,11 +7,16 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "supplier_payments", morph = "App\\Models\\Purchasing\\SupplierPayment", hooks)]
+#[model(
+    connection = "shared",
+    table = "supplier_payments",
+    morph = "App\\Models\\Purchasing\\SupplierPayment",
+    hooks
+)]
 pub struct SupplierPayment {
     pub id: u64,
     #[default]
@@ -69,7 +74,12 @@ pub struct SupplierPayment {
 
 impl SupplierPayment {
     pub const MODULE: &'static str = "isms_supplier_payments";
-    pub const STATUSES: &'static [(&'static str, &'static str)] = &[("pending", "Pending / cheque issued"), ("paid", "Paid / cleared"), ("bounced", "Bounced"), ("cancelled", "Cancelled / stopped")];
+    pub const STATUSES: &'static [(&'static str, &'static str)] = &[
+        ("pending", "Pending / cheque issued"),
+        ("paid", "Paid / cleared"),
+        ("bounced", "Bounced"),
+        ("cancelled", "Cancelled / stopped"),
+    ];
 }
 
 impl Scoped for SupplierPayment {

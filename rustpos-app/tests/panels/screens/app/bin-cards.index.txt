@@ -1,0 +1,256 @@
+url /vellix/app/bin-cards
+title Stock Movements
+heading Stock Movements
+subheading
+crumb Stock Movements | url: /vellix/app/bin-cards
+crumb List
+table | description: Information The bin card is the complete history of every stock movement for each product — receipts, sales, returns, adjustments, transfers and damages, in date order, with the quantity remaining after each movement. Nothing here can be edited; it is the audit trail of your stock. Filter by movement type, product or reference, search, and export for your records. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.movement_type_id.value | label: Movement Type | placeholder: All | live: change | options: 20 17=Adjustment; 4=Adjustment Reversal (Admin Delete); 15=Customer Return — Restock; 6=Damage Reversal (Admin Delete); 20=Damage Write-off; 1=GRN Reversal (Admin Delete); 2=Invoice Reversal (Admin Delete); 10=Production completed goods; 9=Production material consumption; 11=Production material reversal; 12=Production output reversal; 13=Purchase (GRN)
+    Group
+      Select tableFilters.product_id.value | label: Product id | placeholder: All | live: change | options: 154 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable
+    Group
+      TextInput tableFilters.reference_number.value | label: Reference | live: 500
+    Group
+      Select tableFilters.direction.value | label: Stock in / out | placeholder: All | live: change | options: 2 in=Stock in (received, returned, added); out=Stock out (sold, issued, removed)
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.created_by.value | label: Done by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+  column created_at | label: Created at | sortable: true
+  column product.name | label: Product
+  column branch.name | label: Branch
+  column movementType.name | label: Type
+  column quantity_change | label: Qty Change
+  column quantity_after | label: Qty After
+  column reference_number | label: Reference
+  column creator.name | label: Recorded By
+  rows 1666
+  row 537
+    cell created_at | text: Dec 31, 2026 19:35:41
+    cell product.name | text: Bathroom Faucet
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 23 MTR | color: success
+    cell quantity_after | text: 154 MTR
+    cell reference_number | text: DOC-00025
+    cell creator.name | text: Admin User
+  row 536
+    cell created_at | text: Dec 31, 2026 19:35:41
+    cell product.name | text: Phone Case Clear
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 48 EACH | color: success
+    cell quantity_after | text: 80 EACH
+    cell reference_number | text: DOC-00025
+    cell creator.name | text: Admin User
+  row 535
+    cell created_at | text: Dec 31, 2026 19:35:41
+    cell product.name | text: Kids Shorts Set
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 55 EACH | color: success
+    cell quantity_after | text: 158 EACH
+    cell reference_number | text: DOC-00025
+    cell creator.name | text: Admin User
+  row 534
+    cell created_at | text: Dec 31, 2026 19:35:41
+    cell product.name | text: Men's Sneakers
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 13 PAIR | color: success
+    cell quantity_after | text: 70.16 PAIR
+    cell reference_number | text: DOC-00025
+    cell creator.name | text: Admin User
+  row 533
+    cell created_at | text: Dec 31, 2026 19:35:41
+    cell product.name | text: Milk Powder 400g
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 22 EACH | color: success
+    cell quantity_after | text: 141 EACH
+    cell reference_number | text: DOC-00025
+    cell creator.name | text: Admin User
+  row 532
+    cell created_at | text: Dec 31, 2026 19:35:41
+    cell product.name | text: Kids School Uniform
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 20 EACH | color: success
+    cell quantity_after | text: 113 EACH
+    cell reference_number | text: DOC-00025
+    cell creator.name | text: Admin User
+  row 531
+    cell created_at | text: Dec 31, 2026 19:35:41
+    cell product.name | text: PVC Elbow Joint
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 12 MTR | color: success
+    cell quantity_after | text: 83 MTR
+    cell reference_number | text: DOC-00025
+    cell creator.name | text: Admin User
+  row 530
+    cell created_at | text: Dec 31, 2026 19:35:41
+    cell product.name | text: Cheese Toastie
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 52 EACH | color: success
+    cell quantity_after | text: 88 EACH
+    cell reference_number | text: DOC-00025
+    cell creator.name | text: Admin User
+  row 590
+    cell created_at | text: Dec 31, 2026 12:20:12
+    cell product.name | text: Claw Hammer
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 57 EACH | color: success
+    cell quantity_after | text: 216.75 EACH
+    cell reference_number | text: DOC-00036
+    cell creator.name | text: Admin User
+  row 589
+    cell created_at | text: Dec 31, 2026 12:20:12
+    cell product.name | text: Zentek Spark Smartphone
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 8 EACH | color: success
+    cell quantity_after | text: 23 EACH
+    cell reference_number | text: DOC-00036
+    cell creator.name | text: Admin User
+  row 588
+    cell created_at | text: Dec 31, 2026 12:20:12
+    cell product.name | text: Cheese Slices 200g
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 66 EACH | color: success
+    cell quantity_after | text: 264 EACH
+    cell reference_number | text: DOC-00036
+    cell creator.name | text: Admin User
+  row 587
+    cell created_at | text: Dec 31, 2026 12:20:12
+    cell product.name | text: Gift Wrapping Paper Sheet
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 24 EACH | color: success
+    cell quantity_after | text: 116 EACH
+    cell reference_number | text: DOC-00036
+    cell creator.name | text: Admin User
+  row 586
+    cell created_at | text: Dec 31, 2026 12:20:12
+    cell product.name | text: Circuit Breaker 20A
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 16 EACH | color: success
+    cell quantity_after | text: 115 EACH
+    cell reference_number | text: DOC-00036
+    cell creator.name | text: Admin User
+  row 585
+    cell created_at | text: Dec 31, 2026 12:20:12
+    cell product.name | text: Vegetable Ghee 500g
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 83 LTR | color: success
+    cell quantity_after | text: 171 LTR
+    cell reference_number | text: DOC-00036
+    cell creator.name | text: Admin User
+  row 516
+    cell created_at | text: Dec 25, 2026 09:59:34
+    cell product.name | text: Cafe Latte
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 31 EACH | color: success
+    cell quantity_after | text: 169.06 EACH
+    cell reference_number | text: DOC-00021
+    cell creator.name | text: Admin User
+  row 515
+    cell created_at | text: Dec 25, 2026 09:59:34
+    cell product.name | text: Small Gift Box
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 53 EACH | color: success
+    cell quantity_after | text: 176 EACH
+    cell reference_number | text: DOC-00021
+    cell creator.name | text: Admin User
+  row 514
+    cell created_at | text: Dec 25, 2026 09:59:34
+    cell product.name | text: Paint Brush Set 3pc
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 14 EACH | color: success
+    cell quantity_after | text: 154 EACH
+    cell reference_number | text: DOC-00021
+    cell creator.name | text: Admin User
+  row 513
+    cell created_at | text: Dec 25, 2026 09:59:34
+    cell product.name | text: Orbiq Vision Smartphone
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 4 EACH | color: success
+    cell quantity_after | text: 9 EACH
+    cell reference_number | text: DOC-00021
+    cell creator.name | text: Admin User
+  row 512
+    cell created_at | text: Dec 25, 2026 09:59:34
+    cell product.name | text: Mineral Water 1.5L
+    cell branch.name | text: Colombo City Store
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 110 EACH | color: success
+    cell quantity_after | text: 214 EACH
+    cell reference_number | text: DOC-00021
+    cell creator.name | text: Admin User
+  row 529
+    cell created_at | text: Dec 24, 2026 12:30:37
+    cell product.name | text: USB-C Cable 1m
+    cell branch.name | text: Kandy Branch
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 28 EACH | color: success
+    cell quantity_after | text: 89 EACH
+    cell reference_number | text: DOC-00024
+    cell creator.name | text: Admin User
+  row 528
+    cell created_at | text: Dec 24, 2026 12:30:37
+    cell product.name | text: Women's Cardigan
+    cell branch.name | text: Kandy Branch
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 22 EACH | color: success
+    cell quantity_after | text: 161 EACH
+    cell reference_number | text: DOC-00024
+    cell creator.name | text: Admin User
+  row 527
+    cell created_at | text: Dec 24, 2026 12:30:37
+    cell product.name | text: Compuform Desktop Tower PC
+    cell branch.name | text: Kandy Branch
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 7 EACH | color: success
+    cell quantity_after | text: 20 EACH
+    cell reference_number | text: DOC-00024
+    cell creator.name | text: Admin User
+  row 526
+    cell created_at | text: Dec 24, 2026 12:30:37
+    cell product.name | text: Blueberry Muffin
+    cell branch.name | text: Kandy Branch
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 57 EACH | color: success
+    cell quantity_after | text: 177 EACH
+    cell reference_number | text: DOC-00024
+    cell creator.name | text: Admin User
+  row 525
+    cell created_at | text: Dec 24, 2026 12:30:37
+    cell product.name | text: Emulsion Paint 4L
+    cell branch.name | text: Kandy Branch
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 56 EACH | color: success
+    cell quantity_after | text: 102 EACH
+    cell reference_number | text: DOC-00024
+    cell creator.name | text: Admin User
+  row 608
+    cell created_at | text: Dec 24, 2026 08:28:05
+    cell product.name | text: Electrical Wire 2.5mm (per roll)
+    cell branch.name | text: Galle Branch
+    cell movementType.name | text: Purchase (GRN) | badge: true
+    cell quantity_change | text: 13 EACH | color: success
+    cell quantity_after | text: 50 EACH
+    cell reference_number | text: DOC-00039
+    cell creator.name | text: Admin User

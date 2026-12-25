@@ -1,0 +1,38 @@
+url /vellix/app/purchase-orders/create
+title Create Purchase Order
+heading Create Purchase Order
+subheading
+crumb Purchase Orders | url: /vellix/app/purchase-orders
+crumb Create
+page action aiRecommend | label: AI Recommendations | icon: heroicon-o-sparkles | color: primary | disabled: true | tooltip: Pick a supplier and branch first
+View | text: Discard draft
+Hidden data.ai_generated | label: Ai generated | span: {"default":"hidden"}
+Hidden data.ai_summary | label: Ai summary | span: {"default":"hidden"}
+Section | heading: Details | description: The header of the order: who it is going to, which branch it is for, and when you expect delivery.
+  Select data.supplier_id | label: Supplier | required: true | live: change | helper: The supplier you are ordering from. You can create a new supplier from this dropdown if you have permission. | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+  Select data.branch_id | label: Branch | required: true | live: change | helper: The branch the goods will arrive at. Stock lands here when the order is received. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  DatePicker data.expected_date | label: Expected date | helper: When you expect delivery — included in the order so the supplier can confirm. Optional.
+  Textarea data.notes | label: Notes | maxLength: 1000 | helper: Anything to go with the order — payment terms, delivery instructions and so on. Included in the message sent to the supplier. | span: full
+Section | heading: Items | description: The goods you are ordering. These lines are fixed once the order is created — you cannot edit them afterwards, so check them carefully before saving. Use "✨ AI Recommendations" in the page header above to have Vellix AI fill these in for you.
+  Repeater data.items | label: Items | columns: 2 | span: full
+    add add | label: Add item | color: gray
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | helper: The supplier's own products, and products with no supplier. | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino
+      TextInput data.items.*.quantity | label: Quantity | required: true | helper: How much of this product to order, in the unit shown after the field.
+      TextInput data.items.*.unit_cost | label: Unit cost | prefix: Rs. | helper: The price the supplier quoted per unit — it appears in the order message and makes up the order total.
+      Hidden data.items.*.ai_recommended_quantity | label: Ai recommended quantity | span: {"default":"hidden"}
+      Hidden data.items.*.ai_reason | label: Ai reason | span: {"default":"hidden"}
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.ai_generated = false
+data.ai_summary = null
+data.supplier_id = null
+data.branch_id = null
+data.expected_date = null
+data.notes = null
+data.items.*.product_id = null
+data.items.*.quantity = null
+data.items.*.unit_cost = null
+data.items.*.ai_recommended_quantity = null
+data.items.*.ai_reason = null

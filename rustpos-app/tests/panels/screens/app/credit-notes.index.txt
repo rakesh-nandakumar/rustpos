@@ -1,0 +1,178 @@
+url /vellix/app/credit-notes
+title Credit Notes
+heading Credit Notes
+subheading
+crumb Credit Notes | url: /vellix/app/credit-notes
+crumb List
+page action create | label: New credit note | url: /vellix/app/credit-notes/create
+table | description: Information Every credit note your business has given a customer — from a return or by hand — with its face value, what has already been spent, and what is still usable. Search by credit note number or customer, filter by status or who issued it, sort any column, and export the list to Excel, CSV or PDF. Use the row actions to issue a draft, claim a note against a customer's credit, or void one that should not be used. | search: Search
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  bulk action export | label: Export credit notes | color: gray
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 4 draft=Draft; issued=Issued; claimed=Claimed; void=Void
+    Group
+      Select tableFilters.rep.value | label: Issued by | placeholder: All | live: change | options: 1 1=Admin User
+    Group
+      Select tableFilters.till_id.value | label: Till | placeholder: All | live: change | searchable: true | options: 6 1=Colombo Front Counter — Colombo City Store; 2=Colombo Mobile Sales Device — Colombo City Store; 5=Galle Front Counter — Galle Branch; 6=Galle Mobile Sales Device — Galle Branch; 3=Kandy Front Counter — Kandy Branch; 4=Kandy Mobile Sales Device — Kandy Branch
+    Group
+      TextInput tableFilters.cn_number.value | label: CN # | live: 500
+    Group
+      Select tableFilters.customer_id.value | label: Customer | placeholder: All | live: change | searchable: true
+    Group
+      Toggle tableFilters.has_balance.isActive | label: Balance left to spend | live: change
+  column cn_number | label: CN # | sortable: true
+  column customer.business_name | label: Customer
+  column status.name | label: Status
+  column amount | label: Face value | sortable: true
+  column applied_amount | label: Applied
+  column remaining | label: Remaining
+  column return.return_number | label: From return
+  column claimedInvoice.invoice_number | label: Claimed on
+  column creator.name | label: Issued by
+  column created_at | label: Created at | sortable: true
+  toggleable creator.name | label: Issued by
+  rows 86
+  row 86 | url: /vellix/app/credit-notes/86
+    cell cn_number | text: CN-202600086 | badge: true | color: gray
+    cell customer.business_name | text: Philip Bosco V
+    cell status.name | text: Void | badge: true | color: red
+    cell amount | text: LKR 300.00
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 300.00 | color: success
+    cell return.return_number | placeholder: —
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/86
+  row 77 | url: /vellix/app/credit-notes/77
+    cell cn_number | text: CN-202600077 | badge: true | color: gray
+    cell customer.business_name | text: Blanca Jaskolski DDS
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 956.49
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 956.49 | color: success
+    cell return.return_number | text: RTN-202600040
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/77
+    row action claim | label: Claim
+    row action void | label: Void | color: danger
+  row 76 | url: /vellix/app/credit-notes/76
+    cell cn_number | text: CN-202600076 | badge: true | color: gray
+    cell customer.business_name | text: Clemens Walsh
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 260,398.06
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 260,398.06 | color: success
+    cell return.return_number | text: RTN-202600039
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/76
+    row action claim | label: Claim
+    row action void | label: Void | color: danger
+  row 75 | url: /vellix/app/credit-notes/75
+    cell cn_number | text: CN-202600075 | badge: true | color: gray
+    cell customer.business_name | text: Ebert Ventures
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 364.91
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 364.91 | color: success
+    cell return.return_number | text: RTN-202600038
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/75
+    row action claim | label: Claim
+    row action void | label: Void | color: danger
+  row 74 | url: /vellix/app/credit-notes/74
+    cell cn_number | text: CN-202600074 | badge: true | color: gray
+    cell customer.business_name | text: Jonathan D'Amore
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 10,974.48
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 10,974.48 | color: success
+    cell return.return_number | text: RTN-202600037
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/74
+    row action claim | label: Claim
+    row action void | label: Void | color: danger
+  row 73 | url: /vellix/app/credit-notes/73
+    cell cn_number | text: CN-202600073 | badge: true | color: gray
+    cell customer.business_name | text: Waters Ventures
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 166,475.67
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 166,475.67 | color: success
+    cell return.return_number | text: RTN-202600036
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/73
+    row action claim | label: Claim
+    row action void | label: Void | color: danger
+  row 72 | url: /vellix/app/credit-notes/72
+    cell cn_number | text: CN-202600072 | badge: true | color: gray
+    cell customer.business_name | text: Billy Nikolaus
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 188,272.40
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 188,272.40 | color: success
+    cell return.return_number | text: RTN-202600035
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/72
+    row action claim | label: Claim
+    row action void | label: Void | color: danger
+  row 71 | url: /vellix/app/credit-notes/71
+    cell cn_number | text: CN-202600071 | badge: true | color: gray
+    cell customer.business_name | text: Conroy Enterprises
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 4,434.24
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 4,434.24 | color: success
+    cell return.return_number | text: RTN-202600034
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/71
+    row action claim | label: Claim
+    row action void | label: Void | color: danger
+  row 70 | url: /vellix/app/credit-notes/70
+    cell cn_number | text: CN-202600070 | badge: true | color: gray
+    cell customer.business_name | text: Conroy Enterprises
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 390.81
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 390.81 | color: success
+    cell return.return_number | text: RTN-202600033
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/70
+    row action claim | label: Claim
+    row action void | label: Void | color: danger
+  row 69 | url: /vellix/app/credit-notes/69
+    cell cn_number | text: CN-202600069 | badge: true | color: gray
+    cell customer.business_name | text: Virgie Mraz II
+    cell status.name | text: Issued | badge: true | color: blue
+    cell amount | text: LKR 3,682.70
+    cell applied_amount | placeholder: —
+    cell remaining | text: LKR 3,682.70 | color: success
+    cell return.return_number | text: RTN-202600032
+    cell claimedInvoice.invoice_number | placeholder: —
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/credit-notes/69
+    row action claim | label: Claim
+    row action void | label: Void | color: danger

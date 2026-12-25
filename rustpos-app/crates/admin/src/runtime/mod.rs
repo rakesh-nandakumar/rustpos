@@ -22,4 +22,4 @@ pub(crate) use host::Host;
 pub(crate) use locate::page_name;
 pub use request::{Call, Message, answer, open, screen_at};
 pub use shell::{Account, Brand, Look, shell};
-pub use widgets::page_table_query;
+pub use widgets::{filtered_table_query, page_table_query, table_records};

@@ -46,6 +46,11 @@ pub async fn resolve() -> laravel::Result<Option<Resolved>> {
     Ok(remembered().await.resolved)
 }
 
+/// `flush()`: the next question reads the saved row again.
+pub fn flush() {
+    context::current().forget_storage();
+}
+
 /// How much the platform may store, in bytes, or `None` for no limit.
 pub async fn quota_bytes() -> laravel::Result<Option<u64>> {
     Ok(remembered().await.quota_bytes)

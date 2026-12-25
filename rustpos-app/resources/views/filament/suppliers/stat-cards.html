@@ -1,8 +1,7 @@
 {# Calculate from ledger entries to match timeline #}
 {%- set balance = debit_total|float - credit_total|float %}
 {%- set negative = balance < 0 %}
-{%- set payments_total = payments_query|sum("amount")|float %}
-{%- set payments_count = payments_query|count %}
+{%- set payments_total = payments_total|float %}
 {%- set cards = [
     {
         "label": "Net Amount",
@@ -124,10 +123,10 @@
 <div class="sp-wrap">
     <div class="sp-heading">
         <div class="sp-avatar">
-            {{ record.name.explode__filter_take_map_implode }}
+            {{ initials }}
         </div>
         <div>
-            <div class="sp-eyebrow">Supplier{{ ([record.code, record.category, record.city]|array_filter).map_implode }}</div>
+            <div class="sp-eyebrow">Supplier{{ subtitle }}</div>
             <div class="sp-name">{{ record.name }}</div>
         </div>
     </div>

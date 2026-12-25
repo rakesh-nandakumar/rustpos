@@ -1,0 +1,18 @@
+{
+  "id": "screens/product-bundles/delete",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/product-bundles",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "3", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

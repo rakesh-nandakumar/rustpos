@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "product_serials", morph = "App\\Models\\Inventory\\ProductSerial", hooks)]
+#[model(
+    connection = "shared",
+    table = "product_serials",
+    morph = "App\\Models\\Inventory\\ProductSerial",
+    hooks
+)]
 pub struct ProductSerial {
     pub id: u64,
     #[default]
@@ -125,11 +130,21 @@ use laravel::str;
 
 use crate::models::lookups::Status;
 use crate::support::php;
+use crate::tenancy::scope::Without;
 
 /// The codes of the serials that can be sold.
 const AVAILABLE: [&str; 2] = [Status::SERIAL_AVAILABLE, Status::SERIAL_IN_STOCK];
 
 impl ProductSerial {
+    /// `withoutGlobalScope(BranchScope::class)`, for a query that names its branch itself.
+    pub async fn everywhere() -> laravel::Result<Builder<Self>> {
+        Self::scoped_without(Without {
+            branch: true,
+            ..Without::default()
+        })
+        .await
+    }
+
     /// `available()`: serials that can be sold.
     pub async fn available() -> laravel::Result<Condition> {
         Ok(Self::status.exists_where(Status::code.is_in(AVAILABLE) & Status::visible().await?))

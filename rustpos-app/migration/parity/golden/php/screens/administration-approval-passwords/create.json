@@ -1,0 +1,245 @@
+{
+    "id": "screens/administration-approval-passwords/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "createPassword"
+                    ],
+                    "state": {
+                        "modal.0.category": "discount",
+                        "modal.0.till_ids.0": "1",
+                        "modal.0.till_ids.1": "2",
+                        "modal.0.till_ids.2": "5",
+                        "modal.0.till_ids.3": "6",
+                        "modal.0.till_ids.4": "3",
+                        "modal.0.till_ids.5": "4"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.user_id": "The person field is required.",
+                        "mountedActions.0.data.category": "The category field is required.",
+                        "mountedActions.0.data.password": "Use 4 digits, so it can be keyed on the till.",
+                        "mountedActions.0.data.password_confirmation": "The two passwords are not the same."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "createPassword"
+                    ],
+                    "state": {
+                        "modal.0.password": "12a",
+                        "modal.0.password_confirmation": "34",
+                        "modal.0.category": null
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.password": "The password field must not be greater than 4 characters.",
+                        "mountedActions.0.data.till_ids.0": "The selected active tills is invalid.",
+                        "mountedActions.0.data.till_ids.1": "The selected active tills is invalid."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "createPassword"
+                    ],
+                    "state": {
+                        "modal.0.user_id": "2",
+                        "modal.0.category": "discount",
+                        "modal.0.till_ids.1": "99",
+                        "modal.0.password": "12345",
+                        "modal.0.password_confirmation": "12345",
+                        "modal.0.till_ids.2": null,
+                        "modal.0.till_ids.3": null,
+                        "modal.0.till_ids.4": null,
+                        "modal.0.till_ids.5": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Password created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.user_id": null,
+                        "modal.0.category": null,
+                        "modal.0.till_ids.0": null,
+                        "modal.0.till_ids.1": null,
+                        "modal.0.password": null,
+                        "modal.0.password_confirmation": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "createPassword"
+                    ],
+                    "state": {
+                        "modal.0.category": "discount",
+                        "modal.0.till_ids.0": "1",
+                        "modal.0.till_ids.1": "2",
+                        "modal.0.till_ids.2": "5",
+                        "modal.0.till_ids.3": "6",
+                        "modal.0.till_ids.4": "3",
+                        "modal.0.till_ids.5": "4"
+                    }
+                },
+                {
+                    "errors": {
+                        "category": "Colombo City Store Manager already has a Discount approval password. Change that one instead."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "createPassword"
+                    ],
+                    "state": {
+                        "modal.0.user_id": "2",
+                        "modal.0.password": "5678",
+                        "modal.0.password_confirmation": "5678"
+                    }
+                },
+                {
+                    "errors": {
+                        "password": "That password cannot be used. Choose another."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "createPassword"
+                    ],
+                    "state": {
+                        "modal.0.user_id": "3",
+                        "modal.0.password": "1234",
+                        "modal.0.password_confirmation": "1234"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Password created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.user_id": null,
+                        "modal.0.category": null,
+                        "modal.0.till_ids.0": null,
+                        "modal.0.till_ids.1": null,
+                        "modal.0.till_ids.2": null,
+                        "modal.0.till_ids.3": null,
+                        "modal.0.till_ids.4": null,
+                        "modal.0.till_ids.5": null,
+                        "modal.0.password": null,
+                        "modal.0.password_confirmation": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "approval_password_tills": {
+            "inserted": [
+                {
+                    "tenant_id": 1,
+                    "approval_password_id": 1,
+                    "till_id": 1,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                },
+                {
+                    "tenant_id": 1,
+                    "approval_password_id": 1,
+                    "till_id": 2,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                }
+            ]
+        },
+        "approval_passwords": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "user_id": 2,
+                    "category": "discount",
+                    "password_hash": "ba452af75514b8110d14e9ba1bdc9f184a3666cb1255d25cb8df3db1a7d46811",
+                    "last_used_at": null,
+                    "set_by": 1,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "user_id": 3,
+                    "category": "administrator",
+                    "password_hash": "ba452af75514b8110d14e9ba1bdc9f184a3666cb1255d25cb8df3db1a7d46811",
+                    "last_used_at": null,
+                    "set_by": 1,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                }
+            ]
+        },
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "approval_password.created",
+                    "description": "Admin User created a Discount approval approval password for Colombo City Store Manager.",
+                    "subject_type": "App\\Models\\Settings\\ApprovalPassword",
+                    "subject_id": 1,
+                    "context": "{\"holder\": \"Colombo City Store Manager\", \"category\": \"Discount approval\", \"holder_id\": 2}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "approval_password.created",
+                    "description": "Admin User created a Administrator approval password for Kandy Branch Manager.",
+                    "subject_type": "App\\Models\\Settings\\ApprovalPassword",
+                    "subject_id": 2,
+                    "context": "{\"holder\": \"Kandy Branch Manager\", \"category\": \"Administrator\", \"holder_id\": 3}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

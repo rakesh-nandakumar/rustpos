@@ -1,0 +1,74 @@
+url /vellix/app/invoices/1
+title View I2612000001
+heading View I2612000001
+subheading
+crumb Invoices | url: /vellix/app/invoices
+crumb I2612000001 | url: /vellix/app/invoices/1
+crumb View
+page action edit | label: Edit | url: /vellix/app/invoices/1/edit
+page action printA4 | label: Print A4 | icon: heroicon-o-printer | url: /vellix/invoices/1/print/a4 | newTab: true
+page action printThermal | label: Print 80mm | icon: heroicon-o-receipt-percent | url: /vellix/invoices/1/print/thermal80 | newTab: true
+page action addPayment | label: Add payment
+page action applyCredit | label: Apply credit note
+page action updateStatus | label: Update status
+page action delete | label: Delete | color: danger
+page action reverseInvoice | label: Reverse Invoice | icon: heroicon-o-arrow-uturn-left | color: danger
+Section | columns: 3
+  TextEntry invoice_number | label: Invoice # | text: I2612000001
+  TextEntry customer.business_name | label: Customer | placeholder: Walk-in | text: Joany Klocko
+  TextEntry branch.name | label: Branch | placeholder: — | text: Colombo City Store
+  TextEntry channel | label: Channel | text: sales | badge: true
+  TextEntry orderStatus.name | label: Order status | text: Invoiced | badge: true | color: blue
+  TextEntry paymentStatus.name | label: Payment status | text: Unpaid | badge: true | color: red
+  TextEntry rep.name | label: Sales rep | placeholder: —
+  TextEntry creator.name | label: Created by | placeholder: — | text: Admin User
+  TextEntry created_at | label: Created at | text: Jul 14, 2026 18:19:44
+  TextEntry note | label: Note | placeholder: — | span: full
+Section | heading: Items
+  RepeatableEntry items | label: Items | columns: 6 | span: full
+    row
+      TextEntry items.0.product_name | label: Product | text: Potato Chips 150g
+      TextEntry items.0.quantity | label: Quantity | text: 5 EACH
+      TextEntry items.0.unit_price | label: Unit price | text: LKR 702.04
+      TextEntry items.0.discount_amount | label: Discount amount | text: LKR 0.00
+      TextEntry items.0.line_total | label: Line total | text: LKR 3,510.20
+    row
+      TextEntry items.1.product_name | label: Product | text: Men's Formal Shirt
+      TextEntry items.1.quantity | label: Quantity | text: 2 EACH
+      TextEntry items.1.unit_price | label: Unit price | text: LKR 3,686.44
+      TextEntry items.1.discount_amount | label: Discount amount | text: LKR 0.00
+      TextEntry items.1.line_total | label: Line total | text: LKR 7,372.88
+    row
+      TextEntry items.2.product_name | label: Product | text: Butter Croissant
+      TextEntry items.2.quantity | label: Quantity | text: 4 EACH
+      TextEntry items.2.unit_price | label: Unit price | text: LKR 239.46
+      TextEntry items.2.discount_amount | label: Discount amount | text: LKR 0.00
+      TextEntry items.2.line_total | label: Line total | text: LKR 957.84
+    row
+      TextEntry items.3.product_name | label: Product | text: Cordless Drill 18V
+      TextEntry items.3.quantity | label: Quantity | text: 1 EACH
+      TextEntry items.3.unit_price | label: Unit price | text: LKR 26,346.33
+      TextEntry items.3.discount_amount | label: Discount amount | text: LKR 0.00
+      TextEntry items.3.line_total | label: Line total | text: LKR 26,346.33
+Section | heading: Totals | columns: 3
+  TextEntry subtotal | label: Subtotal | text: LKR 38,187.25
+  TextEntry discount | label: Discount | text: LKR 500.00
+  TextEntry net_total | label: Net total | text: LKR 37,687.25
+  TextEntry paid_amount | label: Paid amount | text: LKR 0.00
+  TextEntry balance | label: Balance | text: LKR 37,687.25
+Section | heading: Payments | description: Add one from the header. Deleting keeps the row with a DELETED badge for audit.
+  RepeatableEntry claims | label: Claims | columns: 5 | span: full
+modal delete | context: {}
+  heading Delete
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+modal reverseInvoice | context: {}
+  heading Reverse Invoice
+  description This will reverse the entire invoice as if it never happened. Stock will be restored, payments will be reversed, and customer credit will be returned. This action cannot be undone.
+  content
+  submit Confirm Reversal
+  Select mountedActions.0.data.reason_id | label: Reason | required: true | helper: Select a reason for reversing this invoice. | options: 7 1=Customer Request; 4=Duplicate Invoice; 2=Incorrect Item; 7=Other; 3=Pricing Error; 5=Return / Exchange; 6=System Error
+  Textarea mountedActions.0.data.note | label: Note | maxLength: 500 | helper: Additional details about this reversal (required for certain reasons).
+  data.reason_id = null
+  data.note = null

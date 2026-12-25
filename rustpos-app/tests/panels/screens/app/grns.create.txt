@@ -1,0 +1,75 @@
+url /vellix/app/grns/create
+title Create Grn
+heading Create Grn
+subheading
+crumb Grns | url: /vellix/app/grns
+crumb Create
+Section | columns: {"sm":2,"lg":3,"2xl":5}
+  View | text: window.VellixGrnDraftUpgrade(data), })" x-show="restored" x-cloak class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-warning-50 px-4 py-3 text-sm text-warning-700 ring-1 ring-warning-600/20 dark:bg-warning-400/10 dark:text-warning-300 dark:ring-warning-400/30" > Discard draft | span: full
+  Select data.branch_id | label: Branch | required: true | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select data.purchase_order_id | label: Purchase Order | disabled: true | placeholder: Choose the supplier first | live: change | searchable: true
+  TextInput data.reference | label: GRN Number | placeholder: GRN-00054 | maxLength: 100
+  DatePicker data.grn_date | label: GRN Date | required: true
+  Textarea data.note | label: Note | placeholder: Optional | maxLength: 500
+Section | columns: {"sm":2,"lg":4}
+  Select data.supplier_id | label: Supplier | placeholder: All suppliers | live: change | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+  Select data.filter_department_id | label: Department | placeholder: All departments | live: change | searchable: true | options: 1 1=General
+  Select data.filter_main_category_id | label: Main Category | placeholder: All main categories | live: change | searchable: true | options: 6 6=Cafe & Bakery; 2=Electronics; 5=Fashion & Footwear; 3=Groceries & FMCG; 4=Hardware & Tools; 1=Packaging & Add-ons
+  Select data.filter_sub_category_id | label: Sub Category | placeholder: All sub categories | live: change | searchable: true | options: 26 7=Audio & Accessories; 25=Bakery; 11=Beverages; 12=Canned & Packaged Foods; 24=Cold Beverages; 10=Cooking Oil & Ghee; 13=Dairy; 17=Electrical Fittings; 22=Footwear; 2=Gift Boxes; 3=Gift Packing; 14=Hand Tools
+Group
+  Repeater data.discounts | label: Bill discounts | columns: 2 | span: full
+    add add | label: Add discount | color: gray
+  Hidden data.free_goods_allocation | label: Free goods allocation | span: {"default":"hidden"}
+  Hidden data.expenses | label: Expenses | span: {"default":"hidden"}
+  Repeater data.items | span: full
+    add add | label: Add to items | color: gray
+    row
+      Select data.items.*.product_id | label: Product | required: true | live: change | helper: What is arriving. The product is always received in its own base unit. | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino | span: full
+      TextInput data.items.*.quantity | label: Quantity | required: true | live: change | helper: The quantity you pay for, in the product's own unit. Free units are not counted here: enter them as the free quantity. Both go into stock on confirm.
+      TextInput data.items.*.unit_cost | label: Cost Price | prefix: Rs. | live: blur | helper: Price per charged unit before supplier discounts. The net cost after discounts and free goods values your stock. Leave blank if you do not know it.
+      TextInput data.items.*.sale_price | label: Selling Price | required: true | prefix: Rs. | helper: What you will sell each unit for. It becomes the lot's price on confirm — a lot with no selling price cannot be sold at the POS.
+      Section | heading: Supplier discounts (optional) | description: Quantity above is what you pay for; free units are entered here. Discounts below apply to charged units, in the order listed, before bill discounts. | collapsed: true | span: full
+        TextInput data.items.*.free_quantity | label: Free quantity | live: blur | helper: Units received free, on top of the quantity. Received 12 but charged for 10? Enter quantity 10 above and free quantity 2 here.
+        Repeater data.items.*.discounts | label: Unit and line discounts | columns: 2 | span: full
+          add add | label: Add discount | color: gray
+View | text: Bill discounts + Add F6 Expenses + Add F7
+Section | heading: Payments | description: Choose the supplier first (F3): a payment is made to a supplier.
+  ToggleButtons data.payment_type | label: Payment method | disabled: true | live: change | options: 5 cash=Cash; card=Card; bank_transfer=Bank transfer; cheque=Cheque; split=Split payment
+form action create | label: Save GRN
+form action cancel | label: Cancel | color: gray
+data.branch_id = null
+data.purchase_order_id = null
+data.reference = null
+data.grn_date = "2026-06-15"
+data.note = null
+data.supplier_id = null
+data.filter_supplier_id = null
+data.filter_department_id = null
+data.filter_main_category_id = null
+data.filter_sub_category_id = null
+data.discounts = []
+data.free_goods_allocation = "item"
+data.expenses = []
+data.items.*.source_item_id = null
+data.items.*.product_id = null
+data.items.*.quantity = null
+data.items.*.unit_cost = null
+data.items.*.sale_price = null
+data.items.*.discount_limit_price = null
+data.items.*.min_sale_price = null
+data.items.*.expiry_date = null
+data.items.*.manufacture_date = null
+data.items.*.serial_numbers.*.serial = null
+data.items.*.free_quantity = 0
+data.items.*.discounts = []
+data.supplier_adjustment_reason = null
+data.supplier_adjustment_other_reason = null
+data.supplier_adjustment_amount = 0
+data.prn_credit_details = []
+data.payment_type = null
+data.payment_reference = null
+data.payment_allocations = []
+data.cheque_number = null
+data.cheque_bank = null
+data.cheque_date = null
+data.payment_amount = null

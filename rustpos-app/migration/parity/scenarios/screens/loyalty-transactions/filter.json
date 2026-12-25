@@ -1,0 +1,22 @@
+{
+  "id": "screens/loyalty-transactions/filter",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/loyalty-transactions",
+        "press": [
+          { "set": { "tableFilters.customer.value": "Conroy" } },
+          { "set": { "tableFilters.customer.value": "" } },
+          { "set": { "tableFilters.loyalty_transaction_type_id.value": "2" } },
+          { "set": { "tableFilters.issued_between.from": "2026-12-01", "tableFilters.issued_between.to": "2026-12-31" } },
+          { "set": { "tableFilters.reversed.isActive": true } },
+          { "call": "sortTable", "args": ["points"] }
+        ]
+      }
+    }
+  ]
+}

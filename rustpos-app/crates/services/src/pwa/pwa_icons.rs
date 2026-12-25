@@ -1,6 +1,8 @@
 //! Port of `App\Support\Pwa\PwaIcons`: square app icons drawn from a tenant's logo.
 //!
-//! PHP draws with GD. No image crate is available here yet, so `render` isn't ported.
+//! PHP draws with GD, and [`gd`] does the same arithmetic.
+
+mod gd;
 
 use std::path::Path;
 
@@ -10,8 +12,9 @@ use base64::engine::{DecodePaddingMode, general_purpose};
 use laravel::http::client;
 use laravel::prelude::*;
 
-use crate::support::exceptions;
+use crate::config::PhpApp;
 use crate::theme::theme_palette::hex_channels;
+use gd::{Picture, Pixel};
 
 pub const SIZES: [i64; 4] = [96, 180, 192, 512];
 pub const VARIANTS: [&str; 2] = ["icon", "maskable"];
@@ -19,10 +22,10 @@ pub const VARIANTS: [&str; 2] = ["icon", "maskable"];
 pub const RENDER_VERSION: i64 = 1;
 const MAX_SOURCE_BYTES: usize = 8 * 1024 * 1024;
 
-/// PHP asks whether GD is loaded. Nothing can draw here until `render` is ported, so this is
-/// PHP's server without GD: callers fall back to the platform icons.
+/// PHP asks whether GD is loaded. `PWA_RENDER_ICONS=false` is a server without it: callers fall back
+/// to the platform icons.
 pub fn can_render() -> bool {
-    false
+    laravel::config().section::<PhpApp>().render_icons
 }
 
 pub fn is_valid(variant: &str, size: i64) -> bool {
@@ -34,19 +37,111 @@ pub fn platform_path(variant: &str, size: i64) -> String {
     format!("images/pwa/{variant}-{size}.png")
 }
 
-/// The PNG bytes of one square icon, or `None` when there is nothing to draw from.
+/// The PNG bytes of one square icon, or `None` when the source can't be read (an SVG, a broken
+/// upload) or nothing can draw. `crop` is x, y, width and height of the part to use.
 pub fn render(
     source: &[u8],
-    _size: i64,
-    _variant: &str,
-    _background: &str,
-    _crop: Option<[i64; 4]>,
+    size: i64,
+    variant: &str,
+    background: &str,
+    crop: Option<[i64; 4]>,
+) -> laravel::Result<Option<Vec<u8>>> {
+    if !can_render() {
+        return Ok(None);
+    }
+
+    draw(source, size, variant, background, crop)
+}
+
+/// [`render`] wherever drawing is on.
+fn draw(
+    source: &[u8],
+    size: i64,
+    variant: &str,
+    background: &str,
+    crop: Option<[i64; 4]>,
 ) -> laravel::Result<Option<Vec<u8>>> {
     if source.is_empty() {
         return Ok(None);
     }
+    let Some(mut picture) = Picture::decode(source) else {
+        return Ok(None);
+    };
+    if let Some(cropped) = crop.and_then(|crop| picture.crop(crop)) {
+        picture = cropped;
+    }
 
-    exceptions::not_ported("App\\Support\\Pwa\\PwaIcons@render")
+    let [x, y, width, height] = content_box(&picture);
+
+    let [red, green, blue] = rgb(background);
+    let mut canvas = Picture::filled(
+        size,
+        size,
+        Pixel {
+            red,
+            green,
+            blue,
+            alpha: 0,
+        },
+    );
+
+    let room = size as f64 * if variant == "maskable" { 0.60 } else { 0.80 };
+    let scale = (room / width as f64).min(room / height as f64);
+    let draw_width = ((width as f64 * scale).round() as i64).max(1);
+    let draw_height = ((height as f64 * scale).round() as i64).max(1);
+
+    canvas.resample(
+        [
+            (size - draw_width) / 2,
+            (size - draw_height) / 2,
+            draw_width,
+            draw_height,
+        ],
+        &picture,
+        [x, y, width, height],
+        true,
+    );
+
+    canvas.png().map(Some)
+}
+
+/// The logo's x, y, width and height once transparent and near-white margins are trimmed, so a logo
+/// with generous padding still fills the tile. It's measured on a small copy, with a pixel of slack
+/// so that an edge is never clipped.
+fn content_box(picture: &Picture) -> [i64; 4] {
+    let (width, height) = (picture.width, picture.height);
+    let full = [0, 0, width, height];
+
+    let ratio = (200.0 / width.max(height) as f64).min(1.0);
+    let sample_width = ((width as f64 * ratio).round() as i64).max(1);
+    let sample_height = ((height as f64 * ratio).round() as i64).max(1);
+
+    let mut sample = Picture::filled(sample_width, sample_height, Pixel::default());
+    sample.resample([0, 0, sample_width, sample_height], picture, full, false);
+
+    let (mut min_x, mut min_y, mut max_x, mut max_y) = (sample_width, sample_height, -1, -1);
+    for y in 0..sample_height {
+        for x in 0..sample_width {
+            let pixel = sample.pixel(x, y);
+            if pixel.alpha > 100 || (pixel.red > 240 && pixel.green > 240 && pixel.blue > 240) {
+                continue;
+            }
+            (min_x, min_y) = (min_x.min(x), min_y.min(y));
+            (max_x, max_y) = (max_x.max(x), max_y.max(y));
+        }
+    }
+
+    // Nothing but background (a white mark on a clear one): use the whole picture.
+    if max_x < 0 {
+        return full;
+    }
+
+    let x = (((min_x - 1) as f64 / ratio).floor() as i64).max(0);
+    let y = (((min_y - 1) as f64 / ratio).floor() as i64).max(0);
+    let right = width.min(((max_x + 2) as f64 / ratio).ceil() as i64);
+    let bottom = height.min(((max_y + 2) as f64 / ratio).ceil() as i64);
+
+    [x, y, (right - x).max(1), (bottom - y).max(1)]
 }
 
 /// The bytes behind a logo URL; `None` on anything unreachable or oversized.

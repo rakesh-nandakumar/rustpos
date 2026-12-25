@@ -1,0 +1,26 @@
+{
+  "id": "screens/stock-transfers/delete-with-serials",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers",
+        "press": [
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "3",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    }
+  ]
+}

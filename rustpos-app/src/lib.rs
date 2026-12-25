@@ -1,3 +1,6 @@
+// The commands nest as many futures as the services crate, which has the same limit.
+#![recursion_limit = "256"]
+
 mod app;
 pub mod config;
 mod console;

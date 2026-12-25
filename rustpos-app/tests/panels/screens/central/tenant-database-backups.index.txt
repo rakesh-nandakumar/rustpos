@@ -1,0 +1,29 @@
+url /admin/tenant-database-backups
+title Database Backups
+heading Database Backups
+subheading
+crumb Database Backups | url: /admin/tenant-database-backups
+crumb List
+table | description: Complete business database exports and automatic recovery points saved before imports. Backups are retained until removed by an operator from private storage. Download a SQL file and import it into the selected live or test workspace to restore it. Files contain confidential data. Uploaded images and documents are not bundled. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.tenant_id.value | label: Business | placeholder: All | live: change | searchable: true | options: 1 1=Vellix Global
+    Group
+      Select tableFilters.reason.value | label: Reason | placeholder: All | live: change | options: 2 export=Export; before_import=Before import
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 3 completed=Completed; restored=Restored; expired=Expired
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+  column tenant_name | label: Business | sortable: true
+  column tenant_slug | label: Workspace
+  column created_at | label: Saved at | sortable: true
+  column reason | label: Reason
+  column status | label: Status
+  column source_name | label: Imported business
+  column operator.email | label: Operator
+  column bytes | label: Bytes
+  column summary | label: Rows
+  toggleable uuid | label: Backup ID | hidden: true
+  toggleable sha256 | label: SHA-256 | hidden: true
+  rows 0
+  empty | heading: No Database Backups

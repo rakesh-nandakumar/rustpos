@@ -10,10 +10,41 @@ struct Voucher;
 impl Fields for Voucher {
     type Model = data::models::vouchers::Voucher;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "code", "name", "voucher_type_id", "discount_type_id", "discount_value", "initial_balance", "remaining_balance", "minimum_purchase", "maximum_discount", "usage_limit", "used_count", "is_partial_redemption", "is_stackable", "is_active", "customer_id", "branch_id", "valid_from", "valid_until", "status_id", "issued_by_invoice_id", "notes", "batch_reference", "created_by", "updated_by", "deleted_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "code",
+        "name",
+        "voucher_type_id",
+        "discount_type_id",
+        "discount_value",
+        "initial_balance",
+        "remaining_balance",
+        "minimum_purchase",
+        "maximum_discount",
+        "usage_limit",
+        "used_count",
+        "is_partial_redemption",
+        "is_stackable",
+        "is_active",
+        "customer_id",
+        "branch_id",
+        "valid_from",
+        "valid_until",
+        "status_id",
+        "issued_by_invoice_id",
+        "notes",
+        "batch_reference",
+        "created_by",
+        "updated_by",
+        "deleted_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::vouchers::Voucher>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::vouchers::Voucher>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::vouchers::Voucher as Row;
 
         match name {
@@ -60,94 +91,181 @@ pub(crate) const VOUCHER: ModelEntry = ModelEntry {
     fillable: Voucher::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "type",
-            kind: RelationKind::BelongsTo { foreign_key: "voucher_type_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "voucher_type_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\VoucherType",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "discountType",
-            kind: RelationKind::BelongsTo { foreign_key: "discount_type_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "discount_type_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\DiscountType",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "status",
-            kind: RelationKind::BelongsTo { foreign_key: "status_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "status_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\Status",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "customer",
-            kind: RelationKind::BelongsTo { foreign_key: "customer_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "customer_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Customers\\Customer",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "branch",
-            kind: RelationKind::BelongsTo { foreign_key: "branch_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "branch_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "issuedByInvoice",
-            kind: RelationKind::BelongsTo { foreign_key: "issued_by_invoice_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "issued_by_invoice_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Sales\\Invoice",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "redemptions",
-            kind: RelationKind::HasMany { foreign_key: "voucher_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "voucher_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Vouchers\\VoucherRedemption",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "encashments",
-            kind: RelationKind::HasMany { foreign_key: "voucher_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "voucher_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Vouchers\\VoucherEncashment",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::vouchers::Voucher::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move { Ok(data::models::vouchers::Voucher::scoped_without(without).await?.into()) })
+    },
     create: kit::create::<Voucher>,
     update: kit::update::<Voucher>,
     force_create: kit::force_create::<Voucher>,
@@ -162,10 +280,30 @@ struct VoucherEncashment;
 impl Fields for VoucherEncashment {
     type Model = data::models::vouchers::VoucherEncashment;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "voucher_id", "pos_session_id", "cash_movement_id", "branch_id", "face_value", "commission_type", "commission_rate", "commission_amount", "payout_amount", "holder_name", "note", "encashed_by", "approved_by", "encashed_at"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "voucher_id",
+        "pos_session_id",
+        "cash_movement_id",
+        "branch_id",
+        "face_value",
+        "commission_type",
+        "commission_rate",
+        "commission_amount",
+        "payout_amount",
+        "holder_name",
+        "note",
+        "encashed_by",
+        "approved_by",
+        "encashed_at",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::vouchers::VoucherEncashment>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::vouchers::VoucherEncashment>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::vouchers::VoucherEncashment as Row;
 
         match name {
@@ -200,59 +338,115 @@ pub(crate) const VOUCHER_ENCASHMENT: ModelEntry = ModelEntry {
     fillable: VoucherEncashment::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "voucher",
-            kind: RelationKind::BelongsTo { foreign_key: "voucher_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "voucher_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Vouchers\\Voucher",
             limit: None,
-            without: Without { tenant: false, branch: true, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: true,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "session",
-            kind: RelationKind::BelongsTo { foreign_key: "pos_session_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "pos_session_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Sales\\PosSession",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "cashMovement",
-            kind: RelationKind::BelongsTo { foreign_key: "cash_movement_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "cash_movement_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Sales\\CashMovement",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "branch",
-            kind: RelationKind::BelongsTo { foreign_key: "branch_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "branch_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "encashedBy",
-            kind: RelationKind::BelongsTo { foreign_key: "encashed_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "encashed_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "approvedBy",
-            kind: RelationKind::BelongsTo { foreign_key: "approved_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "approved_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::vouchers::VoucherEncashment::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::vouchers::VoucherEncashment::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<VoucherEncashment>,
     update: kit::update::<VoucherEncashment>,
     force_create: kit::force_create::<VoucherEncashment>,
@@ -267,10 +461,28 @@ struct VoucherRedemption;
 impl Fields for VoucherRedemption {
     type Model = data::models::vouchers::VoucherRedemption;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "voucher_id", "invoice_id", "customer_id", "redeemed_amount", "balance_before", "balance_after", "redeemed_by", "redeemed_at", "is_reversed", "reversed_at", "reversed_by", "reverse_reason"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "voucher_id",
+        "invoice_id",
+        "customer_id",
+        "redeemed_amount",
+        "balance_before",
+        "balance_after",
+        "redeemed_by",
+        "redeemed_at",
+        "is_reversed",
+        "reversed_at",
+        "reversed_by",
+        "reverse_reason",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::vouchers::VoucherRedemption>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::vouchers::VoucherRedemption>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::vouchers::VoucherRedemption as Row;
 
         match name {
@@ -303,45 +515,87 @@ pub(crate) const VOUCHER_REDEMPTION: ModelEntry = ModelEntry {
     fillable: VoucherRedemption::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "voucher",
-            kind: RelationKind::BelongsTo { foreign_key: "voucher_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "voucher_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Vouchers\\Voucher",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "invoice",
-            kind: RelationKind::BelongsTo { foreign_key: "invoice_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "invoice_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Sales\\Invoice",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "customer",
-            kind: RelationKind::BelongsTo { foreign_key: "customer_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "customer_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Customers\\Customer",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "redeemedBy",
-            kind: RelationKind::BelongsTo { foreign_key: "redeemed_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "redeemed_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::vouchers::VoucherRedemption::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::vouchers::VoucherRedemption::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<VoucherRedemption>,
     update: kit::update::<VoucherRedemption>,
     force_create: kit::force_create::<VoucherRedemption>,

@@ -5,11 +5,16 @@ use laravel::db::Builder;
 use laravel::model::{BelongsToMany, Changes, Draft, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "permissions", morph = "App\\Models\\Permission", hooks)]
+#[model(
+    connection = "shared",
+    table = "permissions",
+    morph = "App\\Models\\Permission",
+    hooks
+)]
 pub struct Permission {
     pub id: u64,
     pub name: String,

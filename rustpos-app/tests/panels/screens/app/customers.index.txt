@@ -1,0 +1,188 @@
+url /vellix/app/customers
+title Customers
+heading Customers
+subheading
+crumb Customers | url: /vellix/app/customers
+crumb List
+page action create | label: New customer | url: /vellix/app/customers/create
+table | description: Information Every customer in your system — who they are, what they have been invoiced and paid, and how much credit they still owe. Search by name, phone, NIC or email, filter by city or active status, sort any column, and export the list to Excel, CSV or PDF. Click a row to view or edit, or use the row actions to delete and restore. Deleted customers keep their history but are no longer offered at the till. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.business_name.value | label: Customer | live: 500
+    Group
+      TextInput tableFilters.phone.value | label: Phone | live: 500
+    Group
+      TextInput tableFilters.nic.value | label: NIC | live: 500
+    Group
+      TextInput tableFilters.email.value | label: Email | live: 500
+    Group
+      Select tableFilters.city_id.value | label: City | placeholder: All | live: change | options: 122 85=Akkaraipattu; 51=Akuressa; 23=Aluthgama; 44=Ambalangoda; 57=Ambalantota; 82=Ampara; 93=Anamaduwa; 95=Anuradhapura; 9=Avissawella; 103=Badulla; 116=Balangoda; 104=Bandarawela
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.trashed.value | label: Deleted records | placeholder: Without deleted records | live: change | options: 2 1=With deleted records; 0=Only deleted records
+    Group
+      Toggle tableFilters.owes.isActive | label: Owes us money | live: change
+    Group
+      Toggle tableFilters.has_credit.isActive | label: Has store credit | live: change
+  column business_name | label: Customer | sortable: true
+  column phone | label: Phone
+  column nic | label: NIC
+  column email | label: Email
+  column city.name | label: City
+  column contacts_count | label: Contacts
+  column total_invoiced | label: Total invoiced
+  column total_paid | label: Total paid
+  column creditBalance.balance | label: Credit
+  column is_active | label: Is active
+  toggleable nic | label: NIC
+  toggleable email | label: Email
+  toggleable city.name | label: City
+  toggleable deleter.name | label: Deleted by | hidden: true
+  toggleable deleted_at | label: Deleted at | hidden: true
+  rows 75
+  row 75 | url: /vellix/app/customers/75
+    cell business_name | text: Mr. Tyrel Block II
+    cell phone | text: 0779032411
+    cell nic | text: 980433576241
+    cell email | text: mr..tyrel.block.ii984@gmail.com
+    cell city.name | text: Ratnapura
+    cell contacts_count | text: 2
+    cell total_invoiced | text: LKR 219,733.61
+    cell total_paid | text: LKR 0.00
+    cell creditBalance.balance | placeholder: —
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/75
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/75/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 74 | url: /vellix/app/customers/74
+    cell business_name | text: Doyle Traders
+    cell phone | text: 0778572725
+    cell nic | placeholder: —
+    cell email | text: doyletraders@business.lk
+    cell city.name | text: Polonnaruwa
+    cell contacts_count | text: 2
+    cell total_invoiced | text: LKR 450,585.20
+    cell total_paid | text: LKR 396,002.21
+    cell creditBalance.balance | placeholder: —
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/74
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/74/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 73 | url: /vellix/app/customers/73
+    cell business_name | text: Norval Mitchell
+    cell phone | text: 0725667150
+    cell nic | text: 699386379530
+    cell email | text: norval.mitchell919@gmail.com
+    cell city.name | text: Trincomalee
+    cell contacts_count | text: 2
+    cell total_invoiced | text: LKR 379,616.92
+    cell total_paid | text: LKR 296,088.23
+    cell creditBalance.balance | text: LKR 1,870.45
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/73
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/73/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 72 | url: /vellix/app/customers/72
+    cell business_name | text: Friesen Traders
+    cell phone | text: 0704869877
+    cell nic | placeholder: —
+    cell email | text: friesentraders@business.lk
+    cell city.name | text: Eheliyagoda
+    cell contacts_count | text: 2
+    cell total_invoiced | text: LKR 13,211.28
+    cell total_paid | text: LKR 0.00
+    cell creditBalance.balance | placeholder: —
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/72
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/72/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 71 | url: /vellix/app/customers/71
+    cell business_name | text: Clemens Walsh
+    cell phone | text: 0707739249
+    cell nic | text: 311043586525
+    cell email | text: clemens.walsh396@gmail.com
+    cell city.name | text: Talawa
+    cell contacts_count | text: 2
+    cell total_invoiced | text: LKR 680,370.79
+    cell total_paid | text: LKR 598,598.64
+    cell creditBalance.balance | text: LKR 260,398.06
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/71
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/71/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 70 | url: /vellix/app/customers/70
+    cell business_name | text: Ebert Ventures
+    cell phone | text: 0750398255
+    cell nic | placeholder: —
+    cell email | text: ebertventures@business.lk
+    cell city.name | text: Passara
+    cell contacts_count | text: 1
+    cell total_invoiced | text: LKR 1,278,508.21
+    cell total_paid | text: LKR 596,368.05
+    cell creditBalance.balance | text: LKR 15,104.78
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/70
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/70/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 69 | url: /vellix/app/customers/69
+    cell business_name | text: McLaughlin Mart
+    cell phone | text: 0744032572
+    cell nic | placeholder: —
+    cell email | text: mclaughlinmart@business.lk
+    cell city.name | text: Polonnaruwa
+    cell contacts_count | text: 1
+    cell total_invoiced | text: LKR 7,699.82
+    cell total_paid | text: LKR 7,377.56
+    cell creditBalance.balance | text: LKR 154.88
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/69
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/69/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 68 | url: /vellix/app/customers/68
+    cell business_name | text: Kulas Traders
+    cell phone | text: 0749945727
+    cell nic | placeholder: —
+    cell email | text: kulastraders@business.lk
+    cell city.name | text: Embilipitiya
+    cell contacts_count | text: 1
+    cell total_invoiced | text: LKR 467,084.03
+    cell total_paid | text: LKR 196,650.47
+    cell creditBalance.balance | placeholder: —
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/68
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/68/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 67 | url: /vellix/app/customers/67
+    cell business_name | text: Batz Mart
+    cell phone | text: 0774792882
+    cell nic | placeholder: —
+    cell email | text: batzmart@business.lk
+    cell city.name | text: Kotte
+    cell contacts_count | text: 2
+    cell total_invoiced | text: LKR 160,945.93
+    cell total_paid | text: LKR 85,483.75
+    cell creditBalance.balance | text: LKR 239.46
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/67
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/67/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 66 | url: /vellix/app/customers/66
+    cell business_name | text: Morar Retail
+    cell phone | text: 0765417650
+    cell nic | placeholder: —
+    cell email | text: morarretail@business.lk
+    cell city.name | text: Trincomalee
+    cell contacts_count | text: 1
+    cell total_invoiced | text: LKR 440,499.87
+    cell total_paid | text: LKR 233,764.67
+    cell creditBalance.balance | text: LKR 110,567.16
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action view | label: View | url: /vellix/app/customers/66
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/customers/66/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal delete | context: {"table":true,"recordKey":"75"}
+  heading Delete Mr. Tyrel Block II
+  description Are you sure you would like to do this?
+  content
+  submit Delete

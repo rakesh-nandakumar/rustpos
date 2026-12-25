@@ -1,0 +1,77 @@
+{
+  "id": "screens/card-machines/view",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, provider, terminal_id, is_active, created_by, updated_by, created_at, updated_at) VALUES (9001, 1, 'CM-9001', 'Front counter', 1, 'Sampath', 'T9001', 1, 1, 1, '2026-05-01 09:00:00', '2026-05-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, provider, terminal_id, is_active, created_by, updated_by, created_at, updated_at) VALUES (9002, 1, 'CM-9002', 'Kandy desk', 2, NULL, 'T9002', 1, 1, 1, '2026-05-01 09:00:00', '2026-05-01 09:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machine_movements (id, tenant_id, card_machine_id, type, source, amount, created_by, created_at, invoice_id, note) VALUES (9001, 1, 9001, 'in', 'sale', 500, 1, '2026-05-30 10:00:00', 601, 'Payment TRN-A')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machine_settlements (id, tenant_id, settlement_number, card_machine_id, branch_id, batch_number, expected_amount, settled_amount, variance, carried_forward, fee_amount, net_amount, reason, note, bank_reference, settled_at, settled_by, created_at, updated_at) VALUES (9001, 1, 'CST-9001', 9001, 1, 'B1', 500, 480, -20, 20, 10, 470, 'batch_cutoff', 'late sale', 'BR-1', '2026-05-31 18:00:00', 1, '2026-05-31 18:00:00', '2026-05-31 18:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machine_movements (id, tenant_id, card_machine_id, type, source, amount, created_by, created_at, settlement_id, reference, note) VALUES (9002, 1, 9001, 'out', 'settlement', 480, 1, '2026-05-31 18:00:00', 9001, 'Batch B1', 'Settlement CST-9001')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machine_movements (id, tenant_id, card_machine_id, type, source, amount, created_by, created_at, invoice_id, reference, note) VALUES (9003, 1, 9001, 'in', 'sale', 1000, 1, '2026-06-01 10:00:00', 602, 'SLIP-1', 'Payment TRN-B')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machine_movements (id, tenant_id, card_machine_id, type, source, amount, created_by, created_at, note) VALUES (9004, 1, 9001, 'out', 'reversal', 100, 1, '2026-06-02 10:00:00', 'Payment TRN-C reversed')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machine_movements (id, tenant_id, card_machine_id, type, source, amount, created_by, created_at, note) VALUES (9005, 1, 9001, 'out', 'refund', 50, 1, '2026-06-03 10:00:00', 'Return R-1')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machine_movements (id, tenant_id, card_machine_id, type, source, amount, created_by, created_at, reason, note) VALUES (9006, 1, 9001, 'in', 'adjustment', 20, 1, '2026-06-04 10:00:00', 'duplicate_entry', 'Duplicate Entry')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/card-machines/9001",
+        "press": [
+          {
+            "set": {
+              "activeRelationManager": "1"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

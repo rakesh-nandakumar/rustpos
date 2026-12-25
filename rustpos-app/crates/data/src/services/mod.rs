@@ -1,6 +1,7 @@
 pub mod app_settings;
 pub mod approval_passwords;
 pub mod audit_log;
+pub mod bell_notifications;
 pub mod card_machine_service;
 pub mod cost_tracking;
 pub mod document_number_service;

@@ -1,0 +1,28 @@
+{
+  "id": "screens/products/lot-status",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products/60/edit",
+        "press": [
+          {
+            "call": "toggleLotStatus",
+            "args": [
+              60
+            ]
+          },
+          {
+            "call": "toggleLotStatus",
+            "args": [
+              60
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

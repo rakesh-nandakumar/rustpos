@@ -67,6 +67,33 @@ pub async fn put_file(dir: &str, file: NewFile<'_>) -> laravel::Result<String> {
     Ok(path)
 }
 
+/// Deletes a file of the current business, and takes it off what the business uses.
+pub async fn delete(path: &str) -> laravel::Result<()> {
+    let Some(tenant) = context::current().tenant().await? else {
+        return Err(exceptions::runtime("TenantStorage requires an active tenant context."));
+    };
+    let disk = disk().await?;
+    let size = match disk.exists(path).await? {
+        true => disk.size(path).await?,
+        false => 0,
+    };
+    disk.delete(path).await?;
+    if size == 0 {
+        return Ok(());
+    }
+
+    shared::table("tenants")
+        .filter(col("id").eq(tenant.id))
+        .update(stamps::touch(values! {
+            storage_used_bytes: db::raw!("CASE WHEN storage_used_bytes > {size} THEN storage_used_bytes - {size} ELSE 0 END"),
+            storage_files_count: db::raw!("CASE WHEN storage_files_count > 0 THEN storage_files_count - 1 ELSE 0 END"),
+            storage_calculated_at: clock::now(),
+        }))
+        .await?;
+
+    Ok(())
+}
+
 /// The businesses share the quota, so what they all use counts.
 async fn assert_within_quota(incoming: u64) -> laravel::Result<()> {
     let Some(quota) = storage_config::quota_bytes().await? else {

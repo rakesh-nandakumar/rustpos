@@ -1,0 +1,15 @@
+{
+  "id": "screens/tills/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/tills/2/edit",
+    "press": [
+      { "set": { "data.name": "" }, "call": "save" },
+      { "set": { "data.name": "A name that is far longer than the hundred characters that the till name column holds, which is refused by the rule" }, "call": "save" },
+      { "set": { "data.name": "Back Counter" }, "call": "save" },
+      { "set": { "data.is_active": false, "data.branch_id": "2" }, "call": "save" }
+    ]
+  } }]
+}

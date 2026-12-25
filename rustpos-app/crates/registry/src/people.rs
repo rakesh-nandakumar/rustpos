@@ -10,10 +10,27 @@ struct Employee;
 impl Fields for Employee {
     type Model = data::models::people::Employee;
 
-    const FILLABLE: &'static [&'static str] = &["employee_id", "first_name", "middle_name", "last_name", "date_of_birth", "gender", "marital_status", "nic", "nationality", "religion", "blood_group", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "employee_id",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "date_of_birth",
+        "gender",
+        "marital_status",
+        "nic",
+        "nationality",
+        "religion",
+        "blood_group",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::people::Employee>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::people::Employee>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::people::Employee as Row;
 
         match name {
@@ -46,21 +63,37 @@ pub(crate) const EMPLOYEE: ModelEntry = ModelEntry {
     fillable: Employee::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["date_of_birth"],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "invoices",
-            kind: RelationKind::BelongsToMany { pivot: "invoice_employees", foreign_key: "employee_id", related_key: "invoice_id" },
+            kind: RelationKind::BelongsToMany {
+                pivot: "invoice_employees",
+                foreign_key: "employee_id",
+                related_key: "invoice_id",
+            },
             class: "App\\Models\\Sales\\Invoice",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
     query: |without| Box::pin(async move { Ok(data::models::people::Employee::scoped_without(without).await?.into()) }),
@@ -78,10 +111,22 @@ struct InvoiceEmployee;
 impl Fields for InvoiceEmployee {
     type Model = data::models::people::InvoiceEmployee;
 
-    const FILLABLE: &'static [&'static str] = &["tenant_id", "invoice_id", "employee_id", "contributor_count", "created_at", "updated_at", "commission_rate"];
+    const FILLABLE: &'static [&'static str] = &[
+        "tenant_id",
+        "invoice_id",
+        "employee_id",
+        "contributor_count",
+        "created_at",
+        "updated_at",
+        "commission_rate",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::people::InvoiceEmployee>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::people::InvoiceEmployee>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::people::InvoiceEmployee as Row;
 
         match name {
@@ -104,34 +149,60 @@ pub(crate) const INVOICE_EMPLOYEE: ModelEntry = ModelEntry {
     key: "id",
     fillable: InvoiceEmployee::FILLABLE,
     hidden: &[],
-    casts: &[
-        ("commission_rate", Cast::Float),
-    ],
+    casts: &[("commission_rate", Cast::Float)],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "invoice",
-            kind: RelationKind::BelongsTo { foreign_key: "invoice_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "invoice_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Sales\\Invoice",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "employee",
-            kind: RelationKind::BelongsTo { foreign_key: "employee_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "employee_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\People\\Employee",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::people::InvoiceEmployee::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::people::InvoiceEmployee::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<InvoiceEmployee>,
     update: kit::update::<InvoiceEmployee>,
     force_create: kit::force_create::<InvoiceEmployee>,
@@ -146,10 +217,24 @@ struct SalesRep;
 impl Fields for SalesRep {
     type Model = data::models::people::SalesRep;
 
-    const FILLABLE: &'static [&'static str] = &["employee_id", "user_id", "branch_id", "full_name", "phone", "email", "territory", "joined_date", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "employee_id",
+        "user_id",
+        "branch_id",
+        "full_name",
+        "phone",
+        "email",
+        "territory",
+        "joined_date",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::people::SalesRep>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::people::SalesRep>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::people::SalesRep as Row;
 
         match name {
@@ -182,56 +267,106 @@ pub(crate) const SALES_REP: ModelEntry = ModelEntry {
     fillable: SalesRep::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["joined_date"],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "user",
-            kind: RelationKind::BelongsTo { foreign_key: "user_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "user_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "customers",
-            kind: RelationKind::HasMany { foreign_key: "assigned_rep_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "assigned_rep_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Customers\\Customer",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "branch",
-            kind: RelationKind::BelongsTo { foreign_key: "branch_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "branch_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
     ],
     query: |without| Box::pin(async move { Ok(data::models::people::SalesRep::scoped_without(without).await?.into()) }),

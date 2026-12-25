@@ -1,0 +1,222 @@
+{
+    "id": "screens/product-bundles/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.name": "The name field is required.",
+                        "data.sale_price": "The bundle Selling Price field is required.",
+                        "data.items.#0.product_id": "The product field is required.",
+                        "data.items.#0.quantity": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.sale_price": "The bundle Selling Price field must be at least 0.",
+                        "data.ends_at": "End date must be on or after the start date.",
+                        "data.items.#0.quantity": "The quantity field must be at least 0.0001."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Tea Time",
+                        "data.sale_price": "-1",
+                        "data.starts_at": "2026-07-10",
+                        "data.ends_at": "2026-07-01",
+                        "data.items.#0.product_id": "130",
+                        "data.items.#0.quantity": "0"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": null,
+                        "data.sale_price": null,
+                        "data.starts_at": null,
+                        "data.ends_at": null,
+                        "data.items.#0.product_id": null,
+                        "data.items.#0.quantity": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Coded Pack",
+                        "data.sku": "PACK-01",
+                        "data.sale_price": "99",
+                        "data.is_active": false,
+                        "data.description": "Two things",
+                        "data.items.#0.product_id": "121",
+                        "data.items.#0.quantity": "1.5"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/product-bundles/8/edit",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#1.product_id": "16",
+                        "data.items.#1.quantity": "3"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product_bundle.created",
+                    "description": "Admin User created product bundle \"Tea Time\".",
+                    "subject_type": "App\\Models\\Catalog\\ProductBundle",
+                    "subject_id": 7,
+                    "context": "{\"name\": \"Tea Time\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product_bundle.created",
+                    "description": "Admin User created product bundle \"Coded Pack\".",
+                    "subject_type": "App\\Models\\Catalog\\ProductBundle",
+                    "subject_id": 8,
+                    "context": "{\"name\": \"Coded Pack\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "bundle_items": {
+            "inserted": [
+                {
+                    "id": 15,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000009",
+                    "bundle_id": 7,
+                    "product_id": 130,
+                    "quantity": "2.0000",
+                    "unit_id": 1,
+                    "created_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": null
+                },
+                {
+                    "id": 16,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000015",
+                    "bundle_id": 8,
+                    "product_id": 121,
+                    "quantity": "1.5000",
+                    "unit_id": 1,
+                    "created_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": null
+                },
+                {
+                    "id": 17,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000016",
+                    "bundle_id": 8,
+                    "product_id": 16,
+                    "quantity": "3.0000",
+                    "unit_id": 1,
+                    "created_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": null
+                }
+            ]
+        },
+        "product_bundles": {
+            "inserted": [
+                {
+                    "id": 7,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000008",
+                    "name": "Tea Time",
+                    "sku": "<masked>",
+                    "description": null,
+                    "sale_price": "450.50",
+                    "image_url": null,
+                    "branch_id": 2,
+                    "is_active": 1,
+                    "starts_at": "2026-07-10",
+                    "ends_at": "2026-07-10",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 8,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000014",
+                    "name": "Coded Pack",
+                    "sku": "<masked>",
+                    "description": "Two things",
+                    "sale_price": "99.00",
+                    "image_url": null,
+                    "branch_id": null,
+                    "is_active": 0,
+                    "starts_at": null,
+                    "ends_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

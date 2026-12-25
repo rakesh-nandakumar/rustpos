@@ -1,0 +1,18 @@
+{
+  "id": "screens/credit-notes/own-only",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "nimal.perera@vellix.lk",
+  "setup": [{ "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO role_permissions (role_id,permission_id) VALUES (4,115),(4,116),(4,119)"] }, { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO credit_notes (id,tenant_id,cn_number,customer_id,status_id,amount,created_by,updated_by,created_at,updated_at) SELECT 9001,1,'CN-OWN-1',44,status_id,75.00,6,6,'2026-06-14 09:00:00','2026-06-14 09:00:00' FROM credit_notes WHERE id=78"] }],
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/credit-notes",
+    "press": [
+      { "mount": "issue", "context": { "recordKey": "78", "table": true } },
+      { "submit": {} },
+      { "mount": "claim", "context": { "recordKey": "9001", "table": true } },
+      { "submit": {} },
+      { "mount": "issue", "context": { "recordKey": "9001", "table": true } },
+      { "submit": {} }
+    ]
+  } }]
+}

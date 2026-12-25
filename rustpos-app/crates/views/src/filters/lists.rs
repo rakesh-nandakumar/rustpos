@@ -14,7 +14,10 @@ pub fn add(environment: &mut Environment<'_>) {
     environment.add_filter("count", |value: &Value| entries(value).map(|entries| entries.len()));
     environment.add_filter("values", |value: &Value| values(value).map(Value::from));
     environment.add_filter("pairs", |value: &Value| -> Result<Vec<Value>, Error> {
-        Ok(entries(value)?.into_iter().map(|(key, value)| Value::from(vec![key, value])).collect())
+        Ok(entries(value)?
+            .into_iter()
+            .map(|(key, value)| Value::from(vec![key, value]))
+            .collect())
     });
     environment.add_filter("array_keys", |value: &Value| -> Result<Vec<Value>, Error> {
         Ok(entries(value)?.into_iter().map(|(key, _)| key).collect())
@@ -23,7 +26,9 @@ pub fn add(environment: &mut Environment<'_>) {
         Ok(entries(value)?.pop().map_or(Value::from(()), |(key, _)| key))
     });
 
-    environment.add_filter("push", |value: &Value, item: Value| put(value, &[Value::from(())], item));
+    environment.add_filter("push", |value: &Value, item: Value| {
+        put(value, &[Value::from(())], item)
+    });
     environment.add_filter("put", |value: &Value, path: Value, item: Value| match path.kind() {
         ValueKind::Seq => put(value, &path.try_iter()?.collect::<Vec<_>>(), item),
         _ => put(value, &[path], item),
@@ -49,10 +54,19 @@ pub fn add(environment: &mut Environment<'_>) {
     environment.add_filter("array_reverse", |value: &Value| -> Result<Value, Error> {
         let is_list = value.kind() == ValueKind::Seq;
         let reversed = entries(value)?.into_iter().rev();
-        Ok(if is_list { reversed.map(|(_, item)| item).collect() } else { join(reversed.collect()) })
+        Ok(if is_list {
+            reversed.map(|(_, item)| item).collect()
+        } else {
+            join(reversed.collect())
+        })
     });
     environment.add_filter("array_flip", |value: &Value| -> Result<Value, Error> {
-        Ok(join(entries(value)?.into_iter().map(|(index, item)| (key(&item), index)).collect()))
+        Ok(join(
+            entries(value)?
+                .into_iter()
+                .map(|(index, item)| (key(&item), index))
+                .collect(),
+        ))
     });
 
     environment.add_filter("first", first);
@@ -60,46 +74,67 @@ pub fn add(environment: &mut Environment<'_>) {
         Ok(values(value)?.pop().unwrap_or_else(|| Value::from(())))
     });
     environment.add_filter("search", |value: &Value, wanted: &Value| -> Result<Value, Error> {
-        let found = entries(value)?.into_iter().find(|(_, item)| loosely_equal(item, wanted));
+        let found = entries(value)?
+            .into_iter()
+            .find(|(_, item)| loosely_equal(item, wanted));
         Ok(found.map_or(Value::from(false), |(key, _)| key))
     });
     environment.add_filter("pluck", pluck);
     environment.add_filter("key_by", |value: &Value, by: &str| -> Result<Value, Error> {
-        Ok(join(values(value)?.into_iter().map(|item| (key(&dig(&item, by)), item)).collect()))
+        Ok(join(
+            values(value)?
+                .into_iter()
+                .map(|item| (key(&dig(&item, by)), item))
+                .collect(),
+        ))
     });
-    environment.add_filter("map", |state: &State, value: &Value, filter: &str, args: Rest<Value>| {
-        let mapped: Result<Entries, Error> = entries(value)?
-            .into_iter()
-            .map(|(key, item)| {
-                let args: Vec<Value> = std::iter::once(item).chain(args.iter().cloned()).collect();
-                Ok((key, state.apply_filter(filter, &args)?))
-            })
-            .collect();
-        mapped.map(join)
-    });
+    environment.add_filter(
+        "map",
+        |state: &State, value: &Value, filter: &str, args: Rest<Value>| {
+            let mapped: Result<Entries, Error> = entries(value)?
+                .into_iter()
+                .map(|(key, item)| {
+                    let args: Vec<Value> = std::iter::once(item).chain(args.iter().cloned()).collect();
+                    Ok((key, state.apply_filter(filter, &args)?))
+                })
+                .collect();
+            mapped.map(join)
+        },
+    );
 
-    environment.add_filter("implode", |value: &Value, glue: &str, last: Option<&str>| -> Result<String, Error> {
-        let (by, glue) = last.map_or((None, glue), |last| (Some(glue), last));
-        let texts: Vec<String> = column(value, by)?.iter().map(text).collect();
-        Ok(texts.join(glue))
-    });
+    environment.add_filter(
+        "implode",
+        |value: &Value, glue: &str, last: Option<&str>| -> Result<String, Error> {
+            let (by, glue) = last.map_or((None, glue), |last| (Some(glue), last));
+            let texts: Vec<String> = column(value, by)?.iter().map(text).collect();
+            Ok(texts.join(glue))
+        },
+    );
     environment.add_filter("sum", |value: &Value, by: Option<&str>| -> Result<Value, Error> {
         Ok(sum(&column(value, by)?))
     });
     environment.add_filter("max", |value: &Value, by: Option<&str>| -> Result<Value, Error> {
-        Ok(furthest(column(value, by)?.into_iter().filter(|item| !is_missing(item)), Ordering::Greater))
+        Ok(furthest(
+            column(value, by)?.into_iter().filter(|item| !is_missing(item)),
+            Ordering::Greater,
+        ))
     });
     environment.add_filter("min", |value: &Value, by: Option<&str>| -> Result<Value, Error> {
-        Ok(furthest(column(value, by)?.into_iter().filter(|item| !is_missing(item)), Ordering::Less))
+        Ok(furthest(
+            column(value, by)?.into_iter().filter(|item| !is_missing(item)),
+            Ordering::Less,
+        ))
     });
 }
 
 /// The keys and values of an array, in order.
 pub fn entries(value: &Value) -> Result<Entries, Error> {
     match value.kind() {
-        ValueKind::Seq | ValueKind::Iterable => {
-            Ok(value.try_iter()?.enumerate().map(|(index, item)| (Value::from(index), item)).collect())
-        }
+        ValueKind::Seq | ValueKind::Iterable => Ok(value
+            .try_iter()?
+            .enumerate()
+            .map(|(index, item)| (Value::from(index), item))
+            .collect()),
         ValueKind::Map => Ok(value
             .try_iter()?
             .map(|name| {
@@ -107,7 +142,10 @@ pub fn entries(value: &Value) -> Result<Entries, Error> {
                 (key(&name), item)
             })
             .collect()),
-        kind => Err(Error::new(ErrorKind::InvalidOperation, format!("a list is needed here, not {kind}"))),
+        kind => Err(Error::new(
+            ErrorKind::InvalidOperation,
+            format!("a list is needed here, not {kind}"),
+        )),
     }
 }
 
@@ -117,7 +155,10 @@ pub fn values(value: &Value) -> Result<Vec<Value>, Error> {
 
 /// The array of these keys and values: a list if the keys are 0, 1, 2 .., else a map.
 pub fn join(entries: Entries) -> Value {
-    let is_list = entries.iter().enumerate().all(|(index, (key, _))| key.is_integer() && key.as_usize() == Some(index));
+    let is_list = entries
+        .iter()
+        .enumerate()
+        .all(|(index, (key, _))| key.is_integer() && key.as_usize() == Some(index));
     if is_list {
         entries.into_iter().map(|(_, item)| item).collect()
     } else {
@@ -148,7 +189,11 @@ pub fn item(value: &Value, name: &Value) -> Value {
         (ValueKind::Seq, Some(index)) => value.get_item_by_index(index).unwrap_or_default(),
         (ValueKind::Map, _) => {
             let found = value.get_item(&name).unwrap_or_default();
-            if found.is_undefined() && name.is_integer() { value.get_attr(&text(&name)).unwrap_or_default() } else { found }
+            if found.is_undefined() && name.is_integer() {
+                value.get_attr(&text(&name)).unwrap_or_default()
+            } else {
+                found
+            }
         }
         _ => Value::UNDEFINED,
     };
@@ -162,7 +207,8 @@ pub fn item(value: &Value, name: &Value) -> Value {
 }
 
 fn dig(value: &Value, path: &str) -> Value {
-    path.split('.').fold(value.clone(), |value, name| item(&value, &Value::from(name)))
+    path.split('.')
+        .fold(value.clone(), |value, name| item(&value, &Value::from(name)))
 }
 
 fn column(value: &Value, by: Option<&str>) -> Result<Vec<Value>, Error> {
@@ -190,7 +236,11 @@ fn put(value: &Value, path: &[Value], new: Value) -> Result<Value, Error> {
 }
 
 fn next_key(entries: &Entries) -> Value {
-    let last = entries.iter().filter(|(key, _)| key.is_integer()).filter_map(|(key, _)| key.as_i64()).max();
+    let last = entries
+        .iter()
+        .filter(|(key, _)| key.is_integer())
+        .filter_map(|(key, _)| key.as_i64())
+        .max();
 
     Value::from(last.map_or(0, |last| last + 1))
 }
@@ -221,14 +271,20 @@ fn filter_where(value: &Value, field: &str, operator: Value, wanted: Option<Valu
             ">=" => ordering.is_some_and(Ordering::is_ge),
             "<=" => ordering.is_some_and(Ordering::is_le),
             other => {
-                return Err(Error::new(ErrorKind::InvalidOperation, format!("`where` doesn't know {other}")));
+                return Err(Error::new(
+                    ErrorKind::InvalidOperation,
+                    format!("`where` doesn't know {other}"),
+                ));
             }
         })
     })
 }
 
 fn array_slice(value: &Value, from: usize, length: Option<usize>) -> Result<Value, Error> {
-    let kept = entries(value)?.into_iter().skip(from).take(length.unwrap_or(usize::MAX));
+    let kept = entries(value)?
+        .into_iter()
+        .skip(from)
+        .take(length.unwrap_or(usize::MAX));
     let mut index = 0;
     // `array_slice` numbers the integer keys again.
     let renumbered = kept.map(|(key, item)| {
@@ -290,6 +346,12 @@ fn sum(values: &[Value]) -> Value {
 /// `max()` or `min()`: of equal values, the first one.
 pub fn furthest(values: impl Iterator<Item = Value>, direction: Ordering) -> Value {
     values
-        .reduce(|best, item| if compare(&item, &best) == Some(direction) { item } else { best })
+        .reduce(|best, item| {
+            if compare(&item, &best) == Some(direction) {
+                item
+            } else {
+                best
+            }
+        })
         .unwrap_or_else(|| Value::from(()))
 }

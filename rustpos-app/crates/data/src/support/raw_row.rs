@@ -19,7 +19,11 @@ impl FromRow for TextRow {
 
 /// Selects a column as text. `column` is a name in the code, never input.
 pub fn text(column: &str) -> laravel::Result<db::Raw> {
-    let kind = if shared::connection()?.driver() == Driver::Postgres { "TEXT" } else { "CHAR" };
+    let kind = if shared::connection()?.driver() == Driver::Postgres {
+        "TEXT"
+    } else {
+        "CHAR"
+    };
 
     Ok(db::raw!(db::AssertSqlSafe(format!("CAST({column} AS {kind})"))))
 }

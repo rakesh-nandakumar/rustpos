@@ -1,0 +1,29 @@
+{
+  "id": "screens/discount-authorizations/reveal-revoke",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 05:00:00",
+  "setup": [
+    { "call": "App\\Services\\DiscountAuthorizationService@generate", "args": [{ "quantity": 1, "max_uses": 2, "branch_id": 2, "user_id": 3, "product_id": 1, "reason": "Loyal customer" }] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO discount_authorization_uses (id, tenant_id, discount_authorization_id, invoice_id, branch_id, used_by, used_at, below_limit_total, details, created_at, updated_at) SELECT 9001, 1, MAX(a.id), 1, 2, 3, '2026-06-14 11:20:00', 45.50, '[{\"product\":\"Rice\",\"quantity\":2,\"selling\":100,\"limit\":95,\"minimum\":80,\"charged\":82.5},{\"bill_discount\":10}]', '2026-06-14 11:20:00', '2026-06-14 11:20:00' FROM discount_authorizations a"] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE discount_authorizations SET used_count = 1"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/discount-authorizations",
+        "press": [
+          { "mount": "reveal", "context": { "recordKey": "1", "table": true } },
+          { "mount": "uses", "context": { "recordKey": "1", "table": true } },
+          { "call": "unmountAction" },
+          { "mount": "revoke", "context": { "recordKey": "1", "table": true } },
+          { "submit": { "reason": "Issued by mistake" } },
+          { "mount": "revoke", "context": { "recordKey": "1", "table": true } },
+          { "mount": "reveal", "context": { "recordKey": "1", "table": true } }
+        ]
+      }
+    }
+  ]
+}

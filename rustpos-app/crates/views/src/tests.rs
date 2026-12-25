@@ -15,12 +15,20 @@ pub fn add(environment: &mut Environment<'_>) {
     environment.add_test("null", |value: &Value| is_missing(value));
     environment.add_test("filled", |value: &Value| !is_blank(value));
     environment.add_test("blank", |value: &Value| is_blank(value));
-    environment.add_test("array", |value: &Value| matches!(value.kind(), ValueKind::Seq | ValueKind::Map));
+    environment.add_test("array", |value: &Value| {
+        matches!(value.kind(), ValueKind::Seq | ValueKind::Map)
+    });
     environment.add_test("numeric", |value: &Value| php::is_numeric(value));
 
-    environment.add_test("containing", |value: &Value, part: &Value| text(value).contains(&text(part)));
-    environment.add_test("starting_with", |value: &Value, part: &Value| text(value).starts_with(&text(part)));
-    environment.add_test("ending_with", |value: &Value, part: &Value| text(value).ends_with(&text(part)));
+    environment.add_test("containing", |value: &Value, part: &Value| {
+        text(value).contains(&text(part))
+    });
+    environment.add_test("starting_with", |value: &Value, part: &Value| {
+        text(value).starts_with(&text(part))
+    });
+    environment.add_test("ending_with", |value: &Value, part: &Value| {
+        text(value).ends_with(&text(part))
+    });
     environment.add_test("matching", |value: &Value, regex: &str| -> Result<bool, Error> {
         Ok(pattern(regex)?.is_match(&text(value)))
     });
@@ -45,6 +53,12 @@ impl Values for Value {
     fn values(&self) -> Result<impl Iterator<Item = Value>, Error> {
         let is_map = self.kind() == ValueKind::Map;
 
-        Ok(self.try_iter()?.map(move |item| if is_map { self.get_item(&item).unwrap_or_default() } else { item }))
+        Ok(self.try_iter()?.map(move |item| {
+            if is_map {
+                self.get_item(&item).unwrap_or_default()
+            } else {
+                item
+            }
+        }))
     }
 }

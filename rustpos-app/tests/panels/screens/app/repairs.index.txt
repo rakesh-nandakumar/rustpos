@@ -1,0 +1,34 @@
+url /vellix/app/repairs
+title Repairs
+heading Repairs
+subheading
+crumb Repairs | url: /vellix/app/repairs
+crumb List
+page action create | label: New repair | url: /vellix/app/repairs/create
+table | description: Information Repair notes are linked to the original sales invoice and product. Print a note when an item is received, then mark the job completed when the repair is finished. Repairs do not process returns, refunds, or stock movements. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.repair_number.value | label: Repair # | placeholder: Repair number | live: 500
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 2 pending=Pending; completed=Completed
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.created_by.value | label: Received by | placeholder: All | live: change
+    Group
+      Select tableFilters.customer_id.value | label: Customer | placeholder: All | live: change | searchable: true
+    Group
+      Toggle tableFilters.not_completed.isActive | label: Not completed yet | live: change
+  column repair_number | label: Repair # | sortable: true
+  column invoice_number | label: Invoice #
+  column product_name | label: Product
+  column customer.business_name | label: Customer
+  column branch.name | label: Branch
+  column status.name | label: Status
+  column received_at | label: Received at | sortable: true
+  column completed_at | label: Completed
+  toggleable completed_at | label: Completed
+  rows 0
+  empty | heading: No repairs yet | description: Repair jobs recorded by your team will appear here.

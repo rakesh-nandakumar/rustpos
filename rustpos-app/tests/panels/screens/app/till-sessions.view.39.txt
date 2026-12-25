@@ -1,0 +1,34 @@
+url /vellix/app/till-sessions/39
+title View Till Session
+heading View Till Session
+subheading
+crumb Till Sessions | url: /vellix/app/till-sessions
+crumb View
+page action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/39/print/thermal80 | newTab: true
+page action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/39/print/a4 | newTab: true
+page action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/39/pdf
+Section | columns: 3
+  TextEntry till.name | label: Till | placeholder: — | text: Galle Front Counter
+  TextEntry branch.name | label: Branch | placeholder: — | text: Galle Branch
+  TextEntry state | label: Status | text: Open | badge: true | color: warning
+  TextEntry openedBy.name | label: Opened by | placeholder: — | text: Admin User
+  TextEntry opened_at | label: Opened at | text: 17 Dec 2026, 08:30
+  TextEntry duration | label: Open for | placeholder: — | text: -4438h -30m
+  TextEntry closedBy.name | label: Closed by | placeholder: Still open
+  TextEntry closed_at | label: Closed at | placeholder: Still open
+  TextEntry invoice_total_count | label: Invoices | text: 0
+Grid | columns: 2
+  Section | heading: Cash reconciliation | description: Running figures. The drawer is counted when the till is closed.
+    TextEntry rec_opening | label: Opening float | text: LKR 403,384.74
+    TextEntry rec_sales | label: Cash sales | text: LKR 0.00
+    TextEntry rec_refunds | label: Cash refunds | text: -LKR 0.00
+    TextEntry rec_in | label: Manual cash in | text: LKR 2,641.77
+    TextEntry rec_out | label: Manual cash out | text: -LKR 0.00
+    TextEntry rec_expected | label: Expected in drawer | text: LKR 406,026.51
+  Section | heading: Sales on this shift | description: Every tender. Only the cash part goes through the drawer.
+    TextEntry sales_count | label: Invoices | text: 0
+    TextEntry sales_total | label: Total sales | text: LKR 0.00
+Section | heading: Vouchers | description: Every voucher code applied to this shift's sales, and the vouchers cashed out from its drawer.
+  ViewEntry vouchers | text: Time Code Type Invoice Amount Balance left No vouchers were applied on this shift. | span: full
+Section | heading: Activity: opened to now | description: Every movement through the drawer in order, with the cash that should be in the till after each one.
+  ViewEntry activity | text: Time Activity Details By In Out Drawer 17 Dec, 08:30:00 Till opened Opening float counted into the drawer Admin User 403,384.74 17 Dec, 10:30:00 Cash in Supplier cash payment Admin User +2,641.77 406,026.51 | span: full

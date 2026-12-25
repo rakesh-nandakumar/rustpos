@@ -245,3 +245,10 @@ export function colorClasses(component: ColorComponent, color: Color): string {
 }
 
 type Color = string | null | undefined;
+
+/** The server's HTML names a color as `fi-color(button:primary)`, since the palette is here. */
+export function withColors(html: string): string {
+    return html.replace(/fi-color\((\w+):([\w-]*)\)/g, (_, component: string, color: string) =>
+        colorClasses(component as ColorComponent, color),
+    );
+}

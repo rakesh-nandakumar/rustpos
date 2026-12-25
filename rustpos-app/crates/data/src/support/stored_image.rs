@@ -27,7 +27,10 @@ fn without_doubled_prefix(value: &str) -> String {
     while let Some(start) = rest.find("/storage//") {
         let (before, found) = rest.split_at(start);
         result.push_str(before);
-        rest = match found["/storage".len()..].trim_start_matches('/').strip_prefix("storage/") {
+        rest = match found["/storage".len()..]
+            .trim_start_matches('/')
+            .strip_prefix("storage/")
+        {
             Some(after) => {
                 result.push_str("/storage/");
                 after

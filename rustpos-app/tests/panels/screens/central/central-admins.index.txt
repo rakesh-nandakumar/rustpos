@@ -1,0 +1,34 @@
+url /admin/central-admins
+title Central Admins
+heading Central Admins
+subheading Who can operate this master control panel. Every admin here can manage tenants and platform settings — there is no lower permission level — so keep this list to people who need full access.
+crumb Central Admins | url: /admin/central-admins
+crumb List
+page action create | label: New central admin | url: /admin/central-admins/create
+table | description: The operator accounts that can sign in to this master control panel. Every admin here can manage tenants and platform settings. Search or sort, open a row to edit, or delete an account — an inactive account keeps its history but can no longer sign in. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Name | sortable: true
+  column email | label: Email | sortable: true
+  column is_active | label: Is active
+  column last_login_at | label: Last login at | sortable: true
+  rows 1
+  row 1 | url: /admin/central-admins/1/edit
+    cell name | text: Platform Admin
+    cell email | text: admin@vellix.com
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell last_login_at | text: Dec 24, 2026 06:30:40
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /admin/central-admins/1/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal sessions | context: {"table":true,"recordKey":"1"}
+  heading Sessions: Platform Admin
+  description
+  content Device sessions are available when database session storage is enabled.
+  submit
+modal delete | context: {"table":true,"recordKey":"1"}
+  heading Delete Platform Admin
+  description Are you sure you would like to do this?
+  content
+  submit Delete

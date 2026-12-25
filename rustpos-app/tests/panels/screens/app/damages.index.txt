@@ -1,0 +1,124 @@
+url /vellix/app/damages
+title Damages
+heading Damages
+subheading
+crumb Damages | url: /vellix/app/damages
+crumb List
+page action create | label: New damage | url: /vellix/app/damages/create
+table | description: Information Every write-off is listed here — damaged, expired or spoiled stock, with the reason and the value removed from inventory. Deleting a manual write-off puts the stock back; write-offs that came from a customer return must be undone from the return itself. Filter by branch, product or reason, search by damage number, or export. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      TextInput tableFilters.damage_number.value | label: Damage # | live: 500
+    Group
+      Select tableFilters.branch_id.value | label: Branch id | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      TextInput tableFilters.product.value | label: Product | live: 500
+    Group
+      Select tableFilters.damage_reason_id.value | label: Reason | placeholder: All | live: change | options: 6 5=Accident; 3=Damaged by Customer; 2=Damaged in Branch; 1=Damaged in Transit; 4=Expired; 6=Other
+    Group
+      Select tableFilters.created_by.value | label: Recorded by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+  column damage_number | label: Damage # | sortable: true
+  column branch.name | label: Branch
+  column product.name | label: Product
+  column reason.name | label: Reason
+  column quantity_damaged | label: Quantity
+  column total_damage_cost | label: Total damage cost
+  column created_at | label: Created at | sortable: true
+  rows 16
+  row 16
+    cell damage_number | text: DMG-202600016 | badge: true | color: gray
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Fish Bun
+    cell reason.name | text: Damaged by Customer
+    cell quantity_damaged | text: 1 EACH
+    cell total_damage_cost | text: LKR 259.09
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 15
+    cell damage_number | text: DMG-202600015 | badge: true | color: gray
+    cell branch.name | text: Kandy Branch
+    cell product.name | text: Vantix Edge Smartphone
+    cell reason.name | text: Damaged in Branch
+    cell quantity_damaged | text: 1 EACH
+    cell total_damage_cost | text: LKR 115,709.08
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 14
+    cell damage_number | text: DMG-202600014 | badge: true | color: gray
+    cell branch.name | text: Kandy Branch
+    cell product.name | text: Teflon Tape
+    cell reason.name | text: Damaged in Transit
+    cell quantity_damaged | text: 3 MTR
+    cell total_damage_cost | text: LKR 2,320.71
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 13
+    cell damage_number | text: DMG-202600013 | badge: true | color: gray
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Cafe Latte
+    cell reason.name | text: Damaged in Branch
+    cell quantity_damaged | text: 2 EACH
+    cell total_damage_cost | text: LKR 358.30
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 12
+    cell damage_number | text: DMG-202600012 | badge: true | color: gray
+    cell branch.name | text: Colombo City Store
+    cell product.name | text: Butter Croissant
+    cell reason.name | text: Damaged in Branch
+    cell quantity_damaged | text: 1 EACH
+    cell total_damage_cost | text: LKR 172.41
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 11
+    cell damage_number | text: DMG-202600011 | badge: true | color: gray
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Beef Patty
+    cell reason.name | text: Damaged in Branch
+    cell quantity_damaged | text: 2 EACH
+    cell total_damage_cost | text: LKR 766.44
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 10
+    cell damage_number | text: DMG-202600010 | badge: true | color: gray
+    cell branch.name | text: Colombo City Store
+    cell product.name | text: Small Shopping Bag
+    cell reason.name | text: Damaged by Customer
+    cell quantity_damaged | text: 3 EACH
+    cell total_damage_cost | text: LKR 3.60
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 9
+    cell damage_number | text: DMG-202600009 | badge: true | color: gray
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Butter 200g
+    cell reason.name | text: Damaged in Transit
+    cell quantity_damaged | text: 2 EACH
+    cell total_damage_cost | text: LKR 988.06
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 8
+    cell damage_number | text: DMG-202600008 | badge: true | color: gray
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Milk Powder 400g
+    cell reason.name | text: Damaged by Customer
+    cell quantity_damaged | text: 2 EACH
+    cell total_damage_cost | text: LKR 502.62
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 7
+    cell damage_number | text: DMG-202600007 | badge: true | color: gray
+    cell branch.name | text: Galle Branch
+    cell product.name | text: Large Shopping Bag
+    cell reason.name | text: Damaged in Branch
+    cell quantity_damaged | text: 3 EACH
+    cell total_damage_cost | text: LKR 18.00
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal delete | context: {"table":true,"recordKey":"16"}
+  heading Delete damage
+  description Are you sure you would like to do this?
+  content
+  submit Delete

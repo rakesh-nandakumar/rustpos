@@ -1,0 +1,234 @@
+url /vellix/app/users
+title Users
+heading Users
+subheading
+crumb Users | url: /vellix/app/users
+crumb List
+page action create | label: New user | url: /vellix/app/users/create
+widget UserStatsOverview
+  stat Total users | value: 10 | description: 10 active
+  stat Active | value: 10 | description: 100% of users | color: success
+  stat Suspended | value: 0 | color: gray
+  stat Locked out | value: 0 | color: gray
+  stat 2FA enabled | value: 0 | description: 0 must change password | color: gray
+table | description: Information Everyone who can sign in to this system, with the roles, branches and tills each person holds. Search by name or email, filter by role or status, and click a row to view or edit. Use the row actions to suspend, reactivate, unlock, reset a password or set a PIN, and the bulk actions to apply the same change to several users at once. | search: Search
+  header action print | label: Print | icon: heroicon-o-printer
+  bulk action bulkSuspend | label: Suspend selected | color: danger
+  bulk action bulkReactivate | label: Reactivate selected | color: success
+  bulk action bulkDelete | label: Delete selected | color: danger
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.roles.values | label: Roles | placeholder: All | live: change | multiple: true | options: 7 3=Auditor; 6=BOSS; 5=Cashier; 1=Full Administrator; 2=Manager; 4=Sales Person; 7=Stock Keeper
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 3 active=active; suspended=suspended; inactive=inactive
+    Group
+      Toggle tableFilters.locked.isActive | label: Locked out | live: change
+  column name | label: Name | sortable: true
+  column email | label: Email | sortable: true
+  column phone | label: Phone
+  column status | label: Status
+  column roles.name | label: Roles
+  column locked | label: Locked
+  column last_login_at | label: Last login at
+  toggleable last_login_at | label: Last login at
+  rows 10
+  row 1 | url: /vellix/app/users/1
+    cell name | text: Admin User
+    cell email | text: admin@vellix.com
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Full Administrator | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | text: Dec 24, 2026 09:59:28
+    row action view | label: View | url: /vellix/app/users/1
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/1/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 10 | url: /vellix/app/users/10
+    cell name | text: Chamara Silva
+    cell email | text: chamara.silva@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Sales Person | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/10
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/10/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 2 | url: /vellix/app/users/2
+    cell name | text: Colombo City Store Manager
+    cell email | text: colombo.city.store.manager@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Manager | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/2
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/2/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 9 | url: /vellix/app/users/9
+    cell name | text: Dilani Wickramasinghe
+    cell email | text: dilani.wickramasinghe@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Sales Person | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/9
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/9/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 4 | url: /vellix/app/users/4
+    cell name | text: Galle Branch Manager
+    cell email | text: galle.branch.manager@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Manager | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/4
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/4/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 5 | url: /vellix/app/users/5
+    cell name | text: Head Office Auditor
+    cell email | text: head.office.auditor@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Auditor | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/5
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/5/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 3 | url: /vellix/app/users/3
+    cell name | text: Kandy Branch Manager
+    cell email | text: kandy.branch.manager@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Manager | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/3
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/3/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 7 | url: /vellix/app/users/7
+    cell name | text: Kasuni Fernando
+    cell email | text: kasuni.fernando@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Sales Person | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/7
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/7/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 6 | url: /vellix/app/users/6
+    cell name | text: Nimal Perera
+    cell email | text: nimal.perera@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Sales Person | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/6
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/6/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 8 | url: /vellix/app/users/8
+    cell name | text: Ruwan Jayasuriya
+    cell email | text: ruwan.jayasuriya@vellix.lk
+    cell phone | placeholder: —
+    cell status | text: Active | badge: true | color: success
+    cell roles.name | text: Sales Person | badge: true
+    cell locked | icons: heroicon-o-x-circle/danger
+    cell last_login_at | placeholder: Never
+    row action view | label: View | url: /vellix/app/users/8
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/users/8/edit
+    row action sessions | label: Sessions | icon: heroicon-o-computer-desktop
+    row action suspend | label: Suspend | color: danger
+    row action deactivate | label: Deactivate | color: gray
+    row action resetPassword | label: Reset password | icon: heroicon-o-key | color: warning
+    row action setPin | label: Set PIN | icon: heroicon-o-key
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal sessions | context: {"table":true,"recordKey":"1"}
+  heading Sessions: Admin User
+  description
+  content Device sessions are available when database session storage is enabled.
+  submit
+modal suspend | context: {"table":true,"recordKey":"1"}
+  heading Suspend
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+modal deactivate | context: {"table":true,"recordKey":"1"}
+  heading Deactivate
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+modal resetPassword | context: {"table":true,"recordKey":"1"}
+  heading Reset password
+  description Generates a new one-time password and forces a change at next login.
+  content
+  submit Confirm
+modal delete | context: {"table":true,"recordKey":"1"}
+  heading Delete Admin User
+  description Are you sure you would like to do this?
+  content
+  submit Delete
+modal bulkSuspend | context: {"table":true,"bulk":true}
+  heading Suspend selected
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+modal bulkReactivate | context: {"table":true,"bulk":true}
+  heading Reactivate selected
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+modal bulkDelete | context: {"table":true,"bulk":true}
+  heading Delete selected
+  description Are you sure you would like to do this?
+  content
+  submit Confirm

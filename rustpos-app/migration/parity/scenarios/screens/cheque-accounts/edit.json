@@ -1,0 +1,27 @@
+{
+  "id": "screens/cheque-accounts/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cheque_accounts (id,tenant_id,bank_key,bank_name,account_number,century_printed,feed,offset_x,offset_y,is_active,created_at,updated_at) VALUES (9001,1,'boc','Bank of Ceylon','0012-88',0,'cheque',0,0,1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/cheque-accounts",
+        "press": [
+          { "mount": "edit", "context": { "recordKey": "9001", "table": true } },
+          { "submit": { "bank_key": "cargills", "account_number": "", "is_active": false } },
+          { "submit": { "bank_key": "cargills", "account_number": "0012-88", "branch_name": "Galle", "last_cheque_number": "250", "is_active": false } }
+        ]
+      }
+    }
+  ]
+}

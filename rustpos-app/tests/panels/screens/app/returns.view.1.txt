@@ -1,0 +1,33 @@
+url /vellix/app/returns/1
+title View RTN-202600001
+heading View RTN-202600001
+subheading
+crumb Return Docs | url: /vellix/app/returns
+crumb RTN-202600001 | url: /vellix/app/returns/1
+crumb View
+page action print80 | label: Print 80 mm | icon: heroicon-o-printer | url: /vellix/returns/1/print/thermal80 | newTab: true
+page action printA4 | label: Print A4 | icon: heroicon-o-printer | url: /vellix/returns/1/print/a4 | newTab: true
+Section | columns: 3
+  TextEntry return_number | label: Return # | text: RTN-202600001
+  TextEntry customer.business_name | label: Customer | placeholder: Walk-in | text: Mr. Isac Sauer IV
+  TextEntry branch.name | label: Branch | placeholder: — | text: Colombo City Store
+  TextEntry status.name | label: Status | text: Credited | badge: true | color: green
+  TextEntry refundMethod.name | label: Refund method | placeholder: — | text: Credit Note
+  TextEntry total | label: Total | text: LKR 1,278.78
+  TextEntry refund_amount | label: Refunded | text: LKR 1,278.78
+  TextEntry creator.name | label: Processed by | placeholder: — | text: Admin User
+  TextEntry created_at | label: Created at | text: Oct 29, 2026 19:50:33
+  TextEntry note | label: Note | placeholder: — | span: full
+Section | heading: Items
+  RepeatableEntry items | label: Items | columns: 4 | span: full
+    row
+      TextEntry items.0.product.name | label: Product | text: Mixed Fruit Smoothie
+      TextEntry items.0.invoice.invoice_number | label: Invoice | placeholder: — | text: I2612000199
+      TextEntry items.0.reason.name | label: Reason | placeholder: — | text: Mistakenly Ordered
+      TextEntry items.0.quantity | label: Quantity | text: 2 EACH
+      TextEntry items.0.unit_price | label: Unit price | text: LKR 639.39
+      TextEntry items.0.discount_amount | label: Discount amount | text: LKR 0.00
+      TextEntry items.0.grand_total | label: Grand total | text: LKR 1,278.78
+      TextEntry items.0.is_add_back_to_stock | label: Restocked | text: Yes
+      TextEntry items.0.is_in_return_box | label: Return Box | text: No
+      TextEntry items.0.reason_note | label: Why not restocked | placeholder: — | span: full

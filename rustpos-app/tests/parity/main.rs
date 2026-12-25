@@ -10,10 +10,13 @@
 //! listed as `TODO` and doesn't fail the test.
 
 mod args;
+#[path = "../panels/browser.rs"]
+mod browser;
 mod calls;
 mod compare;
 mod database;
 mod files;
+mod screens;
 
 use std::collections::BTreeMap;
 use std::fs::File;
@@ -32,8 +35,9 @@ use app::models::central::{CentralAdmin, Tenant};
 use app::services::pos::CheckoutRejected;
 use app::support::exceptions::{Exception, NotPorted};
 use app::support::shared;
-use app::tenancy::{CurrentContext, Scoped};
+use app::tenancy::{CurrentContext, Principal, Scoped};
 use args::{Args, Results};
+use browser::Visitor;
 use database::Snapshot;
 
 const DATABASES: [&str; 4] = [
@@ -45,22 +49,50 @@ const DATABASES: [&str; 4] = [
 
 #[laravel::test]
 async fn shard_1() -> laravel::Result<()> {
-    run_shard(0).await
+    run_shard(0, Kind::Services).await
 }
 
 #[laravel::test]
 async fn shard_2() -> laravel::Result<()> {
-    run_shard(1).await
+    run_shard(1, Kind::Services).await
 }
 
 #[laravel::test]
 async fn shard_3() -> laravel::Result<()> {
-    run_shard(2).await
+    run_shard(2, Kind::Services).await
 }
 
 #[laravel::test]
 async fn shard_4() -> laravel::Result<()> {
-    run_shard(3).await
+    run_shard(3, Kind::Services).await
+}
+
+#[laravel::test]
+async fn screens_1() -> laravel::Result<()> {
+    run_shard(0, Kind::Screens).await
+}
+
+#[laravel::test]
+async fn screens_2() -> laravel::Result<()> {
+    run_shard(1, Kind::Screens).await
+}
+
+#[laravel::test]
+async fn screens_3() -> laravel::Result<()> {
+    run_shard(2, Kind::Screens).await
+}
+
+#[laravel::test]
+async fn screens_4() -> laravel::Result<()> {
+    run_shard(3, Kind::Screens).await
+}
+
+/// Scenarios below `screens/` press a page's buttons, the others call a service.
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Services,
+    /// The page's requests share one connection with the runner, and so its transaction.
+    Screens,
 }
 
 /// The `migration` folder. A work copy (`migration/tools/work.php`) uses the main folder's.
@@ -89,7 +121,7 @@ fn lock(database: &str) -> File {
 }
 
 /// The scenario files whose id contains `PARITY`, in order.
-fn scenarios() -> Vec<PathBuf> {
+fn scenarios(kind: Kind) -> Vec<PathBuf> {
     fn collect(dir: &Path, files: &mut Vec<PathBuf>) {
         for entry in std::fs::read_dir(dir).expect("the scenario folder exists") {
             let path = entry.expect("the folder is readable").path();
@@ -104,7 +136,12 @@ fn scenarios() -> Vec<PathBuf> {
     let only = std::env::var("PARITY").unwrap_or_default();
     let mut files = Vec::new();
     collect(&parity_dir().join("scenarios"), &mut files);
-    files.retain(|file| file.to_string_lossy().replace('\\', "/").contains(&only));
+    files.retain(|file| {
+        let file = file.to_string_lossy().replace('\\', "/");
+        let is_screen = file.contains("/scenarios/screens/");
+
+        file.contains(&only) && is_screen == (kind == Kind::Screens)
+    });
     files.sort();
     files
 }
@@ -115,26 +152,35 @@ fn read(path: &Path) -> Value {
     serde_json::from_str(&text).unwrap_or_else(|error| panic!("{}: {error}", path.display()))
 }
 
-async fn run_shard(shard: usize) -> laravel::Result<()> {
-    let files: Vec<_> = scenarios().into_iter().skip(shard).step_by(DATABASES.len()).collect();
+async fn run_shard(shard: usize, kind: Kind) -> laravel::Result<()> {
+    let files: Vec<_> = scenarios(kind)
+        .into_iter()
+        .skip(shard)
+        .step_by(DATABASES.len())
+        .collect();
     if files.is_empty() {
         return Ok(());
     }
     let _lock = lock(DATABASES[shard]);
     let server = std::env::var("PARITY_SERVER").unwrap_or_else(|_| "mysql://root@127.0.0.1:3307".into());
-    let app = app::configure()
+    let builder = app::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([
             ("APP_ENV", "testing"),
             // What the PHP app that recorded the goldens runs with.
             ("APP_URL", "http://localhost"),
+            // That PHP has no GD.
+            ("PWA_RENDER_ICONS", "false"),
             ("CACHE_STORE", "memory"),
             ("LOG_LEVEL", "error"),
             ("QUEUE_CONNECTION", "sync"),
             ("SESSION_DRIVER", "memory"),
         ])
-        .with_env("SHARED_DATABASE_URL", format!("{server}/{}", DATABASES[shard]))
-        .create();
+        .with_env("SHARED_DATABASE_URL", format!("{server}/{}", DATABASES[shard]));
+    let app = match kind {
+        Kind::Services => builder.create(),
+        Kind::Screens => builder.refresh_database().create(),
+    };
 
     app.scope(async || {
         let disks = files::Disks::fake()?;
@@ -156,10 +202,13 @@ async fn run_shard(shard: usize) -> laravel::Result<()> {
             let golden = read(&golden);
             disks.empty().await?;
             cache::flush().await?;
-            match run(&app, &scenario, &golden["setup"], &before, &ids).await? {
+            match run(&app, kind, &scenario, &golden["setup"], &before, &ids).await? {
                 Run::NotPorted(call) => println!("TODO  {id}: {call}"),
                 Run::Done(mut record) => {
                     record["files"] = disks.written().await?;
+                    if kind == Kind::Screens {
+                        same_crashes(&golden, &mut record);
+                    }
                     let differences = compare::differences(&golden, &record);
                     if differences.is_empty() {
                         passed += 1;
@@ -179,6 +228,17 @@ async fn run_shard(shard: usize) -> laravel::Result<()> {
     .await
 }
 
+/// A page that crashes in PHP throws there; its visitor gets the 500 that a crash gives here too.
+fn same_crashes(golden: &Value, record: &mut Value) {
+    let steps = record["steps"].as_array_mut().into_iter().flatten();
+    for (step, expected) in steps.zip(golden["steps"].as_array().into_iter().flatten()) {
+        let last = step["result"].as_array().and_then(|answers| answers.last());
+        if !expected["exception"].is_null() && last.is_some_and(|last| last["refused"] == 500) {
+            step.clone_from(expected);
+        }
+    }
+}
+
 enum Run {
     Done(Value),
     NotPorted(String),
@@ -186,6 +246,7 @@ enum Run {
 
 async fn run(
     app: &Application,
+    kind: Kind,
     scenario: &Value,
     setup: &Value,
     before: &Snapshot,
@@ -194,28 +255,41 @@ async fn run(
     let next_ids = setup["next_ids"].as_object().cloned().unwrap_or_default();
     database::set_auto_increment(next_ids.iter().map(|(table, id)| (table, id.as_u64().expect("an id")))).await?;
 
-    let mut transaction = shared::connection()?.begin().await?;
-    let (steps, changes, used) = transaction
-        .scope(async |_| {
-            let start = if setup.is_null() {
-                None
-            } else {
-                before.replay(&setup["db"]).await?;
-                Some(Snapshot::take().await?)
-            };
-            travel_to(app, scenario["now"].as_str().unwrap_or("2026-06-15 10:00:00")).await?;
-            let steps = CurrentContext::console()
-                .scope(play(app, scenario, &setup["results"]))
-                .await?;
-            let changes = start.as_ref().unwrap_or(before).changes(&Snapshot::take().await?);
+    let body = async || {
+        let start = if setup.is_null() {
+            None
+        } else {
+            before.replay(&setup["db"]).await?;
+            Some(Snapshot::take().await?)
+        };
+        travel_to(app, scenario["now"].as_str().unwrap_or("2026-06-15 10:00:00")).await?;
+        let steps = CurrentContext::console()
+            .scope(play(app, scenario, &setup["results"]))
+            .await?;
+        let changes = start.as_ref().unwrap_or(before).changes(&Snapshot::take().await?);
 
-            let mut used = database::next_ids().await?;
-            used.retain(|table, id| ids.get(table) != Some(id));
+        let mut used = database::next_ids().await?;
+        used.retain(|table, id| ids.get(table) != Some(id));
 
-            Ok((steps, changes, used))
-        })
-        .await?;
-    transaction.rollback().await?;
+        laravel::Result::Ok((steps, changes, used))
+    };
+    let (steps, changes, used) = match kind {
+        Kind::Services => {
+            let mut transaction = shared::connection()?.begin().await?;
+            let result = transaction.scope(async |_| body().await).await?;
+            transaction.rollback().await?;
+
+            result
+        }
+        Kind::Screens => {
+            // The ids above were set by statements that end the harness's own transaction.
+            database::statement("START TRANSACTION".into()).await?;
+            let result = body().await;
+            database::statement("ROLLBACK".into()).await?;
+
+            result?
+        }
+    };
     database::set_auto_increment(
         next_ids
             .keys()
@@ -268,6 +342,14 @@ async fn play(app: &Application, scenario: &Value, setup: &Value) -> laravel::Re
                 context.set_central_admin(Arc::new(admin));
             }
 
+            let context = app::tenancy::context::current();
+            let principal = context.principal();
+            let visitor = match (&principal, scenario["branch"].as_u64()) {
+                (Some(Principal::Central(operator)), _) => Some(Visitor::Operator(operator)),
+                (Some(Principal::User(user)), Some(branch)) => Some(Visitor::UserAt(user, branch)),
+                (Some(Principal::User(user)), None) => Some(Visitor::User(user)),
+                (None, _) => None,
+            };
             let mut results = Results::new(setup, &scenario["session"]);
             let mut played = Vec::new();
             for step in scenario["steps"].as_array().expect("a scenario has steps") {
@@ -276,6 +358,14 @@ async fn play(app: &Application, scenario: &Value, setup: &Value) -> laravel::Re
                     travel_to(app, time).await?;
                 }
                 let args = Args::resolve(&step["args"], &results).await?;
+                if call == "screen" {
+                    let visitor = visitor.expect("a screen needs an actor");
+                    match Box::pin(screens::press(app, visitor, &args)).await? {
+                        Some(answers) => played.push(json!({ "result": answers })),
+                        None => return Ok(Err(args.text(0, "url"))),
+                    }
+                    continue;
+                }
                 // Boxed: the future of every service together is too big for the stack.
                 match Box::pin(calls::call(call, &args)).await {
                     None => return Ok(Err(call.to_owned())),

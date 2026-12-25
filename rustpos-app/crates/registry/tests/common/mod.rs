@@ -27,7 +27,11 @@ pub async fn on_demo_data(test: impl AsyncFnOnce() -> laravel::Result<()>) -> la
             providers.add(DataServiceProvider);
         })
         .for_testing(env!("CARGO_MANIFEST_DIR"))
-        .with_envs([("APP_ENV", "testing"), ("CACHE_STORE", "memory"), ("LOG_LEVEL", "error")])
+        .with_envs([
+            ("APP_ENV", "testing"),
+            ("CACHE_STORE", "memory"),
+            ("LOG_LEVEL", "error"),
+        ])
         .with_config(move |config, _| {
             // The session that `src/config/database.rs` opens.
             let connection = ConnectionConfig::new(format!("{server}/vellix_point_scratch").as_str())
@@ -47,7 +51,9 @@ pub async fn on_demo_data(test: impl AsyncFnOnce() -> laravel::Result<()>) -> la
 
     app.scope(async || {
         let mut transaction = shared::connection()?.begin().await?;
-        let result = transaction.scope(async |_| CurrentContext::console().scope(as_admin(test)).await).await;
+        let result = transaction
+            .scope(async |_| CurrentContext::console().scope(as_admin(test)).await)
+            .await;
         transaction.rollback().await?;
 
         result
@@ -56,11 +62,17 @@ pub async fn on_demo_data(test: impl AsyncFnOnce() -> laravel::Result<()>) -> la
 }
 
 async fn as_admin(test: impl AsyncFnOnce() -> laravel::Result<()>) -> laravel::Result<()> {
-    let tenant = Tenant::unscoped().filter(Tenant::slug.eq("vellix")).first_or_fail().await?;
+    let tenant = Tenant::unscoped()
+        .filter(Tenant::slug.eq("vellix"))
+        .first_or_fail()
+        .await?;
 
     context::current()
         .run_for_tenant(Arc::new(tenant), async {
-            let admin = User::unscoped().filter(User::email.eq("admin@vellix.com")).first_or_fail().await?;
+            let admin = User::unscoped()
+                .filter(User::email.eq("admin@vellix.com"))
+                .first_or_fail()
+                .await?;
             context::current().set_user(Arc::new(admin));
 
             test().await

@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, BelongsToMany, Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::{context, stamps};
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::{context, stamps};
 
-#[model(connection = "shared", table = "approval_passwords", morph = "App\\Models\\Settings\\ApprovalPassword", hooks)]
+#[model(
+    connection = "shared",
+    table = "approval_passwords",
+    morph = "App\\Models\\Settings\\ApprovalPassword",
+    hooks
+)]
 pub struct ApprovalPassword {
     pub id: u64,
     #[default]

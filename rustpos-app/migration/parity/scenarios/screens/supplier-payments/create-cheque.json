@@ -1,0 +1,18 @@
+{
+  "id": "screens/supplier-payments/create-cheque",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [{ "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE suppliers SET cheque_maturity_period='one_month' WHERE id=3"] }],
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/supplier-payments/create",
+    "press": [
+      { "call": "create" },
+      { "set": { "data.supplier_id": "3", "data.payment_method_id": "4" } },
+      { "set": { "data.payment_date": "2026-06-10" } },
+      { "set": { "data.amount": "0" }, "call": "create" },
+      { "set": { "data.amount": "12.345", "data.branch_id": "1" }, "call": "create" },
+      { "set": { "data.amount": "1500.50", "data.cheque_number": "CHQ-100", "data.cheque_bank": "BOC", "data.bank_account": "1234", "data.invoice_reference": "INV-7" }, "call": "create" }
+    ]
+  } }]
+}

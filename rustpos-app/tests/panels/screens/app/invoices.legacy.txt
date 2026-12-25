@@ -1,0 +1,32 @@
+url /vellix/app/invoices/legacy/create
+title Add legacy invoice
+heading Add legacy invoice
+subheading
+crumb Invoices | url: /vellix/app/invoices
+crumb Create
+Section | heading: Invoice details | description: Who the invoice was for, and when it was made. Enter moves to the next box. | columns: {"sm":2,"xl":4} | span: full
+  Select data.customer_id | label: Customer | placeholder: Walk-in customer | searchable: true | options: 50 64=Ankunding Holdings; 7=Armstrong Mart; 20=Arnoldo Schulist; 49=Augustine Langworth; 67=Batz Mart; 13=Bauch (Pvt) Ltd; 37=Billy Nikolaus; 44=Blanca Jaskolski DDS; 33=Bridget Frami III; 51=Cassandre Rutherford; 71=Clemens Walsh; 18=Clotilde Marquardt | span: {"xl":2}
+  Select data.branch_id | label: Branch | required: true | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  TextInput data.invoice_number | label: Original invoice no. | placeholder: Optional | maxLength: 30 | helper: The number on the old paper invoice, if it has one. Blank: the system gives it the next number.
+  DatePicker data.invoice_date | label: Invoice date | required: true | helper: The date on the paper invoice. Required.
+  TimePicker data.invoice_time | label: Time | helper: Optional. Leave it blank if the paper has no time.
+  Textarea data.note | label: Note | placeholder: Optional | maxLength: 500 | span: {"xl":2}
+Section | heading: Products | description: Scan a barcode, or type a name, SKU or code and press Enter. Enter moves along the row; the discounts and what was already paid are beside it. Prices start from the branch's current ones — type the price that was on the paper. | span: full
+  Repeater data.items | span: full
+    add add | label: Add to items | color: gray
+  Hidden data.bill_discounts | label: Bill discounts | span: {"default":"hidden"}
+  Hidden data.total | label: Total | span: {"default":"hidden"}
+  Hidden data.settled_amount | label: Settled amount | span: {"default":"hidden"}
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.customer_id = null
+data.branch_id = null
+data.invoice_number = null
+data.invoice_date = null
+data.invoice_time = null
+data.note = null
+data.items = []
+data.bill_discounts = []
+data.total = null
+data.settled_amount = 0

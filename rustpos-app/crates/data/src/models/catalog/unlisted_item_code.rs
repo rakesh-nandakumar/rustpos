@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "unlisted_item_codes", morph = "App\\Models\\Catalog\\UnlistedItemCode", hooks)]
+#[model(
+    connection = "shared",
+    table = "unlisted_item_codes",
+    morph = "App\\Models\\Catalog\\UnlistedItemCode",
+    hooks
+)]
 pub struct UnlistedItemCode {
     pub id: u64,
     pub tenant_id: Option<u64>,

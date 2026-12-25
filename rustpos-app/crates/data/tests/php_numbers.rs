@@ -23,18 +23,43 @@ fn numbers_match_php() {
         let value = float(fields[0]);
         for (index, places) in [0, 1, 2, 3, 4, 6, -2].into_iter().enumerate() {
             let what = format!("round({places})");
-            check(&what, value, show(float(fields[index + 1])), show(php::round(value, places)));
+            check(
+                &what,
+                value,
+                show(float(fields[index + 1])),
+                show(php::round(value, places)),
+            );
         }
         if fields[8] != "-" {
-            check("number_format(0)", value, fields[8].into(), php::number_format(value, 0));
-            check("number_format(2)", value, fields[9].into(), php::number_format(value, 2));
-            check("number_format(3)", value, fields[10].into(), php::number_format_with(value, 3, ",", "."));
+            check(
+                "number_format(0)",
+                value,
+                fields[8].into(),
+                php::number_format(value, 0),
+            );
+            check(
+                "number_format(2)",
+                value,
+                fields[9].into(),
+                php::number_format(value, 2),
+            );
+            check(
+                "number_format(3)",
+                value,
+                fields[10].into(),
+                php::number_format_with(value, 3, ",", "."),
+            );
         }
         check("(string)", value, fields[11].into(), php::float_to_string(value));
         check("json_encode", value, fields[12].into(), php::float_repr(value));
     }
 
-    assert!(wrong.is_empty(), "{} differ:\n{}", wrong.len(), wrong[..wrong.len().min(40)].join("\n"));
+    assert!(
+        wrong.is_empty(),
+        "{} differ:\n{}",
+        wrong.len(),
+        wrong[..wrong.len().min(40)].join("\n")
+    );
 }
 
 #[test]
@@ -52,7 +77,12 @@ fn strings_match_php() {
 
 #[test]
 fn a_float_for_a_decimal_column_is_written_out() {
-    for (value, text) in [(1234.5, "1234.5"), (1e15, "1000000000000000"), (-2.5e-7, "-0.00000025"), (0.1 + 0.2, "0.3")] {
+    for (value, text) in [
+        (1234.5, "1234.5"),
+        (1e15, "1000000000000000"),
+        (-2.5e-7, "-0.00000025"),
+        (0.1 + 0.2, "0.3"),
+    ] {
         assert_eq!(php::decimal(value).expect("it fits").to_string(), text);
     }
 }

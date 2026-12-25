@@ -1,0 +1,95 @@
+url /vellix/app/products/1/edit
+title Edit Product
+heading Edit Product
+subheading
+crumb Products | url: /vellix/app/products
+crumb Edit
+Section | heading: Details | description: The product's identity, category and how its stock is tracked. The tracking flags start from the base unit and are yours to change - what you save here is what stock, pricing and sales use. | columns: 2 | span: full
+  TextInput data.name | label: Name | required: true | maxLength: 200 | span: full
+  Select data.supplier_id | label: Supplier | live: change | helper: Optional. The one supplier this product is bought from. If you buy the same goods from another supplier as well, add them as a separate product for that supplier. | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+  Select data.department_id | label: Department | required: true | live: change | helper: The highest-level group this product belongs to. You can create one here; picking it filters the main categories shown below. | searchable: true | options: 1 1=General
+    suffix action createOption | label: Create | icon: heroicon-solid-plus | color: gray
+  Select data.main_category_id | label: Main Category | required: true | disabled: true | live: change | helper: The top-level group this product belongs to. Only active main categories are offered; you can create a new one right here. | searchable: true | options: 5 6=Cafe & Bakery; 2=Electronics; 5=Fashion & Footwear; 3=Groceries & FMCG; 4=Hardware & Tools
+  Select data.sub_category_id | label: Sub Category | required: true | live: change | helper: The group within the main category, e.g. Beverages > Cold drinks. You can create one here. Picking it can pre-fill the base unit and tracking settings. Required when the main category has sub categories. | searchable: true | options: 4 7=Audio & Accessories; 8=Home Appliances; 6=Laptops & Computers; 5=Mobile Phones
+    suffix action createOption | label: Create | icon: heroicon-solid-plus | color: gray
+  Select data.base_unit_id | label: Base Unit | required: true | live: change | helper: How this product is counted, weighed or measured (e.g. PCS, KG, BOX). Choosing it pre-fills the tracking toggles below - a starting point you can change. | searchable: true | options: 8 2=Box; 1=Each; 5=Kilogram; 6=Litre; 8=Metre; 7=Millilitre; 3=Pair; 4=Set
+  Toggle data.is_active | label: Is active | helper: On: the product can be sold and appears in sale lists. Off: it stays here with its stock, but cannot be sold or picked for new sales until switched back on.
+  Toggle data.is_batch_tracked | label: Batch-tracked | live: change | helper: Prefilled from the base unit, then yours to change - what you save here is what applies. On: stock is tracked per batch/lot with individual batch numbers, manufacture/expiry dates, and batch-specific pricing. Off: stock is a single unified pool with one editable selling price, overwritten on each GRN.
+  Toggle data.is_serial_tracked | label: Serial-tracked | disabled: true | live: change | helper: Prefilled from the base unit, then yours to change. On: every unit received on a GRN must carry its own serial number before the receipt can be confirmed. Only available for batch-tracked products — a serial number is a fact about one item inside a lot, so it cannot exist without one.
+  TextInput data.barcode | label: Barcode | maxLength: 100 | helper: The code scanned at the till. Leave blank to auto-generate from the SKU. Free codes shows the codes still free in each series. | span: full
+    suffix action freeCodes | label: Free codes | icon: heroicon-o-magnifying-glass | color: gray
+  TextEntry data.active_stock | label: Active Stock | text: 20 EACH — All accessible branches | span: full
+Section | heading: Pricing & lots | description: Edit Cost Price and Selling Price for each lot in the table, or add a new lot with its stock, then save the product - everything here is saved with it. A new lot is recorded as a stock adjustment. Unified stock shares pricing within each branch. Existing sales keep their original costs. | columns: 2 | span: full
+  TextInput data.label_price | label: Label price | prefix: Rs. | helper: Printed on this product’s barcode label when Show price on label is enabled. This does not change the selling price. Leave blank to use the current selling price.
+  TextInput data.unified_sale_price | label: Selling price | prefix: Rs. | helper: What this product sells at today. Every GRN overwrites it with the selling price on that receipt — edit here to correct it in between, and the next receipt takes over again. Leave blank to keep the current price. | span: full
+  Hidden data.lot_rows | label: Lot rows | span: {"default":"hidden"}
+  Hidden data.new_lots | label: New lots | span: {"default":"hidden"}
+  View | text: this.$refs.newLots?.querySelector('[data-new-lot]:last-of-type input[data-first]')?.focus()); }, dropLot(index) { this.newLots.splice(index, 1); }, }" > GRN Batch Selling Price Cost Price Expiry Qty Status DOC-00001 BATCH-000001 — 7 EACH Active Deactivate DOC-00005 BATCH-000155 — 9 EACH Active Deactivate DOC-00009 BATCH-000309 — 4 EACH Active Deactivate | span: full
+  TextInput data.markup_percentage | label: Markup Percentage | suffix: % | live: blur | helper: The default markup percentage applied to the cost price to calculate the selling price. Used as a reference when setting prices on GRNs.
+Section | heading: Replenishment & Vellix AI | description: Powered by Vellix AI. Analyses your sales history, stock levels, demand trends and purchasing patterns to recommend what to order and how much. The reorder level also flags this product on the dashboard and Inventory report when branch stock falls to it. | columns: 2
+  TextInput data.reorder_level | label: Reorder level | suffix: EACH | helper: When stock at a branch falls to this level or below, the product is flagged as low stock and Vellix AI always includes it in order recommendations — regardless of sales history.
+  TextInput data.reorder_quantity | label: Reorder quantity | suffix: EACH | helper: Optional — how much to order once it hits the reorder level. Leave blank and Vellix AI calculates it from sales velocity and the supplier's lead time instead.
+Section | heading: Image & description | description: The photo shown at the till and in listings, plus the description.
+  FileUpload data.image_upload | label: Image | helper: JPEG, PNG, GIF or WEBP, up to 10MB. Shown at the till and in listings. | span: full
+  Textarea data.description | label: Description | span: full
+Section | heading: Attributes | description: Free-form extra details about this product, e.g. colour, size or brand, saved as name/value pairs. | span: full
+  Repeater data.attributes | label: Attributes | columns: 2 | span: full
+    add add | label: Add attribute | color: gray
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.tenant_id = 1
+data.uuid = "01J00000000000003000000076"
+data.name = "Novaris X1 Smartphone"
+data.description = null
+data.sku = "ELEC-PHN-001"
+data.barcode = null
+data.image_url = null
+data.vat_rate = 18
+data.markup_percentage = null
+data.default_supplier_price = null
+data.default_selling_price = null
+data.label_price = null
+data.max_discount = null
+data.max_discount_type = "fixed"
+data.main_category_id = "2"
+data.sub_category_id = "5"
+data.supplier_id = null
+data.base_unit_id = "1"
+data.is_active = true
+data.is_batch_tracked = false
+data.is_serial_tracked = false
+data.is_expiry_tracked = false
+data.reorder_level = null
+data.reorder_quantity = null
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null
+data.department_id = null
+data.attributes = []
+data.unified_sale_price = 156435.53
+data.lot_rows.l1.cost = "98554.380000"
+data.lot_rows.l1.price = "156435.53"
+data.lot_rows.l1.limit = null
+data.lot_rows.l1.minimum = null
+data.lot_rows.l1.off = ""
+data.lot_rows.l155.cost = "98554.380000"
+data.lot_rows.l155.price = "156435.53"
+data.lot_rows.l155.limit = null
+data.lot_rows.l155.minimum = null
+data.lot_rows.l155.off = ""
+data.lot_rows.l309.cost = "98554.380000"
+data.lot_rows.l309.price = "156435.53"
+data.lot_rows.l309.limit = null
+data.lot_rows.l309.minimum = null
+data.lot_rows.l309.off = ""
+data.new_lots = []
+data.tracking_profile = "none"
+data.add_opening_stock = false
+data.opening_stock.items = []
+data.opening_stock.branch_id = null
+data.opening_stock.reference = null
+data.opening_stock.note = null
+data.image_upload = []
+data.remove_image = false

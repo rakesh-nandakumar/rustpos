@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "expenses", morph = "App\\Models\\Finance\\Expense", hooks)]
+#[model(
+    connection = "shared",
+    table = "expenses",
+    morph = "App\\Models\\Finance\\Expense",
+    hooks
+)]
 pub struct Expense {
     pub id: u64,
     #[default]
@@ -53,7 +58,8 @@ impl Expense {
     pub const DATE_COLUMN: &'static str = "expense_date";
     pub const CATEGORY: &'static str = "App\\Models\\Finance\\ExpenseCategory";
     pub const PAYMENT_STATUSES: &'static [(&'static str, &'static str)] = &[("unpaid", "Unpaid"), ("paid", "Paid")];
-    pub const RECURRENCES: &'static [(&'static str, &'static str)] = &[("monthly", "Monthly"), ("weekly", "Weekly"), ("yearly", "Yearly")];
+    pub const RECURRENCES: &'static [(&'static str, &'static str)] =
+        &[("monthly", "Monthly"), ("weekly", "Weekly"), ("yearly", "Yearly")];
 }
 
 impl Scoped for Expense {

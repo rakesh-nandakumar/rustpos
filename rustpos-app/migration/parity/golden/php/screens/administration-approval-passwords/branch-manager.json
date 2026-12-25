@@ -1,0 +1,240 @@
+{
+    "id": "screens/administration-approval-passwords/branch-manager",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": {
+                    "$model": "App\\Models\\Settings\\ApprovalPassword",
+                    "attributes": {
+                        "user_id": 6,
+                        "category": "discount",
+                        "password_hash": "ba452af75514b8110d14e9ba1bdc9f184a3666cb1255d25cb8df3db1a7d46811",
+                        "set_by": 3,
+                        "tenant_id": 1,
+                        "updated_at": "2026-06-15 05:00:00",
+                        "created_at": "2026-06-15 05:00:00",
+                        "id": 1
+                    },
+                    "relations": {
+                        "user": {
+                            "$model": "App\\Models\\User",
+                            "attributes": {
+                                "id": 6,
+                                "tenant_id": 1,
+                                "name": "Nimal Perera",
+                                "email": "nimal.perera@vellix.lk",
+                                "phone": null,
+                                "profile_image": null,
+                                "status": "active",
+                                "last_login_at": null,
+                                "last_login_ip": null,
+                                "failed_login_count": 0,
+                                "locked_until": null,
+                                "must_change_password": 0,
+                                "password_changed_at": "2026-12-23 09:00:00",
+                                "two_factor_email_enabled": 0,
+                                "pin_hash": null,
+                                "otp_hash": null,
+                                "otp_expires_at": null,
+                                "otp_attempts": 0,
+                                "last_otp_sent_at": null,
+                                "password_reset_otp_hash": null,
+                                "password_reset_otp_expires_at": null,
+                                "role_id": 4,
+                                "is_all_branches": 0,
+                                "created_by": 1,
+                                "updated_by": 1,
+                                "email_verified_at": "2026-12-23 09:00:00",
+                                "dismissed_cheque_alert_ids": null,
+                                "password": "$2y$12$F0n.VaCXFt141Ny7YOAfeeSV4mRGChs5eIkWIxXpYUD9RA4f5kPNy",
+                                "two_factor_secret": null,
+                                "two_factor_recovery_codes": null,
+                                "two_factor_confirmed_at": null,
+                                "remember_token": null,
+                                "created_at": "2026-12-23 09:00:00",
+                                "updated_at": "2026-12-23 09:00:00",
+                                "deleted_at": null,
+                                "is_ta_user": 0
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "approval_password_tills": {
+                "inserted": [
+                    {
+                        "tenant_id": 1,
+                        "approval_password_id": 1,
+                        "till_id": 1,
+                        "created_at": "2026-06-01 00:00:00",
+                        "updated_at": "2026-06-01 00:00:00"
+                    },
+                    {
+                        "tenant_id": 1,
+                        "approval_password_id": 1,
+                        "till_id": 3,
+                        "created_at": "2026-06-15 05:00:00",
+                        "updated_at": "2026-06-15 05:00:00"
+                    }
+                ]
+            },
+            "approval_passwords": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "user_id": 6,
+                        "category": "discount",
+                        "password_hash": "ba452af75514b8110d14e9ba1bdc9f184a3666cb1255d25cb8df3db1a7d46811",
+                        "last_used_at": null,
+                        "set_by": 3,
+                        "created_at": "2026-06-15 05:00:00",
+                        "updated_at": "2026-06-15 05:00:00"
+                    }
+                ]
+            },
+            "audit_logs": {
+                "inserted": [
+                    {
+                        "id": 4033,
+                        "tenant_id": 1,
+                        "actor_id": 3,
+                        "action": "approval_password.created",
+                        "description": "Kandy Branch Manager created a Discount approval approval password for Nimal Perera.",
+                        "subject_type": "App\\Models\\Settings\\ApprovalPassword",
+                        "subject_id": 1,
+                        "context": "{\"holder\": \"Nimal Perera\", \"category\": \"Discount approval\", \"holder_id\": 6}",
+                        "ip": "127.0.0.1",
+                        "created_at": "2026-06-15 05:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "approval_passwords": 2,
+            "audit_logs": 4034
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "setTills"
+                    ],
+                    "state": {
+                        "modal.0.till_ids.0": "3"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.till_ids.0": "The selected active tills is invalid."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "setTills"
+                    ],
+                    "state": {
+                        "modal.0.till_ids.0": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Active tills updated",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.till_ids.0": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "approval_password_tills": {
+            "inserted": [
+                {
+                    "tenant_id": 1,
+                    "approval_password_id": 1,
+                    "till_id": 4,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                }
+            ],
+            "updated": [
+                {
+                    "key": {
+                        "tenant_id": 1,
+                        "approval_password_id": 1,
+                        "till_id": 1
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-06-01 00:00:00",
+                            "2026-06-15 10:30:00"
+                        ]
+                    }
+                }
+            ],
+            "deleted": [
+                {
+                    "tenant_id": 1,
+                    "approval_password_id": 1,
+                    "till_id": 3,
+                    "created_at": "2026-06-15 05:00:00",
+                    "updated_at": "2026-06-15 05:00:00"
+                }
+            ]
+        },
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "approval_password.tills_changed",
+                    "description": "Kandy Branch Manager changed the active till assignments for the Discount approval password of Nimal Perera: Kandy Mobile Sales Device.",
+                    "subject_type": "App\\Models\\Settings\\ApprovalPassword",
+                    "subject_id": 1,
+                    "context": "{\"tills\": [\"Kandy Mobile Sales Device\"], \"holder\": \"Nimal Perera\", \"category\": \"Discount approval\", \"holder_id\": 6}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

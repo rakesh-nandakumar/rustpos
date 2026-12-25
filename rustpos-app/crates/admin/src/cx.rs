@@ -69,6 +69,8 @@ pub struct Shared {
     /// The rows that repeaters with a relationship found, by state path and owner.
     rows: Mutex<BTreeMap<String, Arc<Rows>>>,
     status: Mutex<Option<Status>>,
+    /// What the page method that runs now returns, and whether it changes nothing on the screen.
+    answer: Mutex<Option<Value>>,
 }
 
 /// See the module's documentation. Cloning it is cheap.
@@ -81,8 +83,9 @@ pub struct Cx {
     path: Arc<str>,
     /// The record in place of the screen's, or `Some(None)` where there's none: a repeater's new row.
     record: Option<Option<Record>>,
-    /// A bulk action's rows.
+    /// A bulk action's rows, or in a cell the rows of its page.
     records: Arc<Vec<Record>>,
+    row_number: Option<u64>,
     state: Option<Value>,
     data: Arc<Value>,
     arguments: Arc<Value>,
@@ -120,11 +123,13 @@ impl Cx {
                 ran: Mutex::default(),
                 rows: Mutex::default(),
                 status: Mutex::default(),
+                answer: Mutex::default(),
             }),
             container: "".into(),
             path: "".into(),
             record: None,
             records: Arc::default(),
+            row_number: None,
             state: None,
             data: Arc::new(Value::Null),
             arguments: Arc::new(Value::Null),
@@ -231,13 +236,19 @@ impl Cx {
         self.record.clone().unwrap_or_else(|| lock(&self.shared.record).clone())
     }
 
-    /// `$records` of a bulk action, as their models.
+    /// `$records` of a bulk action, as their models. In a cell, the rows of the page: what one query
+    /// for all of them finds can be kept with [`Self::keep`].
     pub fn records<M: Send + Sync + 'static>(&self) -> Vec<Arc<M>> {
         self.records.iter().filter_map(Record::model).collect()
     }
 
     pub fn any_records(&self) -> &[Record] {
         &self.records
+    }
+
+    /// `rowIndex()` of a cell: its row's place in the whole list, from 1.
+    pub fn row_number(&self) -> Option<u64> {
+        self.row_number
     }
 
     /// `$record->customer`, when the table or schema loaded it: see `Table::with`.
@@ -257,6 +268,18 @@ impl Cx {
     }
 
     /// The screen's own record, whichever row this handle is about: a relation manager's owner.
+    /// `$this->getOwnerRecord()` of a relation manager, in a row's closures too.
+    pub fn owner<M: Send + Sync + 'static>(&self) -> Arc<M> {
+        let owner = self.screen_record().and_then(|record| record.model());
+
+        owner.unwrap_or_else(|| panic!("the owner isn't a {}", std::any::type_name::<M>()))
+    }
+
+    /// `$this->getPageClass()`: the kind of page that this is on.
+    pub fn page_kind(&self) -> Option<crate::page::PageKind> {
+        self.host.kind()
+    }
+
     pub(crate) fn screen_record(&self) -> Option<Record> {
         lock(&self.shared.record).clone()
     }
@@ -377,6 +400,16 @@ impl Cx {
         }
     }
 
+    /// What a `#[Renderless]` page method returns: the browser gets it, and the screen isn't drawn
+    /// again.
+    pub fn answer(&self, value: impl Into<Value>) {
+        *lock(&self.shared.answer) = Some(value.into());
+    }
+
+    pub(crate) fn take_answer(&self) -> Option<Value> {
+        lock(&self.shared.answer).take()
+    }
+
     pub fn errors(&self) -> BTreeMap<String, Vec<String>> {
         lock(&self.shared.errors).clone()
     }
@@ -440,6 +473,14 @@ impl Cx {
     pub(crate) fn with_records(&self, records: Vec<Record>) -> Self {
         Self {
             records: Arc::new(records),
+            ..self.clone()
+        }
+    }
+
+    #[must_use]
+    pub(crate) fn with_row_number(&self, number: u64) -> Self {
+        Self {
+            row_number: Some(number),
             ..self.clone()
         }
     }

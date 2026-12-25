@@ -12,13 +12,16 @@
 //! A request must run [`data_purge_service::execute`] and [`data_restore_service::restore`] in
 //! `laravel::task::background`: when the browser goes away, the request's own work is dropped at
 //! once, and the lock on the tenant would stay for an hour.
+//!
+//! Also ports `App\Services\Tenancy\DataPurge\PurgeAbortedException` and
+//! `App\Services\Tenancy\DataPurge\PurgeConflictException`.
 
 pub mod backup_pruning;
 pub mod data_purge_audit;
 pub mod data_purge_service;
 pub mod data_restore_service;
 pub mod purge_backup;
-mod purge_caches;
+pub(crate) mod purge_caches;
 pub mod purge_catalog;
 pub mod purge_config;
 pub mod purge_graph;

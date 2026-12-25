@@ -36,7 +36,11 @@ pub fn round(value: f64, places: i32) -> f64 {
 }
 
 fn round_half_up(value: f64) -> f64 {
-    if value >= 0.0 { (value + 0.5).floor() } else { (value - 0.5).ceil() }
+    if value >= 0.0 {
+        (value + 0.5).floor()
+    } else {
+        (value - 0.5).ceil()
+    }
 }
 
 /// PHP's `php_intpow10`: exact up to 10^22.

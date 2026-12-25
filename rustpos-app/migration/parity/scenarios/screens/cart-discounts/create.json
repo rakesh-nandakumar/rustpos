@@ -1,0 +1,21 @@
+{
+  "id": "screens/cart-discounts/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/cart-discounts/create",
+        "press": [
+          { "call": "create" },
+          { "set": { "data.discount_type_id": "1" } },
+          { "set": { "data.name": "Big Basket", "data.min_cart_value": "-5", "data.discount_value": "-1", "data.max_discount_amount": "abc", "data.starts_at": "2026-07-10", "data.ends_at": "2026-07-01" }, "call": "create" },
+          { "set": { "data.min_cart_value": "5000", "data.discount_value": "10", "data.max_discount_amount": "750.5", "data.ends_at": "2026-07-31", "data.description": "Ten off" }, "call": "createAnother" },
+          { "set": { "data.name": "Flat Hundred", "data.min_cart_value": "1000.25", "data.discount_type_id": "2", "data.discount_value": "100", "data.is_active": false }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

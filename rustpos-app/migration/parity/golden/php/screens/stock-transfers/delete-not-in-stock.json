@@ -1,0 +1,64 @@
+{
+    "id": "screens/stock-transfers/delete-not-in-stock",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "branch_stock": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 214
+                        },
+                        "changes": {
+                            "quantity": [
+                                "515.1200",
+                                "1.0000"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "branch_stock": 463
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Insufficient stock for product #60 at branch #2 (available 1, requested 29.12).",
+                            "body": null,
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

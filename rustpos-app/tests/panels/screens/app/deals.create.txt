@@ -1,0 +1,39 @@
+url /vellix/app/deals/create
+title Create Deal
+heading Create Deal
+subheading
+crumb Deals | url: /vellix/app/deals
+crumb Create
+Section | heading: Details | description: While a deal is running, its products are discounted automatically as they are scanned. The deal replaces the discount an item normally starts with. | columns: 3 | span: full
+  TextInput data.name | label: Name | required: true | maxLength: 150 | span: full
+  Select data.discount_type_id | label: Discount type | required: true | live: change | helper: Percentage takes a % of each item's price. Fixed takes the same amount off each unit sold, e.g. Rs. 20 off every box. | searchable: true | options: 2 2=Fixed Amount; 1=Percentage
+  TextInput data.discount_value | label: Discount | required: true | live: 500 | helper: Percentage off the price of each unit sold, e.g. 10 = 10% off every item.
+  Toggle data.is_active | label: Active | live: change | helper: On: the discount applies to sales right now. Off: the deal is paused and does nothing, but its settings are kept for later.
+  DatePicker data.starts_at | label: Start date | live: change | helper: Optional. Leave blank to start today.
+  DatePicker data.ends_at | label: End date | live: change | helper: Optional. The deal runs to the end of this day; leave blank for no end date.
+  Text | content: Starts today and has no end date: it runs until it is turned off. | span: full
+  Textarea data.description | label: Description | maxLength: 1000 | span: full
+Section | heading: Products | description: Choose whole groups of products, single products, or everything. Products added to a chosen group later join the deal by themselves. | span: full
+  Toggle data.applies_to_all | label: All products | live: change | helper: On: the deal is for every product you sell. | span: full
+  Repeater data.groups | label: Product groups | live: change | helper: Each row adds every product that matches all of what is chosen in it. For all of a supplier's products choose only the supplier; for a whole category choose only the category. | columns: 3 | span: full
+    add add | label: Add another group | color: gray
+    row
+      Select data.groups.*.supplier_id | label: Supplier | placeholder: Any supplier | live: change | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+      Select data.groups.*.main_category_id | label: Main category | placeholder: Any main category | live: change | searchable: true | options: 6 6=Cafe & Bakery; 2=Electronics; 5=Fashion & Footwear; 3=Groceries & FMCG; 4=Hardware & Tools; 1=Packaging & Add-ons
+      Select data.groups.*.sub_category_id | label: Sub category | placeholder: Any sub category | live: change | searchable: true | options: 26 7=Audio & Accessories (Electronics); 25=Bakery (Cafe & Bakery); 11=Beverages (Groceries & FMCG); 12=Canned & Packaged Foods (Groceries & FMCG); 24=Cold Beverages (Cafe & Bakery); 10=Cooking Oil & Ghee (Groceries & FMCG); 13=Dairy (Groceries & FMCG); 17=Electrical Fittings (Hardware & Tools); 22=Footwear (Fashion & Footwear); 2=Gift Boxes (Packaging & Add-ons); 3=Gift Packing (Packaging & Add-ons); 14=Hand Tools (Hardware & Tools)
+  Select data.products | label: Single products | live: change | multiple: true | helper: Optional. Products to add on top of the groups above. | searchable: true | options: 50 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable | span: full
+  View | text: Nothing chosen yet, so this deal applies to no products. Choose a supplier, a category, a product, or all products, and they are listed here. | span: full
+form action create | label: Create
+form action cancel | label: Cancel | color: gray
+data.name = null
+data.discount_type_id = null
+data.discount_value = null
+data.is_active = true
+data.starts_at = null
+data.ends_at = null
+data.description = null
+data.applies_to_all = false
+data.groups.*.supplier_id = null
+data.groups.*.main_category_id = null
+data.groups.*.sub_category_id = null
+data.products = []

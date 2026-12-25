@@ -636,7 +636,7 @@ pub async fn bulk_void(vouchers: &[Voucher], reason: &str, description: Option<&
 /// "SV6000 … SV8000 (2001)", for an audit entry.
 fn describe_codes(vouchers: &[Voucher]) -> String {
     let mut codes: Vec<&str> = vouchers.iter().map(|voucher| voucher.code.as_str()).collect();
-    codes.sort_by(|a, b| compare_naturally(a.as_bytes(), b.as_bytes()));
+    codes.sort_by(|a, b| text::compare_naturally(a.as_bytes(), b.as_bytes()));
 
     match &codes[..] {
         [first, .., last] if codes.len() > 3 => format!("{first} … {last} ({})", codes.len()),
@@ -1202,64 +1202,6 @@ fn compare(a: &str, b: &str) -> Ordering {
     a.cmp(b)
 }
 
-/// PHP's `strnatcmp($a, $b)`, which puts SV9 before SV10.
-fn compare_naturally(a: &[u8], b: &[u8]) -> Ordering {
-    let digit = |text: &[u8], at: usize| text.get(at).is_some_and(u8::is_ascii_digit);
-    let space = |text: &[u8], at: usize| text.get(at).is_some_and(|byte| matches!(byte, b' ' | b'\t'..=b'\r'));
-    if a.is_empty() || b.is_empty() {
-        return a.len().cmp(&b.len());
-    }
-
-    // Leading zeros count only where both texts start.
-    let zeros = |text: &[u8]| (0..).take_while(|&at| text[at] == b'0' && digit(text, at + 1)).count();
-    let (mut i, mut j) = (zeros(a), zeros(b));
-    loop {
-        while space(a, i) {
-            i += 1;
-        }
-        while space(b, j) {
-            j += 1;
-        }
-
-        if digit(a, i) && digit(b, j) {
-            // After a zero the digits are a fraction, so the first difference decides. Otherwise
-            // the longer number is the greater one.
-            let fraction = a[i] == b'0' || b[j] == b'0';
-            let mut difference = Ordering::Equal;
-            loop {
-                match (digit(a, i), digit(b, j)) {
-                    (false, false) => break,
-                    (false, true) => return Ordering::Less,
-                    (true, false) => return Ordering::Greater,
-                    (true, true) => difference = difference.then(a[i].cmp(&b[j])),
-                }
-                if fraction && difference.is_ne() {
-                    break;
-                }
-                i += 1;
-                j += 1;
-            }
-            if difference.is_ne() {
-                return difference;
-            }
-            if i == a.len() || j == b.len() {
-                return (a.len() - i).cmp(&(b.len() - j));
-            }
-        }
-
-        // A text that ends in spaces is compared by its end.
-        match a.get(i).cmp(&b.get(j)) {
-            Ordering::Equal => {}
-            ordering => return ordering,
-        }
-        i += 1;
-        j += 1;
-        if i >= a.len() || j >= b.len() {
-            return (i < a.len()).cmp(&(j < b.len()));
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1274,7 +1216,7 @@ mod tests {
             ("SV-2", "SV 2", Ordering::Less, Ordering::Greater),
             ("9", "10", Ordering::Less, Ordering::Less),
         ] {
-            assert_eq!(compare_naturally(a.as_bytes(), b.as_bytes()), natural, "{a} {b}");
+            assert_eq!(text::compare_naturally(a.as_bytes(), b.as_bytes()), natural, "{a} {b}");
             assert_eq!(compare(a, b), plain, "{a} {b}");
         }
     }

@@ -1,0 +1,30 @@
+{
+  "id": "screens/stock-adjustments/other-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments/create",
+        "press": [
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "5" } },
+          { "set": { "data.stock_batch_id": "5" } },
+          { "set": { "data.adjustment_reason_id": "1", "data.new_stock": "3" }, "call": "create" }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "31", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

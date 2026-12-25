@@ -1,0 +1,18 @@
+{
+  "id": "screens/stock-batches/other-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-batches",
+        "press": [
+          { "mount": "editPricing", "context": { "recordKey": "1", "table": true } },
+          { "mount": "recall", "context": { "recordKey": "1", "table": true } }
+        ]
+      }
+    }
+  ]
+}

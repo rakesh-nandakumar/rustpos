@@ -34,16 +34,22 @@ pub(crate) const CITY: ModelEntry = ModelEntry {
     fillable: City::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "district",
-            kind: RelationKind::BelongsTo { foreign_key: "district_id", owner_key: "id" },
-            class: "App\\Models\\Geo\\District",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "district",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "district_id",
+            owner_key: "id",
         },
-    ],
+        class: "App\\Models\\Geo\\District",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
     query: |without| Box::pin(async move { Ok(data::models::geo::City::scoped_without(without).await?.into()) }),
     create: kit::create::<City>,
     update: kit::update::<City>,
@@ -83,21 +89,36 @@ pub(crate) const DISTRICT: ModelEntry = ModelEntry {
     fillable: District::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "province",
-            kind: RelationKind::BelongsTo { foreign_key: "province_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "province_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Geo\\Province",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "cities",
-            kind: RelationKind::HasMany { foreign_key: "district_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "district_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Geo\\City",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
     query: |without| Box::pin(async move { Ok(data::models::geo::District::scoped_without(without).await?.into()) }),
@@ -139,16 +160,22 @@ pub(crate) const PROVINCE: ModelEntry = ModelEntry {
     fillable: Province::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "districts",
-            kind: RelationKind::HasMany { foreign_key: "province_id", local_key: "id" },
-            class: "App\\Models\\Geo\\District",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "districts",
+        kind: RelationKind::HasMany {
+            foreign_key: "province_id",
+            local_key: "id",
         },
-    ],
+        class: "App\\Models\\Geo\\District",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
     query: |without| Box::pin(async move { Ok(data::models::geo::Province::scoped_without(without).await?.into()) }),
     create: kit::create::<Province>,
     update: kit::update::<Province>,

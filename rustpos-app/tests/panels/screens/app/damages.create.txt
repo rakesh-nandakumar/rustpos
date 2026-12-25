@@ -1,0 +1,24 @@
+url /vellix/app/damages/create
+title Create Damage
+heading Create Damage
+subheading
+crumb Damages | url: /vellix/app/damages
+crumb Create
+Section | description: A damage record writes stock off — goods that are broken, expired or spoiled and can no longer be sold. Confirmation removes them from the lot; deleting the record puts the stock back. | columns: 2
+  Select data.branch_id | label: Branch | required: true | helper: The branch where the stock was damaged — the write-off is taken from that branch's stock. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select data.product_id | label: Product | required: true | live: change | helper: The damaged product — written off in its own base unit. | searchable: true | options: 50 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable
+  Select data.damage_reason_id | label: Reason | required: true | live: change | helper: Why it is being written off (broken, expired, spoiled) — shown on the damage record and reports. Picking Other asks you to describe it. | searchable: true | options: 6 5=Accident; 3=Damaged by Customer; 2=Damaged in Branch; 1=Damaged in Transit; 4=Expired; 6=Other
+  TextInput data.quantity_damaged | label: Quantity | required: true | helper: How many units are being written off, in the product's own unit.
+  TextInput data.unit_cost | label: Unit cost | prefix: Rs. | helper: What each damaged unit cost you — used to work out the total damage value. Leave blank if unknown.
+  Textarea data.note | label: Note | maxLength: 500 | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.branch_id = null
+data.product_id = null
+data.damage_reason_id = null
+data.stock_batch_id = null
+data.serial_ids = []
+data.quantity_damaged = null
+data.unit_cost = null
+data.note = null

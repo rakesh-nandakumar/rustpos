@@ -1,0 +1,23 @@
+{
+  "id": "screens/product-bundles/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "mask": ["db.product_bundles.inserted.*.sku"],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/product-bundles/create",
+        "press": [
+          { "call": "create" },
+          { "set": { "data.name": "Tea Time", "data.sale_price": "-1", "data.starts_at": "2026-07-10", "data.ends_at": "2026-07-01", "data.items.#0.product_id": "130", "data.items.#0.quantity": "0" }, "call": "create" },
+          { "set": { "data.sale_price": "450.50", "data.ends_at": "2026-07-10", "data.branch_id": "2", "data.items.#0.quantity": "2" }, "call": "createAnother" },
+          { "set": { "data.name": "Coded Pack", "data.sku": "PACK-01", "data.sale_price": "99", "data.description": "Two things", "data.is_active": false, "data.items.#0.product_id": "121", "data.items.#0.quantity": "1.5" } },
+          { "mount": "add", "context": { "schemaComponent": "form.items" } },
+          { "set": { "data.items.#1.product_id": "16", "data.items.#1.quantity": "3" }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

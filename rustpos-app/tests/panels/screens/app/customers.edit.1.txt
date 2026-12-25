@@ -1,0 +1,71 @@
+url /vellix/app/customers/1/edit
+title Edit Dr. Wellington Price
+heading Edit Dr. Wellington Price
+subheading
+crumb Customers | url: /vellix/app/customers
+crumb Dr. Wellington Price | url: /vellix/app/customers/1
+crumb Edit
+Section | description: Who the customer is and how to reach them. An account is what lets a customer buy on credit, use vouchers, earn loyalty points and have returns recorded against them. | columns: 3
+  TextInput data.business_name | label: Business name | required: true | maxLength: 200
+  TextInput data.phone | label: Phone | required: true | maxLength: 40
+  TextInput data.nic | label: NIC | maxLength: 20
+  TextInput data.email | label: Email | maxLength: 150
+  TextInput data.street_line1 | label: Street line 1 | maxLength: 200
+  TextInput data.street_line2 | label: Street line 2 | maxLength: 200
+  Select data.city_id | label: City | searchable: true | options: 50 9=Avissawella; 1=Colombo; 2=Dehiwala; 8=Homagama; 6=Kesbewa; 7=Kolonnawa; 4=Kotte; 5=Maharagama; 3=Moratuwa; 10=Gampaha; 13=Ja-Ela; 16=Kadawatha
+  TextInput data.legacy_city | label: Legacy city | maxLength: 100 | helper: Used on printed documents when no city is picked from the list.
+  Select data.assigned_user_id | label: Assigned user | helper: The team member who looks after this customer — used for follow-ups and reports. | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+  Toggle data.is_active | label: Is active | helper: On: the customer can be selected at the till and take credit. Off: they are hidden from new sales but their history and documents stay.
+  Toggle data.allow_credit | label: Allow credit purchases | live: change | helper: On: this customer may leave an invoice, sales order or sale partially or fully unpaid, up to the credit limit below. Off: every sale to this customer must be paid in full. Credit sales are switched off at the point of sale for this business, so till sales must still be paid in full.
+  TextInput data.credit_limit | label: Credit limit | prefix: Rs. | helper: The most this customer may owe across all unpaid invoices and sales orders at one time. A sale that would take them over this is blocked. Leave 0 for no limit (unlimited credit).
+Section | heading: Contacts | description: People at this customer you can reach — used for deliveries, follow-up calls and invoice queries.
+  Repeater data.contacts | label: Contacts | columns: 2 | span: full
+    add add | label: Add contact | color: gray
+    row
+      TextInput data.contacts.*.name | label: Name | required: true | maxLength: 200
+      TextInput data.contacts.*.phone | label: Phone | required: true | maxLength: 40
+Section | heading: Delivery addresses | description: Where this customer's goods are delivered. Saved addresses can be picked at checkout or on an order instead of typing them each time.
+  Repeater data.deliveryAddresses | label: Delivery addresses | columns: 2 | span: full
+    add add | label: Add address | color: gray
+    row
+      TextInput data.deliveryAddresses.*.label | label: Label | maxLength: 100
+      TextInput data.deliveryAddresses.*.street_line1 | label: Street line 1 | required: true | maxLength: 200
+      TextInput data.deliveryAddresses.*.street_line2 | label: Street line 2 | maxLength: 200
+      Select data.deliveryAddresses.*.city_id | label: City | searchable: true | options: 50 9=Avissawella; 1=Colombo; 2=Dehiwala; 8=Homagama; 6=Kesbewa; 7=Kolonnawa; 4=Kotte; 5=Maharagama; 3=Moratuwa; 10=Gampaha; 13=Ja-Ela; 16=Kadawatha
+      Textarea data.deliveryAddresses.*.note | label: Note | maxLength: 300 | span: full
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.tenant_id = 1
+data.uuid = "01J00000000000003000000270"
+data.business_name = "Dr. Wellington Price"
+data.phone = "0715288466"
+data.nic = "143693704688"
+data.email = "dr..wellington.price985@gmail.com"
+data.street_line1 = "No. 106, Hintz Route"
+data.street_line2 = null
+data.city_id = "42"
+data.legacy_city = null
+data.assigned_rep_id = 1
+data.assigned_user_id = null
+data.is_active = true
+data.allow_credit = true
+data.credit_limit = 0
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null
+data.contacts.*.id = 1
+data.contacts.*.tenant_id = 1
+data.contacts.*.customer_id = 1
+data.contacts.*.name = "Shea Will Jr."
+data.contacts.*.phone = "0747979271"
+data.deliveryAddresses.*.id = 1
+data.deliveryAddresses.*.tenant_id = 1
+data.deliveryAddresses.*.customer_id = 1
+data.deliveryAddresses.*.label = "Home"
+data.deliveryAddresses.*.city_id = "63"
+data.deliveryAddresses.*.legacy_city = null
+data.deliveryAddresses.*.street_line1 = "No. 252, Emilie Tunnel"
+data.deliveryAddresses.*.street_line2 = null
+data.deliveryAddresses.*.note = null

@@ -5,6 +5,7 @@ use laravel::db::col;
 
 use crate::models::Branch;
 use crate::panels::app::concerns::{standard_record_url, standard_table_defaults, table_info_box};
+use crate::panels::app::exports::BranchExporter;
 
 pub struct BranchResource;
 
@@ -25,7 +26,7 @@ impl Resource for BranchResource {
                 sort: 70,
                 ..Navigation::default()
             }),
-            exporter: None,
+            exporter: Some(&BranchExporter),
         }
     }
 

@@ -1,0 +1,198 @@
+url /vellix/app/invoices
+title Invoices
+heading Invoices
+subheading
+crumb Invoices | url: /vellix/app/invoices
+crumb List
+page action legacy | label: Add legacy invoice | color: gray | url: /vellix/app/invoices/legacy/create
+widget InvoiceTotalsOverview
+  html | text: Total Invoices 204 Total Invoiced Rs. 18,729,066.89 Total Paid Rs. 12,310,250.93 Total Outstanding Rs. 6,418,815.96
+tab all | label: All | badge: 204
+tab unpaid | label: Unpaid | badge: 37 | color: red
+tab partial | label: Partial | badge: 78 | color: amber
+tab paid | label: Paid | badge: 89 | color: green
+table | description: Information Every invoice raised at the till, converted from a sales order, or created manually — who bought what, from which branch, what it cost and what has been paid. Search by invoice number or customer, filter by channel, order status, payment status, total or date, sort any column, and export the list to Excel, CSV or PDF. Click a row to view the full invoice, use the row actions to update its order status, or delete an invoice by mistake. | search: Search
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  bulk action export | label: Export invoices | color: gray
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.invoice_number.value | label: Invoice # | live: 500
+    Group
+      TextInput tableFilters.customer.value | label: Customer | live: 500
+    Group
+      Select tableFilters.channel.value | label: Channel | placeholder: All | live: change | options: 4 till=Till; sales_order=Sales Order; manual=Manual; legacy=Legacy
+    Group
+      Select tableFilters.till_id.value | label: Till | placeholder: All | live: change | searchable: true | options: 6 1=Colombo Front Counter — Colombo City Store; 2=Colombo Mobile Sales Device — Colombo City Store; 5=Galle Front Counter — Galle Branch; 6=Galle Mobile Sales Device — Galle Branch; 3=Kandy Front Counter — Kandy Branch; 4=Kandy Mobile Sales Device — Kandy Branch
+    Group
+      Select tableFilters.order_status.value | label: Order status | placeholder: All | live: change | options: 8 created=Created; invoiced=Invoiced; packing=Packing; ready_for_delivery=Ready for Delivery; out_for_delivery=Out for Delivery; undelivered=Undelivered; delivered=Delivered; cancelled=Cancelled
+    Group
+      Select tableFilters.payment_status.value | label: Payment status | placeholder: All | live: change | options: 3 unpaid=Unpaid; partial=Partial; paid=Paid
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      TextInput tableFilters.net_total.from | label: Total from | prefix: Rs. | live: 500
+      TextInput tableFilters.net_total.to | label: Total to | prefix: Rs. | live: 500
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.created_at.date_from | label: Date from | live: 500
+      DatePicker tableFilters.created_at.date_to | label: Date to | live: 500
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.created_by.value | label: Created by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+    Group
+      Toggle tableFilters.has_balance.isActive | label: Balance still owed | live: change
+    Group
+      Select tableFilters.deleted.value | label: Deleted invoices | placeholder: All | live: change | options: 2 without=Hide deleted; only=Only deleted
+  column invoice_number | label: Invoice # | sortable: true
+  column customer.business_name | label: Customer
+  column branch.name | label: Branch
+  column channel | label: Channel
+  column orderStatus.name | label: Order status
+  column paymentStatus.name | label: Payment
+  column net_total | label: Net total | sortable: true
+  column paid_amount | label: Paid amount | sortable: true
+  column balance | label: Balance | sortable: true
+  column creator.name | label: Created by
+  column created_at | label: Created at | sortable: true
+  toggleable creator.name | label: Created by
+  toggleable deleted_at | label: Deleted | hidden: true
+  rows 205
+  row 493 | url: /vellix/app/invoices/493
+    cell invoice_number | text: I2612000150 | badge: true | color: gray
+    cell customer.business_name | text: Ebert Ventures
+    cell branch.name | text: Kandy Branch
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Partial | badge: true | color: amber
+    cell net_total | text: LKR 1,657.62
+    cell paid_amount | text: LKR 704.16
+    cell balance | text: LKR 953.46
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 12:32:12
+    row action view | label: View | url: /vellix/app/invoices/493
+    row action updateStatus | label: Update status
+  row 388 | url: /vellix/app/invoices/388
+    cell invoice_number | text: I2612000118 | badge: true | color: gray
+    cell customer.business_name | text: Bridget Frami III
+    cell branch.name | text: Colombo City Store
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Partial | badge: true | color: amber
+    cell net_total | text: LKR 18,887.54
+    cell paid_amount | text: LKR 15,110.03
+    cell balance | text: LKR 3,777.51
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 10:11:44
+    row action view | label: View | url: /vellix/app/invoices/388
+    row action updateStatus | label: Update status
+  row 602 | url: /vellix/app/invoices/602
+    cell invoice_number | text: I2612000205 | badge: true | color: gray
+    cell customer.business_name | text: Philip Bosco V
+    cell branch.name | text: Colombo City Store
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Paid | badge: true | color: green
+    cell net_total | text: LKR 2,124.85
+    cell paid_amount | text: LKR 2,124.85
+    cell balance | text: LKR 0.00
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/invoices/602
+    row action updateStatus | label: Update status
+  row 601 | url: /vellix/app/invoices/601
+    cell invoice_number | text: I2612000204 | badge: true | color: gray
+    cell customer.business_name | text: Philip Bosco V
+    cell branch.name | text: Colombo City Store
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Paid | badge: true | color: green
+    cell net_total | text: LKR 2,124.85
+    cell paid_amount | text: LKR 2,124.85
+    cell balance | text: LKR 0.00
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 23, 2026 09:00:00
+  row 473 | url: /vellix/app/invoices/473
+    cell invoice_number | text: I2612000144 | badge: true | color: gray
+    cell customer.business_name | text: Wisoky Holdings
+    cell branch.name | text: Colombo City Store
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Partial | badge: true | color: amber
+    cell net_total | text: LKR 185,651.56
+    cell paid_amount | text: LKR 107,247.00
+    cell balance | text: LKR 78,404.56
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 22, 2026 17:39:20
+    row action view | label: View | url: /vellix/app/invoices/473
+    row action updateStatus | label: Update status
+  row 304 | url: /vellix/app/invoices/304
+    cell invoice_number | text: I2612000092 | badge: true | color: gray
+    cell customer.business_name | text: Quigley Retail
+    cell branch.name | text: Kandy Branch
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Partial | badge: true | color: amber
+    cell net_total | text: LKR 20,821.77
+    cell paid_amount | text: LKR 12,994.17
+    cell balance | text: LKR 7,827.60
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 22, 2026 17:03:34
+    row action view | label: View | url: /vellix/app/invoices/304
+    row action updateStatus | label: Update status
+  row 581 | url: /vellix/app/invoices/581
+    cell invoice_number | text: I2612000188 | badge: true | color: gray
+    cell customer.business_name | text: Newton Spencer
+    cell branch.name | text: Colombo City Store
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Paid | badge: true | color: green
+    cell net_total | text: LKR 2,251.38
+    cell paid_amount | text: LKR 2,251.38
+    cell balance | text: LKR 0.00
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 22, 2026 16:12:35
+    row action view | label: View | url: /vellix/app/invoices/581
+    row action updateStatus | label: Update status
+  row 572 | url: /vellix/app/invoices/572
+    cell invoice_number | text: I2612000180 | badge: true | color: gray
+    cell customer.business_name | text: Gislason Stores
+    cell branch.name | text: Galle Branch
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Paid | badge: true | color: green
+    cell net_total | text: LKR 955.88
+    cell paid_amount | text: LKR 955.88
+    cell balance | text: LKR 0.00
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 22, 2026 15:24:47
+    row action view | label: View | url: /vellix/app/invoices/572
+    row action updateStatus | label: Update status
+  row 443 | url: /vellix/app/invoices/443
+    cell invoice_number | text: I2612000135 | badge: true | color: gray
+    cell customer.business_name | text: Kulas Traders
+    cell branch.name | text: Galle Branch
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Paid | badge: true | color: green
+    cell net_total | text: LKR 2,168.21
+    cell paid_amount | text: LKR 2,168.21
+    cell balance | text: LKR 0.00
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 22, 2026 14:30:38
+    row action view | label: View | url: /vellix/app/invoices/443
+    row action updateStatus | label: Update status
+  row 39 | url: /vellix/app/invoices/39
+    cell invoice_number | text: I2612000030 | badge: true | color: gray
+    cell customer.business_name | text: Hand Enterprises
+    cell branch.name | text: Galle Branch
+    cell channel | text: sales | badge: true | color: gray
+    cell orderStatus.name | text: Invoiced | badge: true | color: blue
+    cell paymentStatus.name | text: Partial | badge: true | color: amber
+    cell net_total | text: LKR 19,103.36
+    cell paid_amount | text: LKR 15,765.17
+    cell balance | text: LKR 3,338.19
+    cell creator.name | text: Admin User
+    cell created_at | text: Dec 22, 2026 12:44:55
+    row action view | label: View | url: /vellix/app/invoices/39
+    row action updateStatus | label: Update status

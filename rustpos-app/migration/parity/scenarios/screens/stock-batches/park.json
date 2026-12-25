@@ -1,0 +1,37 @@
+{
+  "id": "screens/stock-batches/park",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE stock_batches SET expiry_date = '2020-01-01', status_id = 1 WHERE id = 2"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-batches",
+        "press": [
+          { "mount": "deactivate", "context": { "recordKey": "1", "table": true } },
+          { "set": { "mountedActions.0.data.reason": "other" } },
+          { "submit": {} },
+          { "submit": { "reason_detail": "Counting it again" } },
+          { "mount": "reactivate", "context": { "recordKey": "2", "table": true } },
+          { "submit": {} },
+          { "mount": "deactivate", "context": { "recordKey": "3", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-batches",
+        "press": [
+          { "mount": "reactivate", "context": { "recordKey": "1", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

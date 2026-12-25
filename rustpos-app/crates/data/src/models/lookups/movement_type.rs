@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "movement_types", morph = "App\\Models\\Lookups\\MovementType", hooks)]
+#[model(
+    connection = "shared",
+    table = "movement_types",
+    morph = "App\\Models\\Lookups\\MovementType",
+    hooks
+)]
 pub struct MovementType {
     pub id: u64,
     #[default]
@@ -83,10 +88,18 @@ use crate::support::text;
 
 impl MovementType {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(text::eq("movement_types.code", code)?).first().await
+        Self::scoped()
+            .await?
+            .filter(text::eq("movement_types.code", code)?)
+            .first()
+            .await
     }
 
     pub async fn id_of(code: &str) -> laravel::Result<Option<u64>> {
-        Self::scoped().await?.filter(text::eq("movement_types.code", code)?).value(Self::id).await
+        Self::scoped()
+            .await?
+            .filter(text::eq("movement_types.code", code)?)
+            .value(Self::id)
+            .await
     }
 }

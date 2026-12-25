@@ -1,0 +1,42 @@
+url /vellix/app/transactions/1/edit
+title Edit TRN-000001
+heading Edit TRN-000001
+subheading
+crumb Transactions | url: /vellix/app/transactions
+crumb TRN-000001 | url: /vellix/app/transactions/1
+crumb Edit
+Section | heading: Payment | columns: 3
+  Select data.payment_method_id | label: Payment method | required: true | live: change | searchable: true | options: 6 3=Bank Transfer; 2=Card; 1=Cash; 4=Cheque; 5=Credit; 6=Other
+  TextInput data.amount | label: Amount | required: true | prefix: Rs.
+  DatePicker data.taken_on | label: Taken on | helper: Leave blank to use the current time.
+  TextInput data.reference | label: Reference | maxLength: 100
+Section | heading: Note
+  Textarea data.note | label: Note | maxLength: 500 | span: full
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.tenant_id = 1
+data.transaction_number = "TRN-000001"
+data.customer_id = null
+data.branch_id = 2
+data.payment_method_id = "1"
+data.card_machine_id = null
+data.status_id = 20
+data.amount = 817.8
+data.used_amount = "817.80"
+data.usable_amount = "0.00"
+data.usable_pending = "0.00"
+data.reference = null
+data.note = null
+data.taken_on = "2026-12-23"
+data.cheque_number = null
+data.cheque_bank = null
+data.cheque_branch_code = null
+data.cheque_date = null
+data.custom_fields = null
+data.cheque_reminder_sent_at = null
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null
+data.pos_session_id = null

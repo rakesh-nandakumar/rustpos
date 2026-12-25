@@ -63,6 +63,18 @@ impl Schema {
         relations::save(&Tree::grow(self.root(cx).await?).await?).await
     }
 
+    /// Saves the relationships of an edit page, and shows what the database has then: a new row gets
+    /// its key, so the next save changes it rather than adding it again.
+    pub async fn save_and_reload_relationships(&self, cx: &Cx) -> laravel::Result<()> {
+        let tree = Tree::grow(self.root(cx).await?).await?;
+        if relations::has_any(&tree) {
+            relations::save(&tree).await?;
+            reload_relationships(&tree).await?;
+        }
+
+        Ok(())
+    }
+
     /// Runs the `afterStateUpdated` of the components that the changed path touches.
     pub async fn updated(&self, cx: &Cx, path: &str) -> laravel::Result<()> {
         call_updated(&self.root(cx).await?, path).await?;
@@ -317,7 +329,9 @@ async fn hydrate_files(node: &Node) -> laravel::Result<()> {
 pub(crate) fn fill_with_null(container: &Arc<Container>) -> BoxFuture<'_, laravel::Result<()>> {
     Box::pin(async move {
         for node in container.nodes() {
-            if !node.kind.is_entry() && node.has_path() && !node.cx.has_property(node.path()) {
+            // PHP lists a live entry among the form's data too.
+            let listed = !node.kind.is_entry() || node.props.has("live");
+            if listed && node.has_path() && !node.cx.has_property(node.path()) {
                 node.set_state(Value::Null);
             }
             for child in node.containers().await? {

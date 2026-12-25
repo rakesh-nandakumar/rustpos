@@ -1,0 +1,88 @@
+url /admin/tenants
+title Tenants
+heading Tenants
+subheading 0 B of file storage used across all tenants (no platform quota set).
+crumb Tenants | url: /admin/tenants
+crumb List
+page action create | label: New tenant | url: /admin/tenants/create
+page action recalculateStorage | label: Recalculate storage | icon: heroicon-o-arrow-path | color: gray
+page action storageSettings | label: Storage settings | icon: heroicon-o-circle-stack | color: gray | url: /admin/storage-settings
+table | description: Every tenant workspace on the platform — each row is one customer's own app and address. Search by name or workspace, filter by status; open a row to manage its settings (invoicing, tax, setup), features and entitlements, or use the row actions to suspend/resume it or impersonate its administrator. The storage columns show each tenant's share of the platform bucket. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.search.value | label: Name or subdomain | placeholder: e.g. Acme or acme | live: 500 | span: full
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 4 trial=Trial; active=Active; suspended=Suspended; cancelled=Cancelled
+    Group
+      Select tableFilters.is_ta_enabled.value | label: Archived invoices switched on | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.is_ta_quarantined.value | label: Archived invoices locked down | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+  column name | label: Name | sortable: true
+  column slug | label: Slug
+  column is_ta_enabled | label: TA enabled | sortable: true
+  column is_ta_quarantined | label: Quarantined | sortable: true
+  column status | label: Status
+  column users_count | label: Users
+  column storage_used_bytes | label: Storage used | sortable: true
+  column storage_files_count | label: Files | sortable: true
+  column created_at | label: Created at | sortable: true
+  toggleable storage_files_count | label: Files
+  toggleable storage_calculated_at | label: Usage as of | hidden: true
+  rows 1
+  row 1 | url: /admin/tenants/1/edit
+    cell name | text: Vellix Global
+    cell slug | text: vellix | badge: true
+    cell is_ta_enabled | icons: heroicon-o-x-circle/danger
+    cell is_ta_quarantined | icons: heroicon-o-minus/gray
+    cell status | text: active | badge: true | color: success | tooltip: Live: the tenant serves traffic normally.
+    cell users_count | text: 10
+    cell storage_used_bytes | text: 0 B
+    cell storage_files_count | text: 0
+    cell created_at | text: Dec 23, 2026
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /admin/tenants/1/edit
+    row action suspend | label: Suspend | color: danger
+    row action quarantineTa | label: Quarantine | icon: heroicon-o-shield-exclamation | color: danger
+    row action impersonate | label: Auto-impersonate | icon: heroicon-o-user-circle
+    row action viewCredentials | label: Manual — View credentials | icon: heroicon-o-key
+    row action migrateToTestServer | label: Migrate to test server | icon: heroicon-o-server-stack | color: danger
+    row action seedStockUnits | label: Seed Stock Units | icon: heroicon-o-cube | color: danger
+  sum storage_used_bytes | label: Total | text: 0 B
+modal recalculateStorage | context: {}
+  heading Recalculate storage
+  description Re-scans the bucket and refreshes every tenant's usage figures. On a large bucket this can take a while.
+  content
+  submit Confirm
+modal suspend | context: {"table":true,"recordKey":"1"}
+  heading Suspend
+  description Blocks the tenant from serving traffic; its users cannot sign in until it is resumed. No data is deleted.
+  content
+  submit Confirm
+modal quarantineTa | context: {"table":true,"recordKey":"1"}
+  heading Quarantine archived invoices?
+  description Every account in this tenant will be treated as an archived-invoice user and the archived invoices pages will be hidden. Individual user settings are kept; release the quarantine to restore the previous state.
+  content
+  submit Confirm
+modal impersonate | context: {"table":true,"recordKey":"1"}
+  heading Auto-impersonate
+  description Opens a support session as this tenant's administrator. The hand-off is written to their audit trail.
+  content
+  submit Confirm
+modal viewCredentials | context: {"table":true,"recordKey":"1"}
+  heading Manual — View credentials
+  description Generates a fresh one-time password for the tenant owner and shows the sign-in details.
+  content
+  submit Confirm
+modal migrateToTestServer | context: {"table":true,"recordKey":"1"}
+  heading Migrate Vellix Global to the test server?
+  description This tenant's data in the test server database (leomclxr_vellix_point_test) — its business records, users, access rules and settings — is permanently deleted and replaced by a copy of its live data. Every other tenant on the test server, and the test server's own settings, permissions and Master Control admins, stay exactly as they are. Live is only read, never changed. This tenant's users sign in to the test server again afterwards. Uploaded images and documents are not copied.
+  content { if (seconds > 0) seconds-- $store.confirmCountdown = seconds if (seconds 0" x-text="`Confirm unlocks in ${seconds}…`"> You can confirm now.
+  submit Replace on test server
+  Toggle mountedActions.0.data.confirm_wipe | label: I understand this tenant's data on the test server is replaced | required: true
+  data.confirm_wipe = false
+modal seedStockUnits | context: {"table":true,"recordKey":"1"}
+  heading Seed stock units on this LIVE tenant?
+  description This writes stock into a live, trading tenant. For every product with at least one active, priced lot, adds 100 stock units to that lot at its existing selling price. Existing stock is not removed or changed, but the added quantity is real and will appear as sellable stock immediately.
+  content
+  submit Seed Stock Units

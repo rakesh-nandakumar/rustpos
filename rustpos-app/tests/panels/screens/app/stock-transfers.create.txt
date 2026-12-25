@@ -1,0 +1,27 @@
+url /vellix/app/stock-transfers/create
+title Create Stock Transfer
+heading Create Stock Transfer
+subheading
+crumb Stock Transfers | url: /vellix/app/stock-transfers
+crumb Create
+Section | columns: 2 | span: full
+  Select data.direction | label: Direction | required: true | live: change | options: 2 outward=Outward; inward=Inward
+  Select data.transfer_type | label: Type | required: true | live: change | options: 2 internal=Internal; external=External
+  Select data.from_branch_id | label: From Branch | required: true | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select data.to_branch_id | label: To Branch | required: true | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select data.reason_id | label: Reason | required: true | live: change | searchable: true | options: 4 2=Branch Replenishment; 1=Internal Transfer; 4=Other; 3=Stock Relocation
+  Repeater data.items | text: Add products Loading products… No matching products. # Product Lot / serials Quantity Row actions value.trim()).length)"> × Search or scan above to add products. | span: full
+    add add | label: Add to items | color: gray
+  Textarea data.note | label: Note | maxLength: 500 | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.direction = "outward"
+data.transfer_type = "internal"
+data.from_branch_id = null
+data.to_branch_id = null
+data.to_external_name = null
+data.from_external_name = null
+data.reason_id = null
+data.items = []
+data.note = null

@@ -1,0 +1,203 @@
+{
+    "id": "screens/supplier-payments/create-cheque",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "suppliers": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 3
+                        },
+                        "changes": {
+                            "cheque_maturity_period": [
+                                null,
+                                "one_month"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "suppliers": 19
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.supplier_id": "The supplier field is required.",
+                        "data.branch_id": "The branch field is required.",
+                        "data.amount": "The amount field is required.",
+                        "data.payment_method_id": "The payment method field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.supplier_id": "The supplier field is required.",
+                        "data.branch_id": "The branch field is required.",
+                        "data.amount": "The amount field is required.",
+                        "data.payment_method_id": "The payment method field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.supplier_id": "3",
+                        "data.payment_method_id": "4",
+                        "data.cheque_date": "2026-07-15"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.supplier_id": "The supplier field is required.",
+                        "data.branch_id": "The branch field is required.",
+                        "data.amount": "The amount field is required.",
+                        "data.payment_method_id": "The payment method field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.payment_date": "2026-06-10",
+                        "data.cheque_date": "2026-07-10"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.amount": "The amount field must be at least 0.01.",
+                        "data.cheque_number": "The cheque number field is required.",
+                        "data.cheque_bank": "The bank drawn on field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.amount": "0"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.amount": "The amount field must have 0-2 decimal places.",
+                        "data.cheque_number": "The cheque number field is required.",
+                        "data.cheque_bank": "The bank drawn on field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1",
+                        "data.amount": "12.345"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/supplier-payments",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.amount": "1500.50",
+                        "data.invoice_reference": "INV-7",
+                        "data.bank_account": "1234",
+                        "data.cheque_number": "CHQ-100",
+                        "data.cheque_bank": "BOC"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.created",
+                    "description": "Recorded supplier payment SP-202600001.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 1,
+                    "context": "{\"after\": {\"id\": 1, \"notes\": null, \"payee\": null, \"amount\": \"1500.50\", \"grn_id\": null, \"status\": \"pending\", \"bank_name\": null, \"branch_id\": 1, \"reference\": null, \"tenant_id\": 1, \"created_at\": \"2026-06-15T10:00:00.000000Z\", \"created_by\": 1, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": \"BOC\", \"cheque_date\": \"2026-07-09T18:30:00.000000Z\", \"supplier_id\": 3, \"bank_account\": \"1234\", \"payment_date\": \"2026-06-09T18:30:00.000000Z\", \"settled_date\": null, \"cheque_branch\": null, \"cheque_number\": \"CHQ-100\", \"custom_fields\": [], \"status_reason\": null, \"payment_number\": \"SP-202600001\", \"active_cheque_key\": \"b15f3d10fbd1ce389ca81bc5caf74d18c640db9cde58d2ebfb17224fce59272e\", \"invoice_reference\": \"INV-7\", \"payment_method_id\": 4}, \"before\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "supplier_payment:2026",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "supplier_payments": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "supplier_id": 3,
+                    "grn_id": null,
+                    "payment_method_id": 4,
+                    "payment_number": "SP-202600001",
+                    "amount": "1500.50",
+                    "payment_date": "2026-06-10",
+                    "status": "pending",
+                    "settled_date": null,
+                    "reference": null,
+                    "invoice_reference": "INV-7",
+                    "payee": null,
+                    "bank_name": null,
+                    "bank_account": "1234",
+                    "cheque_number": "CHQ-100",
+                    "cheque_bank": "BOC",
+                    "cheque_branch": null,
+                    "cheque_date": "2026-07-10",
+                    "active_cheque_key": "b15f3d10fbd1ce389ca81bc5caf74d18c640db9cde58d2ebfb17224fce59272e",
+                    "status_reason": null,
+                    "notes": null,
+                    "custom_fields": "[]",
+                    "attachment_path": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

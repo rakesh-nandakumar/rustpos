@@ -74,7 +74,9 @@ pub fn invalid(field: impl Into<String>, message: impl Into<String>) -> laravel:
 /// Whether PHP's `catch ($class $e)` would catch `error`. It compares the class itself, so name
 /// each subclass that the PHP `catch` also covers.
 pub fn is(error: &laravel::Error, class: &str) -> bool {
-    error.downcast_ref::<Exception>().is_some_and(|exception| exception.class == class)
+    error
+        .downcast_ref::<Exception>()
+        .is_some_and(|exception| exception.class == class)
 }
 
 /// The PHP method that a call would need, but that nobody has ported yet.

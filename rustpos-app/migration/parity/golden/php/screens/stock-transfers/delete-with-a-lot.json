@@ -1,0 +1,214 @@
+{
+    "id": "screens/stock-transfers/delete-with-a-lot",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#60\" at \"Branch#3\" via Transfer Reversal (Admin Delete): qty 71.88 → 101 (29.12 unit(s) in). Reference: TRF-2026-00015.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Transfer deletion reversal\", \"branch\": \"Branch#3\", \"product\": \"Product#60\", \"movement_code\": \"transfer_reversal\", \"movement_type\": \"Transfer Reversal (Admin Delete)\", \"quantity_after\": 101, \"quantity_before\": 71.88, \"quantity_change\": 29.12, \"reference_number\": \"TRF-2026-00015\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#60\" at \"Branch#2\" via Transfer Reversal (Admin Delete): qty 515.12 → 486 (29.12 unit(s) out). Reference: TRF-2026-00015.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Transfer deletion reversal\", \"branch\": \"Branch#2\", \"product\": \"Product#60\", \"movement_code\": \"transfer_reversal\", \"movement_type\": \"Transfer Reversal (Admin Delete)\", \"quantity_after\": 486, \"quantity_before\": 515.12, \"quantity_change\": -29.12, \"reference_number\": \"TRF-2026-00015\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_transfer.deleted",
+                    "description": "Admin User deleted stock transfer of ? unit(s) of \"?\" from \"?\" to \"?\".",
+                    "subject_type": "App\\Models\\Inventory\\StockTransfer",
+                    "subject_id": 15,
+                    "context": "{\"product_id\": 60, \"to_branch_id\": 2, \"transfer_type\": \"internal\", \"from_branch_id\": 3, \"to_external_name\": null, \"quantity_reversed\": \"29.12\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 214
+                    },
+                    "changes": {
+                        "quantity": [
+                            "515.1200",
+                            "486.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 368
+                    },
+                    "changes": {
+                        "quantity": [
+                            "71.8800",
+                            "101.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 214
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "515.1200",
+                            "486.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 368
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "71.8800",
+                            "101.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 3,
+                    "product_id": 60,
+                    "stock_batch_id": 368,
+                    "movement_type_id": 5,
+                    "reference_type": "App\\Models\\Inventory\\StockTransfer",
+                    "reference_id": 15,
+                    "reference_number": "TRF-2026-00015",
+                    "quantity_before": "71.8800",
+                    "quantity_change": "29.1200",
+                    "quantity_after": "101.0000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Transfer deletion reversal",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 2,
+                    "product_id": 60,
+                    "stock_batch_id": 368,
+                    "movement_type_id": 5,
+                    "reference_type": "App\\Models\\Inventory\\StockTransfer",
+                    "reference_id": 15,
+                    "reference_number": "TRF-2026-00015",
+                    "quantity_before": "515.1200",
+                    "quantity_change": "-29.1200",
+                    "quantity_after": "486.0000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Transfer deletion reversal",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "stock_transfers": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 15
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-11-11 15:34:26",
+                            "2026-06-15 15:30:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

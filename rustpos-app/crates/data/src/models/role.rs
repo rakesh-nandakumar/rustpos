@@ -5,9 +5,9 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, BelongsToMany, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::{context, stamps};
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::{context, stamps};
 
 #[model(connection = "shared", table = "roles", morph = "App\\Models\\Role", hooks)]
 pub struct Role {

@@ -11,6 +11,7 @@ use Livewire\Livewire;
  * @param  list<array<string,mixed>>  $press  each one a request of the browser, with any of
  *         `set` (fields by path), `call` (a method, with `args`), `mount` (an action's modal: its
  *         name, with `arguments` and `context`) and `submit` (fields of the open modal, which is then confirmed).
+ *         With `returns`, the answer also has what the method returned.
  *         In a path, `#0` stands for the first row of a repeater, whatever its key.
  * @param  ?string  $relation  presses in this relation manager instead of in the page
  * @return list<array<string,mixed>> what the page said after each press
@@ -113,7 +114,7 @@ function press_buttons(string $url, array $press, ?string $relation): array
             // What the press changed; a field that's gone is null.
             'state' => array_filter($state, fn ($value, $path) => ($before[$path] ?? null) !== $value, ARRAY_FILTER_USE_BOTH)
                 + array_map(fn () => null, array_diff_key($before, $state)),
-        ];
+        ] + (empty($one['returns']) ? [] : ['returned' => $test->effects['returns'][0] ?? null]);
     }
 
     return $answers;

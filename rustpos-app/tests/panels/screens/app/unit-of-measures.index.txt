@@ -1,0 +1,122 @@
+url /vellix/app/unit-of-measures
+title Units Of Measure
+heading Units Of Measure
+subheading
+crumb Units Of Measure | url: /vellix/app/unit-of-measures
+crumb List
+page action create | label: New Unit of Measure | url: /vellix/app/unit-of-measures/create
+table | description: Information The units your products are counted, weighed or measured in — e.g. EACH, KG, BOX. Each unit carries the tracking defaults new products start with (batch/serial/expiry), plus whether fractional quantities like 1.5 are allowed. Search or filter by active/batch/fractional; open a row to edit; the Products column shows how many products use each unit. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.default_is_batch_tracked.value | label: Batch-tracked by default | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.is_fractional.value | label: Fractional | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.trashed.value | label: Deleted records | placeholder: Without deleted records | live: change | options: 2 1=With deleted records; 0=Only deleted records
+  column code | label: Code | sortable: true
+  column name | label: Name | sortable: true
+  column is_fractional | label: Fractional
+  column default_is_batch_tracked | label: Batch
+  column default_is_serial_tracked | label: Serial
+  column default_is_expiry_tracked | label: Expiry
+  column products_count | label: Products
+  column is_active | label: Active
+  toggleable sort_order | label: Order | hidden: true
+  toggleable deleter.name | label: Deleted by | hidden: true
+  toggleable deleted_at | label: Deleted at | hidden: true
+  rows 8
+  row 1 | url: /vellix/app/unit-of-measures/1/edit
+    cell code | text: EACH | badge: true
+    cell name | text: Each
+    cell is_fractional | icons: heroicon-o-x-circle/danger
+    cell default_is_batch_tracked | icons: heroicon-o-check-circle/success
+    cell default_is_serial_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_expiry_tracked | icons: heroicon-o-x-circle/danger
+    cell products_count | text: 130
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/unit-of-measures/1/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 2 | url: /vellix/app/unit-of-measures/2/edit
+    cell code | text: BOX | badge: true
+    cell name | text: Box
+    cell is_fractional | icons: heroicon-o-x-circle/danger
+    cell default_is_batch_tracked | icons: heroicon-o-check-circle/success
+    cell default_is_serial_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_expiry_tracked | icons: heroicon-o-x-circle/danger
+    cell products_count | text: 0
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/unit-of-measures/2/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 3 | url: /vellix/app/unit-of-measures/3/edit
+    cell code | text: PAIR | badge: true
+    cell name | text: Pair
+    cell is_fractional | icons: heroicon-o-x-circle/danger
+    cell default_is_batch_tracked | icons: heroicon-o-check-circle/success
+    cell default_is_serial_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_expiry_tracked | icons: heroicon-o-x-circle/danger
+    cell products_count | text: 5
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/unit-of-measures/3/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 4 | url: /vellix/app/unit-of-measures/4/edit
+    cell code | text: SET | badge: true
+    cell name | text: Set
+    cell is_fractional | icons: heroicon-o-x-circle/danger
+    cell default_is_batch_tracked | icons: heroicon-o-check-circle/success
+    cell default_is_serial_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_expiry_tracked | icons: heroicon-o-x-circle/danger
+    cell products_count | text: 0
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/unit-of-measures/4/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 5 | url: /vellix/app/unit-of-measures/5/edit
+    cell code | text: KG | badge: true
+    cell name | text: Kilogram
+    cell is_fractional | icons: heroicon-o-check-circle/success
+    cell default_is_batch_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_serial_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_expiry_tracked | icons: heroicon-o-x-circle/danger
+    cell products_count | text: 8
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/unit-of-measures/5/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 6 | url: /vellix/app/unit-of-measures/6/edit
+    cell code | text: LTR | badge: true
+    cell name | text: Litre
+    cell is_fractional | icons: heroicon-o-check-circle/success
+    cell default_is_batch_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_serial_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_expiry_tracked | icons: heroicon-o-x-circle/danger
+    cell products_count | text: 5
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/unit-of-measures/6/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 7 | url: /vellix/app/unit-of-measures/7/edit
+    cell code | text: ML | badge: true
+    cell name | text: Millilitre
+    cell is_fractional | icons: heroicon-o-check-circle/success
+    cell default_is_batch_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_serial_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_expiry_tracked | icons: heroicon-o-x-circle/danger
+    cell products_count | text: 0
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/unit-of-measures/7/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 8 | url: /vellix/app/unit-of-measures/8/edit
+    cell code | text: MTR | badge: true
+    cell name | text: Metre
+    cell is_fractional | icons: heroicon-o-check-circle/success
+    cell default_is_batch_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_serial_tracked | icons: heroicon-o-x-circle/danger
+    cell default_is_expiry_tracked | icons: heroicon-o-x-circle/danger
+    cell products_count | text: 6
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/unit-of-measures/8/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal delete | context: {"table":true,"recordKey":"1"}
+  heading Delete Unit of Measure
+  description Are you sure you would like to do this?
+  content
+  submit Delete

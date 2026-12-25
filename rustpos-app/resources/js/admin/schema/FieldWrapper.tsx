@@ -1,13 +1,29 @@
 /** The app's override of Filament's field wrapper view. */
-import { type ReactNode, useState } from 'react';
-import { useErrors } from '../runtime/context';
+import { type ReactNode, useContext, useState, useSyncExternalStore } from 'react';
+import { useErrors, useStore } from '../runtime/context';
+import { evaluate } from '../runtime/expressions';
 import type { ComponentNode } from '../types';
 import { cn } from '../ui/cn';
 import { colorClasses } from '../ui/colors';
 import { Icon } from '../ui/Icon';
+import { ContainerPath } from './context';
 import { Inline } from './Schema';
 
 export const fieldId = (node: ComponentNode) => node.props?.id ?? node.key;
+
+/** The label, which a field may leave to the browser: `->label(JsContent::make(..))`. */
+function useLabel(node: ComponentNode): string | undefined {
+    const store = useStore();
+    const container = useContext(ContainerPath);
+    const { labelJs } = node.props ?? {};
+    const label = () => {
+        if (!labelJs) return node.label;
+        const own = node.path ? node.path.split('.').slice(0, -1).join('.') : container;
+        return String(evaluate(labelJs, store, own, node.path) ?? '');
+    };
+
+    return useSyncExternalStore(store.subscribe, label, label);
+}
 
 export function HelperText({ text }: { text: string }) {
     return <Inline align="none">{[<span className="fi-sc-text">{text}</span>]}</Inline>;
@@ -34,7 +50,7 @@ export function FieldWrapper({
     const [open, setOpen] = useState(false);
     const [clicked, setClicked] = useState(false);
     const id = fieldId(node);
-    const label = node.label;
+    const label = useLabel(node);
     const hidden = props.hiddenLabel;
     const Label = labelTag;
     const labelProps = labelTag === 'label' ? { htmlFor: id } : { id: `${id}-label` };
@@ -69,7 +85,7 @@ export function FieldWrapper({
                                 {label && !hidden && (
                                     <span className="fi-fo-field-label-content">
                                         {label}
-                                        {(node.required || props.markAsRequired) && !node.disabled && (
+                                        {(props.markAsRequired ?? node.required) && !node.disabled && (
                                             <sup className="fi-fo-field-label-required-mark">*</sup>
                                         )}
                                     </span>

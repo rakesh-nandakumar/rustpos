@@ -6,6 +6,8 @@
 //!
 //! Every refusal is a [`CheckoutRejected`] with a code for its reason. A sale with an id is safe to
 //! post again: the second time returns the first time's invoice.
+//!
+//! Also ports `App\Services\Pos\PosCheckoutContext`.
 
 mod lines;
 mod posting;
@@ -331,10 +333,7 @@ async fn owed_estimate(
     discount: f64,
     sold_at: Option<DateTime>,
 ) -> laravel::Result<f64> {
-    let product_ids: Vec<u64> = lines
-        .iter()
-        .filter_map(|line| mixed::id(&line["product_id"]))
-        .collect();
+    let product_ids: Vec<u64> = lines.iter().filter_map(|line| mixed::id(&line["product_id"])).collect();
     let deals = deal_service::active_deals_for_products(&product_ids, sold_at).await?;
 
     let (mut subtotal, mut line_discounts, mut vat) = (0.0, 0.0, 0.0);

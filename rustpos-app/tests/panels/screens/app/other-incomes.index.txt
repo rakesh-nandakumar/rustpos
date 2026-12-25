@@ -1,0 +1,54 @@
+url /vellix/app/other-incomes
+title Other Incomes
+heading Other Incomes
+subheading
+crumb
+page action create | label: New other income
+table | search: Search
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.category_id.value | label: Category | placeholder: All | live: change
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.payment_status.value | label: Payment status | placeholder: All | live: change | options: 2 pending=Pending; received=Received
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.date.from | label: From | live: 500
+      DatePicker tableFilters.date.to | label: To | live: 500
+    Group | columns: {"lg":2,"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      TextInput tableFilters.amount_range.from | label: Amount from | live: 500
+      TextInput tableFilters.amount_range.to | label: Amount to | live: 500
+  column income_date | label: Date | sortable: true
+  column category.name | label: Category
+  column branch.name | label: Branch
+  column amount | label: Amount | sortable: true
+  column payment_status | label: Payment status
+  column reference | label: Reference
+  column description | label: Description
+  rows 0
+  empty | heading: No other incomes
+modal create | context: {}
+  heading Create Other Income
+  description
+  content
+  submit Create
+  Select mountedActions.0.data.category_id | label: Category | required: true | searchable: true
+  Select mountedActions.0.data.branch_id | label: Branch | required: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  TextInput mountedActions.0.data.amount | label: Amount | required: true | prefix: Rs. | helper: Other earned income excluding VAT. POS sales are already included through invoices.
+  DatePicker mountedActions.0.data.income_date | label: Income date | required: true
+  TextInput mountedActions.0.data.reference | label: Reference | maxLength: 100
+  Select mountedActions.0.data.payment_status | label: Payment status | required: true | options: 2 pending=Pending; received=Received
+  Select mountedActions.0.data.payment_method_id | label: Payment method | searchable: true | options: 4 1=Cash; 2=Card; 3=Bank Transfer; 4=Cheque
+  Textarea mountedActions.0.data.description | label: Description | maxLength: 2000 | span: full
+  FileUpload mountedActions.0.data.attachment_upload | label: Attachment
+  data.category_id = null
+  data.branch_id = null
+  data.amount = null
+  data.income_date = "2026-06-15"
+  data.reference = null
+  data.payment_status = "pending"
+  data.payment_method_id = null
+  data.description = null
+  data.attachment_upload = []
+  data.remove_attachment = false

@@ -1,0 +1,41 @@
+url /vellix/app/branches
+title Branches
+heading Branches
+subheading
+crumb Branches | url: /vellix/app/branches
+crumb List
+table | description: Information The branches (stores) of this shop. Branches are created and managed from the master account - this screen lists them so you can see their contact details and active status. Search by name or city, filter by Active, sort by any column, and export the list to Excel, CSV or PDF. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.name.value | label: Name | live: 500
+    Group
+      TextInput tableFilters.city.value | label: City | live: 500
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Name | sortable: true
+  column phone | label: Phone
+  column email | label: Email
+  column city | label: City
+  column is_active | label: Active
+  toggleable phone | label: Phone
+  toggleable email | label: Email
+  toggleable city | label: City
+  rows 3
+  row 3
+    cell name | text: Galle Branch
+    cell phone | text: 0912345678
+    cell email | text: galle.branch@vellix.lk
+    cell city | text: Galle
+    cell is_active | icons: heroicon-o-check-circle/success
+  row 2
+    cell name | text: Kandy Branch
+    cell phone | text: 0812234567
+    cell email | text: kandy.branch@vellix.lk
+    cell city | text: Kandy
+    cell is_active | icons: heroicon-o-check-circle/success
+  row 1
+    cell name | text: Colombo City Store
+    cell phone | text: 0112345678
+    cell email | text: colombo.city.store@vellix.lk
+    cell city | text: Colombo
+    cell is_active | icons: heroicon-o-check-circle/success

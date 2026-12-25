@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "discount_authorizations", morph = "App\\Models\\Promotions\\DiscountAuthorization", hooks)]
+#[model(
+    connection = "shared",
+    table = "discount_authorizations",
+    morph = "App\\Models\\Promotions\\DiscountAuthorization",
+    hooks
+)]
 pub struct DiscountAuthorization {
     pub id: u64,
     #[default]

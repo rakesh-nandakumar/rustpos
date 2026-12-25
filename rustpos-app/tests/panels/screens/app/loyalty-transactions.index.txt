@@ -1,0 +1,132 @@
+url /vellix/app/loyalty-transactions
+title Loyalty Point Transactions
+heading Loyalty Point Transactions
+subheading
+crumb Loyalty Point Transactions | url: /vellix/app/loyalty-transactions
+crumb List
+table | description: Information The full history of loyalty points: every earn, redemption, expiry, adjustment and reversal, with the balance left after each one and the invoice or reason behind it. Rows are written automatically by the loyalty system — this screen is read-only, so nothing can be created, edited or deleted here. Search by customer, filter by type or date range, sort by any column, and export the list. | search: Search
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  bulk action export | label: Export loyalty point transactions | color: gray
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.customer.value | label: Customer | live: 500
+    Group
+      Select tableFilters.loyalty_transaction_type_id.value | label: Type | placeholder: All | live: change | options: 6 1=Clawback (return); 2=Earned; 4=Expired; 5=Manual Adjustment; 3=Redeemed; 6=Reversal
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.issued_between.from | label: From | live: 500
+      DatePicker tableFilters.issued_between.to | label: To | live: 500
+    Group
+      Toggle tableFilters.reversed.isActive | label: Reversed only | live: change
+  column created_at | label: Date | sortable: true
+  column customer.business_name | label: Customer
+  column type.name | label: Type
+  column points | label: Points | sortable: true
+  column balance_after | label: Balance after | sortable: true
+  column expires_at | label: Expires
+  column invoice.invoice_number | label: Invoice
+  column description | label: Description
+  column is_reversed | label: Reversed
+  rows 88
+  row 93
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Philip Bosco V
+    cell type.name | text: Clawback (return) | badge: true | color: danger
+    cell points | text: -2124.85
+    cell balance_after | text: 0.00
+    cell expires_at | placeholder: —
+    cell invoice.invoice_number | text: I2612000205
+    cell description | text: Clawback for return RTN-202600041
+    cell is_reversed | icons: heroicon-o-check-circle/success
+  row 92
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Philip Bosco V
+    cell type.name | text: Earned | badge: true | color: success
+    cell points | text: +2124.85
+    cell balance_after | text: 2124.85
+    cell expires_at | text: Dec 23, 2027
+    cell invoice.invoice_number | text: I2612000205
+    cell description | text: Earned on invoice I2612000205
+    cell is_reversed | icons: heroicon-o-x-circle/danger
+  row 91
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Philip Bosco V
+    cell type.name | text: Earned | badge: true | color: success
+    cell points | text: +2124.85
+    cell balance_after | text: 2124.85
+    cell expires_at | text: Dec 23, 2027
+    cell invoice.invoice_number | placeholder: —
+    cell description | text: Earned on invoice I2612000204
+    cell is_reversed | icons: heroicon-o-check-circle/success
+  row 90
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Ebert Ventures
+    cell type.name | text: Clawback (return) | badge: true | color: danger
+    cell points | text: -364.91
+    cell balance_after | text: 594355.74
+    cell expires_at | placeholder: —
+    cell invoice.invoice_number | text: I2612000100
+    cell description | text: Clawback for return RTN-202600038
+    cell is_reversed | icons: heroicon-o-x-circle/danger
+  row 89
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Conroy Enterprises
+    cell type.name | text: Clawback (return) | badge: true | color: danger
+    cell points | text: -390.81
+    cell balance_after | text: 227132.96
+    cell expires_at | placeholder: —
+    cell invoice.invoice_number | text: I2612000060
+    cell description | text: Clawback for return RTN-202600033
+    cell is_reversed | icons: heroicon-o-x-circle/danger
+  row 88
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Bridget Frami III
+    cell type.name | text: Clawback (return) | badge: true | color: danger
+    cell points | text: -357.5
+    cell balance_after | text: -357.50
+    cell expires_at | placeholder: —
+    cell invoice.invoice_number | text: I2612000057
+    cell description | text: Clawback for return RTN-202600024
+    cell is_reversed | icons: heroicon-o-x-circle/danger
+  row 87
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Conroy Enterprises
+    cell type.name | text: Clawback (return) | badge: true | color: danger
+    cell points | text: -5.94
+    cell balance_after | text: 227523.77
+    cell expires_at | placeholder: —
+    cell invoice.invoice_number | text: I2612000126
+    cell description | text: Clawback for return RTN-202600022
+    cell is_reversed | icons: heroicon-o-x-circle/danger
+  row 86
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Norval Mitchell
+    cell type.name | text: Clawback (return) | badge: true | color: danger
+    cell points | text: -1870.45
+    cell balance_after | text: 0.00
+    cell expires_at | placeholder: —
+    cell invoice.invoice_number | text: I2612000147
+    cell description | text: Clawback for return RTN-202600021
+    cell is_reversed | icons: heroicon-o-x-circle/danger
+  row 85
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Rodriguez Ventures
+    cell type.name | text: Clawback (return) | badge: true | color: danger
+    cell points | text: -1568.34
+    cell balance_after | text: -4190.42
+    cell expires_at | placeholder: —
+    cell invoice.invoice_number | text: I2612000063
+    cell description | text: Clawback for return RTN-202600020
+    cell is_reversed | icons: heroicon-o-x-circle/danger
+  row 84
+    cell created_at | text: Dec 23, 2026 09:00:00
+    cell customer.business_name | text: Cassandre Rutherford
+    cell type.name | text: Clawback (return) | badge: true | color: danger
+    cell points | text: -881.8
+    cell balance_after | text: 130135.47
+    cell expires_at | placeholder: —
+    cell invoice.invoice_number | text: I2612000129
+    cell description | text: Clawback for return RTN-202600018
+    cell is_reversed | icons: heroicon-o-x-circle/danger

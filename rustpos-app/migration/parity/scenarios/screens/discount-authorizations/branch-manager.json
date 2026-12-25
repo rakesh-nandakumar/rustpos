@@ -1,0 +1,32 @@
+{
+  "id": "screens/discount-authorizations/branch-manager",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-06-15 05:00:00",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/discount-authorizations",
+        "press": [
+          { "mount": "generate" },
+          { "submit": { "branch_id": "1" } },
+          { "submit": { "branch_id": null } },
+          { "submit": { "branch_id": "2" } }
+        ]
+      }
+    }
+  ],
+  "mask": [
+    "db.discount_authorizations.inserted.*.code",
+    "db.discount_authorizations.inserted.*.code_hash",
+    "db.discount_authorizations.inserted.*.code_hint",
+    "db.audit_logs.inserted.*.context",
+    "db.audit_logs.inserted.*.description",
+    "steps.0.result.*.notifications.*.body"
+  ]
+}

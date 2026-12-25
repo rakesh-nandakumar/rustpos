@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "barcode_labels", morph = "App\\Models\\Inventory\\BarcodeLabel", hooks)]
+#[model(
+    connection = "shared",
+    table = "barcode_labels",
+    morph = "App\\Models\\Inventory\\BarcodeLabel",
+    hooks
+)]
 pub struct BarcodeLabel {
     pub id: u64,
     pub tenant_id: Option<u64>,

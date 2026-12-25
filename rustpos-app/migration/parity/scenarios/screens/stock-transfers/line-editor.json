@@ -1,0 +1,64 @@
+{
+  "id": "screens/stock-transfers/line-editor",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers/create",
+        "press": [
+          {
+            "call": "stockTransferCatalogue",
+            "args": [
+              1
+            ]
+          },
+          {
+            "call": "stockTransferProducts",
+            "args": [
+              [
+                1,
+                60,
+                1,
+                0
+              ],
+              1
+            ]
+          },
+          {
+            "call": "stockTransferProducts",
+            "args": [
+              [
+                60
+              ],
+              null
+            ]
+          },
+          {
+            "call": "stockTransferScan",
+            "args": [
+              " ELEC-PHN-001 ",
+              1
+            ]
+          },
+          {
+            "call": "stockTransferScan",
+            "args": [
+              "nothing",
+              1
+            ]
+          },
+          {
+            "call": "stockTransferScan",
+            "args": [
+              "",
+              null
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

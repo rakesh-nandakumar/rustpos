@@ -183,8 +183,7 @@ fn user_form(is_create: bool) -> Vec<Component> {
     if is_create {
         is_ta_user = is_ta_user.default(false);
         status = status.default(User::STATUS_ACTIVE);
-        password =
-            password.helper_text("Leave blank to generate a strong one-time password, shown once after saving.");
+        password = password.helper_text("Leave blank to generate a strong one-time password, shown once after saving.");
     } else {
         password = password
             .dehydrated_when(|cx: Cx| cx.state().filled())
@@ -220,9 +219,7 @@ fn user_form(is_create: bool) -> Vec<Component> {
             .live()]),
         Section::make("Permission overrides")
             .description("Exceptions for this user only. Everything else follows the roles above.")
-            .schema([
-                permission_override_picker("permission_overrides", "role_ids", owner_id).label("Permissions"),
-            ]),
+            .schema([permission_override_picker("permission_overrides", "role_ids", owner_id).label("Permissions")]),
         Section::make("Access")
             .schema([
                 Toggle::make("is_all_branches").label("All-Branch Access").live(),
@@ -450,7 +447,11 @@ async fn unlock(cx: Cx) -> laravel::Result<()> {
     let mut user = (*cx.record::<User>()).clone();
     context::current()
         .run_for_tenant(business_of(&user).await?, async {
-            update!(user { locked_until: None, failed_login_count: 0 }).await?;
+            update!(user {
+                locked_until: None,
+                failed_login_count: 0
+            })
+            .await?;
             audit_log::record("user.unlocked", &user, json!({ "via": VIA })).await
         })
         .await?;

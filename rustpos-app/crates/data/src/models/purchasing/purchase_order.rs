@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasMany, HasOne, Hooks, model};
 use laravel::time::civil::{Date, DateTime};
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "purchase_orders", morph = "App\\Models\\Purchasing\\PurchaseOrder", hooks)]
+#[model(
+    connection = "shared",
+    table = "purchase_orders",
+    morph = "App\\Models\\Purchasing\\PurchaseOrder",
+    hooks
+)]
 pub struct PurchaseOrder {
     pub id: u64,
     #[default]

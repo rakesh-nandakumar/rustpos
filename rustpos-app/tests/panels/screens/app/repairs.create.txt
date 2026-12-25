@@ -1,0 +1,24 @@
+url /vellix/app/repairs/create
+title Create Repair
+heading Create Repair
+subheading
+crumb Repairs | url: /vellix/app/repairs
+crumb Create
+Section | heading: Find the invoice | columns: 2 | span: full
+  ToggleButtons data.repair_basis | label: Find by | required: true | live: change | options: 3 invoice=Invoice number; product=Product and date; customer=Customer | span: full
+  TextInput data.invoice_code | label: Scan or enter invoice number | placeholder: Invoice number or receipt reference | maxLength: 255 | visibleJs: $get("repair_basis") === "invoice" | span: full
+    suffix action findInvoice | label: Find | icon: heroicon-o-magnifying-glass
+  Hidden data.invoice_id | label: Invoice id | required: true | span: {"default":"hidden"}
+form action create | label: Create
+form action cancel | label: Cancel | color: gray
+data.repair_basis = "invoice"
+data.invoice_code = null
+data.search_customer_id = null
+data.product_code = null
+data.product_id = null
+data.invoice_from = null
+data.invoice_until = null
+data.invoice_id = null
+data.search_invoice_id = null
+data.invoice_item_id = null
+data.repair_note = null

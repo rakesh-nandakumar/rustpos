@@ -1,4 +1,4 @@
-//! `PurgeNumbering`: document numbers after a purge. A counter never goes backwards, so numbering
+//! `App\Services\Tenancy\DataPurge\PurgeNumbering`: document numbers after a purge. A counter never goes backwards, so numbering
 //! goes on after the deleted documents. When the operator asks to start again, the counters of the
 //! kinds that lost documents go, and each starts from the highest number that is left.
 

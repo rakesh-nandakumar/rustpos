@@ -1,0 +1,121 @@
+{
+  "id": "screens/stock-transfers/create-refused",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers/create",
+        "press": [
+          {
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.reason_id": "4"
+            }
+          },
+          {
+            "set": {
+              "data.from_branch_id": "1",
+              "data.to_branch_id": "1"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.from_branch_id": "1",
+              "data.to_branch_id": "2",
+              "data.note": "why",
+              "data.items": {
+                "a": {
+                  "product_id": 1,
+                  "stock_batch_id": 1,
+                  "serial_ids": [],
+                  "quantity": 1
+                },
+                "b": {
+                  "product_id": 1,
+                  "stock_batch_id": 1,
+                  "serial_ids": [],
+                  "quantity": 1
+                }
+              }
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.items": {
+                "a": {
+                  "product_id": 999999,
+                  "stock_batch_id": null,
+                  "serial_ids": [],
+                  "quantity": 1
+                }
+              }
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.items": {
+                "a": {
+                  "product_id": 4,
+                  "stock_batch_id": 357,
+                  "serial_ids": [],
+                  "quantity": 1
+                }
+              }
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.items": {
+                "a": {
+                  "product_id": 4,
+                  "stock_batch_id": "4",
+                  "serial_ids": [],
+                  "quantity": "0"
+                }
+              }
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.items": {
+                "a": {
+                  "product_id": 4,
+                  "stock_batch_id": 4,
+                  "serial_ids": [],
+                  "quantity": 1000001
+                }
+              }
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.items": {
+                "a": {
+                  "product_id": 1,
+                  "stock_batch_id": null,
+                  "serial_ids": [
+                    "1",
+                    "386"
+                  ],
+                  "quantity": 1
+                }
+              }
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

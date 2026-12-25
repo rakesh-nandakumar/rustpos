@@ -1,0 +1,178 @@
+{
+    "id": "screens/cart-discounts/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.name": "The name field is required.",
+                        "data.min_cart_value": "The minimum cart value field is required.",
+                        "data.discount_type_id": "The discount type field is required.",
+                        "data.discount_value": "The discount field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.name": "The name field is required.",
+                        "data.min_cart_value": "The minimum cart value field is required.",
+                        "data.discount_type_id": "The discount type field is required.",
+                        "data.discount_value": "The discount field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.discount_type_id": "1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.min_cart_value": "The minimum cart value field must be at least 0.",
+                        "data.discount_value": "The discount field must be at least 0.",
+                        "data.max_discount_amount": "The maximum discount field must be a number.",
+                        "data.ends_at": "End date must be on or after the start date."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Big Basket",
+                        "data.min_cart_value": "-5",
+                        "data.discount_value": "-1",
+                        "data.max_discount_amount": "abc",
+                        "data.starts_at": "2026-07-10",
+                        "data.ends_at": "2026-07-01"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": null,
+                        "data.min_cart_value": null,
+                        "data.discount_type_id": null,
+                        "data.discount_value": null,
+                        "data.max_discount_amount": null,
+                        "data.starts_at": null,
+                        "data.ends_at": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/cart-discounts/2/edit",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Flat Hundred",
+                        "data.min_cart_value": "1000.25",
+                        "data.discount_type_id": "2",
+                        "data.discount_value": "100",
+                        "data.is_active": false
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cart_discount.created",
+                    "description": "Cart Discount - Created on CartDiscount#1.",
+                    "subject_type": "App\\Models\\Promotions\\CartDiscount",
+                    "subject_id": 1,
+                    "context": "{\"name\": \"Big Basket\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cart_discount.created",
+                    "description": "Cart Discount - Created on CartDiscount#2.",
+                    "subject_type": "App\\Models\\Promotions\\CartDiscount",
+                    "subject_id": 2,
+                    "context": "{\"name\": \"Flat Hundred\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "cart_discounts": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000006",
+                    "name": "Big Basket",
+                    "description": "Ten off",
+                    "is_active": 1,
+                    "starts_at": "2026-07-10 00:00:00",
+                    "ends_at": "2026-07-31 00:00:00",
+                    "min_cart_value": "5000.00",
+                    "discount_type_id": 1,
+                    "discount_value": "10.00",
+                    "max_discount_amount": "750.50",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000008",
+                    "name": "Flat Hundred",
+                    "description": null,
+                    "is_active": 0,
+                    "starts_at": null,
+                    "ends_at": null,
+                    "min_cart_value": "1000.25",
+                    "discount_type_id": 2,
+                    "discount_value": "100.00",
+                    "max_discount_amount": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

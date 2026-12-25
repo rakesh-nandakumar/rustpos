@@ -1,0 +1,79 @@
+url /vellix/app/product-bundles
+title Product Bundles
+heading Product Bundles
+subheading
+crumb Product Bundles | url: /vellix/app/product-bundles
+crumb List
+page action create | label: New product bundle | url: /vellix/app/product-bundles/create
+table | description: Information Every bundle created here, with its price, branch and number of items. Bundles are created and edited only in this screen and are applied automatically at checkout while active and within their dates. Search by SKU or name, filter by Active, click a row to edit, or delete a bundle you no longer need. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  column sku | label: SKU | sortable: true
+  column name | label: Name | sortable: true
+  column branch.name | label: Branch
+  column sale_price | label: Sale price | sortable: true
+  column items_count | label: Items
+  column is_active | label: Active
+  rows 6
+  row 1 | url: /vellix/app/product-bundles/1/edit
+    cell sku | text: BNDL-BREAKF | badge: true | color: gray
+    cell name | text: Breakfast Combo
+    cell branch.name | placeholder: All branches
+    cell sale_price | text: LKR 477.94
+    cell items_count | text: 2
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/product-bundles/1/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 2 | url: /vellix/app/product-bundles/2/edit
+    cell sku | text: BNDL-COFFEE | badge: true | color: gray
+    cell name | text: Coffee & Brownie Deal
+    cell branch.name | placeholder: All branches
+    cell sale_price | text: LKR 637.74
+    cell items_count | text: 2
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/product-bundles/2/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 5 | url: /vellix/app/product-bundles/5/edit
+    cell sku | text: BNDL-HOMEO | badge: true | color: gray
+    cell name | text: Home Office Starter Pack
+    cell branch.name | placeholder: All branches
+    cell sale_price | text: LKR 17,438.32
+    cell items_count | text: 3
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/product-bundles/5/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 3 | url: /vellix/app/product-bundles/3/edit
+    cell sku | text: BNDL-LUNCH | badge: true | color: gray
+    cell name | text: Lunch Combo
+    cell branch.name | placeholder: All branches
+    cell sale_price | text: LKR 891.72
+    cell items_count | text: 2
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/product-bundles/3/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 4 | url: /vellix/app/product-bundles/4/edit
+    cell sku | text: BNDL-SNACK | badge: true | color: gray
+    cell name | text: Snack & Smoothie Pack
+    cell branch.name | placeholder: All branches
+    cell sale_price | text: LKR 1,125.69
+    cell items_count | text: 2
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/product-bundles/4/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 6 | url: /vellix/app/product-bundles/6/edit
+    cell sku | text: BNDL-TOOLKI | badge: true | color: gray
+    cell name | text: Toolkit Essentials
+    cell branch.name | placeholder: All branches
+    cell sale_price | text: LKR 8,099.92
+    cell items_count | text: 3
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/product-bundles/6/edit
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal delete | context: {"table":true,"recordKey":"1"}
+  heading Delete product bundle
+  description Are you sure you would like to do this?
+  content
+  submit Delete

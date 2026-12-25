@@ -1,0 +1,22 @@
+{
+  "id": "screens/products/no-permission",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products",
+        "press": [
+          {
+            "call": "deleteProduct",
+            "args": [
+              60
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

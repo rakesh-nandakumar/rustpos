@@ -1,0 +1,23 @@
+{
+  "id": "screens/repairs/by-invoice",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 05:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/repairs/create",
+        "press": [
+          { "call": "findInvoice" },
+          { "set": { "data.invoice_code": "NOPE-1" }, "call": "findInvoice" },
+          { "set": { "data.invoice_code": "I2612000001" }, "mount": "findInvoice", "context": { "schemaComponent": "form.invoice_code" } },
+          { "call": "create" },
+          { "set": { "data.invoice_item_id": 2, "data.repair_note": "  Zip is broken  " } },
+          { "call": "create" }
+        ]
+      }
+    }
+  ]
+}

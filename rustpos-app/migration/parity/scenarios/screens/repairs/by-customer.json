@@ -1,0 +1,30 @@
+{
+  "id": "screens/repairs/by-customer",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 05:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/repairs/create",
+        "press": [
+          { "set": { "data.repair_basis": "customer" } },
+          { "call": "create" },
+          { "set": { "data.search_customer_id": 55 } },
+          { "set": { "data.search_invoice_id": 1 } },
+          { "set": { "data.invoice_item_id": 1 } },
+          { "set": { "data.search_customer_id": 25 } },
+          { "set": { "data.search_invoice_id": 1 } },
+          { "set": { "data.invoice_item_id": 1 } },
+          { "call": "create" },
+          { "set": { "data.search_customer_id": 55 } },
+          { "set": { "data.search_invoice_id": 1 } },
+          { "set": { "data.invoice_item_id": 3 } },
+          { "call": "create" }
+        ]
+      }
+    }
+  ]
+}

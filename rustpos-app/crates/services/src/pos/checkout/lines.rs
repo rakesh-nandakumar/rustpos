@@ -90,7 +90,11 @@ fn build_line(item: &Value, vat_enabled: bool, names: &HashMap<u64, String>) -> 
         });
     }
 
-    let vat_rate = if vat_enabled { mixed::float(&item["vat_rate"]) } else { 0.0 };
+    let vat_rate = if vat_enabled {
+        mixed::float(&item["vat_rate"])
+    } else {
+        0.0
+    };
     let line_total = unit_price * quantity;
 
     // An unlisted item has no product, so the sale takes what the cashier typed.

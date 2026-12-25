@@ -1,0 +1,34 @@
+{
+  "id": "screens/cart-discounts/list",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO cart_discounts (id, tenant_id, uuid, name, is_active, starts_at, ends_at, min_cart_value, discount_type_id, discount_value, created_by, updated_by, created_at, updated_at) VALUES (9001, 1, '01J00000000000000000009001', 'Running', 1, NULL, NULL, 1000, 1, 5, 1, 1, '2026-05-01 00:00:00', '2026-05-01 00:00:00'), (9002, 1, '01J00000000000000000009002', 'Over', 1, '2026-01-01 00:00:00', '2026-01-31 00:00:00', 1000, 2, 50, 1, 1, '2026-05-01 00:00:00', '2026-05-01 00:00:00'), (9003, 1, '01J00000000000000000009003', 'Later', 1, '2026-12-01 00:00:00', NULL, 1000, 2, 50, 1, 1, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/cart-discounts",
+        "press": [
+          { "set": { "tableFilters.validity.value": "ended" } },
+          { "mount": "delete", "context": { "recordKey": "9003", "table": true } },
+          { "mount": "delete", "context": { "recordKey": "9002", "table": true } },
+          { "submit": {} },
+          { "set": { "tableFilters.validity.value": "upcoming" } },
+          { "mount": "delete", "context": { "recordKey": "9003", "table": true } },
+          { "submit": {} },
+          { "set": { "tableFilters.validity.value": "now", "tableFilters.discount_type_id.value": "1" } },
+          { "mount": "delete", "context": { "recordKey": "9001", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

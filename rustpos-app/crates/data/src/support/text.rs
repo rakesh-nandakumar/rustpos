@@ -3,6 +3,8 @@
 //! The shared MySQL database compares text without regard to case (`utf8mb4_unicode_ci`).
 //! PostgreSQL doesn't, so there both sides are put in lower case.
 
+use std::cmp::Ordering;
+
 use laravel::db::{self, AssertSqlSafe, Condition, Driver, col};
 
 use super::shared;
@@ -202,4 +204,80 @@ fn char_width(c: char) -> usize {
         | '\u{20000}'..='\u{3fffd}' => 2,
         _ => 1,
     }
+}
+
+/// PHP's `strnatcmp($a, $b)`, which puts SV9 before SV10.
+pub fn compare_naturally(a: &[u8], b: &[u8]) -> Ordering {
+    let digit = |text: &[u8], at: usize| text.get(at).is_some_and(u8::is_ascii_digit);
+    let space = |text: &[u8], at: usize| text.get(at).is_some_and(|byte| matches!(byte, b' ' | b'\t'..=b'\r'));
+    if a.is_empty() || b.is_empty() {
+        return a.len().cmp(&b.len());
+    }
+
+    // Leading zeros count only where both texts start.
+    let zeros = |text: &[u8]| (0..).take_while(|&at| text[at] == b'0' && digit(text, at + 1)).count();
+    let (mut i, mut j) = (zeros(a), zeros(b));
+    loop {
+        while space(a, i) {
+            i += 1;
+        }
+        while space(b, j) {
+            j += 1;
+        }
+
+        if digit(a, i) && digit(b, j) {
+            // After a zero the digits are a fraction, so the first difference decides. Otherwise
+            // the longer number is the greater one.
+            let fraction = a[i] == b'0' || b[j] == b'0';
+            let mut difference = Ordering::Equal;
+            loop {
+                match (digit(a, i), digit(b, j)) {
+                    (false, false) => break,
+                    (false, true) => return Ordering::Less,
+                    (true, false) => return Ordering::Greater,
+                    (true, true) => difference = difference.then(a[i].cmp(&b[j])),
+                }
+                if fraction && difference.is_ne() {
+                    break;
+                }
+                i += 1;
+                j += 1;
+            }
+            if difference.is_ne() {
+                return difference;
+            }
+            if i == a.len() || j == b.len() {
+                return (a.len() - i).cmp(&(b.len() - j));
+            }
+        }
+
+        // A text that ends in spaces is compared by its end.
+        match a.get(i).cmp(&b.get(j)) {
+            Ordering::Equal => {}
+            ordering => return ordering,
+        }
+        i += 1;
+        j += 1;
+        if i >= a.len() || j >= b.len() {
+            return (i < a.len()).cmp(&(j < b.len()));
+        }
+    }
+}
+
+/// PHP's `strnatcasecmp($a, $b)`, which `sort(SORT_NATURAL | SORT_FLAG_CASE)` uses.
+pub fn compare_naturally_ignoring_case(a: &str, b: &str) -> Ordering {
+    compare_naturally(a.to_ascii_uppercase().as_bytes(), b.to_ascii_uppercase().as_bytes())
+}
+
+/// `addcslashes($text, '%_\\')`: a text that `LIKE` takes as it is.
+pub fn escape_like(text: &str) -> String {
+    let mut escaped = String::with_capacity(text.len());
+    for letter in text.chars() {
+        if matches!(letter, '%' | '_' | '\\') {
+            escaped.push('\\');
+        }
+        escaped.push(letter);
+    }
+
+    escaped
 }

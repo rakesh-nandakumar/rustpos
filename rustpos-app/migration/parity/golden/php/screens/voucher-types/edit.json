@@ -1,0 +1,224 @@
+{
+    "id": "screens/voucher-types/edit",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.id": 2,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.code": "gift",
+                        "modal.0.name": "Gift Voucher",
+                        "modal.0.is_balance_based": true,
+                        "modal.0.default_value": 0,
+                        "modal.0.minimum_purchase": 0,
+                        "modal.0.validity_days": 365,
+                        "modal.0.is_partial_redemption": true,
+                        "modal.0.is_stackable": false,
+                        "modal.0.is_encashable": false,
+                        "modal.0.encashment_commission_value": 0,
+                        "modal.0.is_active": true,
+                        "modal.0.sort_order": 10,
+                        "modal.0.vouchers_count": 3
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.code": null,
+                        "modal.0.name": null,
+                        "modal.0.is_balance_based": null,
+                        "modal.0.default_value": null,
+                        "modal.0.minimum_purchase": null,
+                        "modal.0.validity_days": null,
+                        "modal.0.is_partial_redemption": null,
+                        "modal.0.is_stackable": null,
+                        "modal.0.is_encashable": null,
+                        "modal.0.encashment_commission_value": null,
+                        "modal.0.is_active": null,
+                        "modal.0.sort_order": null,
+                        "modal.0.vouchers_count": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.id": 1,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.code": "school",
+                        "modal.0.name": "School Voucher",
+                        "modal.0.description": "Issued by the government. Enter the code printed on the voucher. It can be spent, or cashed out at the till less a commission.",
+                        "modal.0.is_balance_based": true,
+                        "modal.0.default_value": 0,
+                        "modal.0.minimum_purchase": 0,
+                        "modal.0.usage_limit": 1,
+                        "modal.0.is_partial_redemption": false,
+                        "modal.0.is_stackable": true,
+                        "modal.0.is_encashable": true,
+                        "modal.0.encashment_commission_type": "percentage",
+                        "modal.0.encashment_commission_value": 0,
+                        "modal.0.is_active": true,
+                        "modal.0.sort_order": 60,
+                        "modal.0.vouchers_count": 0
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.encashment_commission_value": "The commission kept field must not be greater than 100."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.encashment_commission_value": "150"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.code": null,
+                        "modal.0.name": null,
+                        "modal.0.description": null,
+                        "modal.0.is_balance_based": null,
+                        "modal.0.default_value": null,
+                        "modal.0.minimum_purchase": null,
+                        "modal.0.usage_limit": null,
+                        "modal.0.is_partial_redemption": null,
+                        "modal.0.is_stackable": null,
+                        "modal.0.is_encashable": null,
+                        "modal.0.encashment_commission_type": null,
+                        "modal.0.encashment_commission_value": null,
+                        "modal.0.is_active": null,
+                        "modal.0.sort_order": null,
+                        "modal.0.vouchers_count": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher_type.updated",
+                    "description": "Voucher Type - Updated on VoucherType#2.",
+                    "subject_type": "App\\Models\\Lookups\\VoucherType",
+                    "subject_id": 2,
+                    "context": "{\"name\": \"Gift Card\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "voucher_type.updated",
+                    "description": "Voucher Type - Updated on VoucherType#1.",
+                    "subject_type": "App\\Models\\Lookups\\VoucherType",
+                    "subject_id": 1,
+                    "context": "{\"name\": \"School Voucher\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "voucher_types": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "encashment_commission_type": [
+                            "percentage",
+                            "fixed"
+                        ],
+                        "encashment_commission_value": [
+                            "0.00",
+                            "25.00"
+                        ],
+                        "is_active": [
+                            1,
+                            0
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "name": [
+                            "Gift Voucher",
+                            "Gift Card"
+                        ],
+                        "default_value": [
+                            "0.00",
+                            "50.00"
+                        ],
+                        "is_partial_redemption": [
+                            1,
+                            0
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

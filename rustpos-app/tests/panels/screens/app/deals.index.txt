@@ -1,0 +1,18 @@
+url /vellix/app/deals
+title Deals
+heading Deals
+subheading
+crumb Deals | url: /vellix/app/deals
+crumb List
+page action create | label: New deal | url: /vellix/app/deals/create
+table | description: Information Every deal, running or not. A running deal is taken off its products as they are scanned at the till. If a product is in more than one running deal, only the one created first applies. Click a row to edit it. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Name | sortable: true
+  column discount_value | label: Discount | sortable: true
+  column covers | label: For
+  column schedule | label: When
+  column status | label: Status
+  rows 0
+  empty | heading: No deals yet | description: Start a promotion to fill this board.

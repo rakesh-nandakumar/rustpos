@@ -1,0 +1,188 @@
+url /vellix/app/stock-batches
+title Stock Batches
+heading Stock Batches
+subheading
+crumb Stock Batches | url: /vellix/app/stock-batches
+crumb List
+table | description: Information One row per lot (batch) of goods received — a lot is one delivery of the same product, and each lot keeps its own quantity, cost, price and expiry. Rows open the lot's full history. Use the filters to find a product or status, search by batch number, export, or deactivate (park), reactivate and recall a lot from its row actions. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.batch_number.value | label: Batch # | placeholder: Batch number | live: 500
+    Group
+      Select tableFilters.product_id.value | label: Product id | placeholder: All | live: change | options: 154 71=Adjustable Wrench 10in; 31=Air Fryer 4L; 78=Angle Grinder 4in; 85=Ball Valve 1/2in; 37=Basmati Rice 5kg; 88=Bathroom Faucet; 137=Beef Patty; 81=Bench Grinder 6in; 122=Black Tea; 29=Blender 600W; 131=Blueberry Muffin; 16=Bluetooth Speaker Portable
+    Group
+      Select tableFilters.status_id.value | label: Status | placeholder: All | live: change | options: 5 40=Active; 41=Expired; 1=Inactive; 42=Recalled; 43=Locked
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.expiry.value | label: Expiry | placeholder: All | live: change | options: 3 expired=Already expired; soon=Expires within 30 days; none=No expiry date
+    Group
+      Toggle tableFilters.has_stock.isActive | label: Has stock left | live: change
+  column internal_batch_number | label: Batch #
+  column product.name | label: Product
+  column branch.name | label: Branch
+  column batch_cost | label: Cost Price
+  column sale_price | label: Selling Price
+  column available_quantity | label: Available quantity
+  column expiry_date | label: Expiry date
+  column status.name | label: Status
+  rows 462
+  row 1 | url: /vellix/app/stock-batches/1
+    cell internal_batch_number | text: BATCH-000001 | badge: true | color: gray
+    cell product.name | text: Novaris X1 Smartphone
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 98,554.380000
+    cell sale_price | text: 156,435.53
+    cell available_quantity | text: 7 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/1
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 2 | url: /vellix/app/stock-batches/2
+    cell internal_batch_number | text: BATCH-000002 | badge: true | color: gray
+    cell product.name | text: Novaris X2 Pro Smartphone
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 104,268.970000
+    cell sale_price | text: 168,175.76
+    cell available_quantity | text: 3 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/2
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 3 | url: /vellix/app/stock-batches/3
+    cell internal_batch_number | text: BATCH-000003 | badge: true | color: gray
+    cell product.name | text: Zentek Spark Smartphone
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 56,623.730000
+    cell sale_price | text: 92,825.78
+    cell available_quantity | text: 18 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/3
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 4 | url: /vellix/app/stock-batches/4
+    cell internal_batch_number | text: BATCH-000004 | badge: true | color: gray
+    cell product.name | text: Zentek Spark Lite Smartphone
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 73,173.160000
+    cell sale_price | text: 119,956.00
+    cell available_quantity | text: 11 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/4
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 5 | url: /vellix/app/stock-batches/5
+    cell internal_batch_number | text: BATCH-000005 | badge: true | color: gray
+    cell product.name | text: Orbiq Vision Smartphone
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 144,302.800000
+    cell sale_price | text: 195,003.79
+    cell available_quantity | text: 11 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/5
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 6 | url: /vellix/app/stock-batches/6
+    cell internal_batch_number | text: BATCH-000006 | badge: true | color: gray
+    cell product.name | text: Halcyon Nova Smartphone
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 34,691.450000
+    cell sale_price | text: 62,568.50
+    cell available_quantity | text: 12 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/6
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 7 | url: /vellix/app/stock-batches/7
+    cell internal_batch_number | text: BATCH-000007 | badge: true | color: gray
+    cell product.name | text: Vantix Edge Smartphone
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 115,709.080000
+    cell sale_price | text: 190,233.57
+    cell available_quantity | text: 11 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/7
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 8 | url: /vellix/app/stock-batches/8
+    cell internal_batch_number | text: BATCH-000008 | badge: true | color: gray
+    cell product.name | text: Vantix Edge Mini Smartphone
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 104,635.810000
+    cell sale_price | text: 196,421.60
+    cell available_quantity | text: 22 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/8
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 9 | url: /vellix/app/stock-batches/9
+    cell internal_batch_number | text: BATCH-000009 | badge: true | color: gray
+    cell product.name | text: Compuform Air 14 Laptop
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 234,039.930000
+    cell sale_price | text: 305,812.18
+    cell available_quantity | text: 28 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/9
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+  row 10 | url: /vellix/app/stock-batches/10
+    cell internal_batch_number | text: BATCH-000010 | badge: true | color: gray
+    cell product.name | text: Compuform Ultra 15 Laptop
+    cell branch.name | text: Colombo City Store
+    cell batch_cost | text: 180,725.150000
+    cell sale_price | text: 250,433.42
+    cell available_quantity | text: 13 EACH
+    cell expiry_date | placeholder: —
+    cell status.name | text: Active | badge: true | color: green
+    row action editPricing | label: Edit pricing
+    row action view | label: View | url: /vellix/app/stock-batches/10
+    row action deactivate | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    row action recall | label: Recall
+modal editPricing | context: {"table":true,"recordKey":"1"}
+  heading Edit pricing
+  description Updates inventory pricing and future sales costs. Existing invoice costs, confirmed GRNs and supplier balances are preserved.
+  content
+  submit Submit
+  TextInput mountedActions.0.data.batch_cost | label: Cost Price | helper: Leave blank for unknown cost. Enter 0 for verified zero cost.
+  TextInput mountedActions.0.data.sale_price | label: Selling Price | required: true
+  data.batch_cost = 98554.38
+  data.sale_price = 156435.53
+  data.discount_limit_price = null
+  data.min_sale_price = null
+modal deactivate | context: {"table":true,"recordKey":"1"}
+  heading Deactivate this batch?
+  description The batch keeps its stock but stops appearing at the POS, on sales orders, and in transfer, adjustment and write-off pickers. Reactivate it any time.
+  content
+  submit Confirm
+  Select mountedActions.0.data.reason | label: Reason | live: change | helper: Optional — appended to the batch notes. | options: 5 quality_hold=Quality Hold; expired=Expired Stock; pending_check=Pending Verification; supplier_issue=Supplier Issue; other=Other (specify)
+  Textarea mountedActions.0.data.reason_detail | label: Details (optional) | maxLength: 500
+  data.reason = null
+  data.reason_detail = null
+modal recall | context: {"table":true,"recordKey":"1"}
+  heading Recall
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+  Select mountedActions.0.data.reason | label: Reason | required: true | live: change | helper: Why the batch is being recalled — recorded permanently on the batch. | options: 6 supplier_alert=Supplier Alert; customer_complaint=Customer Complaint; quality_issue=Quality Issue; expired=Expired Stock; wrong_labelling=Wrong Labelling / Packing; other=Other (specify)
+  Textarea mountedActions.0.data.reason_detail | label: Details (optional) | maxLength: 500
+  data.reason = null
+  data.reason_detail = null

@@ -1,0 +1,36 @@
+{
+  "id": "screens/repairs/by-product",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 05:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/repairs/create",
+        "press": [
+          { "set": { "data.repair_basis": "product" } },
+          { "call": "create" },
+          { "set": { "data.product_code": "NO-SUCH" }, "call": "findProduct" },
+          { "set": { "data.product_code": "GRO-CAN-007" }, "mount": "findProduct", "context": { "schemaComponent": "form.product_code" } },
+          { "set": { "data.search_invoice_id": 1 } },
+          { "set": { "data.invoice_item_id": 1 } },
+          { "set": { "data.invoice_from": "2026-07-15 00:00" } },
+          { "set": { "data.search_invoice_id": 1 } },
+          { "set": { "data.invoice_item_id": 1 } },
+          { "call": "create" },
+          { "set": { "data.invoice_until": "2026-07-01 00:00" } },
+          { "call": "create" },
+          { "set": { "data.invoice_from": "2026-07-01 00:00" } },
+          { "set": { "data.invoice_until": "2026-07-14 18:19" } },
+          { "set": { "data.search_invoice_id": 1 } },
+          { "set": { "data.invoice_item_id": 2 } },
+          { "call": "create" },
+          { "set": { "data.invoice_item_id": 1 } },
+          { "call": "create" }
+        ]
+      }
+    }
+  ]
+}

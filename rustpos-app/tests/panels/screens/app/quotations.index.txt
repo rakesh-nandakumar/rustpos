@@ -1,0 +1,39 @@
+url /vellix/app/quotations
+title Quotations
+heading Quotations
+subheading
+crumb Quotations | url: /vellix/app/quotations
+crumb List
+page action create | label: New quotation | url: /vellix/app/quotations/create
+table | search: Search or scan quotation barcode…
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.quotation_number.value | label: Quotation # | placeholder: Quotation number | live: 500
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 4 draft=Draft; confirmed=Confirmed; sent_to_pos=Sent to POS; invoiced=Invoiced
+    Group
+      Select tableFilters.main_category.value | label: Main category | placeholder: All | live: change | options: 6 6=Cafe & Bakery; 2=Electronics; 5=Fashion & Footwear; 3=Groceries & FMCG; 4=Hardware & Tools; 1=Packaging & Add-ons
+    Group
+      Select tableFilters.sub_category.value | label: Subcategory | placeholder: All | live: change | options: 26 7=Audio & Accessories; 25=Bakery; 11=Beverages; 12=Canned & Packaged Foods; 24=Cold Beverages; 10=Cooking Oil & Ghee; 13=Dairy; 17=Electrical Fittings; 22=Footwear; 2=Gift Boxes; 3=Gift Packing; 14=Hand Tools
+    Group
+      Select tableFilters.customer_id.value | label: Customer | placeholder: All | live: change | searchable: true
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.created_by.value | label: Created by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+    Group
+      Toggle tableFilters.expired.isActive | label: Past its expiry date | live: change
+  column quotation_number | label: Quotation | sortable: true
+  column customer.business_name | label: Customer
+  column branch.name | label: Branch
+  column status | label: Status
+  column net_total | label: Total | sortable: true
+  column expires_at | label: Valid until
+  column creator.name | label: Created by
+  column invoice.invoice_number | label: Invoice
+  toggleable creator.name | label: Created by
+  toggleable invoice.invoice_number | label: Invoice
+  rows 0
+  empty | heading: No quotations

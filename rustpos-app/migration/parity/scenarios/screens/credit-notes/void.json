@@ -1,0 +1,14 @@
+{
+  "id": "screens/credit-notes/void",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/credit-notes/1",
+    "press": [
+      { "mount": "void" },
+      { "submit": { "void_reason": "other" } },
+      { "submit": { "void_reason": "duplicate" } }
+    ]
+  } }]
+}

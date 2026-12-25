@@ -1,0 +1,35 @@
+{
+  "id": "screens/damages/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/damages/create",
+        "press": [
+          { "call": "create" },
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "5" } },
+          { "set": { "data.damage_reason_id": "6" } },
+          { "call": "create" },
+          { "set": { "data.stock_batch_id": "5", "data.quantity_damaged": "0", "data.unit_cost": "-2" }, "call": "create" },
+          { "set": { "data.quantity_damaged": "2.5", "data.unit_cost": "", "data.note": "Fell off the shelf" }, "call": "create" }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/damages",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "1", "table": true } },
+          { "submit": {} },
+          { "mount": "delete", "context": { "recordKey": "17", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

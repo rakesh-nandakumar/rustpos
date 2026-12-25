@@ -1,0 +1,207 @@
+{
+    "id": "screens/repairs/complete",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "repairs": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "repair_number": "RP-T1",
+                        "invoice_id": 1,
+                        "invoice_item_id": 1,
+                        "invoice_number": "I2612000001",
+                        "product_name": "Potato Chips 150g",
+                        "product_sku": "GRO-CAN-007",
+                        "customer_id": 55,
+                        "branch_id": 1,
+                        "status_id": 3,
+                        "repair_note": null,
+                        "received_at": "2026-06-10 09:00:00",
+                        "completed_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "created_at": "2026-06-10 09:00:00",
+                        "updated_at": "2026-06-10 09:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "repair_number": "RP-T2",
+                        "invoice_id": 1,
+                        "invoice_item_id": 1,
+                        "invoice_number": "I2612000001",
+                        "product_name": "Potato Chips 150g",
+                        "product_sku": "GRO-CAN-007",
+                        "customer_id": 55,
+                        "branch_id": 1,
+                        "status_id": 4,
+                        "repair_note": null,
+                        "received_at": "2026-06-10 09:00:00",
+                        "completed_at": null,
+                        "created_by": 6,
+                        "updated_by": 6,
+                        "created_at": "2026-06-10 09:00:00",
+                        "updated_at": "2026-06-10 09:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "repairs": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": [
+                        "9001",
+                        "9002"
+                    ]
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": [
+                        "9001",
+                        "9002"
+                    ]
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": [
+                        "9002"
+                    ]
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": [
+                        "9002"
+                    ]
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "complete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Repair marked as completed.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "repair.completed",
+                    "description": "Repair - Completed on Repair#9001.",
+                    "subject_type": "App\\Models\\Sales\\Repair",
+                    "subject_id": 9001,
+                    "context": "{\"repair_number\": \"RP-T1\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "repairs": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status_id": [
+                            3,
+                            4
+                        ],
+                        "completed_at": [
+                            null,
+                            "2026-06-15 10:30:00"
+                        ],
+                        "updated_at": [
+                            "2026-06-10 09:00:00",
+                            "2026-06-15 10:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

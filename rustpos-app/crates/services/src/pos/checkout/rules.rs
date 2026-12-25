@@ -30,10 +30,7 @@ const GENERAL: &str = "GENERAL";
 /// Checks what the cashier may do, after a manager's choices for a refused sale are applied.
 pub(super) async fn check_permissions(payload: &mut Value, ctx: &CheckoutContext) -> laravel::Result<()> {
     if !ctx.user.has_permission_to("pos.checkout").await? {
-        return reject(
-            CheckoutRejected::PERMISSION,
-            "You do not have permission to check out.",
-        );
+        return reject(CheckoutRejected::PERMISSION, "You do not have permission to check out.");
     }
     let items = items_of(payload);
     if items.iter().any(|item| truthy(&item["price_override"])) && !ctx.user.has_permission_to("pos.edit_price").await?
@@ -199,7 +196,10 @@ async fn check_shape(payload: &Value, methods: &[String]) -> laravel::Result<()>
     rules.field("credit_note_ids").nullable().array();
     rules.field("voucher_codes").nullable().array();
     rules.field("redeem_points").nullable().numeric().min(0.0);
-    rules.field("overpay_action").nullable().one_of(&["cash", "credit_note"]);
+    rules
+        .field("overpay_action")
+        .nullable()
+        .one_of(&["cash", "credit_note"]);
     money(&mut rules, "overpay_amount", 0.01);
     rules.field("quotation_id").nullable().integer().min(1.0);
 
@@ -219,7 +219,11 @@ async fn check_shape(payload: &Value, methods: &[String]) -> laravel::Result<()>
     each(&mut rules, "payments", "amount", |field| {
         field.required().numeric().min(0.01).max(MOST_MONEY);
     });
-    for (name, longest) in [("cheque_number", 50.0), ("cheque_bank", 100.0), ("cheque_branch", 100.0)] {
+    for (name, longest) in [
+        ("cheque_number", 50.0),
+        ("cheque_bank", 100.0),
+        ("cheque_branch", 100.0),
+    ] {
         each(&mut rules, "payments", name, |field| {
             field.nullable().text().max(longest);
         });
@@ -312,7 +316,11 @@ fn check_items(rules: &mut Rules<'_>, payload: &Value, known: &Known) {
         let is_unlisted = &payload["items"][index]["is_unlisted"];
         if truthy(is_unlisted) {
             let other = format!("items.{index}.is_unlisted");
-            let given = if is_unlisted.is_boolean() { "true".into() } else { mixed::text(is_unlisted) };
+            let given = if is_unlisted.is_boolean() {
+                "true".into()
+            } else {
+                mixed::text(is_unlisted)
+            };
             field = field.required_as(&format!("is required when {other} is {given}"));
         }
         field.nullable().text().max(255.0);
@@ -372,7 +380,13 @@ fn check_items(rules: &mut Rules<'_>, payload: &Value, known: &Known) {
     each(rules, "items", "gift_voucher_terms", |field| {
         field.nullable().array();
     });
-    for name in ["value", "discount_type", "maximum_discount", "minimum_purchase", "valid_until"] {
+    for name in [
+        "value",
+        "discount_type",
+        "maximum_discount",
+        "minimum_purchase",
+        "valid_until",
+    ] {
         each(rules, "items", &format!("gift_voucher_terms.{name}"), |field| {
             let field = field.nullable();
             match name {
@@ -439,9 +453,7 @@ impl Known {
 
     fn check(&self, field: crate::form_rules::Field<'_, '_>, table: &str) {
         let known = self.0.iter().find(|(name, _)| *name == table).map(|(_, ids)| ids);
-        field.selected(|value| {
-            mixed::id(value).is_some_and(|id| known.is_some_and(|known| known.contains(&id)))
-        });
+        field.selected(|value| mixed::id(value).is_some_and(|id| known.is_some_and(|known| known.contains(&id))));
     }
 }
 
@@ -543,9 +555,7 @@ pub(super) async fn check_gift_vouchers(payload: &Value, ctx: &CheckoutContext) 
 
     let codes: Vec<String> = gifts
         .iter()
-        .map(|item| {
-            voucher_service::normalise_code(Some(&mixed::text(&item["gift_voucher_code"]))).unwrap_or_default()
-        })
+        .map(|item| voucher_service::normalise_code(Some(&mixed::text(&item["gift_voucher_code"]))).unwrap_or_default())
         .collect();
     if codes.iter().collect::<BTreeSet<_>>().len() != codes.len() {
         return invalid("The same gift voucher is on this bill twice.");

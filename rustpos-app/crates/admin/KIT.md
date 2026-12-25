@@ -99,7 +99,7 @@ A widget, a relation manager and an embedded screen are screens of their own, in
 
 A method that isn't one of these goes to the page's or widget's own `call(..)`. The kit refuses an action that's hidden, disabled or not authorized **when it's mounted and again when it's called**, whatever the browser sends.
 
-What a method returns goes to `effects.returns`, in the order of `calls`.
+What a method returns goes to `effects.returns`, in the order of `calls`. A `#[Renderless]` method of a page returns with `cx.answer(value)`: `view` is then null, and the browser keeps the one it has.
 
 ## The tree
 

@@ -146,14 +146,14 @@ function Repeatable({ node }: { node: ComponentNode }) {
 }
 
 export function Entry({ node }: { node: ComponentNode }) {
+    // An entry's own view takes the place of all of it, its label too.
+    if (node.html !== undefined) return <Html html={node.html} />;
     return (
         <EntryWrapper node={node}>
             {node.type === 'KeyValueEntry' ? (
                 <KeyValue node={node} />
             ) : node.type === 'RepeatableEntry' ? (
                 <Repeatable node={node} />
-            ) : node.html !== undefined ? (
-                <Html html={node.html} />
             ) : node.cell ? (
                 <CellContent cell={node.cell} prefix="fi-in" />
             ) : null}

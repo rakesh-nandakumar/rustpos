@@ -1,0 +1,25 @@
+url /vellix/app/hris/employees
+title Employees
+heading Employees
+subheading
+crumb Employees | url: /vellix/app/hris/employees
+crumb List
+page action create | label: New employee | url: /vellix/app/hris/employees/create
+table | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.gender.value | label: Gender | placeholder: All | live: change | options: 4 male=Male; female=Female; other=Other; prefer_not_to_say=Prefer not to say
+    Group
+      Select tableFilters.marital_status.value | label: Marital status | placeholder: All | live: change | options: 4 single=Single; married=Married; divorced=Divorced; widowed=Widowed
+    Group
+      Toggle tableFilters.commission_owed.isActive | label: Commission owed | live: change
+  column employee_id | label: Employee ID | sortable: true
+  column full_name | label: Name
+  column nic | label: NIC
+  column kpi_points | label: Sale points
+  column commission_balance | label: Commission | align: end
+  column is_active | label: Active
+  rows 0
+  empty | heading: No employees

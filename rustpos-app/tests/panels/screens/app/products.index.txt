@@ -1,0 +1,71 @@
+url /vellix/app/products
+title Products
+heading Products
+subheading
+crumb Products | url: /vellix/app/products
+crumb List
+page action create | label: New product | url: /vellix/app/products/create
+table | description: Information Every product in your catalog except Packaging & Add-ons, which has its own screen. Products added at the till or here appear in this list with their stock and latest price, numbered so you can see how many there are. The Filters panel above the table is open by default: type a Barcode (matching barcodes are suggested as you type, and the moment it is a product's exact barcode only that product is shown) or part of a Name, then narrow by department, category, supplier, unit, stock level, tracking, Active or deleted. Use Print filtered barcodes above the table to preview and print labels for every matching product. Use the Edit, Delete, Restore and tracking toggles on each card. Export the filtered list to Excel, CSV or PDF from the buttons above.
+  header action printFilteredBarcodes | label: Print filtered barcodes | icon: heroicon-o-printer
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.barcode.value | label: Barcode | placeholder: Scan or type a barcode | live: 250
+    Group
+      TextInput tableFilters.name.value | label: Name | placeholder: Part of the product name | live: 500
+    Group
+      Select tableFilters.department.value | label: Department | placeholder: All | live: change | searchable: true | options: 1 1=General
+    Group
+      Select tableFilters.main_category_id.value | label: Main Category | placeholder: All | live: change | searchable: true
+    Group
+      Select tableFilters.sub_category_id.value | label: Subcategory | placeholder: All | live: change | searchable: true
+    Group
+      Select tableFilters.supplier_id.value | label: Supplier | placeholder: All | live: change | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+    Group
+      Select tableFilters.base_unit_id.value | label: Unit | placeholder: All | live: change | searchable: true
+    Group
+      Select tableFilters.stock_level.value | label: Stock | placeholder: All | live: change | options: 3 in_stock=In stock; low=Low - at or below the reorder level; out=Out of stock
+    Group
+      Select tableFilters.tracking.value | label: Tracking | placeholder: All | live: change | options: 4 batch=Batch tracked; serial=Serial tracked; expiry=Expiry tracked; none=Not tracked
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.trashed.value | label: Deleted records | placeholder: Without deleted records | live: change | options: 2 1=With deleted records; 0=Only deleted records
+  column product_card
+  rows 139
+  row 139
+    cell product_card | text: 1 Name: Cheese Toastie Active Category: Cafe & Bakery , Sub: Snacks Price: 568.68 Stock: 410.19 EACH Stock: 410.19 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Cheese Toastie Cheese Toastie CAFE-SNACK-005 Print
+  row 138
+    cell product_card | text: 2 Name: Fish Bun Active Category: Cafe & Bakery , Sub: Snacks Price: 390.45 Stock: 395.93 EACH Stock: 395.93 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Fish Bun Fish Bun CAFE-SNACK-004 Print
+  row 137
+    cell product_card | text: 3 Name: Beef Patty Active Category: Cafe & Bakery , Sub: Snacks Price: 636.53 Stock: 426 EACH Stock: 426 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Beef Patty Beef Patty CAFE-SNACK-003 Print
+  row 136
+    cell product_card | text: 4 Name: Vegetable Wrap Active Category: Cafe & Bakery , Sub: Snacks Price: 378.63 Stock: 289.65 EACH Stock: 289.65 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Vegetable Wrap Vegetable Wrap CAFE-SNACK-002 Print
+  row 135
+    cell product_card | text: 5 Name: Chicken Sandwich Active Category: Cafe & Bakery , Sub: Snacks Price: 698.90 Stock: 333 EACH Stock: 333 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Chicken Sandwich Chicken Sandwich CAFE-SNACK-001 Print
+  row 134
+    cell product_card | text: 6 Name: Glazed Doughnut Active Category: Cafe & Bakery , Sub: Bakery Price: 304.61 Stock: 450.69 EACH Stock: 450.69 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Glazed Doughnut Glazed Doughnut CAFE-BAKE-005 Print
+  row 133
+    cell product_card | text: 7 Name: Cinnamon Roll Active Category: Cafe & Bakery , Sub: Bakery Price: 390.81 Stock: 378 EACH Stock: 378 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Cinnamon Roll Cinnamon Roll CAFE-BAKE-004 Print
+  row 132
+    cell product_card | text: 8 Name: Chocolate Brownie Active Category: Cafe & Bakery , Sub: Bakery Price: 434.28 Stock: 279 EACH Stock: 279 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Chocolate Brownie Chocolate Brownie CAFE-BAKE-003 Print
+  row 131
+    cell product_card | text: 9 Name: Blueberry Muffin Active Category: Cafe & Bakery , Sub: Bakery Price: 341.58 Stock: 443.8 EACH Stock: 443.8 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Blueberry Muffin Blueberry Muffin CAFE-BAKE-002 Print
+  row 130
+    cell product_card | text: 10 Name: Butter Croissant Active Category: Cafe & Bakery , Sub: Bakery Price: 239.46 Stock: 186.97 EACH Stock: 186.97 EACH Batch Serial Expiry Active View Print Edit Delete Barcode — Butter Croissant Butter Croissant CAFE-BAKE-001 Print
+modal printFilteredBarcodes | context: {"table":true}
+  heading Confirm bulk barcode printing
+  description No filter is applied. This will include every printable product in the catalog. Review the label count carefully before continuing.
+  content
+  submit Confirm and open print preview
+  Select mountedActions.0.data.quantity_mode | label: Labels per product | required: true | live: change | options: 3 stock=Based on active stock; one=One per product; fixed=Fixed number per product
+  Select mountedActions.0.data.size | label: Label size | required: true | options: 7 38x25=38 × 25 mm roll; 50x25=50 × 25 mm roll; 50x25_windows10=50 × 25 mm roll and windows 10; 60x40=60 × 40 mm roll; 100x50=100 × 50 mm roll; zebra_gt800_3up=Zebra GT800 (3 per row); a4=A4 sheet (3 × 8)
+  Toggle mountedActions.0.data.show_price | label: Show price on label | helper: On: the price prints under the barcode. Off: the label carries no price — a scan is the only way to know it.
+  Placeholder mountedActions.0.data.print_run_summary | label: Print run | content: 139 products · 139 barcode labels will print.
+  data.quantity_mode = "one"
+  data.fixed_copies = 1
+  data.size = null
+  data.show_price = true

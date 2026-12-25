@@ -3,6 +3,7 @@
 
 pub mod administration;
 pub mod data_purge;
+pub mod database_transfer;
 pub mod impersonation;
 pub mod invoice_reversal_reason_seeder;
 pub mod lookup_seeder;

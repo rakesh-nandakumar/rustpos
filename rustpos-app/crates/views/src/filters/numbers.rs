@@ -8,7 +8,9 @@ use crate::php::{float, is_missing, number, text};
 
 pub fn add(environment: &mut Environment<'_>) {
     environment.add_filter("number_format", number_format);
-    environment.add_filter("round", |value: &Value, places: Option<i32>| php::round(float(value), places.unwrap_or(0)));
+    environment.add_filter("round", |value: &Value, places: Option<i32>| {
+        php::round(float(value), places.unwrap_or(0))
+    });
     environment.add_filter("floor", |value: &Value| float(value).floor());
     environment.add_filter("ceil", |value: &Value| float(value).ceil());
     environment.add_filter("abs", |value: &Value| {
@@ -25,7 +27,10 @@ pub fn add(environment: &mut Environment<'_>) {
     environment.add_filter("quantity", quantity);
     environment.add_filter("profit_amount", |value: &Value, deduction: Option<bool>| {
         let value = float(value);
-        in_parentheses(value < 0.0 || (deduction == Some(true) && value == 0.0), money_text(value))
+        in_parentheses(
+            value < 0.0 || (deduction == Some(true) && value == 0.0),
+            money_text(value),
+        )
     });
     environment.add_filter("profit_measure", |value: &Value, unit: Option<&str>| {
         if is_missing(value) {
@@ -41,7 +46,12 @@ pub fn add(environment: &mut Environment<'_>) {
 }
 
 fn number_format(value: &Value, decimals: Option<usize>, point: Option<&str>, thousands: Option<&str>) -> String {
-    php::number_format_with(float(value), decimals.unwrap_or(0), point.unwrap_or("."), thousands.unwrap_or(","))
+    php::number_format_with(
+        float(value),
+        decimals.unwrap_or(0),
+        point.unwrap_or("."),
+        thousands.unwrap_or(","),
+    )
 }
 
 fn money_text(value: f64) -> String {

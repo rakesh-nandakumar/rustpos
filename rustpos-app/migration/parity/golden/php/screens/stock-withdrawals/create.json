@@ -1,0 +1,340 @@
+{
+    "id": "screens/stock-withdrawals/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.recipient_user_id": "The recipient field is required.",
+                        "data.reason": "The reason field is required.",
+                        "data.items.#0.product_id": "The product id field is required.",
+                        "data.items.#0.stock_batch_id": "The lot field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.recipient_user_id": "The recipient field is required.",
+                        "data.reason": "The reason field is required.",
+                        "data.items.#0.product_id": "The product id field is required.",
+                        "data.items.#0.stock_batch_id": "The lot field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1",
+                        "data.recipient_user_id": "7",
+                        "data.reason": "donation",
+                        "data.note": "For the school fair"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.recipient_user_id": "The recipient field is required.",
+                        "data.reason": "The reason field is required.",
+                        "data.items.#0.product_id": "The product id field is required.",
+                        "data.items.#0.stock_batch_id": "The lot field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.product_id": "1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.0.quantity": "The selected lot does not have enough available stock."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.stock_batch_id": "1",
+                        "data.items.#0.quantity": "900"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.0.quantity": "Use at most four decimal places."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.quantity": "1.00001"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.#0.quantity": "The quantity field must be at least 0.0001."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.quantity": "0"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.#0.quantity": "The quantity field must be at least 0.0001."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#1.quantity": 1
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.#0.quantity": "The quantity field must be at least 0.0001."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.quantity": "2",
+                        "data.items.#1.product_id": "100"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/stock-withdrawals",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#1.stock_batch_id": "100",
+                        "data.items.#1.quantity": "3.5"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#1\" at \"Branch#1\" via Stock Withdrawal: qty 7 → 5 (2 unit(s) out). Reference: SW-000003.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Donation — Kasuni Fernando\", \"branch\": \"Branch#1\", \"product\": \"Product#1\", \"movement_code\": \"stock_withdrawal\", \"movement_type\": \"Stock Withdrawal\", \"quantity_after\": 5, \"quantity_before\": 7, \"quantity_change\": -2, \"reference_number\": \"SW-000003\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#100\" at \"Branch#1\" via Stock Withdrawal: qty 100 → 96.5 (3.5 unit(s) out). Reference: SW-000003.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Donation — Kasuni Fernando\", \"branch\": \"Branch#1\", \"product\": \"Product#100\", \"movement_code\": \"stock_withdrawal\", \"movement_type\": \"Stock Withdrawal\", \"quantity_after\": 96.5, \"quantity_before\": 100, \"quantity_change\": -3.5, \"reference_number\": \"SW-000003\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_withdrawal.created",
+                    "description": "Stock Withdrawal - Created on StockWithdrawal#3.",
+                    "subject_type": "App\\Models\\Inventory\\StockWithdrawal",
+                    "subject_id": 3,
+                    "context": "{\"items\": [{\"quantity\": \"2.0000\", \"product_name\": \"Novaris X1 Smartphone\", \"stock_batch_id\": 1, \"product_serial_id\": null}, {\"quantity\": \"3.5000\", \"product_name\": \"Men's Cotton T-Shirt\", \"stock_batch_id\": 100, \"product_serial_id\": null}], \"reason\": \"donation\", \"branch_id\": 1, \"recipient\": \"Kasuni Fernando\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "quantity": [
+                            "7.0000",
+                            "5.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 100
+                    },
+                    "changes": {
+                        "quantity": [
+                            "100.0000",
+                            "96.5000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "7.0000",
+                            "5.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 100
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "100.0000",
+                            "96.5000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 1,
+                    "stock_batch_id": 1,
+                    "movement_type_id": 8,
+                    "reference_type": "App\\Models\\Inventory\\StockWithdrawal",
+                    "reference_id": 3,
+                    "reference_number": "SW-000003",
+                    "quantity_before": "7.0000",
+                    "quantity_change": "-2.0000",
+                    "quantity_after": "5.0000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Donation — Kasuni Fernando",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 100,
+                    "stock_batch_id": 100,
+                    "movement_type_id": 8,
+                    "reference_type": "App\\Models\\Inventory\\StockWithdrawal",
+                    "reference_id": 3,
+                    "reference_number": "SW-000003",
+                    "quantity_before": "100.0000",
+                    "quantity_change": "-3.5000",
+                    "quantity_after": "96.5000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Donation — Kasuni Fernando",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "stock_withdrawal_items": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "stock_withdrawal_id": 3,
+                    "product_id": 1,
+                    "product_name": "Novaris X1 Smartphone",
+                    "stock_batch_id": 1,
+                    "product_serial_id": null,
+                    "quantity": "2.0000",
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "stock_withdrawal_id": 3,
+                    "product_id": 100,
+                    "product_name": "Men's Cotton T-Shirt",
+                    "stock_batch_id": 100,
+                    "product_serial_id": null,
+                    "quantity": "3.5000",
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "stock_withdrawals": {
+            "inserted": [
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "recipient_user_id": 7,
+                    "recipient_name": "Kasuni Fernando",
+                    "reason": "donation",
+                    "note": "For the school fair",
+                    "created_by": 1,
+                    "performed_by_name": "Admin User",
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

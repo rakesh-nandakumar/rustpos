@@ -1,0 +1,71 @@
+url /vellix/app/invoices/602
+title View I2612000205
+heading View I2612000205
+subheading
+crumb Invoices | url: /vellix/app/invoices
+crumb I2612000205 | url: /vellix/app/invoices/602
+crumb View
+page action edit | label: Edit | url: /vellix/app/invoices/602/edit
+page action printA4 | label: Print A4 | icon: heroicon-o-printer | url: /vellix/invoices/602/print/a4 | newTab: true
+page action printThermal | label: Print 80mm | icon: heroicon-o-receipt-percent | url: /vellix/invoices/602/print/thermal80 | newTab: true
+page action addPayment | label: Add payment
+page action deletePayment | label: Delete payment | color: danger
+page action applyCredit | label: Apply credit note
+page action updateStatus | label: Update status
+page action delete | label: Delete | color: danger
+page action reverseInvoice | label: Reverse Invoice | icon: heroicon-o-arrow-uturn-left | color: danger
+Section | columns: 3
+  TextEntry invoice_number | label: Invoice # | text: I2612000205
+  TextEntry customer.business_name | label: Customer | placeholder: Walk-in | text: Philip Bosco V
+  TextEntry branch.name | label: Branch | placeholder: — | text: Colombo City Store
+  TextEntry channel | label: Channel | text: sales | badge: true
+  TextEntry orderStatus.name | label: Order status | text: Invoiced | badge: true | color: blue
+  TextEntry paymentStatus.name | label: Payment status | text: Paid | badge: true | color: green
+  TextEntry rep.name | label: Sales rep | placeholder: —
+  TextEntry creator.name | label: Created by | placeholder: — | text: Admin User
+  TextEntry created_at | label: Created at | text: Dec 23, 2026 09:00:00
+  TextEntry note | label: Note | placeholder: — | span: full
+  ViewEntry paid_seal | label: Paid seal | span: full
+Section | heading: Items
+  RepeatableEntry items | label: Items | columns: 6 | span: full
+    row
+      TextEntry items.0.product_name | label: Product | text: Green Gram 1kg
+      TextEntry items.0.quantity | label: Quantity | text: 1 KG
+      TextEntry items.0.unit_price | label: Unit price | text: LKR 2,124.85
+      TextEntry items.0.discount_amount | label: Discount amount | text: LKR 0.00
+      TextEntry items.0.line_total | label: Line total | text: LKR 2,124.85
+Section | heading: Totals | columns: 3
+  TextEntry subtotal | label: Subtotal | text: LKR 2,124.85
+  TextEntry discount | label: Discount | text: LKR 0.00
+  TextEntry net_total | label: Net total | text: LKR 2,124.85
+  TextEntry paid_amount | label: Paid amount | text: LKR 2,124.85
+  TextEntry balance | label: Balance | text: LKR 0.00
+Section | heading: Payments | description: Add one from the header. Deleting keeps the row with a DELETED badge for audit.
+  RepeatableEntry claims | label: Claims | columns: 5 | span: full
+    row
+      TextEntry claims.0.transaction.transaction_number | label: Transaction | text: TRN-000210
+      TextEntry claims.0.transaction.method.name | label: Method | placeholder: — | text: Cash
+      TextEntry claims.0.amount | label: Amount | text: LKR 2,124.85
+      TextEntry claims.0.transaction.status.name | label: Status | placeholder: — | text: Utilized | badge: true
+      TextEntry claims.0.transaction.deleted_at | label: Deleted | placeholder: —
+modal deletePayment | context: {}
+  heading Delete this payment
+  description The payment stays listed with a DELETED badge so the audit trail is kept. The invoice totals are recomputed without it.
+  content
+  submit Delete payment
+  Select mountedActions.0.data.claim_id | label: Payment | required: true | options: 1 265=Rs. 2,124.85 — Cash
+  data.claim_id = null
+modal delete | context: {}
+  heading Delete
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+modal reverseInvoice | context: {}
+  heading Reverse Invoice
+  description This will reverse the entire invoice as if it never happened. Stock will be restored, payments will be reversed, and customer credit will be returned. This action cannot be undone.
+  content
+  submit Confirm Reversal
+  Select mountedActions.0.data.reason_id | label: Reason | required: true | helper: Select a reason for reversing this invoice. | options: 7 1=Customer Request; 4=Duplicate Invoice; 2=Incorrect Item; 7=Other; 3=Pricing Error; 5=Return / Exchange; 6=System Error
+  Textarea mountedActions.0.data.note | label: Note | maxLength: 500 | helper: Additional details about this reversal (required for certain reasons).
+  data.reason_id = null
+  data.note = null

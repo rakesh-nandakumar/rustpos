@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{Changes, Draft, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "currencies", morph = "App\\Models\\Reference\\Currency", hooks)]
+#[model(
+    connection = "shared",
+    table = "currencies",
+    morph = "App\\Models\\Reference\\Currency",
+    hooks
+)]
 pub struct Currency {
     pub id: u64,
     pub code: String,

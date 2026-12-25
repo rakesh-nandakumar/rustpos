@@ -7,6 +7,8 @@
 //!
 //! An order may promise goods that aren't in stock. Those have one lot without an id, at the price of
 //! the last receipt; [`sales_order_service`](crate::sales_order_service) quotes them itself.
+//!
+//! Also ports `App\Services\SalesOrderCatalogService`.
 
 use std::cmp::Reverse;
 use std::collections::BTreeMap;

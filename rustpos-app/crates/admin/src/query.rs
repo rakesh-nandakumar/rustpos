@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use data::support::php;
 use data::tenancy::Scoped;
-use laravel::db::{Builder, Condition, Order};
+use laravel::db::{Builder, Condition, Order, col};
 use laravel::model::Model;
 use laravel::numeric::Decimal;
 use serde_json::Value;
@@ -28,6 +28,8 @@ pub trait AnyQuery: Send + Sync {
     fn unordered(self: Box<Self>) -> Box<dyn AnyQuery>;
     /// Whether the query finds a row, as a condition of another query.
     fn exists(self: Box<Self>) -> Condition;
+    /// Whether a row of the same table is among the query's, as a condition of another query.
+    fn contains(self: Box<Self>) -> Condition;
     /// The rows from `offset`, at most `limit`.
     fn rows(&self, offset: u64, limit: Option<u64>) -> Boxed<Vec<Record>>;
     fn count(&self) -> Boxed<u64>;
@@ -88,6 +90,12 @@ impl Query {
     #[must_use]
     pub fn exists(self) -> Condition {
         self.0.exists()
+    }
+
+    /// `whereIn('id', $query->select('id'))`: the rows of another query that this one finds too.
+    #[must_use]
+    pub fn contains(self) -> Condition {
+        self.0.contains()
     }
 
     pub async fn rows(&self, offset: u64, limit: Option<u64>) -> laravel::Result<Vec<Record>> {
@@ -162,6 +170,12 @@ impl<M: Scoped + Clone + Sync> AnyQuery for Typed<M> {
 
     fn exists(self: Box<Self>) -> Condition {
         laravel::db::exists(self.0)
+    }
+
+    fn contains(self: Box<Self>) -> Condition {
+        let key = col(format!("{}.{}", self.table(), self.key()));
+
+        key.clone().is_in(self.0.unordered().select_column(key))
     }
 
     fn rows(&self, offset: u64, limit: Option<u64>) -> Boxed<Vec<Record>> {

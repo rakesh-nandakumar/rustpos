@@ -1,0 +1,304 @@
+{
+    "id": "screens/stock-adjustments/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.product_id": "The product field is required.",
+                        "data.adjustment_reason_id": "The reason field is required.",
+                        "data.new_stock": "The new Stock field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.product_id": "The product field is required.",
+                        "data.adjustment_reason_id": "The reason field is required.",
+                        "data.new_stock": "The new Stock field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.product_id": "The product field is required.",
+                        "data.adjustment_reason_id": "The reason field is required.",
+                        "data.new_stock": "The new Stock field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.product_id": "29"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.adjustment_reason_id": "The reason field is required.",
+                        "data.stock_batch_id": "The lot field is required.",
+                        "data.new_stock": "The new Stock field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.adjustment_reason_id": "The reason field is required.",
+                        "data.stock_batch_id": "The lot field is required.",
+                        "data.new_stock": "The new Stock field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.stock_batch_id": "29"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.new_stock": "The new Stock field must be at least 0."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.adjustment_reason_id": "1",
+                        "data.new_stock": "-1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.new_stock": "The new Stock field must not be greater than 1000000."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.new_stock": "1000001"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/stock-adjustments",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.new_stock": "8.5"
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Deleted",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Product#29\" at \"Branch#1\" via Adjustment: qty 77 → 8.5 (68.5 unit(s) out).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#29\", \"movement_code\": \"adjustment\", \"movement_type\": \"Adjustment\", \"quantity_after\": 8.5, \"quantity_before\": 77, \"quantity_change\": -68.5, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_adjustment.created",
+                    "description": "Admin User created stock adjustment for \"Blender 600W\" at \"Colombo City Store\" (reason: Physical Count Error): stock 77.0000 → 8.5000.",
+                    "subject_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "subject_id": 32,
+                    "context": "{\"diff\": \"-68.5000\", \"note\": null, \"branch\": \"Colombo City Store\", \"reason\": \"Physical Count Error\", \"product\": \"Blender 600W\", \"new_stock\": \"8.5000\", \"before_stock\": \"77.0000\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#29\" at \"Branch#1\" via Adjustment Reversal (Admin Delete): qty 8.5 → 77 (68.5 unit(s) in).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Adjustment deletion reversal\", \"branch\": \"Branch#1\", \"product\": \"Product#29\", \"movement_code\": \"adjustment_reversal\", \"movement_type\": \"Adjustment Reversal (Admin Delete)\", \"quantity_after\": 77, \"quantity_before\": 8.5, \"quantity_change\": 68.5, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_adjustment.deleted",
+                    "description": "Admin User deleted stock adjustment.",
+                    "subject_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "subject_id": 32,
+                    "context": "{\"branch_id\": 1, \"product_id\": 29, \"diff_reversed\": \"-68.5\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 29
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_adjustments": {
+            "inserted": [
+                {
+                    "id": 32,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 29,
+                    "stock_batch_id": 29,
+                    "unit_id": 1,
+                    "adjustment_reason_id": 1,
+                    "before_stock": "77.0000",
+                    "new_stock": "8.5000",
+                    "diff": "-68.5000",
+                    "note": null,
+                    "adjusted_by": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": 1,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 29
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 29,
+                    "stock_batch_id": 29,
+                    "movement_type_id": 17,
+                    "reference_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "reference_id": 32,
+                    "reference_number": null,
+                    "quantity_before": "77.0000",
+                    "quantity_change": "-68.5000",
+                    "quantity_after": "8.5000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 29,
+                    "stock_batch_id": 29,
+                    "movement_type_id": 4,
+                    "reference_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "reference_id": 32,
+                    "reference_number": null,
+                    "quantity_before": "8.5000",
+                    "quantity_change": "68.5000",
+                    "quantity_after": "77.0000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Adjustment deletion reversal",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

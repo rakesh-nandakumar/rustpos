@@ -1,0 +1,20 @@
+{
+  "id": "screens/product-bundles/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/product-bundles/1/edit",
+        "press": [
+          { "set": { "data.name": "" }, "call": "save" },
+          { "set": { "data.name": "Breakfast Combo XL", "data.items.#0.quantity": "2.5" }, "call": "save" },
+          { "mount": "add", "context": { "schemaComponent": "form.items" } },
+          { "set": { "data.items.#2.product_id": "16", "data.items.#2.quantity": "1", "data.branch_id": "1", "data.sale_price": "500" }, "call": "save" }
+        ]
+      }
+    }
+  ]
+}

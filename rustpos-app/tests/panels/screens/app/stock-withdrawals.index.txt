@@ -1,0 +1,29 @@
+url /vellix/app/stock-withdrawals
+title Stock Withdrawals
+heading Stock Withdrawals
+subheading
+crumb Stock Withdrawals | url: /vellix/app/stock-withdrawals
+crumb List
+page action create | label: New Stock Withdrawal | url: /vellix/app/stock-withdrawals/create
+table | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.reason.value | label: Reason | placeholder: All | live: change | options: 5 personal_use=Personal use; internal_consumption=Internal consumption; staff_use=Staff use; donation=Donation; promotional_giveaway=Promotional giveaway
+    Group
+      TextInput tableFilters.recipient.value | label: Recipient | placeholder: Who took the stock | live: 500
+    Group
+      TextInput tableFilters.performed_by.value | label: Performed by | live: 500
+  column id | label: Withdrawal # | sortable: true
+  column created_at | label: Date | sortable: true
+  column branch.name | label: Branch
+  column recipient_name | label: Recipient
+  column reason | label: Reason
+  column items_summary | label: Products and quantities
+  column performed_by_name | label: Performed by
+  toggleable note | label: Note | hidden: true
+  rows 0
+  empty | heading: No stock withdrawals

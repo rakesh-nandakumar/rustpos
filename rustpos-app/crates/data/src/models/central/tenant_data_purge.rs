@@ -6,10 +6,15 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
 use crate::support::json::PhpJson;
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "tenant_data_purges", morph = "App\\Models\\Central\\TenantDataPurge", hooks)]
+#[model(
+    connection = "shared",
+    table = "tenant_data_purges",
+    morph = "App\\Models\\Central\\TenantDataPurge",
+    hooks
+)]
 pub struct TenantDataPurge {
     pub id: u64,
     pub uuid: String,
@@ -94,7 +99,9 @@ impl TenantDataPurge {
     pub fn is_restorable(&self) -> bool {
         self.status == Self::STATUS_COMPLETED
             && self.backup_path.is_some()
-            && self.expires_at.is_none_or(|at| clock::instant(at) > laravel::now().timestamp())
+            && self
+                .expires_at
+                .is_none_or(|at| clock::instant(at) > laravel::now().timestamp())
     }
 
     /// The categories that this purge covered, for the history table.

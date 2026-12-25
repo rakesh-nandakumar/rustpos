@@ -151,7 +151,10 @@ pub fn combine(reason: Option<&str>, detail: Option<&str>, options: &Options) ->
     if is_other(Some(reason)) {
         return Some(detail.map_or_else(|| "Other".to_owned(), |detail| format!("Other: {detail}")));
     }
-    let label = options.iter().find(|(key, _)| *key == reason).map_or(reason, |(_, label)| label);
+    let label = options
+        .iter()
+        .find(|(key, _)| *key == reason)
+        .map_or(reason, |(_, label)| label);
 
     Some(detail.map_or_else(|| label.to_owned(), |detail| format!("{label} — {detail}")))
 }

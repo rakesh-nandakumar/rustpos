@@ -1,0 +1,35 @@
+{
+  "id": "screens/discount-authorizations/generate",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 05:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/discount-authorizations",
+        "press": [
+          { "mount": "generate" },
+          { "submit": { "validity": "custom", "max_uses": "0", "quantity": "51" } },
+          { "submit": { "custom_expiry": "2026-06-14 09:00", "max_uses": "1001", "quantity": "1.5" } },
+          { "submit": { "custom_expiry": "2026-06-20 18:30", "max_uses": "3", "quantity": "2", "branch_id": "2", "user_id": "3", "product_id": "1", "reason": "Damaged box" } },
+          { "mount": "generate" },
+          { "submit": {} },
+          { "mount": "generate" },
+          { "submit": { "validity": "none" } },
+          { "mount": "generate" },
+          { "submit": { "validity": "240" } }
+        ]
+      }
+    }
+  ],
+  "mask": [
+    "db.discount_authorizations.inserted.*.code",
+    "db.discount_authorizations.inserted.*.code_hash",
+    "db.discount_authorizations.inserted.*.code_hint",
+    "db.audit_logs.inserted.*.context",
+    "db.audit_logs.inserted.*.description",
+    "steps.0.result.*.notifications.*.body"
+  ]
+}

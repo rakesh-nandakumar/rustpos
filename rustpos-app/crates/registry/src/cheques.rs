@@ -10,7 +10,32 @@ struct Cheque;
 impl Fields for Cheque {
     type Model = data::models::cheques::Cheque;
 
-    const FILLABLE: &'static [&'static str] = &["cheque_account_id", "bank_key", "bank_name", "branch_name", "account_number", "cheque_number", "active_number", "cheque_date", "payee", "amount", "amount_in_words", "details", "is_account_payee", "is_crossed", "has_company_seal", "four_digit_year", "status", "cancel_reason", "cancelled_at", "cancelled_by", "print_count", "last_printed_at", "created_at", "updated_at"];
+    const FILLABLE: &'static [&'static str] = &[
+        "cheque_account_id",
+        "bank_key",
+        "bank_name",
+        "branch_name",
+        "account_number",
+        "cheque_number",
+        "active_number",
+        "cheque_date",
+        "payee",
+        "amount",
+        "amount_in_words",
+        "details",
+        "is_account_payee",
+        "is_crossed",
+        "has_company_seal",
+        "four_digit_year",
+        "status",
+        "cancel_reason",
+        "cancelled_at",
+        "cancelled_by",
+        "print_count",
+        "last_printed_at",
+        "created_at",
+        "updated_at",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
     fn set(columns: &mut Assignments<data::models::cheques::Cheque>, name: &str, value: &Value) -> laravel::Result<()> {
@@ -57,42 +82,78 @@ pub(crate) const CHEQUE: ModelEntry = ModelEntry {
     fillable: Cheque::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["cheque_date"],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "account",
-            kind: RelationKind::BelongsTo { foreign_key: "cheque_account_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "cheque_account_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Cheques\\ChequeAccount",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "canceller",
-            kind: RelationKind::BelongsTo { foreign_key: "cancelled_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "cancelled_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
     query: |without| Box::pin(async move { Ok(data::models::cheques::Cheque::scoped_without(without).await?.into()) }),
@@ -110,10 +171,28 @@ struct ChequeAccount;
 impl Fields for ChequeAccount {
     type Model = data::models::cheques::ChequeAccount;
 
-    const FILLABLE: &'static [&'static str] = &["bank_key", "bank_name", "branch_name", "account_number", "account_name", "seal_text", "last_cheque_number", "century_printed", "feed", "offset_x", "offset_y", "field_offsets", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "bank_key",
+        "bank_name",
+        "branch_name",
+        "account_number",
+        "account_name",
+        "seal_text",
+        "last_cheque_number",
+        "century_printed",
+        "feed",
+        "offset_x",
+        "offset_y",
+        "field_offsets",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::cheques::ChequeAccount>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::cheques::ChequeAccount>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::cheques::ChequeAccount as Row;
 
         match name {
@@ -152,38 +231,73 @@ pub(crate) const CHEQUE_ACCOUNT: ModelEntry = ModelEntry {
         ("offset_y", Cast::Float),
         ("field_offsets", Cast::Array),
     ],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "cheques",
-            kind: RelationKind::HasMany { foreign_key: "cheque_account_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "cheque_account_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Cheques\\Cheque",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::cheques::ChequeAccount::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::cheques::ChequeAccount::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ChequeAccount>,
     update: kit::update::<ChequeAccount>,
     force_create: kit::force_create::<ChequeAccount>,

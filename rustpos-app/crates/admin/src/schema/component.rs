@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use laravel::db::Condition;
 use serde::Serialize;
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 
 use data::services::cost_tracking;
 use data::tenancy::Scoped;
@@ -48,6 +48,8 @@ pub enum Kind {
     // Layout.
     Actions,
     Callout,
+    Fieldset,
+    Flex,
     Form,
     Grid,
     Group,
@@ -397,11 +399,17 @@ named!(
     TextEntry,
     ViewEntry,
 );
-layouts!(Form, Group);
+layouts!(
+    /// Its children side by side; one with `prop("grow", false)` is as wide as it needs.
+    Flex,
+    Form,
+    Group,
+);
 headed!(
     /// `Section::make('Heading')`; pass `()` for a section without one.
     Section => "heading",
     Callout => "heading",
+    Fieldset => "label",
     /// `Grid::make(2)`.
     Grid => "columns",
     Tab => "label",
@@ -455,6 +463,8 @@ impl Component {
 
         let component = match self.kind {
             Kind::TextInput | Kind::Textarea => self.autocomplete(false),
+            // `Hidden::setUp()`.
+            Kind::Hidden => self.prop("columnSpan", json!({ "default": "hidden" })),
             _ => self,
         };
         let is_cost = matches!(component.kind, Kind::TextInput | Kind::TextEntry)
@@ -496,6 +506,8 @@ impl Component {
     setters! {
         /// `->label(..)`. Without one, the label comes from the name: `customer_id` is "Customer".
         label => "label";
+        /// `->label(JsContent::make(..))`: the browser works it out.
+        label_js => "labelJs";
         helper_text => "helperText";
         hint => "hint";
         hint_color => "hintColor";
@@ -564,6 +576,7 @@ impl Component {
         badge_color => "badgeColor";
         /// The currency code, or a closure for one.
         money => "money";
+        decimal_places => "decimalPlaces";
         true_icon => "trueIcon";
         false_icon => "falseIcon";
         true_color => "trueColor";

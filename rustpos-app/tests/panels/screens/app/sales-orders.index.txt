@@ -1,0 +1,64 @@
+url /vellix/app/sales-orders
+title Sales Orders
+heading Sales Orders
+subheading
+crumb Sales Orders | url: /vellix/app/sales-orders
+crumb List
+page action create | label: New sales order | url: /vellix/app/sales-orders/create
+tab all | label: All | badge: 0
+tab draft | label: Draft | badge: 0 | color: gray
+tab confirmed | label: Confirmed | badge: 0 | color: blue
+tab in_progress | label: In Progress | badge: 0 | color: amber
+tab ready | label: Ready | badge: 0 | color: indigo
+tab delivered | label: Delivered | badge: 0 | color: purple
+tab invoiced | label: Invoiced | badge: 0 | color: green
+tab cancelled | label: Cancelled | badge: 0 | color: red
+table | description: Information Every sales order as a work board — what the customer asked for, when it is due, how far along it is, and how much has been paid. Search by order number or customer, filter by status, payment status, representative, deadline or date, sort any column, and export the list to Excel, CSV or PDF. Status can be changed straight from the row, and the row actions let you add a payment, invoice the order, cancel it, or open the full order. | search: Search
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.order_number.value | label: Order # | live: 500
+    Group
+      TextInput tableFilters.customer.value | label: Customer name or phone | live: 500
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 7 draft=Draft; confirmed=Confirmed; in_progress=In Progress; ready=Ready; delivered=Delivered; invoiced=Invoiced; cancelled=Cancelled
+    Group
+      Select tableFilters.payment_status.value | label: Payment status | placeholder: All | live: change | options: 3 unpaid=Unpaid; partial=Partial; paid=Paid
+    Group
+      Toggle tableFilters.due_soon.isActive | label: Due soon or overdue | live: change
+    Group
+      Toggle tableFilters.has_custom_items.isActive | label: Has custom items | live: change
+    Group
+      Select tableFilters.rep.value | label: Representative | placeholder: All | live: change
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.deadline_date.deadline_from | label: Deadline from | live: 500
+      DatePicker tableFilters.deadline_date.deadline_to | label: Deadline to | live: 500
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.order_date.date_from | label: Date from | live: 500
+      DatePicker tableFilters.order_date.date_to | label: Date to | live: 500
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.created_by.value | label: Created by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+    Group
+      Toggle tableFilters.has_balance.isActive | label: Balance still owed | live: change
+  column order_number | label: Order # | sortable: true
+  column customer.business_name | label: Customer
+  column order_date | label: Ordered | sortable: true
+  column deadline_date | label: Deadline | sortable: true
+  column status_id | label: Status
+  column paymentStatus.name | label: Payment
+  column net_total | label: Order value | sortable: true
+  column advance_paid | label: Paid | sortable: true
+  column balance | label: Balance | sortable: true
+  column items_count | label: Lines
+  column custom_items_count | label: Custom
+  column invoice.invoice_number | label: Invoice
+  column creator.name | label: Rep
+  column created_at | label: Created at | sortable: true
+  toggleable branch.name | label: Branch | hidden: true
+  rows 0
+  empty | heading: No sales orders yet | description: Orders taken at the till or the order desk will appear here.

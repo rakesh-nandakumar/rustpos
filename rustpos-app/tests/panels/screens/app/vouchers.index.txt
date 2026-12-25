@@ -1,0 +1,315 @@
+url /vellix/app/vouchers
+title Vouchers
+heading Vouchers
+subheading
+crumb Vouchers | url: /vellix/app/vouchers
+crumb List
+page action rangeUpdate | label: Update a range | icon: heroicon-o-adjustments-horizontal | color: gray
+page action bulkCreate | label: Bulk create | icon: heroicon-o-square-3-stack-3d | color: gray
+page action create | label: New voucher | url: /vellix/app/vouchers/create
+table | description: Information Every voucher created here is shown in this list with its remaining balance, usage count and status. Search by code or customer, filter by status, type or batch, sort by any column, and export the list. Use Edit for voucher details, Void to retire a code, or Deactivate/Activate to switch it off and back on. For printed voucher books, "Bulk create" saves a whole run of codes (e.g. SV6000 to SV8000) at once, and "Update a range" activates, deactivates or voids a run; tick rows to do the same for the ones you picked. | search: Search
+  bulk action group | label: Bulk actions | icon: heroicon-solid-ellipsis-vertical
+    bulk action activateSelected | label: Activate | icon: heroicon-o-check-circle | color: success
+    bulk action deactivateSelected | label: Deactivate | icon: heroicon-o-pause-circle | color: warning
+    bulk action voidSelected | label: Void | icon: heroicon-o-no-symbol | color: danger
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 6 not_issued=Not issued; active=Active; expired=Expired; void=Void; exhausted=Exhausted; redeemed=Redeemed
+    Group
+      Select tableFilters.voucher_type_id.value | label: Type | placeholder: All | live: change | options: 6 6=Compensation Voucher; 3=Discount Voucher; 2=Gift Voucher; 4=Promotional Voucher; 5=Refund Voucher; 1=School Voucher
+    Group
+      Select tableFilters.batch_reference.value | label: Batch | placeholder: All | live: change
+    Group
+      TextInput tableFilters.code.value | label: Code | live: 500
+    Group
+      Select tableFilters.customer_id.value | label: Customer | placeholder: All | live: change | searchable: true
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  column code | label: Code | sortable: true
+  column type.name | label: Type
+  column discountType.name | label: Discount
+  column discount_value | label: Discount value
+  column remaining_balance | label: Remaining balance
+  column used_count | label: Used
+  column usage_limit | label: Limit
+  column status.name | label: Status
+  column customer.business_name | label: Customer
+  column is_stackable | label: Is stackable
+  column is_active | label: Active
+  column valid_until | label: Valid until
+  column batch_reference | label: Batch
+  toggleable customer.business_name | label: Customer
+  toggleable is_stackable | label: Is stackable
+  toggleable is_active | label: Active
+  toggleable batch_reference | label: Batch
+  toggleable created_at | label: Created at | hidden: true
+  rows 14
+  row 14 | url: /vellix/app/vouchers/14/edit
+    cell code | text: SORRY-IJ6520 | badge: true | color: gray
+    cell type.name | text: Compensation Voucher
+    cell discountType.name | placeholder: —
+    cell discount_value | text: 0.00
+    cell remaining_balance | text: LKR 500.00
+    cell used_count | text: 0
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Active | badge: true | color: green
+    cell customer.business_name | text: DuBuque Mart
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Mar 23, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/14/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 13 | url: /vellix/app/vouchers/13/edit
+    cell code | text: SORRY-PU9572 | badge: true | color: gray
+    cell type.name | text: Compensation Voucher
+    cell discountType.name | placeholder: —
+    cell discount_value | text: 0.00
+    cell remaining_balance | text: LKR 0.00
+    cell used_count | text: 1
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Exhausted | badge: true | color: amber
+    cell customer.business_name | text: Marilie Luettgen Jr.
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Mar 23, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/13/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 12 | url: /vellix/app/vouchers/12/edit
+    cell code | text: REFUND-WT4565 | badge: true | color: gray
+    cell type.name | text: Refund Voucher
+    cell discountType.name | placeholder: —
+    cell discount_value | text: 0.00
+    cell remaining_balance | text: LKR 1,200.00
+    cell used_count | text: 0
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Active | badge: true | color: green
+    cell customer.business_name | text: Rodriguez Ventures
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Jun 23, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/12/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 11 | url: /vellix/app/vouchers/11/edit
+    cell code | text: REFUND-WB7507 | badge: true | color: gray
+    cell type.name | text: Refund Voucher
+    cell discountType.name | placeholder: —
+    cell discount_value | text: 0.00
+    cell remaining_balance | text: LKR 750.00
+    cell used_count | text: 0
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Active | badge: true | color: green
+    cell customer.business_name | text: Waters Ventures
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Jun 23, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/11/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 10 | url: /vellix/app/vouchers/10/edit
+    cell code | text: GIFT2500 | badge: true | color: gray
+    cell type.name | text: Gift Voucher
+    cell discountType.name | placeholder: —
+    cell discount_value | text: 0.00
+    cell remaining_balance | text: LKR 0.00
+    cell used_count | text: 1
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Redeemed | badge: true | color: blue
+    cell customer.business_name | placeholder: Any
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Dec 23, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/10/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 9 | url: /vellix/app/vouchers/9/edit
+    cell code | text: GIFT1000 | badge: true | color: gray
+    cell type.name | text: Gift Voucher
+    cell discountType.name | placeholder: —
+    cell discount_value | text: 0.00
+    cell remaining_balance | text: LKR 0.00
+    cell used_count | text: 1
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Redeemed | badge: true | color: blue
+    cell customer.business_name | placeholder: Any
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Dec 23, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/9/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 8 | url: /vellix/app/vouchers/8/edit
+    cell code | text: GIFT500 | badge: true | color: gray
+    cell type.name | text: Gift Voucher
+    cell discountType.name | placeholder: —
+    cell discount_value | text: 0.00
+    cell remaining_balance | text: LKR 0.00
+    cell used_count | text: 1
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Redeemed | badge: true | color: blue
+    cell customer.business_name | placeholder: Any
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Dec 23, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/8/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 7 | url: /vellix/app/vouchers/7/edit
+    cell code | text: CANCELLED50 | badge: true | color: gray
+    cell type.name | text: Promotional Voucher
+    cell discountType.name | text: Fixed Amount
+    cell discount_value | text: 50.00
+    cell remaining_balance | placeholder: —
+    cell used_count | text: 0
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Void | badge: true | color: red
+    cell customer.business_name | placeholder: Any
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | placeholder: —
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/7/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 6 | url: /vellix/app/vouchers/6/edit
+    cell code | text: FLASH20 | badge: true | color: gray
+    cell type.name | text: Promotional Voucher
+    cell discountType.name | text: Percentage
+    cell discount_value | text: 20.00
+    cell remaining_balance | placeholder: —
+    cell used_count | text: 9
+    cell usage_limit | text: 50
+    cell status.name | text: Active | badge: true | color: green
+    cell customer.business_name | placeholder: Any
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Jan 6, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/6/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+  row 5 | url: /vellix/app/vouchers/5/edit
+    cell code | text: NEWYEAR15 | badge: true | color: gray
+    cell type.name | text: Promotional Voucher
+    cell discountType.name | text: Percentage
+    cell discount_value | text: 15.00
+    cell remaining_balance | placeholder: —
+    cell used_count | text: 6
+    cell usage_limit | placeholder: ∞
+    cell status.name | text: Active | badge: true | color: green
+    cell customer.business_name | placeholder: Any
+    cell is_stackable | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell valid_until | text: Jan 23, 2027
+    cell batch_reference | placeholder: —
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/vouchers/5/edit
+    row action void | label: Void | color: danger
+    row action deactivate | label: Deactivate | color: warning
+modal rangeUpdate | context: {}
+  heading Activate, deactivate or void a range of vouchers
+  description Pick the vouchers by their batch, or by the prefix and the first and last number of their codes. Only the vouchers you can see in the list change.
+  content
+  submit Apply
+  Grid | columns: 3
+    Select mountedActions.0.data.operation | label: Do this | required: true | live: change | options: 3 activate=Activate; deactivate=Deactivate; void=Void
+    Select mountedActions.0.data.pick_by | label: Pick vouchers by | required: true | live: change | options: 2 range=Code range; batch=Batch
+    TextInput mountedActions.0.data.prefix | label: Prefix (optional) | placeholder: e.g. SV | maxLength: 20 | live: 500
+    TextInput mountedActions.0.data.from | label: First number | required: true | live: 500
+    TextInput mountedActions.0.data.to | label: Last number | required: true | live: 500
+    TextEntry mountedActions.0.data.match_preview | text: Pick a batch, or enter the first and last number, to see which vouchers change. | span: full
+  data.operation = null
+  data.pick_by = "range"
+  data.batch_reference = null
+  data.prefix = null
+  data.from = null
+  data.to = null
+  data.reason = null
+  data.reason_detail = null
+modal bulkCreate | context: {}
+  heading Bulk create vouchers
+  description Save a whole run of printed vouchers at once, e.g. the codes SV6000 to SV8000. Every voucher in the run gets the same type, value and validity, and can be used at checkout as soon as it is active.
+  content
+  submit Create vouchers
+  Section | heading: Codes | columns: 4
+    TextInput mountedActions.0.data.prefix | label: Prefix (optional) | placeholder: e.g. SV | maxLength: 20 | live: 500
+    TextInput mountedActions.0.data.from | label: First number | required: true | live: 500
+    TextInput mountedActions.0.data.to | label: Last number | required: true | live: 500
+    TextInput mountedActions.0.data.digits | label: Digits (optional) | live: 500 | helper: Pad numbers with zeros: 4 turns 600 into 0600.
+    TextEntry mountedActions.0.data.range_preview | text: Enter the first and last number to see the codes. | span: full
+    TextInput mountedActions.0.data.batch_reference | label: Batch name (optional) | placeholder: The range, e.g. SV6000-SV8000 | maxLength: 60 | helper: Shown on each voucher and used to find the run again (Batch filter). | span: 2
+    Toggle mountedActions.0.data.is_active | label: Active now | helper: Off: the vouchers are saved switched off, and activated later as they are sold or handed out ("Update a range"). | span: 2
+  Section | heading: Every voucher in the run | columns: 3
+    Select mountedActions.0.data.voucher_type_id | label: Voucher type | required: true | live: change | searchable: true | options: 6 2=Gift Voucher; 3=Discount Voucher; 4=Promotional Voucher; 5=Refund Voucher; 6=Compensation Voucher; 1=School Voucher
+    Select mountedActions.0.data.discount_type_id | label: Discount type | searchable: true | options: 2 2=Fixed Amount; 1=Percentage
+    TextInput mountedActions.0.data.discount_value | label: Discount (amount or %)
+    TextInput mountedActions.0.data.minimum_purchase | label: Minimum purchase | prefix: Rs.
+    TextInput mountedActions.0.data.maximum_discount | label: Maximum discount | prefix: Rs.
+    TextInput mountedActions.0.data.usage_limit | label: Uses allowed | placeholder: Unlimited
+    Select mountedActions.0.data.branch_id | label: Branch (optional) | placeholder: Any branch | searchable: true | options: 3 1=Colombo City Store; 2=Kandy Branch; 3=Galle Branch
+    DatePicker mountedActions.0.data.valid_from | label: Valid from
+    DatePicker mountedActions.0.data.valid_until | label: Valid until
+    Toggle mountedActions.0.data.is_stackable | label: Can be combined with other discounts
+    Textarea mountedActions.0.data.notes | label: Notes | maxLength: 1000 | span: full
+  data.prefix = null
+  data.from = null
+  data.to = null
+  data.digits = null
+  data.batch_reference = null
+  data.is_active = true
+  data.voucher_type_id = null
+  data.discount_type_id = null
+  data.discount_value = 0
+  data.initial_balance = null
+  data.minimum_purchase = 0
+  data.maximum_discount = null
+  data.usage_limit = null
+  data.branch_id = null
+  data.valid_from = null
+  data.valid_until = null
+  data.is_partial_redemption = false
+  data.is_stackable = false
+  data.notes = null
+modal void | context: {"table":true,"recordKey":"14"}
+  heading Void
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+  Select mountedActions.0.data.reason | label: Reason | live: change | options: 5 issued_in_error=Issued in Error; duplicate=Duplicate Voucher; customer_request=Customer Request; fraud_suspected=Fraud Suspected; other=Other (specify)
+  Textarea mountedActions.0.data.reason_detail | label: Details (optional) | maxLength: 500
+  data.reason = null
+  data.reason_detail = null
+modal deactivate | context: {"table":true,"recordKey":"14"}
+  heading Deactivate
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+modal activateSelected | context: {"table":true,"bulk":true}
+  heading Activate
+  description The picked vouchers are accepted at checkout again (unless they are void, used up or expired).
+  content
+  submit Confirm
+modal deactivateSelected | context: {"table":true,"bulk":true}
+  heading Deactivate
+  description The picked vouchers stop working at checkout until they are activated again. Their history is kept.
+  content
+  submit Confirm
+modal voidSelected | context: {"table":true,"bulk":true}
+  heading Void
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+  Select mountedActions.0.data.reason | label: Reason | live: change | options: 5 issued_in_error=Issued in Error; duplicate=Duplicate Voucher; customer_request=Customer Request; fraud_suspected=Fraud Suspected; other=Other (specify)
+  Textarea mountedActions.0.data.reason_detail | label: Details (optional) | maxLength: 500
+  data.reason = null
+  data.reason_detail = null

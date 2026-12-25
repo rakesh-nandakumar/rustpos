@@ -1,0 +1,48 @@
+url /vellix/app/supplier-payments
+title Supply Payments
+heading Supply Payments
+subheading
+crumb
+page action create | label: Record supply payment | url: /vellix/app/supplier-payments/create
+widget SupplierPaymentOverview
+  html | text: Paid / cleared LKR 0.00 Pending payments LKR 0.00 Pending cheques due LKR 0.00
+table | description: Information References for outgoing supplier payments. Pending cheques are commitments; only Paid / cleared records are settled. Use the filters to review maturity dates and payment history. | search: Search
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.supplier_id.value | label: Supplier | placeholder: All | live: change | searchable: true | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 4 pending=Pending / cheque issued; paid=Paid / cleared; bounced=Bounced; cancelled=Cancelled / stopped
+    Group
+      Select tableFilters.payment_method_id.value | label: Payment method | placeholder: All | live: change | options: 6 1=Cash; 2=Card; 3=Bank Transfer; 4=Cheque; 5=Credit; 6=Other
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.payment_date.from | label: From | live: 500
+      DatePicker tableFilters.payment_date.to | label: To | live: 500
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.maturity.from | label: From | live: 500
+      DatePicker tableFilters.maturity.to | label: To | live: 500
+    Group
+      Checkbox tableFilters.due_cheques.isActive | label: Pending cheques due / overdue | live: change
+    Group
+      Checkbox tableFilters.upcoming_cheques.isActive | label: Pending cheques due in next 7 days | live: change
+  column payment_number | label: Payment no. | sortable: true
+  column supplier.name | label: Supplier | sortable: true
+  column payment_date | label: Payment date | sortable: true
+  column amount | label: Amount | sortable: true
+  column paymentMethod.name | label: Method
+  column status | label: Status
+  column cheque_number | label: Cheque number
+  column cheque_date | label: Maturity | sortable: true
+  column reference | label: Reference
+  column branch.name | label: Branch
+  toggleable reference | label: Reference
+  toggleable invoice_reference | label: Invoice reference | hidden: true
+  toggleable branch.name | label: Branch
+  toggleable settled_date | label: Settled date | hidden: true
+  rows 0
+  empty | heading: No supplier payments recorded | description: Record a supplier payment to start your payment history.

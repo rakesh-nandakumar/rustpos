@@ -1,0 +1,76 @@
+{
+  "id": "screens/products/create-another",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE main_categories SET department_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE sub_categories SET department_id = 1"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "UPDATE products SET department_id = 1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products/create",
+        "press": [
+          {
+            "set": {
+              "data.department_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.main_category_id": "3"
+            }
+          },
+          {
+            "set": {
+              "data.sub_category_id": "12"
+            }
+          },
+          {
+            "set": {
+              "data.base_unit_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.is_batch_tracked": false
+            }
+          },
+          {
+            "set": {
+              "data.name": "Parity Salt",
+              "data.add_opening_stock": false
+            }
+          },
+          {
+            "call": "createAnother"
+          },
+          {
+            "set": {
+              "data.name": "Parity Pepper"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

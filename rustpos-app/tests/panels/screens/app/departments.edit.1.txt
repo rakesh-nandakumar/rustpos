@@ -1,0 +1,22 @@
+url /vellix/app/departments/1/edit
+title Edit Department
+heading Edit Department
+subheading
+crumb Departments | url: /vellix/app/departments
+crumb Edit
+Section | heading: Department | description: Departments are the highest-level groups of your catalog (e.g. Grocery, Electronics, Pharmacy). Main categories belong to departments.
+  TextInput data.name | label: Name | required: true | maxLength: 100 | helper: The department name shown in the catalog hierarchy.
+  Textarea data.description | label: Description | maxLength: 500 | span: full
+  Toggle data.is_active | label: Is active | helper: On: offered when picking a department for a main category. Off: existing main categories keep it, but it is no longer offered for new ones.
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.tenant_id = 1
+data.name = "General"
+data.sort_code = "GEN"
+data.description = "Default department for existing main categories"
+data.is_active = true
+data.deleted_at = null
+data.created_by = null
+data.updated_by = null
+data.deleted_by = null

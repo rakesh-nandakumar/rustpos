@@ -1,0 +1,34 @@
+url /vellix/app/unlisted-item-codes/create
+title Create Unlisted Item Code
+heading Create Unlisted Item Code
+subheading
+crumb Unlisted Item Codes | url: /vellix/app/unlisted-item-codes
+crumb Create
+Section | heading: Code | description: What the cashier types in the POS search box, then Enter. The unlisted item is filled in from this code — in the keyboard layout it goes straight onto the bill and is typed in the row, in the touch layout the unlisted item dialog opens. The cashier can still change the name, and goes on to the quantity, unit price and discount. It sells without stock, like any unlisted item. | columns: 3
+  TextInput data.code | label: Code | required: true | maxLength: 30 | live: blur | helper: By convention codes start with * (*1, *2 …). Plain codes such as 2 work too. A code wins over a product with the same barcode or SKU.
+  TextInput data.name | label: Name | required: true | maxLength: 100 | helper: The line's name on the bill. The cashier can change it on each sale.
+  Toggle data.is_active | label: Active | helper: Inactive codes are not recognised at the till. Their past sales stay in the report.
+Section | heading: Filed under | description: The department and categories the line is filed under. Leave them empty if the code is not for one kind of goods. | columns: 3
+  Select data.department_id | label: Department | live: change | searchable: true | options: 1 1=General
+  Select data.main_category_id | label: Main category | live: change | searchable: true | options: 6 6=Cafe & Bakery; 2=Electronics; 5=Fashion & Footwear; 3=Groceries & FMCG; 4=Hardware & Tools; 1=Packaging & Add-ons
+  Select data.sub_category_id | label: Sub category | disabled: true | placeholder: Pick a main category first | searchable: true
+Section | heading: Defaults at the till | columns: 4
+  Select data.unit_id | label: Unit of measure | placeholder: None | searchable: true | options: 8 1=Each; 2=Box; 3=Pair; 4=Set; 5=Kilogram; 6=Litre; 7=Millilitre; 8=Metre
+  TextInput data.default_price | label: Default unit price | placeholder: Typed at the till | helper: Filled in as the unit price; the cashier can change it. Leave empty to type it each time.
+  Select data.default_discount_type | label: Default discount | placeholder: No discount | helper: Put on the line as soon as the code is rung up, even before the price is typed. The cashier can change or clear it. | options: 2 percentage=Percentage (%); fixed=Amount off each unit
+  TextInput data.default_discount_value | label: js: $get('default_discount_type') === 'fixed' ? 'Discount per unit' : 'Discount %' | required: true | visibleJs: !! $get('default_discount_type')
+  Select data.product_id | label: Linked product (optional) | live: change | helper: A product you used to sell in place of this code (for example "2 COSMETIC ITEM" at Rs 1). Its sales are counted under this code in the Unlisted Item Sales report. | searchable: true | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.code = "*1"
+data.name = "Others"
+data.is_active = true
+data.department_id = null
+data.main_category_id = null
+data.sub_category_id = null
+data.unit_id = null
+data.default_price = null
+data.default_discount_type = null
+data.default_discount_value = null
+data.product_id = null

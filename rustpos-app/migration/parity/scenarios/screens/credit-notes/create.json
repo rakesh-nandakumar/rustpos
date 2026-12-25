@@ -1,0 +1,14 @@
+{
+  "id": "screens/credit-notes/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/credit-notes/create",
+    "press": [
+      { "call": "create" },
+      { "set": { "data.customer_id": "44", "data.amount": "0" }, "call": "create" },
+      { "set": { "data.amount": "250.75", "data.note": "Goodwill", "data.status_code": "issued" }, "call": "create" }
+    ]
+  } }]
+}

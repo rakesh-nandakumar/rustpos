@@ -84,3 +84,31 @@ async fn acquire(key: &str, owner: &str, seconds: i64) -> laravel::Result<bool> 
 
     Ok(acquired)
 }
+
+/// `Cache::lock($name, $seconds, $owner)->get()`: a lock in a name that another process can
+/// release. The same owner may take it again.
+pub async fn attempt_as<T>(
+    name: &str,
+    seconds: i64,
+    owner: Option<&str>,
+    callback: impl AsyncFnOnce() -> laravel::Result<T>,
+) -> laravel::Result<Option<T>> {
+    let key = php_cache::prefixed(name);
+    let owner = owner.map_or_else(|| str::random(16), str::to_owned);
+    if !acquire(&key, &owner, seconds).await? {
+        return Ok(None);
+    }
+
+    run(key, owner, callback).await.map(Some)
+}
+
+/// `Cache::restoreLock($name, $owner)->release()`: frees what a dead process of this owner held.
+pub async fn release(name: &str, owner: &str) -> laravel::Result<()> {
+    shared::table("cache_locks")
+        .filter(col("key").eq(php_cache::prefixed(name)))
+        .filter(col("owner").eq(owner))
+        .delete()
+        .await?;
+
+    Ok(())
+}

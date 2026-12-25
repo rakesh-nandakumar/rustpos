@@ -76,6 +76,7 @@ export interface ComponentProps {
     noSearchResultsMessage?: string;
     optionsLimit?: number;
     url?: string;
+    labelJs?: string;
     visibleJs?: string;
     hiddenJs?: string;
     afterStateUpdatedJs?: string;
@@ -97,6 +98,10 @@ export interface ComponentProps {
     readOnly?: boolean;
     autofocus?: boolean;
     hiddenLabel?: boolean;
+    contained?: boolean;
+    dense?: boolean;
+    from?: string;
+    grow?: boolean;
     inlineLabel?: boolean;
     multiple?: boolean;
     searchable?: boolean;
@@ -167,6 +172,8 @@ export type Kind =
     | 'ViewEntry'
     | 'Actions'
     | 'Callout'
+    | 'Fieldset'
+    | 'Flex'
     | 'Form'
     | 'Grid'
     | 'Group'

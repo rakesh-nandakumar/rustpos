@@ -6,7 +6,11 @@ use laravel::model::model;
 
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 
-#[model(connection = "shared", table = "grn_statuses", morph = "App\\Models\\Lookups\\GrnStatus")]
+#[model(
+    connection = "shared",
+    table = "grn_statuses",
+    morph = "App\\Models\\Lookups\\GrnStatus"
+)]
 pub struct GrnStatus {
     pub id: u16,
     pub tenant_id: u64,

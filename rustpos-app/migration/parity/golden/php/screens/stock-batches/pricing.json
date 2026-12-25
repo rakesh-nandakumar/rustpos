@@ -1,0 +1,181 @@
+{
+    "id": "screens/stock-batches/pricing",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "editPricing"
+                    ],
+                    "state": {
+                        "modal.0.batch_cost": 98554.38,
+                        "modal.0.sale_price": 156435.53
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.batch_cost": "The cost Price field must be at least 0.",
+                        "mountedActions.0.data.sale_price": "The selling Price field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "editPricing"
+                    ],
+                    "state": {
+                        "modal.0.batch_cost": "-1",
+                        "modal.0.sale_price": ""
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.sale_price": "The selling Price field must be at least 0.01."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "editPricing"
+                    ],
+                    "state": {
+                        "modal.0.batch_cost": "",
+                        "modal.0.sale_price": "0"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Pricing updated",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.batch_cost": null,
+                        "modal.0.sale_price": null
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "editPricing"
+                    ],
+                    "state": {
+                        "modal.0.batch_cost": 108,
+                        "modal.0.sale_price": 180
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Pricing updated",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.batch_cost": null,
+                        "modal.0.sale_price": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.pricing_updated",
+                    "description": "Batch - Pricing Updated on StockBatch#1.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 1,
+                    "context": "{\"after\": {\"batch_cost\": 98000.123456, \"sale_price\": 150000.5}, \"before\": {\"batch_cost\": \"98554.380000\", \"sale_price\": \"156435.53\", \"min_sale_price\": null, \"discount_limit_price\": null}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.pricing_updated",
+                    "description": "Batch - Pricing Updated on StockBatch#462.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 462,
+                    "context": "{\"after\": {\"batch_cost\": 0, \"sale_price\": 175.25}, \"before\": {\"batch_cost\": \"108.000000\", \"sale_price\": \"180.00\", \"min_sale_price\": null, \"discount_limit_price\": null}}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "batch_cost": [
+                            "98554.380000",
+                            "98000.123456"
+                        ],
+                        "sale_price": [
+                            "156435.53",
+                            "150000.50"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 462
+                    },
+                    "changes": {
+                        "batch_cost": [
+                            "108.000000",
+                            "0.000000"
+                        ],
+                        "sale_price": [
+                            "180.00",
+                            "175.25"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,179 @@
+{
+    "id": "screens/packaging-products/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.name": "The name field is required.",
+                        "data.sub_category_id": "The type field is required.",
+                        "data.base_unit_id": "The base Unit field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.sub_category_id": "The selected type is invalid."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Kraft Paper Bag",
+                        "data.sub_category_id": "12",
+                        "data.base_unit_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.main_category_id": 3,
+                        "data.sub_category_id": "1",
+                        "data.name": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/packaging-products/156/edit",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.name": "Silk Ribbon",
+                        "data.sub_category_id": "3",
+                        "data.base_unit_id": "8",
+                        "data.is_active": false
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.created",
+                    "description": "Admin User created product \"Kraft Paper Bag\\\" (SKU: PKG-BAGS-005).",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 155,
+                    "context": "{\"code\": \"PKG-BAGS-005\", \"name\": \"Kraft Paper Bag\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "product.created",
+                    "description": "Admin User created product \"Silk Ribbon\\\" (SKU: PKG-GIFTPACK-005).",
+                    "subject_type": "App\\Models\\Catalog\\Product",
+                    "subject_id": 156,
+                    "context": "{\"code\": \"PKG-GIFTPACK-005\", \"name\": \"Silk Ribbon\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "products": {
+            "inserted": [
+                {
+                    "id": 155,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000006",
+                    "name": "Kraft Paper Bag",
+                    "description": "Brown, medium",
+                    "sku": "PKG-BAGS-005",
+                    "barcode": "PKG-BAGS-005",
+                    "image_url": null,
+                    "vat_rate": "0.00",
+                    "markup_percentage": null,
+                    "default_supplier_price": null,
+                    "default_selling_price": null,
+                    "label_price": null,
+                    "max_discount": null,
+                    "max_discount_type": "fixed",
+                    "main_category_id": 1,
+                    "sub_category_id": 1,
+                    "supplier_id": null,
+                    "base_unit_id": 1,
+                    "is_active": 1,
+                    "is_batch_tracked": 0,
+                    "is_serial_tracked": 0,
+                    "is_expiry_tracked": 0,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null,
+                    "department_id": null
+                },
+                {
+                    "id": 156,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000008",
+                    "name": "Silk Ribbon",
+                    "description": null,
+                    "sku": "PKG-GIFTPACK-005",
+                    "barcode": "PKG-GIFTPACK-005",
+                    "image_url": null,
+                    "vat_rate": "0.00",
+                    "markup_percentage": null,
+                    "default_supplier_price": null,
+                    "default_selling_price": null,
+                    "label_price": null,
+                    "max_discount": null,
+                    "max_discount_type": "fixed",
+                    "main_category_id": 1,
+                    "sub_category_id": 3,
+                    "supplier_id": null,
+                    "base_unit_id": 8,
+                    "is_active": 0,
+                    "is_batch_tracked": 0,
+                    "is_serial_tracked": 0,
+                    "is_expiry_tracked": 0,
+                    "reorder_level": null,
+                    "reorder_quantity": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null,
+                    "department_id": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

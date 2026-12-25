@@ -1,0 +1,44 @@
+url /vellix/app/returns/create
+title Create Return Doc
+heading Create Return Doc
+subheading
+crumb Return Docs | url: /vellix/app/returns
+crumb Create
+Hidden data.request_key | label: Request key | span: {"default":"hidden"}
+Hidden data.customer_id | label: Customer id | span: {"default":"hidden"}
+Hidden data.branch_id | label: Branch id | span: {"default":"hidden"}
+Hidden data.invoice_summary | label: Invoice summary | span: {"default":"hidden"}
+Section | heading: Find the invoice | columns: 2 | span: full
+  ToggleButtons data.return_basis | label: Find by | required: true | options: 3 invoice=Invoice number; product=Product and date; customer=Customer | span: full
+  TextInput data.invoice_code | label: Scan or enter invoice number | placeholder: Invoice number or receipt reference | maxLength: 255 | visibleJs: $get("return_basis") === "invoice" | span: full
+    suffix action findInvoice | label: Find | icon: heroicon-o-magnifying-glass
+  Select data.search_customer_id | label: Customer | placeholder: Search by name or phone | live: change | visibleJs: $get("return_basis") === "customer" | searchable: true | options: 50 1=Dr. Wellington Price; 2=Feest Distributors; 3=Marilie Luettgen Jr.; 4=Dr. Aaron Rau; 5=Prof. Alvis Spinka; 6=Dr. Santa Treutel; 7=Armstrong Mart; 8=Ms. Alena Gorczany; 9=Grant (Pvt) Ltd; 10=Upton Enterprises; 11=Virgie Mraz II; 12=Maximilian Windler | span: full
+  TextInput data.product_code | label: Scan product QR code or barcode | placeholder: Scan or enter a product code | maxLength: 255 | visibleJs: $get("return_basis") === "product" | span: full
+    suffix action findProduct | label: Find product | icon: heroicon-o-qr-code
+  Select data.product_id | label: Product | placeholder: Search by product name, SKU or barcode | live: change | visibleJs: $get("return_basis") === "product" | searchable: true | options: 50 62=Potato Chips 150g; 101=Men's Formal Shirt; 130=Butter Croissant; 77=Cordless Drill 18V; 79=Jigsaw 500W; 106=Women's Maxi Dress; 154=Corrugated Carton — Large; 129=Mixed Fruit Smoothie; 38=Red Raw Rice 5kg; 65=Set Yogurt Cup 150g; 122=Black Tea; 22=HDMI Cable 2m | span: full
+  DateTimePicker data.invoice_from | label: Invoice date and time from | live: change | visibleJs: $get("return_basis") === "product"
+  DateTimePicker data.invoice_until | label: Invoice date and time to | live: change | visibleJs: $get("return_basis") === "product" | helper: Includes the selected minute.
+  Select data.sale_invoice_id | label: Select invoice | required: true | placeholder: Choose a matching invoice | live: change | visibleJs: $get("return_basis") !== "invoice" | searchable: true | options: 193 493=I2612000150 | 23 Dec 2026 12:32 | Ebert Ventures | Rs. 1,657.62; 388=I2612000118 | 23 Dec 2026 10:11 | Bridget Frami III | Rs. 18,887.54; 602=I2612000205 | 23 Dec 2026 09:00 | Philip Bosco V | Rs. 2,124.85; 473=I2612000144 | 22 Dec 2026 17:39 | Wisoky Holdings | Rs. 185,651.56; 304=I2612000092 | 22 Dec 2026 17:03 | Quigley Retail | Rs. 20,821.77; 581=I2612000188 | 22 Dec 2026 16:12 | Newton Spencer | Rs. 2,251.38; 572=I2612000180 | 22 Dec 2026 15:24 | Gislason Stores | Rs. 955.88; 443=I2612000135 | 22 Dec 2026 14:30 | Kulas Traders | Rs. 2,168.21; 39=I2612000030 | 22 Dec 2026 12:44 | Hand Enterprises | Rs. 19,103.36; 114=I2612000044 | 22 Dec 2026 09:58 | Dr. Travis Schulist | Rs. 478,171.15; 334=I2612000101 | 22 Dec 2026 09:53 | Billy Nikolaus | Rs. 757,718.34; 591=I2612000196 | 21 Dec 2026 19:21 | Dr. Travis Schulist | Rs. 17,438.32 | span: full
+form action create | label: Process return | disabled: true
+form action cancel | label: Cancel | color: gray
+data.request_key = "d2fd11bb-8055-4757-a460-e91dad82a285"
+data.customer_id = null
+data.branch_id = null
+data.invoice_summary = null
+data.return_basis = "invoice"
+data.invoice_code = null
+data.search_customer_id = null
+data.product_code = null
+data.product_id = null
+data.invoice_from = null
+data.invoice_until = null
+data.sale_invoice_id = null
+data.items = []
+data.return_reason_id = null
+data.add_back_to_stock = true
+data.stock_reason = null
+data.name_customer_id = null
+data.refund_method = "cash"
+data.card_machine_id = null
+data.note = null
+page html | text: Return Docs Create Create Return Doc Branch Select a branch Colombo City Store Galle Branch Kandy Branch Return Scan the receipt or type the invoice number. Done. 0" class="fi-input mt-1 w-full rounded-lg border-gray-300 px-3 py-2 text-sm dark:border-white/15 dark:bg-white/5" /> Customers appear here when an invoice is linked to them at this branch. Walk-in sales can be found by invoice number or product. Searching customers… No matching customer with an invoice was found at this branch. Check the phone number or search by invoice number. Invoice date and time from Invoice date and time to Includes the selected minute. Finding invoices… No returnable invoices match these filters. Select invoice Open invoice Everything Clear Returning Nothing left of this sale to return — previous returns have already taken everything back. Reason $root.querySelector('[data-kb=return-stock-reason]')?.focus())" class="rounded border-gray-300 text-primary-600 dark:border-white/20" checked /> Add back to stock (Space ticks · Enter next) Why are these goods not being added back to stock? These goods and this reason will appear in Return Box. This reason writes the goods off as damaged — they come back in and straight out again, never onto the shelf. Nobody matches — create them instead. Refund with ◂ ▸ change · Enter confirm Card machine: The return amount comes off the bill: scan the replacement items next. The replacement has to come to more than the return amount. Goods coming back Refund 0.001" class="text-xs text-amber-700 dark:text-amber-400"> Only what the sale actually collected can come back — of these goods was never paid for. Another sale Close Confirm refund Goods coming back Item Back Refund Refund with Refund 0.001" class="text-xs text-amber-700 dark:text-amber-400"> Only what the sale actually collected can come back — of these goods was never paid for. Nothing is refunded now: this amount comes off the replacement bill, and the return is recorded when that bill is paid. This replaces the exchange already on the bill. Cancel Esc Enter $refs.customerName.focus()) }" x-on:open-quick-customer-checkout.window="if (checkoutOnly) { open = true; $nextTick(() => $refs.customerName.focus()) }" x-on:quick-customer-saved.window="open = false" x-on:keydown.escape.window="if (open) { open = false; $dispatch('quick-customer-closed') }"> New customer ✕ Customer name * Phone * NIC Email City (optional) Allow credit purchases On: this customer may leave a sale partly or fully unpaid, up to the credit limit below. Off: every sale to them must be paid in full. Credit limit The most they may owe across unpaid sales at one time. Leave blank or 0 for no limit. Cancel Create

@@ -1,5 +1,6 @@
-//! PHP's `unserialize()`, for the plain values that point-filament stores: null, booleans, numbers,
-//! texts and arrays. Text that holds anything else, such as an object, isn't read at all.
+//! PHP's `serialize()` and `unserialize()`, for the plain values that point-filament stores: null,
+//! booleans, numbers, texts and arrays. Text that holds anything else, such as an object, isn't read
+//! at all.
 
 use serde_json::{Map, Value};
 
@@ -9,6 +10,41 @@ pub fn parse(text: &str) -> Option<Value> {
     let value = reader.value()?;
 
     reader.0.is_empty().then_some(value)
+}
+
+/// The value as PHP's `serialize()` writes it. A list's keys are 0, 1, 2 and so on.
+pub fn write(value: &Value) -> String {
+    fn key(text: &str) -> String {
+        // PHP keeps a key that is a whole number as a number.
+        match text.parse::<i64>() {
+            Ok(number) if number.to_string() == text => format!("i:{number};"),
+            _ => format!("s:{}:\"{text}\";", text.len()),
+        }
+    }
+
+    match value {
+        Value::Null => "N;".to_owned(),
+        Value::Bool(value) => format!("b:{};", u8::from(*value)),
+        Value::Number(number) => match number.as_i64() {
+            Some(whole) => format!("i:{whole};"),
+            None => format!("d:{};", number.as_f64().unwrap_or_default()),
+        },
+        Value::String(text) => format!("s:{}:\"{text}\";", text.len()),
+        Value::Array(items) => {
+            let body: String = items
+                .iter()
+                .enumerate()
+                .map(|(index, item)| format!("i:{index};{}", write(item)))
+                .collect();
+
+            format!("a:{}:{{{body}}}", items.len())
+        }
+        Value::Object(map) => {
+            let body: String = map.iter().map(|(name, item)| key(name) + &write(item)).collect();
+
+            format!("a:{}:{{{body}}}", map.len())
+        }
+    }
 }
 
 struct Reader<'a>(&'a [u8]);
@@ -93,7 +129,7 @@ impl<'a> Reader<'a> {
 mod tests {
     use serde_json::json;
 
-    use super::parse;
+    use super::{parse, write};
 
     #[test]
     fn plain_values() {
@@ -107,6 +143,13 @@ mod tests {
             Some(json!({ "bucket": "cafés", "key": null, "size": 12, "on": true }))
         );
         assert_eq!(parse("a:2:{i:0;d:1.5;i:1;a:0:{}}"), Some(json!([1.5, []])));
+    }
+
+    #[test]
+    fn writes_what_php_writes() {
+        // `serialize(['bucket' => 'cafés', 'key' => null, 'size' => 12, 'on' => true, '7' => [1.5]])`.
+        let text = r#"a:5:{s:6:"bucket";s:6:"cafés";s:3:"key";N;s:4:"size";i:12;s:2:"on";b:1;i:7;a:1:{i:0;d:1.5;}}"#;
+        assert_eq!(write(&parse(text).expect("it reads")), text);
     }
 
     #[test]

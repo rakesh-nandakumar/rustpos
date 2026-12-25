@@ -1,0 +1,203 @@
+{
+    "id": "screens/credit-notes/own-only",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "credit_notes": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "cn_number": "CN-OWN-1",
+                        "customer_id": 44,
+                        "return_id": null,
+                        "claimed_invoice_id": null,
+                        "status_id": 22,
+                        "amount": "75.00",
+                        "applied_amount": null,
+                        "note": null,
+                        "issued_at": null,
+                        "claimed_at": null,
+                        "voided_at": null,
+                        "void_reason": null,
+                        "created_by": 6,
+                        "updated_by": 6,
+                        "deleted_by": null,
+                        "created_at": "2026-06-14 09:00:00",
+                        "updated_at": "2026-06-14 09:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            },
+            "role_permissions": {
+                "inserted": [
+                    {
+                        "role_id": 4,
+                        "permission_id": 115
+                    },
+                    {
+                        "role_id": 4,
+                        "permission_id": 116
+                    },
+                    {
+                        "role_id": 4,
+                        "permission_id": 119
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "credit_notes": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "issue"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Credit note issued.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 6,
+                    "action": "credit_note.issued",
+                    "description": "Nimal Perera issued credit note CreditNote#9001.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 9001,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "credit_notes": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status_id": [
+                            22,
+                            23
+                        ],
+                        "issued_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ],
+                        "updated_at": [
+                            "2026-06-14 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 13
+                    },
+                    "changes": {
+                        "balance": [
+                            "2618.86",
+                            "2693.86"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 44,
+                    "type": "credit_in",
+                    "amount": "75.00",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 9001,
+                    "balance_after": "2693.86",
+                    "note": "Manual credit note CN-OWN-1 issued.",
+                    "created_by": 6,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

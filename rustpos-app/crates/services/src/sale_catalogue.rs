@@ -2,6 +2,8 @@
 //! keyboard editors of quotations and legacy invoices ask while someone types: every active product
 //! to search and scan in the browser, the price and stock of the ones they picked, and a code that
 //! the browser couldn't match.
+//!
+//! Also ports `App\Services\LegacyInvoiceCatalogue`.
 
 use std::collections::{BTreeMap, HashSet};
 

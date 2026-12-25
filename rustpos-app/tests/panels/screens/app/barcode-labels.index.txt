@@ -1,0 +1,55 @@
+url /vellix/app/barcode-labels
+title Barcode Labels
+heading Barcode Labels
+subheading
+crumb Barcode Labels | url: /vellix/app/barcode-labels
+crumb List
+page action create | label: New label | url: /vellix/app/barcode-labels/create
+page action printProductBarcodes | label: Print product barcodes | icon: heroicon-o-printer
+table | description: Information The barcodes your shop prints for its own stock. Each label bakes in the product, the lot or serial, and the quantity per scan, so one scan at the till completes the sale with nothing to type. Search by label code or product, filter by branch or never-printed labels, and use Print on a row or the bulk Print labels action to reprint. Delete a label that was created by mistake. | search: Search
+  bulk action export | label: Export barcode labels | color: gray
+  bulk action printLabels | label: Print labels | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.barcode.value | label: Label barcode | placeholder: Scan or type a barcode | live: 250
+    Group
+      Select tableFilters.branch_id.value | label: Branch id | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      TextInput tableFilters.product.value | label: Product | live: 500
+    Group
+      Checkbox tableFilters.never_printed.isActive | label: Never printed | live: change
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+  column code | label: Label code | sortable: true
+  column barcode | label: Barcode
+  column product.name | label: Product
+  column batch.internal_batch_number | label: Lot
+  column serial.serial_number | label: Serial
+  column quantity | label: Per scan
+  column branch.name | label: Branch
+  column printed_count | label: Printed
+  toggleable batch.internal_batch_number | label: Lot
+  toggleable serial.serial_number | label: Serial
+  toggleable branch.name | label: Branch
+  toggleable created_at | label: Created at | hidden: true
+  rows 0
+  empty | heading: No barcode labels yet | description: Print your own labels so a scan at the till carries the lot, the serial and the quantity with it.
+modal printProductBarcodes | context: {}
+  heading Print product barcodes
+  description Filter the catalog and select products across categories. Leave products empty to print all products matching the category filters.
+  content
+  submit Open print preview
+  Select mountedActions.0.data.main_categories | label: Main categories | live: change | multiple: true | searchable: true | options: 6 6=Cafe & Bakery; 2=Electronics; 5=Fashion & Footwear; 3=Groceries & FMCG; 4=Hardware & Tools; 1=Packaging & Add-ons
+  Select mountedActions.0.data.sub_categories | label: Subcategories | live: change | multiple: true | searchable: true | options: 26 7=Audio & Accessories; 25=Bakery; 11=Beverages; 12=Canned & Packaged Foods; 24=Cold Beverages; 10=Cooking Oil & Ghee; 13=Dairy; 17=Electrical Fittings; 22=Footwear; 2=Gift Boxes; 3=Gift Packing; 14=Hand Tools
+  Select mountedActions.0.data.products | label: Products | live: change | multiple: true | helper: Search and select products one at a time. Selections stay when you change categories. Leave empty to include all matching products. | searchable: true
+  Select mountedActions.0.data.quantity_mode | label: Labels per product | required: true | live: change | options: 3 one=One per product; fixed=Fixed number per product; stock=Based on active stock
+  Select mountedActions.0.data.size | label: Label size | required: true | options: 7 38x25=38 × 25 mm roll; 50x25=50 × 25 mm roll; 50x25_windows10=50 × 25 mm roll and windows 10; 60x40=60 × 40 mm roll; 100x50=100 × 50 mm roll; zebra_gt800_3up=Zebra GT800 (3 per row); a4=A4 sheet (3 × 8)
+  Toggle mountedActions.0.data.show_price | label: Show price on label | helper: On: the price prints under the barcode. Off: the label carries no price — a scan is the only way to know it.
+  Placeholder mountedActions.0.data.print_run_summary | label: Print run | content: 139 products · 139 barcode labels will print.
+  data.main_categories = []
+  data.sub_categories = []
+  data.products = []
+  data.quantity_mode = "one"
+  data.fixed_copies = 1
+  data.size = null
+  data.show_price = true

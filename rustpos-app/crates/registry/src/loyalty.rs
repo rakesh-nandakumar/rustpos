@@ -11,10 +11,24 @@ struct CustomerLoyaltyBalance;
 impl Fields for CustomerLoyaltyBalance {
     type Model = data::models::loyalty::CustomerLoyaltyBalance;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "customer_id", "program_id", "tier_id", "points_balance", "lifetime_points", "tier_evaluated_at", "created_by", "updated_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "customer_id",
+        "program_id",
+        "tier_id",
+        "points_balance",
+        "lifetime_points",
+        "tier_evaluated_at",
+        "created_by",
+        "updated_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::loyalty::CustomerLoyaltyBalance>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::loyalty::CustomerLoyaltyBalance>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::loyalty::CustomerLoyaltyBalance as Row;
 
         match name {
@@ -43,52 +57,101 @@ pub(crate) const CUSTOMER_LOYALTY_BALANCE: ModelEntry = ModelEntry {
     fillable: CustomerLoyaltyBalance::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "customer",
-            kind: RelationKind::BelongsTo { foreign_key: "customer_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "customer_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Customers\\Customer",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "program",
-            kind: RelationKind::BelongsTo { foreign_key: "program_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "program_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Loyalty\\LoyaltyProgram",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tier",
-            kind: RelationKind::BelongsTo { foreign_key: "tier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Loyalty\\LoyaltyTier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::loyalty::CustomerLoyaltyBalance::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::loyalty::CustomerLoyaltyBalance::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<CustomerLoyaltyBalance>,
     update: kit::update::<CustomerLoyaltyBalance>,
     force_create: kit::force_create::<CustomerLoyaltyBalance>,
@@ -103,10 +166,29 @@ struct LoyaltyEarnRule;
 impl Fields for LoyaltyEarnRule {
     type Model = data::models::loyalty::LoyaltyEarnRule;
 
-    const FILLABLE: &'static [&'static str] = &["tenant_id", "uuid", "program_id", "name", "scope_type", "scope_id", "mode", "multiplier", "starts_at", "ends_at", "is_active", "sort_order", "created_by", "updated_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "tenant_id",
+        "uuid",
+        "program_id",
+        "name",
+        "scope_type",
+        "scope_id",
+        "mode",
+        "multiplier",
+        "starts_at",
+        "ends_at",
+        "is_active",
+        "sort_order",
+        "created_by",
+        "updated_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::loyalty::LoyaltyEarnRule>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::loyalty::LoyaltyEarnRule>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::loyalty::LoyaltyEarnRule as Row;
 
         match name {
@@ -140,66 +222,129 @@ pub(crate) const LOYALTY_EARN_RULE: ModelEntry = ModelEntry {
     fillable: LoyaltyEarnRule::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["starts_at", "ends_at"],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "program",
-            kind: RelationKind::BelongsTo { foreign_key: "program_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "program_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Loyalty\\LoyaltyProgram",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "scope",
-            kind: RelationKind::MorphTo { type_column: "scope_type", id_column: "scope_id" },
+            kind: RelationKind::MorphTo {
+                type_column: "scope_type",
+                id_column: "scope_id",
+            },
             class: "",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "scopeProduct",
-            kind: RelationKind::BelongsTo { foreign_key: "scope_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "scope_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "scopeSubCategory",
-            kind: RelationKind::BelongsTo { foreign_key: "scope_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "scope_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\SubCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "scopeMainCategory",
-            kind: RelationKind::BelongsTo { foreign_key: "scope_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "scope_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\MainCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::loyalty::LoyaltyEarnRule::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::loyalty::LoyaltyEarnRule::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<LoyaltyEarnRule>,
     update: kit::update::<LoyaltyEarnRule>,
     force_create: kit::force_create::<LoyaltyEarnRule>,
@@ -214,10 +359,29 @@ struct LoyaltyPointTransaction;
 impl Fields for LoyaltyPointTransaction {
     type Model = data::models::loyalty::LoyaltyPointTransaction;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "customer_id", "program_id", "invoice_id", "reference_type", "reference_id", "loyalty_transaction_type_id", "points", "balance_after", "expires_at", "description", "is_reversed", "reversed_at", "created_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "customer_id",
+        "program_id",
+        "invoice_id",
+        "reference_type",
+        "reference_id",
+        "loyalty_transaction_type_id",
+        "points",
+        "balance_after",
+        "expires_at",
+        "description",
+        "is_reversed",
+        "reversed_at",
+        "created_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::loyalty::LoyaltyPointTransaction>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::loyalty::LoyaltyPointTransaction>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::loyalty::LoyaltyPointTransaction as Row;
 
         match name {
@@ -250,59 +414,115 @@ pub(crate) const LOYALTY_POINT_TRANSACTION: ModelEntry = ModelEntry {
     fillable: LoyaltyPointTransaction::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["expires_at"],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "customer",
-            kind: RelationKind::BelongsTo { foreign_key: "customer_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "customer_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Customers\\Customer",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "program",
-            kind: RelationKind::BelongsTo { foreign_key: "program_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "program_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Loyalty\\LoyaltyProgram",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "invoice",
-            kind: RelationKind::BelongsTo { foreign_key: "invoice_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "invoice_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Sales\\Invoice",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "type",
-            kind: RelationKind::BelongsTo { foreign_key: "loyalty_transaction_type_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "loyalty_transaction_type_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\LoyaltyTransactionType",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "createdBy",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "reference",
-            kind: RelationKind::MorphTo { type_column: "reference_type", id_column: "reference_id" },
+            kind: RelationKind::MorphTo {
+                type_column: "reference_type",
+                id_column: "reference_id",
+            },
             class: "",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::loyalty::LoyaltyPointTransaction::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::loyalty::LoyaltyPointTransaction::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<LoyaltyPointTransaction>,
     update: kit::update::<LoyaltyPointTransaction>,
     force_create: kit::force_create::<LoyaltyPointTransaction>,
@@ -317,10 +537,28 @@ struct LoyaltyProgram;
 impl Fields for LoyaltyProgram {
     type Model = data::models::loyalty::LoyaltyProgram;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "name", "base_earn_rate", "redemption_rate", "minimum_purchase_to_earn", "minimum_points_to_redeem", "points_validity_days", "earn_trigger", "is_active", "started_at", "ended_at", "created_by", "updated_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "name",
+        "base_earn_rate",
+        "redemption_rate",
+        "minimum_purchase_to_earn",
+        "minimum_points_to_redeem",
+        "points_validity_days",
+        "earn_trigger",
+        "is_active",
+        "started_at",
+        "ended_at",
+        "created_by",
+        "updated_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::loyalty::LoyaltyProgram>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::loyalty::LoyaltyProgram>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::loyalty::LoyaltyProgram as Row;
 
         match name {
@@ -353,52 +591,101 @@ pub(crate) const LOYALTY_PROGRAM: ModelEntry = ModelEntry {
     fillable: LoyaltyProgram::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["started_at", "ended_at"],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "tiers",
-            kind: RelationKind::HasMany { foreign_key: "program_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "program_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Loyalty\\LoyaltyTier",
             limit: Some(|query| query.order_by(col("loyalty_tiers.sort_order").asc())),
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "balances",
-            kind: RelationKind::HasMany { foreign_key: "program_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "program_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Loyalty\\CustomerLoyaltyBalance",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "earnRules",
-            kind: RelationKind::HasMany { foreign_key: "program_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "program_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Loyalty\\LoyaltyEarnRule",
             limit: Some(|query| query.order_by(col("loyalty_earn_rules.sort_order").asc())),
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::loyalty::LoyaltyProgram::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::loyalty::LoyaltyProgram::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<LoyaltyProgram>,
     update: kit::update::<LoyaltyProgram>,
     force_create: kit::force_create::<LoyaltyProgram>,
@@ -413,10 +700,25 @@ struct LoyaltyTier;
 impl Fields for LoyaltyTier {
     type Model = data::models::loyalty::LoyaltyTier;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "program_id", "name", "code", "min_lifetime_points", "earn_multiplier", "color", "sort_order", "created_by", "updated_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "program_id",
+        "name",
+        "code",
+        "min_lifetime_points",
+        "earn_multiplier",
+        "color",
+        "sort_order",
+        "created_by",
+        "updated_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::loyalty::LoyaltyTier>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::loyalty::LoyaltyTier>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::loyalty::LoyaltyTier as Row;
 
         match name {
@@ -446,38 +748,73 @@ pub(crate) const LOYALTY_TIER: ModelEntry = ModelEntry {
     fillable: LoyaltyTier::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "program",
-            kind: RelationKind::BelongsTo { foreign_key: "program_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "program_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Loyalty\\LoyaltyProgram",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::loyalty::LoyaltyTier::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::loyalty::LoyaltyTier::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<LoyaltyTier>,
     update: kit::update::<LoyaltyTier>,
     force_create: kit::force_create::<LoyaltyTier>,

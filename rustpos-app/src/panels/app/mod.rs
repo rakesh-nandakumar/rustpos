@@ -1,8 +1,10 @@
 //! `TenantPanelProvider`: the tenant's own application at `/{tenant}/app`.
 
 mod concerns;
+pub mod exports;
 mod pages;
 pub mod resources;
+mod support;
 mod widgets;
 
 use std::collections::HashSet;
@@ -16,7 +18,7 @@ use services::pwa::tenant_branding;
 
 use super::look::{self, Hooks};
 use crate::tenancy::context;
-use resources::{BranchResource, DepartmentResource, MainCategoryResource, SubCategoryResource, UnitOfMeasureResource};
+use resources::*;
 
 /// The lists have PHP's order: resources and pages by their file's path, as Filament discovers
 /// them, then the pages and widgets that the provider names.
@@ -26,11 +28,43 @@ pub fn panel() -> Panel {
         path: "app",
         tenant: true,
         resources: vec![
+            &ApprovalPasswordResource,
+            &AuditLogResource,
             &BranchResource,
+            &CreditNoteResource,
+            &DamageResource,
+            &CartDiscountResource,
+            &CustomOrderResource,
             &DepartmentResource,
+            &DiscountAuthorizationResource,
             &MainCategoryResource,
             &SubCategoryResource,
+            &BarcodeLabelResource,
+            &EmployeeResource,
+            &OtherIncomeResource,
+            &OtherIncomeCategoryResource,
+            &ExpenseResource,
+            &ExpenseCategoryResource,
+            &PackagingProductResource,
+            &ProductBundleResource,
+            &ProductResource,
+            &ProductSerialResource,
+            &RepairResource,
+            &StockTransferResource,
+            &BinCardResource,
+            &StockAdjustmentResource,
+            &StockBatchResource,
+            &StockWithdrawalResource,
+            &SupplierPaymentResource,
+            &SupplierResource,
+            &TillResource,
             &UnitOfMeasureResource,
+            &UnlistedItemCodeResource,
+            &LoyaltyBalanceResource,
+            &LoyaltyProgramResource,
+            &LoyaltyTransactionResource,
+            &VoucherTypeResource,
+            &ChequeAccountResource,
         ],
         pages: vec![&pages::Dashboard],
         widgets: vec![&widgets::AccountBannerWidget, &widgets::ClockWidget],

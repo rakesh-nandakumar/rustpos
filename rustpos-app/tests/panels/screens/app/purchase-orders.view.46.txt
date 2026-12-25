@@ -1,0 +1,22 @@
+url /vellix/app/purchase-orders/46
+title View Purchase Order
+heading View Purchase Order
+subheading
+crumb Purchase Orders | url: /vellix/app/purchase-orders
+crumb View
+Section | columns: 3
+  TextEntry po_number | label: PO # | text: PO-202600046
+  TextEntry supplier.name | label: Name | text: Bergnaum Traders
+  TextEntry branch.name | label: Name | text: Colombo City Store
+  TextEntry status.name | label: Name | text: Cancelled | badge: true | color: red
+  TextEntry expected_date | label: Expected date
+  TextEntry confirmedBy.name | label: Confirmed by | placeholder: — | text: Admin User
+  TextEntry confirmed_at | label: Confirmed at | placeholder: — | text: Dec 23, 2026 09:00:00
+  TextEntry notes | label: Notes | text: [CANCELLED] Demo: supplier unable to fulfil, order withdrawn. | span: full
+Section | heading: Items
+  RepeatableEntry items | label: Items | columns: 4 | span: full
+    row
+      TextEntry items.0.product.name | label: Product | text: Green Gram 1kg
+      TextEntry items.0.ordered_quantity | label: Ordered | text: 5 KG
+      TextEntry items.0.received_quantity | label: Received | text: 0 KG
+      TextEntry items.0.unit_cost | label: Unit cost | text: LKR 1,214.20

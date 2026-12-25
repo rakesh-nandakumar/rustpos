@@ -64,7 +64,12 @@ pub fn permission_override_picker(name: &str, roles_field: &'static str, tenant_
 
 /// What the chosen roles grant, as far as they are active.
 async fn granted_by(role_ids: &Value) -> laravel::Result<Vec<String>> {
-    let ids: Vec<u64> = role_ids.as_array().into_iter().flatten().filter_map(State::id).collect();
+    let ids: Vec<u64> = role_ids
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(State::id)
+        .collect();
     let active = Role::scoped()
         .await?
         .filter(Role::id.is_in(ids))

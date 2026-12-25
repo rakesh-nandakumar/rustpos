@@ -1,0 +1,67 @@
+url /vellix/app/suppliers/1
+title View Supplier
+heading View Supplier
+subheading
+crumb Suppliers | url: /vellix/app/suppliers
+crumb View
+page action edit | label: Edit | color: primary | url: /vellix/app/suppliers/1/edit
+page action create_grn | label: Create GRN | icon: heroicon-o-inbox-arrow-down | color: gray | url: /vellix/app/grns/create?supplier=1
+page action create_prn | label: Create PRN | icon: heroicon-o-arrow-uturn-left | color: gray | url: /vellix/app/return-grns/create?supplier=1
+page action add_supplier_invoice | label: Add Supplier Invoice | icon: heroicon-o-document-plus | color: primary
+page action reduce_amount_owed | label: Reduce Amount Owed | icon: heroicon-o-minus-circle | color: warning
+page action pay_supplier | label: Pay Supplier | icon: heroicon-o-banknotes | color: success | url: /vellix/app/supplier-payments/create?supplier=1&amount=487412.37
+View | text: SD Supplier · SUP0001 Stamm Distributors Net Amount -LKR 487,412.37 Outstanding balance Total Payments LKR 0.00 0 payments Total GRNs 1 Goods received notes Total Products 5 Distinct products received
+Section | heading: Products | description: Every product has at most one supplier. The same goods from another supplier are a separate product. Add, move, edit and remove this supplier's products in the Products list below.
+  TextEntry products_count | label: Products from this supplier | text: 0
+Section | heading: Ledger Timeline | description: Complete history of all transactions with this supplier, in chronological order.
+  TextEntry ledgers | label: Ledgers | text: 23 Dec 2026 09:00 AM GRN DOC-00023 GRN DOC-00023 received − LKR 487,412.37 Balance: LKR 487,412.37 6 months from now Outstanding Current outstanding balance - LKR 487,412.37 You owe supplier
+Section | heading: Goods Received Notes (GRNs) | description: GRNs recorded for this supplier, showing goods received and amounts.
+  TextEntry grns | label: Grns | text: max; }, getLimitError(grnId) { const entered = parseFloat(this.selectedGrnAmounts[grnId]) || 0; const max = parseFloat(this.selectedGrnMaxAmounts[grnId]) || 0; if (entered max) { return 'Amount exceeds GRN amount (' + this.currency + ' ' + max.toFixed(2) + ')'; } return null; }, hasOverLimit() { return this.selectedGrns.some(grnId => this.isOverLimit(grnId)); }, paySelectedGrns() { // Check if any amount exceeds the limit or is negative for (const grnId of this.selectedGrns) { const entered = parseFloat(this.selectedGrnAmounts[grnId]) || 0; const max = parseFloat(this.selectedGrnMaxAmounts[grnId]) || 0; if (entered max) { alert('Payment amount for selected GRN exceeds the GRN amount. Please reduce the amount.'); return; } } const url = new URL('/vellix/app/supplier-payments/create?supplier=1', window.location.origin); if (this.selectedGrns.length > 0) { url.searchParams.set('grns', this.selectedGrns.join(',')); Object.keys(this.selectedGrnAmounts).forEach(grnId => { if (this.selectedGrns.includes(grnId)) { url.searchParams.set(`amount_${grnId}`, this.selectedGrnAmounts[grnId]); } }); } window.open(url.toString(), '_blank'); } }"> Select all GRNs for payment GRN no. Date Amount (excluding expenses) Products Status DOC-00023 Dec 23, 2026 LKR 487,412.37 5 Confirmed 0" class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg"> DOC-00023 Pay: LKR Total amount to pay: LKR { if (selectedGrns.includes(grnId)) { return sum + (parseFloat(selectedGrnAmounts[grnId]) || 0); } return sum; }, 0).toFixed(2)"> ⚠️ Some amounts exceed GRN limits. Payment will be blocked. Pay Selected GRNs
+Section | heading: Purchase Return Notes (PRNs) | description: Returns sent back to this supplier.
+  RepeatableEntry returnGrns | label: Return grns | placeholder: No PRNs recorded. | columns: 3
+Section | heading: Supplier payments | description: Payments recorded for this supplier, including pending cheques.
+  RepeatableEntry supplierPayments | label: Supplier payments | placeholder: No payments recorded. | columns: 3
+relation Products
+  table | heading: Products | description: The products bought from this supplier. A product has one supplier: if you buy the same goods from another supplier too, add them there as a separate product. Taking a product off leaves it without a supplier. | search: Search
+    filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+      Group
+        TextInput tableFilters.barcode.value | label: Barcode | placeholder: Scan or type a barcode | live: 250
+      Group
+        Select tableFilters.sub_category_id.value | label: Sub Category | placeholder: All | live: change | searchable: true
+      Group
+        Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    column sku | label: Code | sortable: true
+    column name | label: Name | sortable: true
+    column mainCategory.name | label: Main Category
+    column subCategory.name | label: Sub Category
+    column is_active | label: Active
+    toggleable barcode | label: Barcode | hidden: true
+    toggleable department.name | label: Department | hidden: true
+    toggleable mainCategory.name | label: Main Category
+    toggleable subCategory.name | label: Sub Category
+    toggleable is_active | label: Active
+    rows 0
+    empty | heading: No products from this supplier yet | description: Use Add products to pick them one by one or a whole category at a time, or choose this supplier on a product (Master Data → Products).
+modal add_supplier_invoice | context: {}
+  heading Add Supplier Invoice
+  description
+  content
+  submit Add invoice
+  Placeholder mountedActions.0.data.supplier_name | label: Supplier name | content: Stamm Distributors
+  DatePicker mountedActions.0.data.invoice_date | label: Date | required: true
+  TextInput mountedActions.0.data.invoice_number | label: Supplier invoice no. | required: true | maxLength: 200
+  TextInput mountedActions.0.data.total_value | label: Total value | required: true | prefix: Rs.
+  data.invoice_date = "2026-06-15"
+  data.invoice_number = null
+  data.total_value = null
+modal reduce_amount_owed | context: {}
+  heading Reduce Amount Owed
+  description Currently owed: Rs. 487,412.37
+  content
+  submit Apply reduction
+  Placeholder mountedActions.0.data.supplier_name | label: Supplier | content: Stamm Distributors
+  Select mountedActions.0.data.reason | label: Reason | required: true | live: change | options: 4 shortage=Shortage; return=Return; damage=Damage; other=Other
+  TextInput mountedActions.0.data.amount | label: Reduction amount | required: true | prefix: Rs.
+  data.reason = null
+  data.other_reason = null
+  data.amount = null

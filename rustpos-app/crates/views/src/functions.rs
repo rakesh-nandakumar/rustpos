@@ -19,7 +19,9 @@ pub fn add(environment: &mut Environment<'_>) {
     environment.add_function("merge", merge);
     environment.add_function("css_classes", |entries: Rest<Value>| conditional(&entries, ""));
     environment.add_function("css_styles", |entries: Rest<Value>| conditional(&entries, ";"));
-    environment.add_function("asset", |path: &str| laravel::url::to(&format!("/{}", path.trim_start_matches('/'))));
+    environment.add_function("asset", |path: &str| {
+        laravel::url::to(&format!("/{}", path.trim_start_matches('/')))
+    });
     environment.add_function("resource", resource);
 }
 
@@ -86,7 +88,12 @@ fn conditional(list: &[Value], ending: &str) -> Result<Value, Error> {
             kept.push(text(entry));
             continue;
         }
-        kept.extend(entries(entry)?.iter().filter(|(_, on)| truthy(on)).map(|(name, _)| text(name)));
+        kept.extend(
+            entries(entry)?
+                .iter()
+                .filter(|(_, on)| truthy(on))
+                .map(|(name, _)| text(name)),
+        );
     }
     for style in &mut kept {
         *style = format!("{}{ending}", style.strip_suffix(ending).unwrap_or(style));

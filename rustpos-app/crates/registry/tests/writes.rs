@@ -20,7 +20,10 @@ struct Texts(BTreeMap<String, Option<String>>);
 
 impl FromRow for Texts {
     fn from_row(row: &Row) -> laravel::Result<Self> {
-        let texts = row.column_names().into_iter().map(|name| Ok((name.to_owned(), row.try_get(name)?)));
+        let texts = row
+            .column_names()
+            .into_iter()
+            .map(|name| Ok((name.to_owned(), row.try_get(name)?)));
 
         texts.collect::<laravel::Result<_>>().map(Self)
     }
@@ -35,7 +38,9 @@ async fn check(model: &ModelEntry, key: &Value, case: &Value, step: &str) -> lar
         return Ok(());
     };
     let as_text = |name: &String| db::raw!(AssertSqlSafe(format!("CAST(`{name}` AS CHAR)"))).alias(name.as_str());
-    let query = columns.keys().fold(query, |query, name| query.add_select((as_text(name),)));
+    let query = columns
+        .keys()
+        .fold(query, |query, name| query.add_select((as_text(name),)));
     let row = query.first::<Texts>().await?.expect("the row exists");
     for (name, value) in columns {
         let expected = (!value.is_null()).then(|| value.text());
@@ -54,7 +59,11 @@ async fn play(model: &ModelEntry, case: &Value) -> laravel::Result<()> {
     (model.delete)(record.clone()).await?;
     check(model, &key, case, STEPS[2]).await?;
     if model.soft_deletes {
-        let trashed = (model.query)(Without { soft_deletes: true, ..Without::default() }).await?;
+        let trashed = (model.query)(Without {
+            soft_deletes: true,
+            ..Without::default()
+        })
+        .await?;
         let trashed = trashed.filter(col("id").eq(value::to_db(&key))).all().await?.remove(0);
         (model.restore)(trashed).await?;
         check(model, &key, case, STEPS[3]).await?;
@@ -67,10 +76,18 @@ async fn play(model: &ModelEntry, case: &Value) -> laravel::Result<()> {
 #[laravel::test]
 async fn rows_are_written_as_eloquent_writes_them() -> laravel::Result<()> {
     on_demo_data(async || {
-        for case in fixture(include_str!("fixtures/writes.json")).as_array().expect("a list") {
+        for case in fixture(include_str!("fixtures/writes.json"))
+            .as_array()
+            .expect("a list")
+        {
             let model = kit::model(case["class"].as_str().expect("a class"))?;
             let refused = play(model, case).await.err().map(|error| error.to_string());
-            assert_eq!(refused.is_some(), case["steps"]["error"].is_string(), "{} {refused:?}", model.class);
+            assert_eq!(
+                refused.is_some(),
+                case["steps"]["error"].is_string(),
+                "{} {refused:?}",
+                model.class
+            );
         }
 
         Ok(())

@@ -1,0 +1,44 @@
+url /vellix/app/cheque-accounts
+title Bank Accounts
+heading Bank Accounts
+subheading
+crumb
+page action write | label: Write Cheque | icon: heroicon-o-pencil-square | color: gray | url: /vellix/app/write-cheque
+page action create | label: Add bank account
+table | description: Information The accounts your cheques are drawn on. The bank decides where each part is printed on its cheque; use Printer setup on the Write Cheque page to line it up with your printer. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.bank_name.value | label: Bank | placeholder: All | live: change | searchable: true
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column account_number | label: Account number | sortable: true
+  column bank_name | label: Bank | sortable: true
+  column branch_name | label: Branch
+  column last_cheque_number | label: Last print no.
+  column cheques_count | label: Cheques written | sortable: true
+  column is_active | label: Active
+  toggleable account_name | label: Account name | hidden: true
+  rows 0
+  empty | heading: No bank accounts yet | description: Add the account your cheque book belongs to.
+modal create | context: {}
+  heading Create Bank Account
+  description
+  content
+  submit Create
+  Select mountedActions.0.data.bank_key | label: Bank | required: true | live: change | options: 31 amana=Amana Bank PLC (7463); boc=Bank of Ceylon (7010); bank_of_china=Bank of China Ltd (7700); cargills=Cargills Bank PLC (7481); citibank=Citibank, N.A. (7047); commercial=Commercial Bank of Ceylon PLC (7056); deutsche=Deutsche Bank AG (7205); dfcc=DFCC Bank PLC (7454); habib=Habib Bank Ltd (7074); hnb=Hatton National Bank PLC (7083); indian_bank=Indian Bank (7108); indian_overseas=Indian Overseas Bank (7117) | span: full
+  TextInput mountedActions.0.data.account_number | label: Account number | required: true | maxLength: 40
+  TextInput mountedActions.0.data.branch_name | label: Branch | maxLength: 100
+  TextInput mountedActions.0.data.account_name | label: Account name | maxLength: 100
+  TextInput mountedActions.0.data.last_cheque_number | label: Last cheque number used | helper: The next cheque is numbered from here. Change it when you start a new cheque book.
+  Textarea mountedActions.0.data.seal_text | label: Company seal | placeholder: For VELLIX GLOBAL | maxLength: 200 | helper: Printed above the signature when Company Seal is ticked. Up to four lines. | span: full
+  Toggle mountedActions.0.data.century_printed | label: The leaf already has “20” printed in the year boxes | helper: Then only the last two figures of the year are printed. Look at a leaf to be sure: banks change them. | span: full
+  Toggle mountedActions.0.data.is_active | label: Active
+  data.bank_key = null
+  data.bank_name = null
+  data.account_number = null
+  data.branch_name = null
+  data.account_name = null
+  data.last_cheque_number = null
+  data.seal_text = null
+  data.century_printed = false
+  data.is_active = true

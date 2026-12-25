@@ -286,7 +286,9 @@ async fn stamps(tables: &[&'static str]) -> laravel::Result<Vec<Value>> {
                 raw_row::text("MAX(updated_at)")?,
             ];
 
-            Ok(shared::table(table).filter(col("tenant_id").eq(tenant_id)).select(columns))
+            Ok(shared::table(table)
+                .filter(col("tenant_id").eq(tenant_id))
+                .select(columns))
         })
         .collect::<laravel::Result<_>>()?;
     let rows: Vec<(String, u64, Option<String>)> = db::union_all(queries).get().await?;

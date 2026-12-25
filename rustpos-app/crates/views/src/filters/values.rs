@@ -7,9 +7,18 @@ use super::lists::{item, join};
 use crate::php::{self, escape, is_missing, truthy};
 
 pub fn add(environment: &mut Environment<'_>) {
-    environment.add_filter("coalesce", |value: Value, other: Value| if is_missing(&value) { other } else { value });
-    environment.add_filter("or_else", |value: Value, other: Value| if truthy(&value) { value } else { other });
-    environment.add_filter("opt", |value: Value| if value.is_undefined() { Value::from(()) } else { value });
+    environment.add_filter(
+        "coalesce",
+        |value: Value, other: Value| if is_missing(&value) { other } else { value },
+    );
+    environment.add_filter(
+        "or_else",
+        |value: Value, other: Value| if truthy(&value) { value } else { other },
+    );
+    environment.add_filter(
+        "opt",
+        |value: Value| if value.is_undefined() { Value::from(()) } else { value },
+    );
     environment.add_filter("at", |value: &Value, key: &Value| item(value, key));
     environment.add_filter("dig", dig);
 
@@ -30,7 +39,8 @@ pub fn add(environment: &mut Environment<'_>) {
 
 /// `data_get($value, 'a.b')`.
 fn dig(value: Value, path: &str) -> Value {
-    path.split('.').fold(value, |value, key| item(&value, &Value::from(key)))
+    path.split('.')
+        .fold(value, |value, key| item(&value, &Value::from(key)))
 }
 
 /// `e($value)`: a value that is HTML already stays as it is.

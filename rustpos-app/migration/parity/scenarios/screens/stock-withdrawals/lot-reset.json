@@ -1,0 +1,22 @@
+{
+  "id": "screens/stock-withdrawals/lot-reset",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-withdrawals/create",
+        "press": [
+          { "set": { "data.branch_id": "2" } },
+          { "set": { "data.items.#0.product_id": "46" } },
+          { "set": { "data.items.#0.stock_batch_id": "200" } },
+          { "set": { "data.items.#0.product_id": "1" } },
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.items.#0.stock_batch_id": "200", "data.recipient_user_id": "2", "data.reason": "staff_use" }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

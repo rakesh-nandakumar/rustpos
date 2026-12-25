@@ -1,5 +1,7 @@
 //! The table node of `KIT.md`, and the filters' form.
 
+use std::sync::Arc;
+
 use data::support::exceptions::not_ported;
 use laravel::db::col;
 use serde_json::{Map, Value, json};
@@ -13,7 +15,7 @@ use crate::query::Query;
 use crate::record::Record;
 use crate::registry;
 use crate::schema::relations;
-use crate::schema::{Checkbox, Component, Group, Kind, Schema, Select, Toggle};
+use crate::schema::{Checkbox, Children, Component, Group, Kind, Schema, Select, Toggle};
 use crate::value::{State, html_text, pairs, to_db};
 
 impl Table {
@@ -47,8 +49,10 @@ impl Table {
 
         let (records, paging) = self.page_rows(cx).await?;
         let mut rows = Vec::with_capacity(records.len());
-        for record in &records {
-            rows.push(self.row(cx, record, &columns).await?);
+        let on_page = cx.with_records(records.clone());
+        for (number, record) in (paging.skipped + 1..).zip(&records) {
+            let cx = on_page.with_row_number(number);
+            rows.push(self.row(&cx, record, &columns).await?);
         }
 
         let (bulk, beside): (Vec<&Action>, Vec<&Action>) = self
@@ -299,14 +303,27 @@ impl Table {
             if filter.props.hidden(cx).await? {
                 continue;
             }
-            let mut group = Group::make(filter_fields(cx, filter).await?)
+            let fields = filter_fields(cx, filter).await?;
+            let is_range = is_range(&fields);
+            let mut group = Group::make(fields)
                 .state_path(filter.name.clone())
                 .key(filter.name.clone());
             if let Some(span) = filter.props.fixed("columnSpan") {
                 group = group.column_span(span.clone());
             }
-            if let Some(columns) = filter.props.fixed("columns") {
-                group = group.columns(columns.clone());
+            // `columns()` adds to what is there, so a range keeps the `lg` of the filter's own.
+            let mut columns = match filter.props.fixed("columns") {
+                Some(Value::Object(counts)) => counts.clone(),
+                Some(count) => [("lg".to_owned(), count.clone())].into_iter().collect(),
+                None => serde_json::Map::new(),
+            };
+            if is_range {
+                group = group.column_span(json!({ "default": 1, "sm": 2, "lg": 2, "xl": 2, "2xl": 2 }));
+                columns.insert("default".to_owned(), 1.into());
+                columns.insert("sm".to_owned(), 2.into());
+            }
+            if !columns.is_empty() {
+                group = group.columns(Value::Object(columns));
             }
             groups.push(group);
         }
@@ -501,17 +518,12 @@ async fn filter_fields(cx: &Cx, filter: &Filter) -> laravel::Result<Vec<Componen
             ]
         }
         FilterKind::Filter => match &filter.form {
-            Some(form) => form
-                .get(cx)
-                .await?
-                .into_iter()
-                .map(|field| match field.kind {
-                    Kind::TextInput | Kind::Textarea | Kind::DatePicker | Kind::DateTimePicker => {
-                        field.live_debounce(500)
-                    }
-                    _ => field.live(),
-                })
-                .collect(),
+            Some(form) => {
+                let fields = form.get(cx).await?;
+                let pause = fields.iter().any(|field| is_typed(field.kind)).then_some(500);
+
+                fields.into_iter().map(|field| live(field, pause)).collect()
+            }
             None => {
                 let field = match filter.props.flag("toggle", cx).await? {
                     true => Toggle::make("isActive"),
@@ -525,6 +537,43 @@ async fn filter_fields(cx: &Cx, filter: &Filter) -> laravel::Result<Vec<Componen
             }
         },
     })
+}
+
+/// `LiveTableFilters`: a filter that's typed into waits for a pause.
+fn is_typed(kind: Kind) -> bool {
+    matches!(
+        kind,
+        Kind::TextInput | Kind::Textarea | Kind::DatePicker | Kind::DateTimePicker | Kind::TimePicker
+    )
+}
+
+/// A "from - to" pair has two columns of the panel, side by side.
+fn is_range(fields: &[Component]) -> bool {
+    let boxes = fields
+        .iter()
+        .filter(|field| is_typed(field.kind) && field.kind != Kind::Textarea);
+
+    fields.iter().all(|field| field.kind != Kind::Select) && boxes.count() >= 2
+}
+
+/// What the filter's group says about `live()` holds for every field in it, also inside a grid,
+/// that doesn't say more itself.
+fn live(mut field: Component, pause: Option<u32>) -> Component {
+    if let Children::Fixed(children) = &field.children
+        && !children.is_empty()
+    {
+        let children: Vec<_> = children.iter().cloned().map(|child| live(child, pause)).collect();
+        field.children = Children::Fixed(Arc::new(children));
+    }
+    let own = field.props.fixed("live");
+    if !field.kind.is_field() || own.is_some_and(|own| own != "change") {
+        return field;
+    }
+
+    match pause {
+        Some(pause) => field.live_debounce(pause),
+        None => field.live(),
+    }
 }
 
 async fn filter_label(cx: &Cx, filter: &Filter) -> laravel::Result<String> {
@@ -557,9 +606,13 @@ async fn answers(cx: &Cx, filter: &Filter) -> laravel::Result<(String, String)> 
 }
 
 async fn column_label(cx: &Cx, column: &Column) -> laravel::Result<String> {
-    let label = column.props.text("label", cx).await?;
+    // An empty label is one: the column has no heading.
+    let label = column.props.get("label", cx).await?;
 
-    Ok(label.unwrap_or_else(|| texts::column_label(&column.name)))
+    Ok(match label {
+        Value::Null => texts::column_label(&column.name),
+        label => label.text(),
+    })
 }
 
 /// Sets a property that has a value.

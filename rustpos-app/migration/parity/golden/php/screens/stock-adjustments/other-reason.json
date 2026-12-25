@@ -1,0 +1,324 @@
+{
+    "id": "screens/stock-adjustments/other-reason",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.product_id": "29"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.stock_batch_id": "29"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "2",
+                        "data.stock_batch_id": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.stock_batch_id": "29"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.product_id": "37",
+                        "data.stock_batch_id": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.stock_batch_id": "37"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.adjustment_reason_id": "5"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.note": "The describe the reason (required) field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.new_stock": "50"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": null,
+                        "data.product_id": null,
+                        "data.adjustment_reason_id": null,
+                        "data.stock_batch_id": null,
+                        "data.new_stock": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.product_id": "37"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/stock-adjustments",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.adjustment_reason_id": "3",
+                        "data.stock_batch_id": "37",
+                        "data.new_stock": "50"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#37\" at \"Branch#1\" via Adjustment: qty 43 → 50 (7 unit(s) in).",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Counted again on the back shelf\", \"branch\": \"Branch#1\", \"product\": \"Product#37\", \"movement_code\": \"adjustment\", \"movement_type\": \"Adjustment\", \"quantity_after\": 50, \"quantity_before\": 43, \"quantity_change\": 7, \"reference_number\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_adjustment.created",
+                    "description": "Admin User created stock adjustment for \"Basmati Rice 5kg\" at \"Colombo City Store\" (reason: Other): stock 43.0000 → 50.0000.",
+                    "subject_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "subject_id": 32,
+                    "context": "{\"diff\": \"7.0000\", \"note\": \"Counted again on the back shelf\", \"branch\": \"Colombo City Store\", \"reason\": \"Other\", \"product\": \"Basmati Rice 5kg\", \"new_stock\": \"50.0000\", \"before_stock\": \"43.0000\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock_adjustment.created",
+                    "description": "Admin User created stock adjustment for \"Basmati Rice 5kg\" at \"Colombo City Store\" (reason: Found Stock): stock 50.0000 → 50.0000.",
+                    "subject_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "subject_id": 33,
+                    "context": "{\"diff\": \"0.0000\", \"note\": null, \"branch\": \"Colombo City Store\", \"reason\": \"Found Stock\", \"product\": \"Basmati Rice 5kg\", \"new_stock\": \"50.0000\", \"before_stock\": \"50.0000\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 37
+                    },
+                    "changes": {
+                        "quantity": [
+                            "43.0000",
+                            "50.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_adjustments": {
+            "inserted": [
+                {
+                    "id": 32,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 37,
+                    "stock_batch_id": 37,
+                    "unit_id": 5,
+                    "adjustment_reason_id": 5,
+                    "before_stock": "43.0000",
+                    "new_stock": "50.0000",
+                    "diff": "7.0000",
+                    "note": "Counted again on the back shelf",
+                    "adjusted_by": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 33,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 37,
+                    "stock_batch_id": 37,
+                    "unit_id": 5,
+                    "adjustment_reason_id": 3,
+                    "before_stock": "50.0000",
+                    "new_stock": "50.0000",
+                    "diff": "0.0000",
+                    "note": null,
+                    "adjusted_by": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 37
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "43.0000",
+                            "50.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 37,
+                    "stock_batch_id": 37,
+                    "movement_type_id": 17,
+                    "reference_type": "App\\Models\\Inventory\\StockAdjustment",
+                    "reference_id": 32,
+                    "reference_number": null,
+                    "quantity_before": "43.0000",
+                    "quantity_change": "7.0000",
+                    "quantity_after": "50.0000",
+                    "unit_id": 5,
+                    "unit_cost": null,
+                    "note": "Counted again on the back shelf",
+                    "created_by": 1,
+                    "created_at": "2026-06-15 15:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

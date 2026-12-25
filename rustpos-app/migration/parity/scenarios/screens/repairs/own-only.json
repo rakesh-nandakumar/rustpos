@@ -1,0 +1,26 @@
+{
+  "id": "screens/repairs/own-only",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "nimal.perera@vellix.lk",
+  "now": "2026-06-15 05:00:00",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (6, 1)"] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (6, 108, 'allow'), (6, 109, 'allow')"] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO repairs (id, tenant_id, repair_number, invoice_id, invoice_item_id, invoice_number, product_name, product_sku, customer_id, branch_id, status_id, repair_note, received_at, created_by, updated_by, created_at, updated_at) VALUES (9001, 1, 'RP-T1', 1, 1, 'I2612000001', 'Potato Chips 150g', 'GRO-CAN-007', 55, 1, 3, NULL, '2026-06-10 09:00:00', 1, 1, '2026-06-10 09:00:00', '2026-06-10 09:00:00')"] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO repairs (id, tenant_id, repair_number, invoice_id, invoice_item_id, invoice_number, product_name, product_sku, customer_id, branch_id, status_id, repair_note, received_at, created_by, updated_by, created_at, updated_at) VALUES (9002, 1, 'RP-T2', 1, 1, 'I2612000001', 'Potato Chips 150g', 'GRO-CAN-007', 55, 1, 3, NULL, '2026-06-10 09:00:00', 6, 6, '2026-06-10 09:00:00', '2026-06-10 09:00:00')"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/repairs",
+        "press": [
+          { "call": "getAllSelectableTableRecordKeys", "returns": true },
+          { "mount": "complete", "context": { "recordKey": "9002", "table": true } }
+        ]
+      }
+    },
+    { "call": "screen", "args": { "url": "/vellix/app/repairs/create" } }
+  ]
+}

@@ -1,4 +1,4 @@
-//! `TenantStateReconciler`: puts right what deleted records did to rows that stay. A voucher keeps
+//! `App\Services\Tenancy\DataPurge\TenantStateReconciler`: puts right what deleted records did to rows that stay. A voucher keeps
 //! the uses that its deleted redemptions counted, and a customer the points that a deleted invoice
 //! earned.
 //!

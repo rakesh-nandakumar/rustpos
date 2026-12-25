@@ -195,7 +195,7 @@ impl PageScreen {
         let data = form.dehydrate(cx).await?;
         self.page.after_validate(cx).await?;
         self.page.before_save(cx).await?;
-        form.save_relationships(cx).await?;
+        form.save_and_reload_relationships(cx).await?;
         let data = self.page.mutate_form_data_before_save(cx, data).await?;
         let cx = &cx.with_action(data.clone(), Value::Null);
         let record = cx.screen_record().ok_or_else(|| laravel::abort(404))?;

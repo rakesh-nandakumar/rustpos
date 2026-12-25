@@ -1,0 +1,22 @@
+{
+  "id": "screens/damages/parked-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE stock_batches SET status_id = 1 WHERE id = 5"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/damages/create",
+        "press": [
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "5" } },
+          { "set": { "data.stock_batch_id": "5", "data.damage_reason_id": "1", "data.quantity_damaged": "1" }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

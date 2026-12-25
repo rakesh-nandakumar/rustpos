@@ -1,0 +1,87 @@
+{
+    "id": "screens/products/lot-status",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Batch deactivated.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Batch reactivated.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.deactivated",
+                    "description": "Admin User deactivated batch BATCH-000060 — it no longer appears anywhere lots are offered.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 60,
+                    "context": "{\"internal_batch_number\": \"BATCH-000060\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.reactivated",
+                    "description": "Admin User reactivated batch BATCH-000060 as Active.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 60,
+                    "context": "{\"status\": \"Active\", \"internal_batch_number\": \"BATCH-000060\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 60
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,243 @@
+url /vellix/app/grns/1
+title View Grn
+heading View Grn
+subheading
+crumb Grns | url: /vellix/app/grns
+crumb View
+page action print80 | label: Print 80 mm | icon: heroicon-o-printer | url: /vellix/grns/1/print/thermal80 | newTab: true
+page action printA4 | label: Print A4 | icon: heroicon-o-printer | url: /vellix/grns/1/print/a4 | newTab: true
+page action barcodeLabels | label: Barcode Labels | icon: heroicon-o-tag
+page action payment | label: Payment | icon: heroicon-o-currency-dollar
+page action delete | label: Delete | color: danger
+Section | columns: 3
+  TextEntry reference | label: GRN Number | placeholder: — | text: GRN-00001
+  TextEntry grn_date | label: GRN Date | placeholder: — | text: Dec 23, 2026
+  TextEntry grn_number | label: Doc # | text: DOC-00001
+  TextEntry branch.name | label: Name | text: Colombo City Store
+  TextEntry supplier.name | label: Name | placeholder: — | text: Von Stores
+  TextEntry grnStatus.name | label: Status | text: Confirmed | badge: true | color: green
+  TextEntry confirmedBy.name | label: Confirmed by | placeholder: — | text: Admin User
+  TextEntry note | label: Note | text: Opening stock | span: full
+Section | heading: Items
+  RepeatableEntry items | label: Items | columns: 4 | span: full
+    row
+      TextEntry items.0.product.name | label: Product | text: Novaris X1 Smartphone
+      TextEntry items.0.quantity | label: Quantity | text: 5 EACH
+      TextEntry items.0.unit_cost | label: Cost Price | placeholder: — | text: LKR 98,554.38
+      TextEntry items.0.sale_price | label: Selling Price | placeholder: — | text: LKR 156,435.53
+    row
+      TextEntry items.1.product.name | label: Product | text: Novaris X2 Pro Smartphone
+      TextEntry items.1.quantity | label: Quantity | text: 6 EACH
+      TextEntry items.1.unit_cost | label: Cost Price | placeholder: — | text: LKR 104,268.97
+      TextEntry items.1.sale_price | label: Selling Price | placeholder: — | text: LKR 168,175.76
+    row
+      TextEntry items.2.product.name | label: Product | text: Zentek Spark Smartphone
+      TextEntry items.2.quantity | label: Quantity | text: 12 EACH
+      TextEntry items.2.unit_cost | label: Cost Price | placeholder: — | text: LKR 56,623.73
+      TextEntry items.2.sale_price | label: Selling Price | placeholder: — | text: LKR 92,825.78
+    row
+      TextEntry items.3.product.name | label: Product | text: Zentek Spark Lite Smartphone
+      TextEntry items.3.quantity | label: Quantity | text: 11 EACH
+      TextEntry items.3.unit_cost | label: Cost Price | placeholder: — | text: LKR 73,173.16
+      TextEntry items.3.sale_price | label: Selling Price | placeholder: — | text: LKR 119,956.00
+    row
+      TextEntry items.4.product.name | label: Product | text: Orbiq Vision Smartphone
+      TextEntry items.4.quantity | label: Quantity | text: 5 EACH
+      TextEntry items.4.unit_cost | label: Cost Price | placeholder: — | text: LKR 144,302.80
+      TextEntry items.4.sale_price | label: Selling Price | placeholder: — | text: LKR 195,003.79
+    row
+      TextEntry items.5.product.name | label: Product | text: Halcyon Nova Smartphone
+      TextEntry items.5.quantity | label: Quantity | text: 9 EACH
+      TextEntry items.5.unit_cost | label: Cost Price | placeholder: — | text: LKR 34,691.45
+      TextEntry items.5.sale_price | label: Selling Price | placeholder: — | text: LKR 61,949.01
+    row
+      TextEntry items.6.product.name | label: Product | text: Vantix Edge Smartphone
+      TextEntry items.6.quantity | label: Quantity | text: 4 EACH
+      TextEntry items.6.unit_cost | label: Cost Price | placeholder: — | text: LKR 115,709.08
+      TextEntry items.6.sale_price | label: Selling Price | placeholder: — | text: LKR 196,117.08
+    row
+      TextEntry items.7.product.name | label: Product | text: Vantix Edge Mini Smartphone
+      TextEntry items.7.quantity | label: Quantity | text: 13 EACH
+      TextEntry items.7.unit_cost | label: Cost Price | placeholder: — | text: LKR 104,635.81
+      TextEntry items.7.sale_price | label: Selling Price | placeholder: — | text: LKR 183,571.59
+    row
+      TextEntry items.8.product.name | label: Product | text: Compuform Air 14 Laptop
+      TextEntry items.8.quantity | label: Quantity | text: 10 EACH
+      TextEntry items.8.unit_cost | label: Cost Price | placeholder: — | text: LKR 234,039.93
+      TextEntry items.8.sale_price | label: Selling Price | placeholder: — | text: LKR 312,053.24
+    row
+      TextEntry items.9.product.name | label: Product | text: Compuform Ultra 15 Laptop
+      TextEntry items.9.quantity | label: Quantity | text: 6 EACH
+      TextEntry items.9.unit_cost | label: Cost Price | placeholder: — | text: LKR 180,725.15
+      TextEntry items.9.sale_price | label: Selling Price | placeholder: — | text: LKR 258,178.78
+    row
+      TextEntry items.10.product.name | label: Product | text: Lexbook Pro 13 Laptop
+      TextEntry items.10.quantity | label: Quantity | text: 12 EACH
+      TextEntry items.10.unit_cost | label: Cost Price | placeholder: — | text: LKR 165,004.71
+      TextEntry items.10.sale_price | label: Selling Price | placeholder: — | text: LKR 257,819.86
+    row
+      TextEntry items.11.product.name | label: Product | text: Ridgeline Workstation 16 Laptop
+      TextEntry items.11.quantity | label: Quantity | text: 14 EACH
+      TextEntry items.11.unit_cost | label: Cost Price | placeholder: — | text: LKR 153,198.97
+      TextEntry items.11.sale_price | label: Selling Price | placeholder: — | text: LKR 225,292.60
+    row
+      TextEntry items.12.product.name | label: Product | text: Vertexa Slim 14 Laptop
+      TextEntry items.12.quantity | label: Quantity | text: 8 EACH
+      TextEntry items.12.unit_cost | label: Cost Price | placeholder: — | text: LKR 106,192.66
+      TextEntry items.12.sale_price | label: Selling Price | placeholder: — | text: LKR 176,987.77
+    row
+      TextEntry items.13.product.name | label: Product | text: Compuform Desktop Tower PC
+      TextEntry items.13.quantity | label: Quantity | text: 10 EACH
+      TextEntry items.13.unit_cost | label: Cost Price | placeholder: — | text: LKR 138,769.64
+      TextEntry items.13.sale_price | label: Selling Price | placeholder: — | text: LKR 185,026.18
+    row
+      TextEntry items.14.product.name | label: Product | text: Wireless Earbuds
+      TextEntry items.14.quantity | label: Quantity | text: 137 EACH
+      TextEntry items.14.unit_cost | label: Cost Price | placeholder: — | text: LKR 4,039.33
+      TextEntry items.14.sale_price | label: Selling Price | placeholder: — | text: LKR 6,311.45
+    row
+      TextEntry items.15.product.name | label: Product | text: Bluetooth Speaker Portable
+      TextEntry items.15.quantity | label: Quantity | text: 112 EACH
+      TextEntry items.15.unit_cost | label: Cost Price | placeholder: — | text: LKR 3,666.29
+      TextEntry items.15.sale_price | label: Selling Price | placeholder: — | text: LKR 5,092.07
+    row
+      TextEntry items.16.product.name | label: Product | text: USB-C Cable 1m
+      TextEntry items.16.quantity | label: Quantity | text: 128 EACH
+      TextEntry items.16.unit_cost | label: Cost Price | placeholder: — | text: LKR 3,852.78
+      TextEntry items.16.sale_price | label: Selling Price | placeholder: — | text: LKR 6,019.97
+    row
+      TextEntry items.17.product.name | label: Product | text: Power Bank 10000mAh
+      TextEntry items.17.quantity | label: Quantity | text: 129 EACH
+      TextEntry items.17.unit_cost | label: Cost Price | placeholder: — | text: LKR 3,902.58
+      TextEntry items.17.sale_price | label: Selling Price | placeholder: — | text: LKR 6,728.59
+    row
+      TextEntry items.18.product.name | label: Product | text: Phone Case Clear
+      TextEntry items.18.quantity | label: Quantity | text: 32 EACH
+      TextEntry items.18.unit_cost | label: Cost Price | placeholder: — | text: LKR 589.29
+      TextEntry items.18.sale_price | label: Selling Price | placeholder: — | text: LKR 935.38
+    row
+      TextEntry items.19.product.name | label: Product | text: Screen Protector Tempered Glass
+      TextEntry items.19.quantity | label: Quantity | text: 68 EACH
+      TextEntry items.19.unit_cost | label: Cost Price | placeholder: — | text: LKR 3,169.27
+      TextEntry items.19.sale_price | label: Selling Price | placeholder: — | text: LKR 5,195.53
+    row
+      TextEntry items.20.product.name | label: Product | text: Car Charger Dual Port
+      TextEntry items.20.quantity | label: Quantity | text: 90 EACH
+      TextEntry items.20.unit_cost | label: Cost Price | placeholder: — | text: LKR 7,235.65
+      TextEntry items.20.sale_price | label: Selling Price | placeholder: — | text: LKR 12,059.42
+    row
+      TextEntry items.21.product.name | label: Product | text: HDMI Cable 2m
+      TextEntry items.21.quantity | label: Quantity | text: 109 EACH
+      TextEntry items.21.unit_cost | label: Cost Price | placeholder: — | text: LKR 6,640.62
+      TextEntry items.21.sale_price | label: Selling Price | placeholder: — | text: LKR 8,854.16
+    row
+      TextEntry items.22.product.name | label: Product | text: Wireless Mouse
+      TextEntry items.22.quantity | label: Quantity | text: 54 EACH
+      TextEntry items.22.unit_cost | label: Cost Price | placeholder: — | text: LKR 3,226.43
+      TextEntry items.22.sale_price | label: Selling Price | placeholder: — | text: LKR 5,468.52
+    row
+      TextEntry items.23.product.name | label: Product | text: Mechanical Keyboard
+      TextEntry items.23.quantity | label: Quantity | text: 130 EACH
+      TextEntry items.23.unit_cost | label: Cost Price | placeholder: — | text: LKR 8,921.26
+      TextEntry items.23.sale_price | label: Selling Price | placeholder: — | text: LKR 12,055.76
+    row
+      TextEntry items.24.product.name | label: Product | text: HD Webcam
+      TextEntry items.24.quantity | label: Quantity | text: 61 EACH
+      TextEntry items.24.unit_cost | label: Cost Price | placeholder: — | text: LKR 1,696.07
+      TextEntry items.24.sale_price | label: Selling Price | placeholder: — | text: LKR 2,291.99
+    row
+      TextEntry items.25.product.name | label: Product | text: Laptop Sleeve 14in
+      TextEntry items.25.quantity | label: Quantity | text: 148 EACH
+      TextEntry items.25.unit_cost | label: Cost Price | placeholder: — | text: LKR 1,156.63
+      TextEntry items.25.sale_price | label: Selling Price | placeholder: — | text: LKR 1,960.39
+    row
+      TextEntry items.26.product.name | label: Product | text: Electric Kettle 1.7L
+      TextEntry items.26.quantity | label: Quantity | text: 136 EACH
+      TextEntry items.26.unit_cost | label: Cost Price | placeholder: — | text: LKR 27,862.79
+      TextEntry items.26.sale_price | label: Selling Price | placeholder: — | text: LKR 42,865.83
+    row
+      TextEntry items.27.product.name | label: Product | text: Rice Cooker 1.8L
+      TextEntry items.27.quantity | label: Quantity | text: 138 EACH
+      TextEntry items.27.unit_cost | label: Cost Price | placeholder: — | text: LKR 25,953.28
+      TextEntry items.27.sale_price | label: Selling Price | placeholder: — | text: LKR 34,604.37
+    row
+      TextEntry items.28.product.name | label: Product | text: Blender 600W
+      TextEntry items.28.quantity | label: Quantity | text: 77 EACH
+      TextEntry items.28.unit_cost | label: Cost Price | placeholder: — | text: LKR 54,807.91
+      TextEntry items.28.sale_price | label: Selling Price | placeholder: — | text: LKR 89,849.04
+    row
+      TextEntry items.29.product.name | label: Product | text: Microwave Oven 20L
+      TextEntry items.29.quantity | label: Quantity | text: 75 EACH
+      TextEntry items.29.unit_cost | label: Cost Price | placeholder: — | text: LKR 67,988.62
+      TextEntry items.29.sale_price | label: Selling Price | placeholder: — | text: LKR 103,013.06
+    row
+      TextEntry items.30.product.name | label: Product | text: Air Fryer 4L
+      TextEntry items.30.quantity | label: Quantity | text: 57 EACH
+      TextEntry items.30.unit_cost | label: Cost Price | placeholder: — | text: LKR 46,607.48
+      TextEntry items.30.sale_price | label: Selling Price | placeholder: — | text: LKR 64,732.61
+    row
+      TextEntry items.31.product.name | label: Product | text: Steam Iron
+      TextEntry items.31.quantity | label: Quantity | text: 91 EACH
+      TextEntry items.31.unit_cost | label: Cost Price | placeholder: — | text: LKR 15,732.66
+      TextEntry items.31.sale_price | label: Selling Price | placeholder: — | text: LKR 26,665.52
+    row
+      TextEntry items.32.product.name | label: Product | text: Vacuum Cleaner Upright
+      TextEntry items.32.quantity | label: Quantity | text: 47 EACH
+      TextEntry items.32.unit_cost | label: Cost Price | placeholder: — | text: LKR 39,883.56
+      TextEntry items.32.sale_price | label: Selling Price | placeholder: — | text: LKR 69,971.16
+    row
+      TextEntry items.33.product.name | label: Product | text: Toaster 2-Slice
+      TextEntry items.33.quantity | label: Quantity | text: 109 EACH
+      TextEntry items.33.unit_cost | label: Cost Price | placeholder: — | text: LKR 25,623.68
+      TextEntry items.33.sale_price | label: Selling Price | placeholder: — | text: LKR 34,626.59
+    row
+      TextEntry items.34.product.name | label: Product | text: Electric Fan 16in
+      TextEntry items.34.quantity | label: Quantity | text: 146 EACH
+      TextEntry items.34.unit_cost | label: Cost Price | placeholder: — | text: LKR 42,051.48
+      TextEntry items.34.sale_price | label: Selling Price | placeholder: — | text: LKR 63,714.36
+    row
+      TextEntry items.35.product.name | label: Product | text: Hair Dryer 1800W
+      TextEntry items.35.quantity | label: Quantity | text: 135 EACH
+      TextEntry items.35.unit_cost | label: Cost Price | placeholder: — | text: LKR 69,887.57
+      TextEntry items.35.sale_price | label: Selling Price | placeholder: — | text: LKR 93,183.42
+    row
+      TextEntry items.36.product.name | label: Product | text: Basmati Rice 5kg
+      TextEntry items.36.quantity | label: Quantity | text: 45 KG
+      TextEntry items.36.unit_cost | label: Cost Price | placeholder: — | text: LKR 785.34
+      TextEntry items.36.sale_price | label: Selling Price | placeholder: — | text: LKR 1,402.39
+    row
+      TextEntry items.37.product.name | label: Product | text: Red Raw Rice 5kg
+      TextEntry items.37.quantity | label: Quantity | text: 129 KG
+      TextEntry items.37.unit_cost | label: Cost Price | placeholder: — | text: LKR 860.21
+      TextEntry items.37.sale_price | label: Selling Price | placeholder: — | text: LKR 1,211.56
+    row
+      TextEntry items.38.product.name | label: Product | text: Samba Rice 5kg
+      TextEntry items.38.quantity | label: Quantity | text: 102 KG
+      TextEntry items.38.unit_cost | label: Cost Price | placeholder: — | text: LKR 610.06
+      TextEntry items.38.sale_price | label: Selling Price | placeholder: — | text: LKR 983.97
+    row
+      TextEntry items.39.product.name | label: Product | text: Wheat Flour 1kg
+      TextEntry items.39.quantity | label: Quantity | text: 42 KG
+      TextEntry items.39.unit_cost | label: Cost Price | placeholder: — | text: LKR 1,458.46
+      TextEntry items.39.sale_price | label: Selling Price | placeholder: — | text: LKR 2,083.52
+Section | heading: Purchase totals | description: Supplier discounts reduce inventory cost and flow into Gross Profit and Net Profit as goods are sold. | columns: 3
+  TextEntry gross_total | label: Before discounts | placeholder: Incomplete costs | text: LKR 61,715,263.09
+  TextEntry free_discount_total | label: Free quantity saving | text: LKR 0.00
+  TextEntry line_discount_total | label: Unit and line discounts | text: LKR 0.00
+  TextEntry bill_discount_total | label: Bill discounts | text: LKR 0.00
+  TextEntry net_total | label: Net purchase total | placeholder: Incomplete costs | text: LKR 61,715,263.09
+modal barcodeLabels | context: {}
+  heading Barcode Labels
+  description
+  content sum + (this.customQuantities[id] || this.originalQuantities[id] || 0), 0); } const quantities = this.originalQuantities; return this.selectedBarcodes.reduce((sum, id) => sum + (quantities[id] || 0), 0); }, printSelectedBarcodes() { if (this.selectedBarcodes.length === 0) { this.labelError = 'Please select at least one product'; return; } let url = `http://localhost/vellix/grns/1/barcode/print?size=${this.barcodeSize}&copies=${this.barcodeQuantityMode === 'fixed' ? this.barcodeFixedCopies : 1}&show_price=${this.barcodeShowPrice ? 1 : 0}&ids=${this.selectedBarcodes.join(',')}&quantity_mode=${this.barcodeQuantityMode}`; if (this.barcodeQuantityMode === 'custom') { const counts = this.selectedBarcodes.map(id => this.customQuantities[id] || this.originalQuantities[id] || 0).join(','); url += `&counts=${counts}`; } // Add label prices const prices = this.selectedBarcodes.map(id => this.labelPrices[id] || this.originalLabelPrices[id] || 0).join(','); url += `&label_prices=${prices}`; window.open(url, '_blank'); } }" class="p-4"> Product SKU Qty Label Price Novaris X1 Smartphone ELEC-PHN-001 5 EACH Novaris X2 Pro Smartphone ELEC-PHN-002 6 EACH Zentek Spark Smartphone ELEC-PHN-003 12 EACH Zentek Spark Lite Smartphone ELEC-PHN-004 11 EACH Orbiq Vision Smartphone ELEC-PHN-005 5 EACH Halcyon Nova Smartphone ELEC-PHN-006 9 EACH Vantix Edge Smartphone ELEC-PHN-007 4 EACH Vantix Edge Mini Smartphone ELEC-PHN-008 13 EACH Compuform Air 14 Laptop ELEC-LAP-001 10 EACH Compuform Ultra 15 Laptop ELEC-LAP-002 6 EACH Lexbook Pro 13 Laptop ELEC-LAP-003 12 EACH Ridgeline Workstation 16 Laptop ELEC-LAP-004 14 EACH Vertexa Slim 14 Laptop ELEC-LAP-005 8 EACH Compuform Desktop Tower PC ELEC-LAP-006 10 EACH Wireless Earbuds ELEC-AUD-001 137 EACH Bluetooth Speaker Portable ELEC-AUD-002 112 EACH USB-C Cable 1m ELEC-AUD-003 128 EACH Power Bank 10000mAh ELEC-AUD-004 129 EACH Phone Case Clear ELEC-AUD-005 32 EACH Screen Protector Tempered Glass ELEC-AUD-006 68 EACH Car Charger Dual Port ELEC-AUD-007 90 EACH HDMI Cable 2m ELEC-AUD-008 109 EACH Wireless Mouse ELEC-AUD-009 54 EACH Mechanical Keyboard ELEC-AUD-010 130 EACH HD Webcam ELEC-AUD-011 61 EACH Laptop Sleeve 14in ELEC-AUD-012 148 EACH Electric Kettle 1.7L ELEC-APL-001 136 EACH Rice Cooker 1.8L ELEC-APL-002 138 EACH Blender 600W ELEC-APL-003 77 EACH Microwave Oven 20L ELEC-APL-004 75 EACH Air Fryer 4L ELEC-APL-005 57 EACH Steam Iron ELEC-APL-006 91 EACH Vacuum Cleaner Upright ELEC-APL-007 47 EACH Toaster 2-Slice ELEC-APL-008 109 EACH Electric Fan 16in ELEC-APL-009 146 EACH Hair Dryer 1800W ELEC-APL-010 135 EACH Basmati Rice 5kg GRO-RICE-001 45 KG Red Raw Rice 5kg GRO-RICE-002 129 KG Samba Rice 5kg GRO-RICE-003 102 KG Wheat Flour 1kg GRO-RICE-004 42 KG Labels per product One per unit received One per product A fixed number each Custom quantity each Copies each Label size 38 × 25 mm roll 50 × 25 mm roll 50 × 25 mm roll and windows 10 60 × 40 mm roll 100 × 50 mm roll Zebra GT800 (3 per row) A4 sheet (3 × 8) Price on the label Print
+  submit
+modal payment | context: {}
+  heading Payment
+  description
+  content Payment details Amount to pay LKR 61,715,263.09 Payment method Cash Card Bank transfer Cheque Split payment Payment Breakdown Before discounts LKR 61,715,263.09 Free goods saving LKR 0.00 Unit and line discounts LKR 0.00 Bill discounts LKR 0.00 Net purchase total (excluding expenses) LKR 61,715,263.09 No payment details recorded.
+  submit
+modal delete | context: {}
+  heading Delete
+  description Are you sure you would like to do this?
+  content
+  submit Confirm

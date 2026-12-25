@@ -8,6 +8,7 @@ mod run;
 
 pub use column::*;
 pub use filter::*;
+pub use run::{containing, contains_words};
 
 use data::tenancy::Scoped;
 use serde_json::Value;
@@ -104,6 +105,8 @@ pub struct Table {
     pub filters_form: Option<Children>,
     /// Relations to load for the closures' `cx.related(..)`, by their PHP names.
     pub with: Vec<String>,
+    /// More values of each row, by name: SQL written in the code, which may name the table's columns.
+    pub computed: Vec<(String, String)>,
 }
 
 impl Table {
@@ -194,6 +197,14 @@ impl Table {
     #[must_use]
     pub fn with(mut self, relations: impl IntoIterator<Item = &'static str>) -> Self {
         self.with.extend(relations.into_iter().map(str::to_owned));
+        self
+    }
+
+    /// `$query->selectSub($sql, $name)`: a value of each row, for a column of that name, which may
+    /// sort by it, and for the closures. The SQL is written in the code, never input.
+    #[must_use]
+    pub fn computed(mut self, name: impl Into<String>, sql: impl Into<String>) -> Self {
+        self.computed.push((name.into(), sql.into()));
         self
     }
 

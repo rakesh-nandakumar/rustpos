@@ -1,0 +1,64 @@
+url /vellix/app/packaging-products/154/edit
+title Edit Packaging Item
+heading Edit Packaging Item
+subheading
+crumb Packaging & Add-ons | url: /vellix/app/packaging-products
+crumb Edit
+Section | heading: Details | description: Details for a packaging or add-on item (bags, boxes, wrapping). These are ordinary products under the "Packaging & Add-ons" category, kept simple - no photo or barcode. | columns: 2
+  Hidden data.main_category_id | label: Main category id | span: {"default":"hidden"}
+  TextInput data.name | label: Name | required: true | maxLength: 200 | span: full
+  Select data.sub_category_id | label: Type | required: true | helper: The kind of item, e.g. Shopping Bags or Gift Boxes. Only packaging types are offered; you can create a new one right here. | searchable: true | options: 4 2=Gift Boxes; 3=Gift Packing; 4=Other Add-ons; 1=Shopping Bags
+  Select data.base_unit_id | label: Base Unit | required: true | helper: How the item is counted, weighed or measured (e.g. PCS, KG, BOX). | searchable: true | options: 8 2=Box; 1=Each; 5=Kilogram; 6=Litre; 8=Metre; 7=Millilitre; 3=Pair; 4=Set
+  Toggle data.is_active | label: Is active | helper: On: the item can be sold and appears in sale lists. Off: it stays here with its stock, but cannot be sold or picked for new sales until switched back on.
+Section | heading: Description
+  Textarea data.description | label: Description | span: full
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 154
+data.tenant_id = 1
+data.uuid = "01J00000000000003000000229"
+data.name = "Corrugated Carton — Large"
+data.description = null
+data.sku = "PKG-OTHR-003"
+data.barcode = null
+data.image_url = null
+data.vat_rate = "0.00"
+data.markup_percentage = null
+data.default_supplier_price = null
+data.default_selling_price = null
+data.label_price = null
+data.max_discount = null
+data.max_discount_type = "fixed"
+data.main_category_id = 1
+data.sub_category_id = "4"
+data.supplier_id = null
+data.base_unit_id = "1"
+data.is_active = true
+data.is_batch_tracked = false
+data.is_serial_tracked = false
+data.is_expiry_tracked = false
+data.reorder_level = null
+data.reorder_quantity = null
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null
+data.department_id = null
+data.attributes = []
+data.unified_sale_price = "187.20"
+data.lot_rows.l154.cost = "108.000000"
+data.lot_rows.l154.price = "187.20"
+data.lot_rows.l154.limit = null
+data.lot_rows.l154.minimum = null
+data.lot_rows.l154.off = ""
+data.lot_rows.l308.cost = "108.000000"
+data.lot_rows.l308.price = "171.00"
+data.lot_rows.l308.limit = null
+data.lot_rows.l308.minimum = null
+data.lot_rows.l308.off = ""
+data.lot_rows.l462.cost = "108.000000"
+data.lot_rows.l462.price = "180.00"
+data.lot_rows.l462.limit = null
+data.lot_rows.l462.minimum = null
+data.lot_rows.l462.off = ""
+data.new_lots = []

@@ -11,10 +11,18 @@ struct AppSetting;
 impl Fields for AppSetting {
     type Model = data::models::settings::AppSetting;
 
-    const FILLABLE: &'static [&'static str] = &["tenant_id", "sales_order_deadline_warning_days", "sales_order_auto_invoice"];
+    const FILLABLE: &'static [&'static str] = &[
+        "tenant_id",
+        "sales_order_deadline_warning_days",
+        "sales_order_auto_invoice",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::settings::AppSetting>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::settings::AppSetting>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::settings::AppSetting as Row;
 
         match name {
@@ -36,17 +44,29 @@ pub(crate) const APP_SETTING: ModelEntry = ModelEntry {
     fillable: AppSetting::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
-            class: "App\\Models\\Central\\Tenant",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "tenant",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "tenant_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::settings::AppSetting::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Central\\Tenant",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::settings::AppSetting::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<AppSetting>,
     update: kit::update::<AppSetting>,
     force_create: kit::force_create::<AppSetting>,
@@ -61,10 +81,21 @@ struct ApprovalPassword;
 impl Fields for ApprovalPassword {
     type Model = data::models::settings::ApprovalPassword;
 
-    const FILLABLE: &'static [&'static str] = &["tenant_id", "user_id", "category", "password_hash", "last_used_at", "set_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "tenant_id",
+        "user_id",
+        "category",
+        "password_hash",
+        "last_used_at",
+        "set_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::settings::ApprovalPassword>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::settings::ApprovalPassword>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::settings::ApprovalPassword as Row;
 
         match name {
@@ -89,38 +120,76 @@ pub(crate) const APPROVAL_PASSWORD: ModelEntry = ModelEntry {
     fillable: ApprovalPassword::FILLABLE,
     hidden: &["password_hash"],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "user",
-            kind: RelationKind::BelongsTo { foreign_key: "user_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "user_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "setter",
-            kind: RelationKind::BelongsTo { foreign_key: "set_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "set_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "tills",
-            kind: RelationKind::BelongsToMany { pivot: "approval_password_tills", foreign_key: "approval_password_id", related_key: "till_id" },
+            kind: RelationKind::BelongsToMany {
+                pivot: "approval_password_tills",
+                foreign_key: "approval_password_id",
+                related_key: "till_id",
+            },
             class: "App\\Models\\Sales\\Till",
-            limit: Some(|query| query.filter(col("approval_password_tills.tenant_id").eq(data::tenancy::context::current().tenant_id()))),
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            limit: Some(|query| {
+                query.filter(col("approval_password_tills.tenant_id").eq(data::tenancy::context::current().tenant_id()))
+            }),
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::settings::ApprovalPassword::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::settings::ApprovalPassword::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ApprovalPassword>,
     update: kit::update::<ApprovalPassword>,
     force_create: kit::force_create::<ApprovalPassword>,

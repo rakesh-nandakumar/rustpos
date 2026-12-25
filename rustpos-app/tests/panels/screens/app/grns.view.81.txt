@@ -1,0 +1,42 @@
+url /vellix/app/grns/81
+title View Grn
+heading View Grn
+subheading
+crumb Grns | url: /vellix/app/grns
+crumb View
+page action print80 | label: Print 80 mm | icon: heroicon-o-printer | url: /vellix/grns/81/print/thermal80 | newTab: true
+page action printA4 | label: Print A4 | icon: heroicon-o-printer | url: /vellix/grns/81/print/a4 | newTab: true
+page action barcodeLabels | label: Barcode Labels | icon: heroicon-o-tag
+page action payment | label: Payment | icon: heroicon-o-currency-dollar
+Section | columns: 3
+  TextEntry reference | label: GRN Number | placeholder: — | text: GRN-00053
+  TextEntry grn_date | label: GRN Date | placeholder: — | text: Dec 23, 2026
+  TextEntry grn_number | label: Doc # | text: DOC-00081
+  TextEntry branch.name | label: Name | text: Colombo City Store
+  TextEntry supplier.name | label: Name | placeholder: —
+  TextEntry grnStatus.name | label: Status | text: Deleted | badge: true | color: red
+  TextEntry confirmedBy.name | label: Confirmed by | placeholder: — | text: Admin User
+  TextEntry note | label: Note | span: full
+Section | heading: Items
+  RepeatableEntry items | label: Items | columns: 4 | span: full
+    row
+      TextEntry items.0.product.name | label: Product | text: Green Gram 1kg
+      TextEntry items.0.quantity | label: Quantity | text: 8 KG
+      TextEntry items.0.unit_cost | label: Cost Price | placeholder: — | text: LKR 1,214.20
+      TextEntry items.0.sale_price | label: Selling Price | placeholder: — | text: LKR 2,168.21
+Section | heading: Purchase totals | description: Supplier discounts reduce inventory cost and flow into Gross Profit and Net Profit as goods are sold. | columns: 3
+  TextEntry gross_total | label: Before discounts | placeholder: Incomplete costs | text: LKR 9,713.60
+  TextEntry free_discount_total | label: Free quantity saving | text: LKR 0.00
+  TextEntry line_discount_total | label: Unit and line discounts | text: LKR 0.00
+  TextEntry bill_discount_total | label: Bill discounts | text: LKR 0.00
+  TextEntry net_total | label: Net purchase total | placeholder: Incomplete costs | text: LKR 9,713.60
+modal barcodeLabels | context: {}
+  heading Barcode Labels
+  description
+  content sum + (this.customQuantities[id] || this.originalQuantities[id] || 0), 0); } const quantities = this.originalQuantities; return this.selectedBarcodes.reduce((sum, id) => sum + (quantities[id] || 0), 0); }, printSelectedBarcodes() { if (this.selectedBarcodes.length === 0) { this.labelError = 'Please select at least one product'; return; } let url = `http://localhost/vellix/grns/81/barcode/print?size=${this.barcodeSize}&copies=${this.barcodeQuantityMode === 'fixed' ? this.barcodeFixedCopies : 1}&show_price=${this.barcodeShowPrice ? 1 : 0}&ids=${this.selectedBarcodes.join(',')}&quantity_mode=${this.barcodeQuantityMode}`; if (this.barcodeQuantityMode === 'custom') { const counts = this.selectedBarcodes.map(id => this.customQuantities[id] || this.originalQuantities[id] || 0).join(','); url += `&counts=${counts}`; } // Add label prices const prices = this.selectedBarcodes.map(id => this.labelPrices[id] || this.originalLabelPrices[id] || 0).join(','); url += `&label_prices=${prices}`; window.open(url, '_blank'); } }" class="p-4"> Product SKU Qty Label Price Green Gram 1kg GRO-RICE-007 8 KG Labels per product One per unit received One per product A fixed number each Custom quantity each Copies each Label size 38 × 25 mm roll 50 × 25 mm roll 50 × 25 mm roll and windows 10 60 × 40 mm roll 100 × 50 mm roll Zebra GT800 (3 per row) A4 sheet (3 × 8) Price on the label Print
+  submit
+modal payment | context: {}
+  heading Payment
+  description
+  content Payment details Amount to pay LKR 9,713.60 Payment method Cash Card Bank transfer Cheque Split payment Payment Breakdown Before discounts LKR 9,713.60 Free goods saving LKR 0.00 Unit and line discounts LKR 0.00 Bill discounts LKR 0.00 Net purchase total (excluding expenses) LKR 9,713.60 No payment details recorded.
+  submit

@@ -1,0 +1,176 @@
+{
+    "id": "screens/cheque-accounts/edit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "cheque_accounts": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0012-88",
+                        "account_name": null,
+                        "seal_text": null,
+                        "last_cheque_number": null,
+                        "century_printed": 0,
+                        "feed": "cheque",
+                        "offset_x": "0.0",
+                        "offset_y": "0.0",
+                        "field_offsets": null,
+                        "is_active": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cheque_accounts": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.id": 9001,
+                        "modal.0.tenant_id": 1,
+                        "modal.0.bank_key": "boc",
+                        "modal.0.bank_name": "Bank of Ceylon",
+                        "modal.0.account_number": "0012-88",
+                        "modal.0.century_printed": false,
+                        "modal.0.feed": "cheque",
+                        "modal.0.offset_x": 0,
+                        "modal.0.offset_y": 0,
+                        "modal.0.is_active": true,
+                        "modal.0.cheques_count": 0
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.account_number": "The account number field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "edit"
+                    ],
+                    "state": {
+                        "modal.0.bank_key": "cargills",
+                        "modal.0.account_number": "",
+                        "modal.0.century_printed": true,
+                        "modal.0.is_active": false
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.id": null,
+                        "modal.0.tenant_id": null,
+                        "modal.0.bank_key": null,
+                        "modal.0.bank_name": null,
+                        "modal.0.account_number": null,
+                        "modal.0.century_printed": null,
+                        "modal.0.feed": null,
+                        "modal.0.offset_x": null,
+                        "modal.0.offset_y": null,
+                        "modal.0.is_active": null,
+                        "modal.0.cheques_count": null
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cheque_account.updated",
+                    "description": "Cheque Account - Updated on ChequeAccount#9001.",
+                    "subject_type": "App\\Models\\Cheques\\ChequeAccount",
+                    "subject_id": 9001,
+                    "context": "{\"account\": \"0012-88 · Cargills Bank · Galle\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "cheque_accounts": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "bank_key": [
+                            "boc",
+                            "cargills"
+                        ],
+                        "bank_name": [
+                            "Bank of Ceylon",
+                            "Cargills Bank PLC"
+                        ],
+                        "branch_name": [
+                            null,
+                            "Galle"
+                        ],
+                        "last_cheque_number": [
+                            null,
+                            "250"
+                        ],
+                        "century_printed": [
+                            0,
+                            1
+                        ],
+                        "is_active": [
+                            1,
+                            0
+                        ],
+                        "updated_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-06-01 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

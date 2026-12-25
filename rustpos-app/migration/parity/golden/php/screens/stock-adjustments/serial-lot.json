@@ -1,0 +1,56 @@
+{
+    "id": "screens/stock-adjustments/serial-lot",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.product_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.stock_batch_id": "1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.stock_batch_id": "This lot carries serials — bulk-adjusting it would desync the serial ledger. Mark individual serials lost/damaged/written-off from the Serial Numbers page instead."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.adjustment_reason_id": "2",
+                        "data.new_stock": "3"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

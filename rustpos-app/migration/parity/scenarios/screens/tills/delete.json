@@ -1,0 +1,16 @@
+{
+  "id": "screens/tills/delete",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "mask": ["steps.*.exception.message"],
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/tills",
+    "press": [
+      { "mount": "delete", "context": { "recordKey": "1", "table": true } },
+      { "submit": {} },
+      { "mount": "delete", "context": { "recordKey": "2", "table": true } },
+      { "submit": {} }
+    ]
+  } }]
+}

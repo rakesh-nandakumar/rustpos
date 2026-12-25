@@ -28,7 +28,7 @@ async fn text_rows(sql: String) -> laravel::Result<Vec<Vec<Option<String>>>> {
         .collect()
 }
 
-async fn statement(sql: String) -> laravel::Result<()> {
+pub async fn statement(sql: String) -> laravel::Result<()> {
     shared::connection()?.query(db::AssertSqlSafe(sql)).unprepared().await?;
 
     Ok(())

@@ -1,0 +1,23 @@
+url /vellix/app/packaging-products/create
+title Create Packaging Item
+heading Create Packaging Item
+subheading
+crumb Packaging & Add-ons | url: /vellix/app/packaging-products
+crumb Create
+Section | heading: Details | description: Details for a packaging or add-on item (bags, boxes, wrapping). These are ordinary products under the "Packaging & Add-ons" category, kept simple - no photo or barcode. | columns: 2
+  Hidden data.main_category_id | label: Main category id | span: {"default":"hidden"}
+  TextInput data.name | label: Name | required: true | maxLength: 200 | span: full
+  Select data.sub_category_id | label: Type | required: true | helper: The kind of item, e.g. Shopping Bags or Gift Boxes. Only packaging types are offered; you can create a new one right here. | searchable: true | options: 4 2=Gift Boxes; 3=Gift Packing; 4=Other Add-ons; 1=Shopping Bags
+  Select data.base_unit_id | label: Base Unit | required: true | helper: How the item is counted, weighed or measured (e.g. PCS, KG, BOX). | searchable: true | options: 8 2=Box; 1=Each; 5=Kilogram; 6=Litre; 8=Metre; 7=Millilitre; 3=Pair; 4=Set
+  Toggle data.is_active | label: Is active | helper: On: the item can be sold and appears in sale lists. Off: it stays here with its stock, but cannot be sold or picked for new sales until switched back on.
+Section | heading: Description
+  Textarea data.description | label: Description | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.main_category_id = null
+data.name = null
+data.sub_category_id = null
+data.base_unit_id = null
+data.is_active = true
+data.description = null

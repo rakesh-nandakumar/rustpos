@@ -41,6 +41,8 @@ pub async fn admin() -> laravel::Result<User> {
 pub enum Visitor<'a> {
     User(&'a User),
     Operator(&'a CentralAdmin),
+    /// A user who chose a branch in the panel's switcher.
+    UserAt(&'a User, u64),
 }
 
 impl<'a> From<&'a User> for Visitor<'a> {
@@ -59,6 +61,9 @@ impl Visitor<'_> {
     fn sign_in(self, request: TestRequest) -> TestRequest {
         match self {
             Self::User(user) => request.acting_as(user),
+            Self::UserAt(user, branch) => request
+                .acting_as(user)
+                .with_session(json!({ "selected_branch_id": branch })),
             Self::Operator(admin) => {
                 let fingerprint = digest::keyed(admin.password.as_str());
                 request.with_session(json!({ "login_central": { "id": admin.id, "fingerprint": fingerprint } }))
@@ -168,10 +173,17 @@ impl<'a> Page<'a> {
     }
 
     pub fn state(&self) -> Value {
-        let snapshot: Value = serde_json::from_str(self.screen["snapshot"].as_str().expect("a snapshot is a text"))
-            .expect("a snapshot is JSON");
+        self.snapshot()["state"].clone()
+    }
 
-        snapshot["state"].clone()
+    /// The screen's own name, such as `suppliers.relations.products`.
+    pub fn name(&self) -> String {
+        self.snapshot()["screen"].as_str().unwrap_or_default().to_owned()
+    }
+
+    fn snapshot(&self) -> Value {
+        serde_json::from_str(self.screen["snapshot"].as_str().expect("a snapshot is a text"))
+            .expect("a snapshot is JSON")
     }
 }
 
@@ -190,5 +202,62 @@ impl Page<'_> {
     /// The first notification of the last answer.
     pub fn notification(&self) -> &Value {
         &self.screen["effects"]["notifications"][0]
+    }
+}
+
+impl Page<'_> {
+    /// The view of a screen inside this one. A lazy one is asked for, as the browser does.
+    pub async fn embedded(&self, node: &Value) -> Value {
+        self.inner(node).await.screen["view"].clone()
+    }
+
+    /// The screen inside this one.
+    async fn inner(&self, node: &Value) -> Self {
+        let screen = &node["screen"];
+        let mut inner = Self {
+            app: self.app,
+            visitor: self.visitor,
+            panel_url: self.panel_url.clone(),
+            panel: self.panel.clone(),
+            screen: screen.clone(),
+        };
+        if !screen["view"].is_object() {
+            let response = inner.post(json!({}), json!([])).await;
+            response.assert_ok();
+            inner.screen = response.json();
+        }
+
+        inner
+    }
+
+    /// Opens a relation manager's tab.
+    pub async fn relation_manager(&self, key: &str) -> Value {
+        self.open_relation(key).await.screen["view"].clone()
+    }
+
+    /// The open tab of the relation manager that shows this relation.
+    pub async fn into_relation_manager(self, relation: &str) -> Self {
+        let managers = self.screen["view"]["relationManagers"]["items"].as_array();
+        for manager in managers.into_iter().flatten() {
+            let page = self.open_relation(manager["key"].as_str().expect("a key")).await;
+            if page.name().ends_with(relation) {
+                return page;
+            }
+        }
+
+        panic!("no relation manager shows [{relation}]")
+    }
+
+    async fn open_relation(&self, key: &str) -> Self {
+        let response = self.post(json!({ "activeRelationManager": key }), json!([])).await;
+        response.assert_ok();
+        let screen = response.json();
+        let content = &screen["view"]["relationManagers"]["content"][0];
+        let node = match content["keep"] == true {
+            true => &self.screen["view"]["relationManagers"]["content"][0],
+            false => content,
+        };
+
+        self.inner(node).await
     }
 }

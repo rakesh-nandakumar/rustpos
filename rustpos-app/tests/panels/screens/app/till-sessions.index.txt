@@ -1,0 +1,200 @@
+url /vellix/app/till-sessions
+title Till Sessions
+heading Till Sessions
+subheading
+crumb Till Sessions | url: /vellix/app/till-sessions
+crumb List
+table | description: Information Every time a till was opened and closed, newest first: who opened it, the opening float, cash taken and paid out during the shift, what the drawer should have held, what was counted, and any shortage or overage. Open tills show their running figures. All sessions are listed; pick a date range to narrow it to a day, a week or a month. Click a row for the full open-to-close activity, or print any session on the 80mm printer or on A4, or download it as a PDF. Export the list to Excel/CSV, or download the activity report for what the list is showing as a PDF. | search: Search
+  bulk action export | label: Export till sessions | color: gray
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.till_id.value | label: Till | placeholder: All | live: change | options: 6 1=Colombo Front Counter; 2=Colombo Mobile Sales Device; 5=Galle Front Counter; 6=Galle Mobile Sales Device; 3=Kandy Front Counter; 4=Kandy Mobile Sales Device
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.opened_by.value | label: Opened by | placeholder: All | live: change | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+    Group
+      Select tableFilters.state.value | label: Status | placeholder: All | live: change | options: 2 open=Open; closed=Closed
+    Group
+      Select tableFilters.variance_state.value | label: Variance | placeholder: All | live: change | options: 4 any=Short or over; short=Short (less cash than expected); over=Over (more cash than expected); balanced=Balanced
+  column opened_at | label: Opened | sortable: true
+  column till.name | label: Till
+  column state | label: Status
+  column openedBy.name | label: Opened by
+  column closed_at | label: Closed | sortable: true
+  column opening_balance | label: Opening | sortable: true
+  column sales_cash_total | label: Cash sales
+  column expected | label: Expected
+  column closing_balance | label: Counted
+  column variance | label: Variance | sortable: true
+  column sales_total | label: Total sales
+  toggleable closedBy.name | label: Closed by | hidden: true
+  toggleable refunds_total | label: Refunds | hidden: true
+  toggleable cash_in_total | label: Cash in | hidden: true
+  toggleable cash_out_total | label: Cash out | hidden: true
+  toggleable voucher_payout_total | label: Voucher cash-outs | hidden: true
+  toggleable invoice_count | label: Invoices | hidden: true
+  toggleable sales_total | label: Total sales
+  rows 39
+  row 13 | url: /vellix/app/till-sessions/13
+    cell opened_at | text: 21 Dec 2026, 08:30
+    cell till.name | text: Colombo Front Counter | below: Colombo City Store
+    cell state | text: Open | badge: true | color: warning
+    cell openedBy.name | text: Admin User
+    cell closed_at | placeholder: Still open
+    cell opening_balance | text: LKR 432,845.80
+    cell sales_cash_total | text: LKR 0.00
+    cell expected | text: LKR 430,308.45
+    cell closing_balance | placeholder: —
+    cell variance | placeholder: —
+    cell sales_total | text: LKR 0.00
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/13/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/13/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/13/pdf
+  row 39 | url: /vellix/app/till-sessions/39
+    cell opened_at | text: 17 Dec 2026, 08:30
+    cell till.name | text: Galle Front Counter | below: Galle Branch
+    cell state | text: Open | badge: true | color: warning
+    cell openedBy.name | text: Admin User
+    cell closed_at | placeholder: Still open
+    cell opening_balance | text: LKR 403,384.74
+    cell sales_cash_total | text: LKR 0.00
+    cell expected | text: LKR 406,026.51
+    cell closing_balance | placeholder: —
+    cell variance | placeholder: —
+    cell sales_total | text: LKR 0.00
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/39/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/39/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/39/pdf
+  row 26 | url: /vellix/app/till-sessions/26
+    cell opened_at | text: 17 Dec 2026, 08:19
+    cell till.name | text: Kandy Front Counter | below: Kandy Branch
+    cell state | text: Open | badge: true | color: warning
+    cell openedBy.name | text: Admin User
+    cell closed_at | placeholder: Still open
+    cell opening_balance | text: LKR 484,758.87
+    cell sales_cash_total | text: LKR 0.00
+    cell expected | text: LKR 485,298.98
+    cell closing_balance | placeholder: —
+    cell variance | placeholder: —
+    cell sales_total | text: LKR 0.00
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/26/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/26/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/26/pdf
+  row 38 | url: /vellix/app/till-sessions/38
+    cell opened_at | text: 16 Dec 2026, 08:17
+    cell till.name | text: Galle Front Counter | below: Galle Branch
+    cell state | text: Closed | badge: true | color: success
+    cell openedBy.name | text: Admin User
+    cell closed_at | text: 16 Dec 2026, 19:17
+    cell opening_balance | text: LKR 375,153.76
+    cell sales_cash_total | text: LKR 0.00
+    cell expected | text: LKR 376,910.17
+    cell closing_balance | text: LKR 403,384.74
+    cell variance | text: LKR 26,474.57 | color: warning
+    cell sales_total | text: LKR 891.72
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/38/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/38/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/38/pdf
+  row 12 | url: /vellix/app/till-sessions/12
+    cell opened_at | text: 13 Dec 2026, 08:05
+    cell till.name | text: Colombo Front Counter | below: Colombo City Store
+    cell state | text: Closed | badge: true | color: success
+    cell openedBy.name | text: Admin User
+    cell closed_at | text: 13 Dec 2026, 17:05
+    cell opening_balance | text: LKR 421,042.21
+    cell sales_cash_total | text: LKR 7.92
+    cell expected | text: LKR 424,389.18
+    cell closing_balance | text: LKR 432,845.80
+    cell variance | text: LKR 8,456.62 | color: warning
+    cell sales_total | text: LKR 7.92
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/12/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/12/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/12/pdf
+  row 11 | url: /vellix/app/till-sessions/11
+    cell opened_at | text: 11 Dec 2026, 08:24
+    cell till.name | text: Colombo Front Counter | below: Colombo City Store
+    cell state | text: Closed | badge: true | color: success
+    cell openedBy.name | text: Admin User
+    cell closed_at | text: 11 Dec 2026, 17:24
+    cell opening_balance | text: LKR 361,164.82
+    cell sales_cash_total | text: LKR 0.00
+    cell expected | text: LKR 367,921.25
+    cell closing_balance | text: LKR 421,042.21
+    cell variance | text: LKR 53,120.96 | color: warning
+    cell sales_total | text: LKR 1,078.30
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/11/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/11/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/11/pdf
+  row 25 | url: /vellix/app/till-sessions/25
+    cell opened_at | text: 10 Dec 2026, 08:22
+    cell till.name | text: Kandy Front Counter | below: Kandy Branch
+    cell state | text: Closed | badge: true | color: success
+    cell openedBy.name | text: Admin User
+    cell closed_at | text: 10 Dec 2026, 19:22
+    cell opening_balance | text: LKR 437,872.08
+    cell sales_cash_total | text: LKR 0.00
+    cell expected | text: LKR 453,884.54
+    cell closing_balance | text: LKR 484,758.87
+    cell variance | text: LKR 30,874.33 | color: warning
+    cell sales_total | text: LKR 0.00
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/25/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/25/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/25/pdf
+  row 24 | url: /vellix/app/till-sessions/24
+    cell opened_at | text: 08 Dec 2026, 08:19
+    cell till.name | text: Kandy Front Counter | below: Kandy Branch
+    cell state | text: Closed | badge: true | color: success
+    cell openedBy.name | text: Admin User
+    cell closed_at | text: 08 Dec 2026, 16:19
+    cell opening_balance | text: LKR 388,785.36
+    cell sales_cash_total | text: LKR 0.00
+    cell expected | text: LKR 398,017.47
+    cell closing_balance | text: LKR 437,872.08
+    cell variance | text: LKR 39,854.61 | color: warning
+    cell sales_total | text: LKR 0.00
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/24/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/24/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/24/pdf
+  row 10 | url: /vellix/app/till-sessions/10
+    cell opened_at | text: 08 Dec 2026, 08:14
+    cell till.name | text: Colombo Front Counter | below: Colombo City Store
+    cell state | text: Closed | badge: true | color: success
+    cell openedBy.name | text: Admin User
+    cell closed_at | text: 08 Dec 2026, 17:14
+    cell opening_balance | text: LKR 301,706.29
+    cell sales_cash_total | text: LKR 1,125.69
+    cell expected | text: LKR 303,523.79
+    cell closing_balance | text: LKR 361,164.82
+    cell variance | text: LKR 57,641.03 | color: warning
+    cell sales_total | text: LKR 2,251.38
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/10/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/10/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/10/pdf
+  row 37 | url: /vellix/app/till-sessions/37
+    cell opened_at | text: 06 Dec 2026, 08:13
+    cell till.name | text: Galle Front Counter | below: Galle Branch
+    cell state | text: Closed | badge: true | color: success
+    cell openedBy.name | text: Admin User
+    cell closed_at | text: 06 Dec 2026, 18:13
+    cell opening_balance | text: LKR 327,419.77
+    cell sales_cash_total | text: LKR 1,907.00
+    cell expected | text: LKR 332,330.94
+    cell closing_balance | text: LKR 375,153.76
+    cell variance | text: LKR 42,822.82 | color: warning
+    cell sales_total | text: LKR 1,907.00
+    row action group | label: Print | icon: heroicon-o-printer
+      row action print80 | label: Print 80mm | icon: heroicon-o-printer | url: /vellix/till-sessions/37/print/thermal80 | newTab: true
+      row action printA4 | label: Print A4 | icon: heroicon-o-document-text | url: /vellix/till-sessions/37/print/a4 | newTab: true
+      row action downloadPdf | label: Download PDF | icon: heroicon-o-arrow-down-tray | url: /vellix/till-sessions/37/pdf

@@ -1,0 +1,137 @@
+url /vellix/app/roles
+title Roles
+heading Roles
+subheading
+crumb Roles | url: /vellix/app/roles
+crumb List
+page action create | label: New role | url: /vellix/app/roles/create
+widget RoleStatsOverview
+  stat Total roles | value: 7 | description: 7 active
+  stat Active | value: 7 | description: Full admin: 1 | color: success
+  stat System | value: 4 | description: Non-removable, seeded roles | color: gray
+  stat Unassigned | value: 3 | color: warning
+  stat Users with roles | value: 10 | color: gray
+table | description: Information The roles that bundle permissions for your users. Each role shows how many users hold it and how many permissions it grants. Search by name, filter by active or inactive, and click a row to view or edit. Duplicate a role to start from an existing set, or activate/deactivate it — deactivating takes effect on every holder immediately. | search: Search
+  header action print | label: Print | icon: heroicon-o-printer
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    Group
+      Select tableFilters.is_system.value | label: Built-in role | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Name | sortable: true
+  column description | label: Description
+  column is_system | label: System
+  column is_full_admin | label: Full admin
+  column is_active | label: Is active
+  column users_count | label: Members
+  column permissions_count | label: Permissions
+  column updated_at | label: Updated at | sortable: true
+  toggleable updated_at | label: Updated at
+  rows 7
+  row 7 | url: /vellix/app/roles/7
+    cell name | text: Stock Keeper
+    cell description | text: The one who responsible for the complete Inventory
+    cell is_system | icons: heroicon-o-x-circle/danger
+    cell is_full_admin | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell users_count | text: 0
+    cell permissions_count | text: 11
+    cell updated_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/roles/7
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/roles/7/edit
+    row action duplicate | label: Duplicate | icon: heroicon-o-document-duplicate
+    row action toggleActive | label: Deactivate | color: danger
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 6 | url: /vellix/app/roles/6
+    cell name | text: BOSS
+    cell description | text: Owner-level view of all operations and reports.
+    cell is_system | icons: heroicon-o-x-circle/danger
+    cell is_full_admin | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell users_count | text: 0
+    cell permissions_count | text: 61
+    cell updated_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/roles/6
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/roles/6/edit
+    row action duplicate | label: Duplicate | icon: heroicon-o-document-duplicate
+    row action toggleActive | label: Deactivate | color: danger
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 5 | url: /vellix/app/roles/5
+    cell name | text: Cashier
+    cell description | text: Responsible for shop sales and orders.
+    cell is_system | icons: heroicon-o-x-circle/danger
+    cell is_full_admin | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell users_count | text: 0
+    cell permissions_count | text: 79
+    cell updated_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/roles/5
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/roles/5/edit
+    row action duplicate | label: Duplicate | icon: heroicon-o-document-duplicate
+    row action toggleActive | label: Deactivate | color: danger
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 4 | url: /vellix/app/roles/4
+    cell name | text: Sales Person
+    cell description | text: Field sales representative — Sales Orders workflow only (mob...
+    cell is_system | icons: heroicon-o-check-circle/success
+    cell is_full_admin | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell users_count | text: 5
+    cell permissions_count | text: 27
+    cell updated_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/roles/4
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/roles/4/edit
+    row action duplicate | label: Duplicate | icon: heroicon-o-document-duplicate
+    row action toggleActive | label: Deactivate | color: danger
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 3 | url: /vellix/app/roles/3
+    cell name | text: Auditor
+    cell description | text: Read-only access to reports and audit logs.
+    cell is_system | icons: heroicon-o-check-circle/success
+    cell is_full_admin | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell users_count | text: 1
+    cell permissions_count | text: 37
+    cell updated_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/roles/3
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/roles/3/edit
+    row action duplicate | label: Duplicate | icon: heroicon-o-document-duplicate
+    row action toggleActive | label: Deactivate | color: danger
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 2 | url: /vellix/app/roles/2
+    cell name | text: Manager
+    cell description | text: Operational manager with broad access.
+    cell is_system | icons: heroicon-o-check-circle/success
+    cell is_full_admin | icons: heroicon-o-x-circle/danger
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell users_count | text: 3
+    cell permissions_count | text: 113
+    cell updated_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/roles/2
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/roles/2/edit
+    row action duplicate | label: Duplicate | icon: heroicon-o-document-duplicate
+    row action toggleActive | label: Deactivate | color: danger
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+  row 1 | url: /vellix/app/roles/1
+    cell name | text: Full Administrator
+    cell description | text: Technical support users
+    cell is_system | icons: heroicon-o-check-circle/success
+    cell is_full_admin | icons: heroicon-o-check-circle/success
+    cell is_active | icons: heroicon-o-check-circle/success
+    cell users_count | text: 1
+    cell permissions_count | text: 345
+    cell updated_at | text: Dec 23, 2026 09:00:00
+    row action view | label: View | url: /vellix/app/roles/1
+    row action edit | label: Edit | icon: heroicon-solid-pencil-square | color: primary | url: /vellix/app/roles/1/edit
+    row action duplicate | label: Duplicate | icon: heroicon-o-document-duplicate
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal toggleActive | context: {"table":true,"recordKey":"7"}
+  heading Deactivate
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+modal delete | context: {"table":true,"recordKey":"7"}
+  heading Delete Stock Keeper
+  description Are you sure you would like to do this?
+  content
+  submit Delete

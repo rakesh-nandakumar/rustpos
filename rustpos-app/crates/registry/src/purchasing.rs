@@ -11,10 +11,29 @@ struct PurchaseOrder;
 impl Fields for PurchaseOrder {
     type Model = data::models::purchasing::PurchaseOrder;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "po_number", "supplier_id", "branch_id", "status_id", "confirmed_by", "confirmed_at", "expected_date", "notes", "ai_generated", "ai_summary", "created_by", "updated_by", "deleted_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "po_number",
+        "supplier_id",
+        "branch_id",
+        "status_id",
+        "confirmed_by",
+        "confirmed_at",
+        "expected_date",
+        "notes",
+        "ai_generated",
+        "ai_summary",
+        "created_by",
+        "updated_by",
+        "deleted_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::PurchaseOrder>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::PurchaseOrder>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::PurchaseOrder as Row;
 
         match name {
@@ -48,83 +67,158 @@ pub(crate) const PURCHASE_ORDER: ModelEntry = ModelEntry {
     key: "id",
     fillable: PurchaseOrder::FILLABLE,
     hidden: &[],
-    casts: &[
-        ("ai_summary", Cast::Array),
-    ],
+    casts: &[("ai_summary", Cast::Array)],
+    dates: &["expected_date"],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "branch",
-            kind: RelationKind::BelongsTo { foreign_key: "branch_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "branch_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "status",
-            kind: RelationKind::BelongsTo { foreign_key: "status_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "status_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\Status",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "confirmedBy",
-            kind: RelationKind::BelongsTo { foreign_key: "confirmed_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "confirmed_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "items",
-            kind: RelationKind::HasMany { foreign_key: "purchase_order_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "purchase_order_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Purchasing\\PurchaseOrderItem",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "grns",
-            kind: RelationKind::HasMany { foreign_key: "purchase_order_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "purchase_order_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Inventory\\Grn",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::PurchaseOrder::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::PurchaseOrder::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<PurchaseOrder>,
     update: kit::update::<PurchaseOrder>,
     force_create: kit::force_create::<PurchaseOrder>,
@@ -139,10 +233,25 @@ struct PurchaseOrderItem;
 impl Fields for PurchaseOrderItem {
     type Model = data::models::purchasing::PurchaseOrderItem;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "purchase_order_id", "product_id", "unit_id", "ordered_quantity", "received_quantity", "unit_cost", "ai_recommended_quantity", "ai_reason", "created_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "purchase_order_id",
+        "product_id",
+        "unit_id",
+        "ordered_quantity",
+        "received_quantity",
+        "unit_cost",
+        "ai_recommended_quantity",
+        "ai_reason",
+        "created_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::PurchaseOrderItem>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::PurchaseOrderItem>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::PurchaseOrderItem as Row;
 
         match name {
@@ -171,41 +280,74 @@ pub(crate) const PURCHASE_ORDER_ITEM: ModelEntry = ModelEntry {
     key: "id",
     fillable: PurchaseOrderItem::FILLABLE,
     hidden: &[],
-    casts: &[
-        ("ai_reason", Cast::Array),
-    ],
+    casts: &[("ai_reason", Cast::Array)],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "purchaseOrder",
-            kind: RelationKind::BelongsTo { foreign_key: "purchase_order_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "purchase_order_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\PurchaseOrder",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "product",
-            kind: RelationKind::BelongsTo { foreign_key: "product_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "product_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "unit",
-            kind: RelationKind::BelongsTo { foreign_key: "unit_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "unit_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\UnitOfMeasure",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::PurchaseOrderItem::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::PurchaseOrderItem::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<PurchaseOrderItem>,
     update: kit::update::<PurchaseOrderItem>,
     force_create: kit::force_create::<PurchaseOrderItem>,
@@ -220,10 +362,45 @@ struct Supplier;
 impl Fields for Supplier {
     type Model = data::models::purchasing::Supplier;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "name", "code", "business_name", "category", "city", "registration_number", "tax_number", "phone", "fax", "email", "website", "payment_terms_id", "lead_time_days", "credit_limit", "outstanding_balance", "opening_balance", "opening_balance_type", "status_id", "is_blacklisted", "blacklisted_reason", "blacklisted_at", "blacklisted_by", "notes", "created_by", "updated_by", "deleted_by", "cheque_maturity_period", "cheque_maturity_custom_value", "cheque_maturity_custom_unit"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "name",
+        "code",
+        "business_name",
+        "category",
+        "city",
+        "registration_number",
+        "tax_number",
+        "phone",
+        "fax",
+        "email",
+        "website",
+        "payment_terms_id",
+        "lead_time_days",
+        "credit_limit",
+        "outstanding_balance",
+        "opening_balance",
+        "opening_balance_type",
+        "status_id",
+        "is_blacklisted",
+        "blacklisted_reason",
+        "blacklisted_at",
+        "blacklisted_by",
+        "notes",
+        "created_by",
+        "updated_by",
+        "deleted_by",
+        "cheque_maturity_period",
+        "cheque_maturity_custom_value",
+        "cheque_maturity_custom_unit",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::Supplier>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::Supplier>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::Supplier as Row;
 
         match name {
@@ -277,136 +454,269 @@ pub(crate) const SUPPLIER: ModelEntry = ModelEntry {
     fillable: Supplier::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "paymentTerms",
-            kind: RelationKind::BelongsTo { foreign_key: "payment_terms_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "payment_terms_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\PaymentTerm",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "status",
-            kind: RelationKind::BelongsTo { foreign_key: "status_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "status_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\Status",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "blacklistedBy",
-            kind: RelationKind::BelongsTo { foreign_key: "blacklisted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "blacklisted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "contacts",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Purchasing\\SupplierContact",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "addresses",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Purchasing\\SupplierAddress",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "bankAccounts",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Purchasing\\SupplierBankAccount",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "ledgers",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Purchasing\\SupplierLedger",
             limit: Some(|query| query.order_by(col("supplier_ledgers.created_at").desc())),
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "supplierPayments",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Purchasing\\SupplierPayment",
             limit: Some(|query| query.order_by(col("supplier_payments.payment_date").desc())),
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "invoices",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Purchasing\\SupplierInvoice",
             limit: Some(|query| query.order_by(col("supplier_invoices.invoice_date").desc())),
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "documents",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Inventory\\SupplierDocument",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "grns",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Inventory\\Grn",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "returnGrns",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Inventory\\ReturnGrn",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "purchaseOrders",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Purchasing\\PurchaseOrder",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "products",
-            kind: RelationKind::HasMany { foreign_key: "supplier_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "supplier_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::Supplier::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::Supplier::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<Supplier>,
     update: kit::update::<Supplier>,
     force_create: kit::force_create::<Supplier>,
@@ -421,10 +731,23 @@ struct SupplierAddress;
 impl Fields for SupplierAddress {
     type Model = data::models::purchasing::SupplierAddress;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "supplier_id", "address_type_id", "street_line1", "street_line2", "city_id", "is_primary", "created_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "supplier_id",
+        "address_type_id",
+        "street_line1",
+        "street_line2",
+        "city_id",
+        "is_primary",
+        "created_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::SupplierAddress>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::SupplierAddress>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::SupplierAddress as Row;
 
         match name {
@@ -452,38 +775,73 @@ pub(crate) const SUPPLIER_ADDRESS: ModelEntry = ModelEntry {
     fillable: SupplierAddress::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "addressType",
-            kind: RelationKind::BelongsTo { foreign_key: "address_type_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "address_type_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\SupplierAddressType",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "city",
-            kind: RelationKind::BelongsTo { foreign_key: "city_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "city_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Geo\\City",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::SupplierAddress::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::SupplierAddress::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<SupplierAddress>,
     update: kit::update::<SupplierAddress>,
     force_create: kit::force_create::<SupplierAddress>,
@@ -498,10 +856,23 @@ struct SupplierBankAccount;
 impl Fields for SupplierBankAccount {
     type Model = data::models::purchasing::SupplierBankAccount;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "supplier_id", "bank_name", "branch_name", "account_number", "account_holder", "is_primary", "created_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "supplier_id",
+        "bank_name",
+        "branch_name",
+        "account_number",
+        "account_holder",
+        "is_primary",
+        "created_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::SupplierBankAccount>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::SupplierBankAccount>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::SupplierBankAccount as Row;
 
         match name {
@@ -529,24 +900,45 @@ pub(crate) const SUPPLIER_BANK_ACCOUNT: ModelEntry = ModelEntry {
     fillable: SupplierBankAccount::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::SupplierBankAccount::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::SupplierBankAccount::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<SupplierBankAccount>,
     update: kit::update::<SupplierBankAccount>,
     force_create: kit::force_create::<SupplierBankAccount>,
@@ -561,10 +953,23 @@ struct SupplierContact;
 impl Fields for SupplierContact {
     type Model = data::models::purchasing::SupplierContact;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "supplier_id", "name", "designation", "phone", "email", "is_primary", "created_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "supplier_id",
+        "name",
+        "designation",
+        "phone",
+        "email",
+        "is_primary",
+        "created_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::SupplierContact>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::SupplierContact>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::SupplierContact as Row;
 
         match name {
@@ -592,24 +997,45 @@ pub(crate) const SUPPLIER_CONTACT: ModelEntry = ModelEntry {
     fillable: SupplierContact::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::SupplierContact::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::SupplierContact::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<SupplierContact>,
     update: kit::update::<SupplierContact>,
     force_create: kit::force_create::<SupplierContact>,
@@ -624,10 +1050,20 @@ struct SupplierInvoice;
 impl Fields for SupplierInvoice {
     type Model = data::models::purchasing::SupplierInvoice;
 
-    const FILLABLE: &'static [&'static str] = &["supplier_id", "invoice_date", "invoice_number", "total_value", "created_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "supplier_id",
+        "invoice_date",
+        "invoice_number",
+        "total_value",
+        "created_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::SupplierInvoice>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::SupplierInvoice>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::SupplierInvoice as Row;
 
         match name {
@@ -652,31 +1088,59 @@ pub(crate) const SUPPLIER_INVOICE: ModelEntry = ModelEntry {
     fillable: SupplierInvoice::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["invoice_date"],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::SupplierInvoice::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::SupplierInvoice::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<SupplierInvoice>,
     update: kit::update::<SupplierInvoice>,
     force_create: kit::force_create::<SupplierInvoice>,
@@ -691,10 +1155,25 @@ struct SupplierLedger;
 impl Fields for SupplierLedger {
     type Model = data::models::purchasing::SupplierLedger;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "supplier_id", "reference_type", "reference_id", "reference_number", "ledger_entry_type_id", "amount", "balance_after", "note", "created_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "supplier_id",
+        "reference_type",
+        "reference_id",
+        "reference_number",
+        "ledger_entry_type_id",
+        "amount",
+        "balance_after",
+        "note",
+        "created_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::SupplierLedger>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::SupplierLedger>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::SupplierLedger as Row;
 
         match name {
@@ -723,38 +1202,73 @@ pub(crate) const SUPPLIER_LEDGER: ModelEntry = ModelEntry {
     fillable: SupplierLedger::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "entryType",
-            kind: RelationKind::BelongsTo { foreign_key: "ledger_entry_type_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "ledger_entry_type_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\LedgerEntryType",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "createdBy",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::SupplierLedger::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::SupplierLedger::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<SupplierLedger>,
     update: kit::update::<SupplierLedger>,
     force_create: kit::force_create::<SupplierLedger>,
@@ -769,10 +1283,41 @@ struct SupplierPayment;
 impl Fields for SupplierPayment {
     type Model = data::models::purchasing::SupplierPayment;
 
-    const FILLABLE: &'static [&'static str] = &["branch_id", "supplier_id", "grn_id", "payment_method_id", "payment_number", "amount", "payment_date", "status", "settled_date", "reference", "invoice_reference", "payee", "bank_name", "bank_account", "cheque_number", "cheque_bank", "cheque_branch", "cheque_date", "active_cheque_key", "status_reason", "notes", "custom_fields", "attachment_path", "created_at", "updated_at", "deleted_at"];
+    const FILLABLE: &'static [&'static str] = &[
+        "branch_id",
+        "supplier_id",
+        "grn_id",
+        "payment_method_id",
+        "payment_number",
+        "amount",
+        "payment_date",
+        "status",
+        "settled_date",
+        "reference",
+        "invoice_reference",
+        "payee",
+        "bank_name",
+        "bank_account",
+        "cheque_number",
+        "cheque_bank",
+        "cheque_branch",
+        "cheque_date",
+        "active_cheque_key",
+        "status_reason",
+        "notes",
+        "custom_fields",
+        "attachment_path",
+        "created_at",
+        "updated_at",
+        "deleted_at",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::purchasing::SupplierPayment>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::purchasing::SupplierPayment>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::purchasing::SupplierPayment as Row;
 
         match name {
@@ -818,69 +1363,130 @@ pub(crate) const SUPPLIER_PAYMENT: ModelEntry = ModelEntry {
     key: "id",
     fillable: SupplierPayment::FILLABLE,
     hidden: &[],
-    casts: &[
-        ("custom_fields", Cast::Array),
-    ],
+    casts: &[("custom_fields", Cast::Array)],
+    dates: &["payment_date", "settled_date", "cheque_date"],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "paymentMethod",
-            kind: RelationKind::BelongsTo { foreign_key: "payment_method_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "payment_method_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\PaymentMethod",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "grn",
-            kind: RelationKind::BelongsTo { foreign_key: "grn_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "grn_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Inventory\\Grn",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "branch",
-            kind: RelationKind::BelongsTo { foreign_key: "branch_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "branch_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::purchasing::SupplierPayment::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::purchasing::SupplierPayment::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<SupplierPayment>,
     update: kit::update::<SupplierPayment>,
     force_create: kit::force_create::<SupplierPayment>,

@@ -1,0 +1,30 @@
+{
+  "id": "screens/damages/serials",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/damages/create",
+        "press": [
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "1" } },
+          { "set": { "data.damage_reason_id": "4", "data.unit_cost": "1500" } },
+          { "set": { "data.serial_ids": ["1", "2"] }, "call": "create" }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/damages",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "17", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

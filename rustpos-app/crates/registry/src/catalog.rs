@@ -14,7 +14,11 @@ impl Fields for BundleItem {
     const FILLABLE: &'static [&'static str] = &["uuid", "bundle_id", "product_id", "quantity", "unit_id", "created_by"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::BundleItem>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::BundleItem>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::BundleItem as Row;
 
         match name {
@@ -40,38 +44,69 @@ pub(crate) const BUNDLE_ITEM: ModelEntry = ModelEntry {
     fillable: BundleItem::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "bundle",
-            kind: RelationKind::BelongsTo { foreign_key: "bundle_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "bundle_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\ProductBundle",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "product",
-            kind: RelationKind::BelongsTo { foreign_key: "product_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "product_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "unit",
-            kind: RelationKind::BelongsTo { foreign_key: "unit_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "unit_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\UnitOfMeasure",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::catalog::BundleItem::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move { Ok(data::models::catalog::BundleItem::scoped_without(without).await?.into()) })
+    },
     create: kit::create::<BundleItem>,
     update: kit::update::<BundleItem>,
     force_create: kit::force_create::<BundleItem>,
@@ -86,10 +121,21 @@ struct MainCategory;
 impl Fields for MainCategory {
     type Model = data::models::catalog::MainCategory;
 
-    const FILLABLE: &'static [&'static str] = &["department_id", "name", "sort_code", "description", "is_active", "is_system"];
+    const FILLABLE: &'static [&'static str] = &[
+        "department_id",
+        "name",
+        "sort_code",
+        "description",
+        "is_active",
+        "is_system",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::MainCategory>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::MainCategory>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::MainCategory as Row;
 
         match name {
@@ -119,59 +165,115 @@ pub(crate) const MAIN_CATEGORY: ModelEntry = ModelEntry {
     fillable: MainCategory::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "subCategories",
-            kind: RelationKind::HasMany { foreign_key: "main_category_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "main_category_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\SubCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "products",
-            kind: RelationKind::HasMany { foreign_key: "main_category_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "main_category_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "department",
-            kind: RelationKind::BelongsTo { foreign_key: "department_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "department_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Department",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::catalog::MainCategory::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::catalog::MainCategory::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<MainCategory>,
     update: kit::update::<MainCategory>,
     force_create: kit::force_create::<MainCategory>,
@@ -186,10 +288,39 @@ struct Product;
 impl Fields for Product {
     type Model = data::models::catalog::Product;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "name", "description", "sku", "barcode", "image_url", "vat_rate", "markup_percentage", "default_supplier_price", "default_selling_price", "label_price", "max_discount", "max_discount_type", "main_category_id", "sub_category_id", "supplier_id", "base_unit_id", "is_active", "is_batch_tracked", "is_serial_tracked", "is_expiry_tracked", "reorder_level", "reorder_quantity", "department_id"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "name",
+        "description",
+        "sku",
+        "barcode",
+        "image_url",
+        "vat_rate",
+        "markup_percentage",
+        "default_supplier_price",
+        "default_selling_price",
+        "label_price",
+        "max_discount",
+        "max_discount_type",
+        "main_category_id",
+        "sub_category_id",
+        "supplier_id",
+        "base_unit_id",
+        "is_active",
+        "is_batch_tracked",
+        "is_serial_tracked",
+        "is_expiry_tracked",
+        "reorder_level",
+        "reorder_quantity",
+        "department_id",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::Product>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::Product>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::Product as Row;
 
         match name {
@@ -237,119 +368,232 @@ pub(crate) const PRODUCT: ModelEntry = ModelEntry {
     fillable: Product::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "mainCategory",
-            kind: RelationKind::BelongsTo { foreign_key: "main_category_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "main_category_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\MainCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "subCategory",
-            kind: RelationKind::BelongsTo { foreign_key: "sub_category_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "sub_category_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\SubCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "branchStock",
-            kind: RelationKind::HasMany { foreign_key: "product_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "product_id",
+                local_key: "id",
+            },
             class: "App\\Models\\BranchStock",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "baseUnit",
-            kind: RelationKind::BelongsTo { foreign_key: "base_unit_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "base_unit_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\UnitOfMeasure",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "department",
-            kind: RelationKind::BelongsTo { foreign_key: "department_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "department_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Department",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "units",
-            kind: RelationKind::HasMany { foreign_key: "product_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "product_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\ProductUnit",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "supplierPrice",
-            kind: RelationKind::HasOne { foreign_key: "product_id", local_key: "id" },
+            kind: RelationKind::HasOne {
+                foreign_key: "product_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\ProductSupplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "lots",
-            kind: RelationKind::HasMany { foreign_key: "product_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "product_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Inventory\\StockBatch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "serials",
-            kind: RelationKind::HasMany { foreign_key: "product_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "product_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Inventory\\ProductSerial",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "grnItems",
-            kind: RelationKind::HasMany { foreign_key: "product_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "product_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Inventory\\GrnItem",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "attributes",
-            kind: RelationKind::HasMany { foreign_key: "product_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "product_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\ProductAttribute",
             limit: Some(|query| query.order_by(col("product_attributes.sort_order").asc())),
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
     query: |without| Box::pin(async move { Ok(data::models::catalog::Product::scoped_without(without).await?.into()) }),
@@ -370,7 +614,11 @@ impl Fields for ProductAttribute {
     const FILLABLE: &'static [&'static str] = &["product_id", "key", "value", "sort_order"];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::ProductAttribute>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::ProductAttribute>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::ProductAttribute as Row;
 
         match name {
@@ -393,17 +641,29 @@ pub(crate) const PRODUCT_ATTRIBUTE: ModelEntry = ModelEntry {
     fillable: ProductAttribute::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
-    relations: &[
-        Relation {
-            name: "product",
-            kind: RelationKind::BelongsTo { foreign_key: "product_id", owner_key: "id" },
-            class: "App\\Models\\Catalog\\Product",
-            limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+    relations: &[Relation {
+        name: "product",
+        kind: RelationKind::BelongsTo {
+            foreign_key: "product_id",
+            owner_key: "id",
         },
-    ],
-    query: |without| Box::pin(async move { Ok(data::models::catalog::ProductAttribute::scoped_without(without).await?.into()) }),
+        class: "App\\Models\\Catalog\\Product",
+        limit: None,
+        without: Without {
+            tenant: false,
+            branch: false,
+            soft_deletes: false,
+        },
+    }],
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::catalog::ProductAttribute::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ProductAttribute>,
     update: kit::update::<ProductAttribute>,
     force_create: kit::force_create::<ProductAttribute>,
@@ -418,10 +678,28 @@ struct ProductBundle;
 impl Fields for ProductBundle {
     type Model = data::models::catalog::ProductBundle;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "name", "sku", "description", "sale_price", "image_url", "branch_id", "is_active", "starts_at", "ends_at", "created_by", "updated_by", "deleted_by"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "name",
+        "sku",
+        "description",
+        "sale_price",
+        "image_url",
+        "branch_id",
+        "is_active",
+        "starts_at",
+        "ends_at",
+        "created_by",
+        "updated_by",
+        "deleted_by",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::ProductBundle>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::ProductBundle>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::ProductBundle as Row;
 
         match name {
@@ -455,52 +733,101 @@ pub(crate) const PRODUCT_BUNDLE: ModelEntry = ModelEntry {
     fillable: ProductBundle::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &["starts_at", "ends_at"],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "branch",
-            kind: RelationKind::BelongsTo { foreign_key: "branch_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "branch_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Branch",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "items",
-            kind: RelationKind::HasMany { foreign_key: "bundle_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "bundle_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\BundleItem",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::catalog::ProductBundle::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::catalog::ProductBundle::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ProductBundle>,
     update: kit::update::<ProductBundle>,
     force_create: kit::force_create::<ProductBundle>,
@@ -515,10 +842,23 @@ struct ProductSupplier;
 impl Fields for ProductSupplier {
     type Model = data::models::catalog::ProductSupplier;
 
-    const FILLABLE: &'static [&'static str] = &["product_id", "supplier_id", "supplier_price", "sale_price", "created_by", "updated_by", "max_discount", "max_discount_type"];
+    const FILLABLE: &'static [&'static str] = &[
+        "product_id",
+        "supplier_id",
+        "supplier_price",
+        "sale_price",
+        "created_by",
+        "updated_by",
+        "max_discount",
+        "max_discount_type",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::ProductSupplier>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::ProductSupplier>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::ProductSupplier as Row;
 
         match name {
@@ -546,45 +886,87 @@ pub(crate) const PRODUCT_SUPPLIER: ModelEntry = ModelEntry {
     fillable: ProductSupplier::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "product",
-            kind: RelationKind::BelongsTo { foreign_key: "product_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "product_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "supplier",
-            kind: RelationKind::BelongsTo { foreign_key: "supplier_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "supplier_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Purchasing\\Supplier",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::catalog::ProductSupplier::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::catalog::ProductSupplier::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ProductSupplier>,
     update: kit::update::<ProductSupplier>,
     force_create: kit::force_create::<ProductSupplier>,
@@ -599,10 +981,22 @@ struct ProductUnit;
 impl Fields for ProductUnit {
     type Model = data::models::catalog::ProductUnit;
 
-    const FILLABLE: &'static [&'static str] = &["uuid", "product_id", "unit_id", "conversion_factor", "sale_price", "barcode", "is_default_sale_unit"];
+    const FILLABLE: &'static [&'static str] = &[
+        "uuid",
+        "product_id",
+        "unit_id",
+        "conversion_factor",
+        "sale_price",
+        "barcode",
+        "is_default_sale_unit",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::ProductUnit>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::ProductUnit>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::ProductUnit as Row;
 
         match name {
@@ -633,52 +1027,101 @@ pub(crate) const PRODUCT_UNIT: ModelEntry = ModelEntry {
     fillable: ProductUnit::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "product",
-            kind: RelationKind::BelongsTo { foreign_key: "product_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "product_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "unit",
-            kind: RelationKind::BelongsTo { foreign_key: "unit_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "unit_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\UnitOfMeasure",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::catalog::ProductUnit::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::catalog::ProductUnit::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<ProductUnit>,
     update: kit::update::<ProductUnit>,
     force_create: kit::force_create::<ProductUnit>,
@@ -693,10 +1136,22 @@ struct SubCategory;
 impl Fields for SubCategory {
     type Model = data::models::catalog::SubCategory;
 
-    const FILLABLE: &'static [&'static str] = &["main_category_id", "department_id", "name", "sort_code", "default_base_unit_id", "description", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "main_category_id",
+        "department_id",
+        "name",
+        "sort_code",
+        "default_base_unit_id",
+        "description",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::SubCategory>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::SubCategory>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::SubCategory as Row;
 
         match name {
@@ -727,66 +1182,129 @@ pub(crate) const SUB_CATEGORY: ModelEntry = ModelEntry {
     fillable: SubCategory::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: true,
     relations: &[
         Relation {
             name: "department",
-            kind: RelationKind::BelongsTo { foreign_key: "department_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "department_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Department",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "mainCategory",
-            kind: RelationKind::BelongsTo { foreign_key: "main_category_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "main_category_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\MainCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "products",
-            kind: RelationKind::HasMany { foreign_key: "sub_category_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "sub_category_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "defaultBaseUnit",
-            kind: RelationKind::BelongsTo { foreign_key: "default_base_unit_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "default_base_unit_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\UnitOfMeasure",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "deleter",
-            kind: RelationKind::BelongsTo { foreign_key: "deleted_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "deleted_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::catalog::SubCategory::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::catalog::SubCategory::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<SubCategory>,
     update: kit::update::<SubCategory>,
     force_create: kit::force_create::<SubCategory>,
@@ -801,10 +1319,26 @@ struct UnlistedItemCode;
 impl Fields for UnlistedItemCode {
     type Model = data::models::catalog::UnlistedItemCode;
 
-    const FILLABLE: &'static [&'static str] = &["code", "name", "department_id", "main_category_id", "sub_category_id", "unit_id", "default_price", "default_discount_type", "default_discount_value", "product_id", "is_active"];
+    const FILLABLE: &'static [&'static str] = &[
+        "code",
+        "name",
+        "department_id",
+        "main_category_id",
+        "sub_category_id",
+        "unit_id",
+        "default_price",
+        "default_discount_type",
+        "default_discount_value",
+        "product_id",
+        "is_active",
+    ];
     const HASHED: &'static [&'static str] = &[];
 
-    fn set(columns: &mut Assignments<data::models::catalog::UnlistedItemCode>, name: &str, value: &Value) -> laravel::Result<()> {
+    fn set(
+        columns: &mut Assignments<data::models::catalog::UnlistedItemCode>,
+        name: &str,
+        value: &Value,
+    ) -> laravel::Result<()> {
         use data::models::catalog::UnlistedItemCode as Row;
 
         match name {
@@ -837,73 +1371,143 @@ pub(crate) const UNLISTED_ITEM_CODE: ModelEntry = ModelEntry {
     fillable: UnlistedItemCode::FILLABLE,
     hidden: &[],
     casts: &[],
+    dates: &[],
     soft_deletes: false,
     relations: &[
         Relation {
             name: "department",
-            kind: RelationKind::BelongsTo { foreign_key: "department_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "department_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Department",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "mainCategory",
-            kind: RelationKind::BelongsTo { foreign_key: "main_category_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "main_category_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\MainCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "subCategory",
-            kind: RelationKind::BelongsTo { foreign_key: "sub_category_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "sub_category_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\SubCategory",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "unit",
-            kind: RelationKind::BelongsTo { foreign_key: "unit_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "unit_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Lookups\\UnitOfMeasure",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "product",
-            kind: RelationKind::BelongsTo { foreign_key: "product_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "product_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Catalog\\Product",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: true },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: true,
+            },
         },
         Relation {
             name: "invoiceItems",
-            kind: RelationKind::HasMany { foreign_key: "unlisted_item_code_id", local_key: "id" },
+            kind: RelationKind::HasMany {
+                foreign_key: "unlisted_item_code_id",
+                local_key: "id",
+            },
             class: "App\\Models\\Sales\\InvoiceItem",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "creator",
-            kind: RelationKind::BelongsTo { foreign_key: "created_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "created_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "updater",
-            kind: RelationKind::BelongsTo { foreign_key: "updated_by", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "updated_by",
+                owner_key: "id",
+            },
             class: "App\\Models\\User",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
         Relation {
             name: "tenant",
-            kind: RelationKind::BelongsTo { foreign_key: "tenant_id", owner_key: "id" },
+            kind: RelationKind::BelongsTo {
+                foreign_key: "tenant_id",
+                owner_key: "id",
+            },
             class: "App\\Models\\Central\\Tenant",
             limit: None,
-            without: Without { tenant: false, branch: false, soft_deletes: false },
+            without: Without {
+                tenant: false,
+                branch: false,
+                soft_deletes: false,
+            },
         },
     ],
-    query: |without| Box::pin(async move { Ok(data::models::catalog::UnlistedItemCode::scoped_without(without).await?.into()) }),
+    query: |without| {
+        Box::pin(async move {
+            Ok(data::models::catalog::UnlistedItemCode::scoped_without(without)
+                .await?
+                .into())
+        })
+    },
     create: kit::create::<UnlistedItemCode>,
     update: kit::update::<UnlistedItemCode>,
     force_create: kit::force_create::<UnlistedItemCode>,

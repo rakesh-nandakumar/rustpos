@@ -5,6 +5,7 @@ use data::tenancy::context;
 use data::tenancy::scope::Without;
 
 use crate::cx::Cx;
+use crate::export::Exporter;
 use crate::page::{Page, RelationManager};
 use crate::query::Query;
 use crate::record::Record;
@@ -26,8 +27,8 @@ pub struct Config {
     pub module: &'static str,
     pub record_title: Option<&'static str>,
     pub navigation: Option<Navigation>,
-    /// The exporter's name in the panel: `$exporter`.
-    pub exporter: Option<&'static str>,
+    /// `$exporter`.
+    pub exporter: Option<&'static dyn Exporter>,
 }
 
 /// An item of the panel's menu.

@@ -4,8 +4,8 @@
 //! Money is read from the stored invoice, not recalculated: VAT is fixed on the line totals
 //! before the invoice-level discount is taken off.
 
-use serde::{Deserialize, Serialize};
 use laravel::time::civil::DateTime;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use super::invoice_barcode;

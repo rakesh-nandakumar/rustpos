@@ -1,4 +1,4 @@
-//! `PurgeGraph`: how a tenant's tables hang together, read from the database's own foreign keys
+//! `App\Services\Tenancy\DataPurge\PurgeGraph`: how a tenant's tables hang together, read from the database's own foreign keys
 //! and adjusted by [`purge_config`](super::purge_config).
 
 use std::collections::HashMap;
@@ -431,4 +431,3 @@ fn anchor_column(table: &str) -> Option<&'static str> {
         .find(|(name, _)| *name == table)
         .map(|(_, column)| *column)
 }
-

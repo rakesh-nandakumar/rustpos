@@ -1,0 +1,33 @@
+url /vellix/app/unit-of-measures/8/edit
+title Edit Unit Of Measure
+heading Edit Unit Of Measure
+subheading
+crumb Units Of Measure | url: /vellix/app/unit-of-measures
+crumb Edit
+Section | heading: Unit | columns: 2
+  TextInput data.code | label: Code | required: true | disabled: true | maxLength: 20 | helper: Short identifier used in code and on documents, e.g. EACH, KG, BOX. Cannot be changed once products use it.
+  TextInput data.name | label: Name | required: true | maxLength: 60 | helper: What operators see in selects, e.g. Kilogram.
+  TextInput data.sort_order | label: Sort order | helper: Lower sorts first in unit selects.
+  Toggle data.is_fractional | label: Allows fractional quantities | helper: On for units sold by weight or volume, where 1.5 is a valid quantity. Off for units counted in whole numbers.
+  Toggle data.is_active | label: Is active | helper: Inactive units stay on existing products but are no longer offered when creating one.
+Section | heading: Default product tracking | description: A template to save typing, not a rule. These values prefill the tracking toggles when this unit is chosen as a product's base unit; the product form can override every one of them, and the product's own settings are what stock and pricing use. Changing them here never alters products that already exist. | columns: 3
+  Toggle data.default_is_batch_tracked | label: Batch-tracked by default | live: change | helper: On: new products in this unit start tracking stock per batch/lot, each with its own cost, price and dates. Off: they start as a single pool whose price the latest receipt overwrites.
+  Toggle data.default_is_serial_tracked | label: Serial-tracked by default | disabled: true | helper: On: new products in this unit start requiring a serial number for every unit received on a GRN. Needs batch tracking.
+  Toggle data.default_is_expiry_tracked | label: Expiry-tracked by default | disabled: true | helper: On: new products in this unit start requiring an expiry date on every GRN line and sell soonest-expiry-first. Needs batch tracking.
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 8
+data.tenant_id = 1
+data.uuid = "01J00000000000002000000008"
+data.code = "MTR"
+data.name = "Metre"
+data.is_fractional = true
+data.default_is_batch_tracked = false
+data.default_is_serial_tracked = false
+data.default_is_expiry_tracked = false
+data.sort_order = 70
+data.is_active = true
+data.created_by = null
+data.updated_by = null
+data.deleted_by = null
+data.deleted_at = null

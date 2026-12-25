@@ -1,0 +1,27 @@
+url /vellix/app/departments
+title Departments
+heading Departments
+subheading
+crumb Departments | url: /vellix/app/departments
+crumb List
+page action create | label: New department | url: /vellix/app/departments/create
+table | description: Information Every highest-level group of your catalog, e.g. Grocery or Electronics. Departments are created here and then main categories are assigned to them. Search by name, filter by Active, click a row to edit, or delete one you no longer need. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+  column name | label: Name
+  column description | label: Description
+  column main_categories_count | label: Main Categories | sortable: true
+  column is_active | label: Active
+  rows 1
+  row 1 | url: /vellix/app/departments/1/edit
+    cell name | text: General
+    cell description | text: Default department for existing main categories
+    cell main_categories_count | text: 0
+    cell is_active | icons: heroicon-o-check-circle/success
+    row action delete | label: Delete | icon: heroicon-solid-trash | color: danger
+modal delete | context: {"table":true,"recordKey":"1"}
+  heading Delete department
+  description Are you sure you would like to do this?
+  content
+  submit Delete

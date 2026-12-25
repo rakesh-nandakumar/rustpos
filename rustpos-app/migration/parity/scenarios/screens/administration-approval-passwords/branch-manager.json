@@ -1,0 +1,25 @@
+{
+  "id": "screens/administration-approval-passwords/branch-manager",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-06-15 05:00:00",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"] },
+    { "call": "App\\Services\\ApprovalPasswords@create", "args": [{ "user_id": 6, "category": "discount", "password": "1234", "till_ids": [3] }] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO approval_password_tills (tenant_id, approval_password_id, till_id, created_at, updated_at) SELECT 1, id, 1, '2026-06-01 00:00:00', '2026-06-01 00:00:00' FROM approval_passwords"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/administration/approval-passwords",
+        "press": [
+          { "mount": "setTills", "context": { "recordKey": "1", "table": true } },
+          { "submit": { "till_ids": ["1"] } },
+          { "submit": { "till_ids": ["4"] } }
+        ]
+      }
+    }
+  ]
+}

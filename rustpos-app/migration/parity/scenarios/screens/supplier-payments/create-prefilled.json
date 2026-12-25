@@ -1,0 +1,13 @@
+{
+  "id": "screens/supplier-payments/create-prefilled",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/supplier-payments/create?supplier=7&grns=4,5&amount_4=100&amount_5=250.5",
+    "press": [
+      { "call": "create" },
+      { "set": { "data.branch_id": "1", "data.payment_date": "2026-06-15", "data.payment_method_id": "1" }, "call": "create" }
+    ]
+  } }]
+}

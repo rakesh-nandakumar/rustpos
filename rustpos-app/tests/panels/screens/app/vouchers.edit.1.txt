@@ -1,0 +1,55 @@
+url /vellix/app/vouchers/1/edit
+title Edit WELCOME200
+heading Edit WELCOME200
+subheading
+crumb Vouchers | url: /vellix/app/vouchers
+crumb WELCOME200 | url: /vellix/app/vouchers/1/edit
+crumb Edit
+Section | heading: Voucher | description: A voucher is a code a customer types in at checkout to get money off, or a balance to spend like gift money. Vouchers are never edited or deleted after issue — they are only voided or switched off from the list. | columns: 3
+  TextInput data.code | label: Voucher code (optional) | placeholder: Generated automatically | maxLength: 50 | helper: Type the code printed on the voucher (e.g. the number on a school or gift voucher), or leave blank and one is generated. The code customers give at checkout.
+  Select data.voucher_type_id | label: Voucher type | required: true | live: change | helper: This type is the voucher name and controls its behavior. Picking one fills in its defaults (Promotions & Loyalty → Voucher Types). | searchable: true | options: 6 2=Gift Voucher; 3=Discount Voucher; 4=Promotional Voucher; 5=Refund Voucher; 6=Compensation Voucher; 1=School Voucher
+  Select data.discount_type_id | label: Discount type | helper: Percentage takes a % off the purchase. Fixed takes the same amount off, e.g. Rs. 200 off. | searchable: true | options: 2 2=Fixed Amount; 1=Percentage
+  TextInput data.discount_value | label: Discount value | helper: The amount (or %) this voucher takes off. Not used by balance-based types like gift cards.
+  TextInput data.minimum_purchase | label: Minimum purchase | prefix: Rs. | helper: Optional. The purchase must reach at least this much before the voucher can be used; 0 or blank means no minimum.
+  TextInput data.maximum_discount | label: Maximum discount | prefix: Rs. | helper: Optional. The most this voucher can take off one purchase; blank means no cap.
+  TextInput data.usage_limit | label: Usage limit | helper: Optional. How many times the voucher can be used in total; blank means unlimited.
+  Toggle data.is_partial_redemption | label: Is partial redemption | helper: On: a balance voucher can be spent a little at a time and keeps the rest. Off: the whole balance must be used in one purchase.
+  Toggle data.is_stackable | label: Is stackable | helper: On: this voucher can be combined with other vouchers and discounts in the same sale. Off: it cannot be used with anything else.
+  Toggle data.is_active | label: Is active | helper: On: the code is accepted at checkout right now. Off: it stops working immediately, but its usage history is kept — handy for halting a leaked code.
+Section | heading: Restrictions | description: Optional limits on who may use the voucher and when. Leave everything blank and any customer at any branch can use it within its validity window. | columns: 3
+  Select data.customer_id | label: Customer (optional) | helper: Leave blank to let any customer use this voucher; pick one to restrict it to that customer only. | searchable: true | options: 50 64=Ankunding Holdings; 7=Armstrong Mart; 20=Arnoldo Schulist; 49=Augustine Langworth; 67=Batz Mart; 13=Bauch (Pvt) Ltd; 37=Billy Nikolaus; 44=Blanca Jaskolski DDS; 33=Bridget Frami III; 51=Cassandre Rutherford; 71=Clemens Walsh; 18=Clotilde Marquardt
+  Select data.branch_id | label: Branch (optional) | helper: Leave blank to let this voucher be used at any branch; pick one to restrict it to that branch only. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  DatePicker data.valid_from | label: Valid from | helper: Optional. The voucher cannot be used before this day; leave blank for no start date.
+  DatePicker data.valid_until | label: Valid until | helper: Optional. The voucher stops working after this day; leave blank for no end date.
+  Textarea data.notes | label: Notes | maxLength: 1000 | span: full
+form action save | label: Save changes
+form action cancel | label: Cancel | color: gray
+data.id = 1
+data.tenant_id = 1
+data.uuid = "01J00000000000003000001766"
+data.code = "WELCOME200"
+data.name = "Welcome Discount"
+data.voucher_type_id = "3"
+data.discount_type_id = "2"
+data.discount_value = 200
+data.initial_balance = null
+data.remaining_balance = null
+data.minimum_purchase = 1000
+data.maximum_discount = null
+data.usage_limit = null
+data.used_count = 2
+data.is_partial_redemption = false
+data.is_stackable = true
+data.is_active = true
+data.customer_id = null
+data.branch_id = null
+data.valid_from = null
+data.valid_until = "2027-03-23"
+data.status_id = 62
+data.issued_by_invoice_id = null
+data.notes = null
+data.batch_reference = null
+data.created_by = 1
+data.updated_by = 1
+data.deleted_by = null
+data.deleted_at = null

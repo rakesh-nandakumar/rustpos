@@ -7,6 +7,7 @@ use crate::cx::Cx;
 use crate::panel;
 use crate::query::Query;
 use crate::record::Record;
+use crate::registry;
 use crate::screen::Screen;
 use crate::table::Table;
 use crate::value::{self, State};
@@ -42,6 +43,28 @@ pub async fn page_table_query(cx: &Cx) -> laravel::Result<Query> {
     let table = page.table(&cx).await?.ok_or_else(|| laravel::abort(404))?;
 
     table.filtered_sorted_query(&cx).await
+}
+
+/// `$livewire->getFilteredTableQuery()` in an action of a page.
+pub async fn filtered_table_query(cx: &Cx) -> laravel::Result<Query> {
+    let page = cx.host().page.ok_or_else(|| laravel::abort(404))?;
+    let table = locate::screen_of(page).table(cx).await?;
+
+    table.ok_or_else(|| laravel::abort(404))?.filtered_query(cx).await
+}
+
+/// `$livewire->getFilteredSortedTableQuery()->get()` in an action of a page: every row that its table
+/// shows, on all pages.
+pub async fn table_records(cx: &Cx) -> laravel::Result<Vec<Record>> {
+    let page = cx.host().page.ok_or_else(|| laravel::abort(404))?;
+    let screen = locate::screen_of(page);
+    let table = screen.table(cx).await?.ok_or_else(|| laravel::abort(404))?;
+
+    let query = table.filtered_sorted_query(cx).await?;
+    let mut records = query.all().await?;
+    table.compute(registry::model(query.class())?, &mut records).await?;
+
+    Ok(records)
 }
 
 #[async_trait]

@@ -1,0 +1,276 @@
+{
+    "id": "screens/stock-batches/park",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "stock_batches": {
+                "updated": [
+                    {
+                        "key": {
+                            "id": 2
+                        },
+                        "changes": {
+                            "expiry_date": [
+                                null,
+                                "2020-01-01"
+                            ],
+                            "status_id": [
+                                40,
+                                1
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "stock_batches": 463
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "deactivate"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "deactivate"
+                    ],
+                    "state": {
+                        "modal.0.reason": "other"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.reason_detail": "The describe the reason (required) field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "deactivate"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Batch deactivated.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.reason": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "reactivate"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Batch reactivated.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "deactivate"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Batch deactivated.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "reactivate"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Batch reactivated.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.deactivated",
+                    "description": "Admin User deactivated batch BATCH-000001 — reason: Other: Counting it again — it no longer appears anywhere lots are offered.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 1,
+                    "context": "{\"reason\": \"Other: Counting it again\", \"internal_batch_number\": \"BATCH-000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.reactivated",
+                    "description": "Admin User reactivated batch BATCH-000002 as Expired.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 2,
+                    "context": "{\"status\": \"Expired\", \"internal_batch_number\": \"BATCH-000002\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.deactivated",
+                    "description": "Admin User deactivated batch BATCH-000003 — it no longer appears anywhere lots are offered.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 3,
+                    "context": "{\"reason\": null, \"internal_batch_number\": \"BATCH-000003\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "batch.reactivated",
+                    "description": "Admin User reactivated batch BATCH-000001 as Active.",
+                    "subject_type": "App\\Models\\Inventory\\StockBatch",
+                    "subject_id": 1,
+                    "context": "{\"status\": \"Active\", \"internal_batch_number\": \"BATCH-000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 1
+                    },
+                    "changes": {
+                        "notes": [
+                            "Unified pool — non-batch product",
+                            "Unified pool — non-batch product\n[DEACTIVATED] Other: Counting it again"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 2
+                    },
+                    "changes": {
+                        "status_id": [
+                            1,
+                            41
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 3
+                    },
+                    "changes": {
+                        "status_id": [
+                            40,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

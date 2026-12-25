@@ -78,6 +78,7 @@ struct State {
     ip: Option<String>,
     /// `session()->getId()` of a web request.
     session_id: Option<String>,
+    pos_branch_id: Option<u64>,
     /// The workspace that the request's `slug` or `tenant` query parameter names.
     requested_tenant: Option<String>,
 }
@@ -142,6 +143,7 @@ impl CurrentContext {
                 // Symfony's request outside a web request.
                 ip: Some("127.0.0.1".to_owned()),
                 session_id: None,
+                pos_branch_id: None,
                 requested_tenant: None,
             }),
             memo: Arc::default(),
@@ -155,6 +157,12 @@ impl CurrentContext {
 
     fn state(&self) -> MutexGuard<'_, State> {
         lock(&self.state)
+    }
+
+    /// The same context for work that goes on after the request: see [`scope`](Self::scope).
+    #[must_use]
+    pub fn copy(&self) -> Self {
+        self.changed(|_| {})
     }
 
     /// A copy with some state changed, which shares the per-request answers.
@@ -305,6 +313,10 @@ impl CurrentContext {
         lock(&self.memo).storage = Some(storage);
     }
 
+    pub fn forget_storage(&self) {
+        lock(&self.memo).storage = None;
+    }
+
     // ------------------------------------------- branding and locale
 
     /// Sets the workspace that the request's `slug` query parameter names, or else `tenant`.
@@ -405,6 +417,15 @@ impl CurrentContext {
 
     pub fn set_session_id(&self, id: String) {
         self.state().session_id = Some(id);
+    }
+
+    /// `session('pos_branch_id')`: the branch of the till that the browser sells at.
+    pub fn pos_branch_id(&self) -> Option<u64> {
+        self.state().pos_branch_id
+    }
+
+    pub fn set_pos_branch_id(&self, id: Option<u64>) {
+        self.state().pos_branch_id = id;
     }
 
     /// PHP's default timezone, which `now()` and every stored time use.

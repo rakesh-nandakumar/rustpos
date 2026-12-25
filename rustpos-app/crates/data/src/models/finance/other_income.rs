@@ -6,11 +6,16 @@ use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::numeric::Decimal;
 use laravel::time::civil::{Date, DateTime};
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
 use crate::tenancy::soft_deletes::{SoftDeletes, Trashed};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "other_incomes", morph = "App\\Models\\Finance\\OtherIncome", hooks)]
+#[model(
+    connection = "shared",
+    table = "other_incomes",
+    morph = "App\\Models\\Finance\\OtherIncome",
+    hooks
+)]
 pub struct OtherIncome {
     pub id: u64,
     #[default]
@@ -44,7 +49,8 @@ impl OtherIncome {
     pub const MODULE: &'static str = "reports_profit_loss";
     pub const DATE_COLUMN: &'static str = "income_date";
     pub const CATEGORY: &'static str = "App\\Models\\Finance\\OtherIncomeCategory";
-    pub const PAYMENT_STATUSES: &'static [(&'static str, &'static str)] = &[("pending", "Pending"), ("received", "Received")];
+    pub const PAYMENT_STATUSES: &'static [(&'static str, &'static str)] =
+        &[("pending", "Pending"), ("received", "Received")];
 }
 
 impl Scoped for OtherIncome {

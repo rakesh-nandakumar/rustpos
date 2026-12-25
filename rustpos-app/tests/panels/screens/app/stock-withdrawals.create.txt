@@ -1,0 +1,28 @@
+url /vellix/app/stock-withdrawals/create
+title Create Stock Withdrawal
+heading Create Stock Withdrawal
+subheading
+crumb Stock Withdrawals | url: /vellix/app/stock-withdrawals
+crumb Create
+Section | heading: Stock Withdrawal | description: Select stock and record who will take it. Confirmation deducts inventory immediately without a sale or payment. | columns: 2
+  Select data.branch_id | label: Branch | required: true | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select data.recipient_user_id | label: Recipient | required: true | searchable: true | options: 10 1=Admin User (Full Administrator); 10=Chamara Silva (Sales Person); 2=Colombo City Store Manager (Manager); 9=Dilani Wickramasinghe (Sales Person); 4=Galle Branch Manager (Manager); 5=Head Office Auditor (Auditor); 3=Kandy Branch Manager (Manager); 7=Kasuni Fernando (Sales Person); 6=Nimal Perera (Sales Person); 8=Ruwan Jayasuriya (Sales Person)
+  Select data.reason | label: Reason | required: true | options: 5 personal_use=Personal use; internal_consumption=Internal consumption; staff_use=Staff use; donation=Donation; promotional_giveaway=Promotional giveaway
+  Textarea data.note | label: Note | maxLength: 500 | span: full
+  Repeater data.items | label: Products | columns: 2 | span: full
+    add add | label: Add to products | color: gray
+    row
+      Select data.items.*.product_id | label: Product id | required: true | live: change | searchable: true | options: 50 130=Butter Croissant; 131=Blueberry Muffin; 132=Chocolate Brownie; 133=Cinnamon Roll; 134=Glazed Doughnut; 125=Iced Coffee; 126=Iced Latte; 127=Fresh Lime Soda; 128=Chocolate Milkshake; 129=Mixed Fruit Smoothie; 119=Espresso; 120=Cappuccino
+      Select data.items.*.stock_batch_id | label: Lot | required: true | live: change | searchable: true
+      TextInput data.items.*.quantity | label: Quantity | required: true
+form action create | label: Confirm Withdrawal
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.branch_id = null
+data.recipient_user_id = null
+data.reason = null
+data.note = null
+data.items.*.product_id = null
+data.items.*.stock_batch_id = null
+data.items.*.quantity = 1
+data.items.*.product_serial_id = null

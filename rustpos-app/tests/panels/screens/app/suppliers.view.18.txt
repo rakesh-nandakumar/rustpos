@@ -1,0 +1,55 @@
+url /vellix/app/suppliers/18
+title View Supplier
+heading View Supplier
+subheading
+crumb Suppliers | url: /vellix/app/suppliers
+crumb View
+page action edit | label: Edit | color: primary | url: /vellix/app/suppliers/18/edit
+page action create_grn | label: Create GRN | icon: heroicon-o-inbox-arrow-down | color: gray | url: /vellix/app/grns/create?supplier=18
+page action create_prn | label: Create PRN | icon: heroicon-o-arrow-uturn-left | color: gray | url: /vellix/app/return-grns/create?supplier=18
+page action add_supplier_invoice | label: Add Supplier Invoice | icon: heroicon-o-document-plus | color: primary
+page action pay_supplier | label: Pay Supplier | icon: heroicon-o-banknotes | color: success | url: /vellix/app/supplier-payments/create?supplier=18&amount=0.00
+View | text: LH Supplier · SUP0018 Littel Holdings Net Amount -LKR 0.00 Outstanding balance Total Payments LKR 0.00 0 payments Total GRNs 0 Goods received notes Total Products 0 Distinct products received
+Section | heading: Products | description: Every product has at most one supplier. The same goods from another supplier are a separate product. Add, move, edit and remove this supplier's products in the Products list below.
+  TextEntry products_count | label: Products from this supplier | text: 0
+Section | heading: Ledger Timeline | description: Complete history of all transactions with this supplier, in chronological order.
+  TextEntry ledgers | label: Ledgers | text: No ledger transactions yet.
+Section | heading: Goods Received Notes (GRNs) | description: GRNs recorded for this supplier, showing goods received and amounts.
+  TextEntry grns | label: Grns | text: No GRNs recorded.
+Section | heading: Purchase Return Notes (PRNs) | description: Returns sent back to this supplier.
+  RepeatableEntry returnGrns | label: Return grns | placeholder: No PRNs recorded. | columns: 3
+Section | heading: Supplier payments | description: Payments recorded for this supplier, including pending cheques.
+  RepeatableEntry supplierPayments | label: Supplier payments | placeholder: No payments recorded. | columns: 3
+relation Products
+  table | heading: Products | description: The products bought from this supplier. A product has one supplier: if you buy the same goods from another supplier too, add them there as a separate product. Taking a product off leaves it without a supplier. | search: Search
+    filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+      Group
+        TextInput tableFilters.barcode.value | label: Barcode | placeholder: Scan or type a barcode | live: 250
+      Group
+        Select tableFilters.sub_category_id.value | label: Sub Category | placeholder: All | live: change | searchable: true
+      Group
+        Select tableFilters.is_active.value | label: Active | placeholder: - | live: change | options: 2 1=Yes; 0=No
+    column sku | label: Code | sortable: true
+    column name | label: Name | sortable: true
+    column mainCategory.name | label: Main Category
+    column subCategory.name | label: Sub Category
+    column is_active | label: Active
+    toggleable barcode | label: Barcode | hidden: true
+    toggleable department.name | label: Department | hidden: true
+    toggleable mainCategory.name | label: Main Category
+    toggleable subCategory.name | label: Sub Category
+    toggleable is_active | label: Active
+    rows 0
+    empty | heading: No products from this supplier yet | description: Use Add products to pick them one by one or a whole category at a time, or choose this supplier on a product (Master Data → Products).
+modal add_supplier_invoice | context: {}
+  heading Add Supplier Invoice
+  description
+  content
+  submit Add invoice
+  Placeholder mountedActions.0.data.supplier_name | label: Supplier name | content: Littel Holdings
+  DatePicker mountedActions.0.data.invoice_date | label: Date | required: true
+  TextInput mountedActions.0.data.invoice_number | label: Supplier invoice no. | required: true | maxLength: 200
+  TextInput mountedActions.0.data.total_value | label: Total value | required: true | prefix: Rs.
+  data.invoice_date = "2026-06-15"
+  data.invoice_number = null
+  data.total_value = null

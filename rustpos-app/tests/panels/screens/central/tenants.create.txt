@@ -1,0 +1,32 @@
+url /admin/tenants/create
+title Create Tenant
+heading Create Tenant
+subheading Name the business and choose its workspace address. Start with default data and a new owner, or import an existing Master Control SQL export with its users and settings.
+crumb Tenants | url: /admin/tenants
+crumb Create
+Section | heading: Tenant Details | columns: 2
+  TextInput data.name | label: Company Name | required: true | maxLength: 255
+  TextInput data.slug | label: Workspace Slug | required: true | suffix: /app | maxLength: 63 | helper: This is the address in every URL for this tenant — it will be served at "localhost/<slug>/app". Changing it later would break every saved link, so pick it carefully.
+  TextInput data.admin_name | label: Owner Name | required: true | maxLength: 255
+  TextInput data.admin_email | label: Owner Email | required: true | maxLength: 255
+  Select data.creation_mode | label: Initial database | required: true | live: change | options: 2 normal=Create with default data and a new owner; import=Import an existing business SQL database | span: full
+Section | heading: Archived Invoices | description: Archived invoice settings for this tenant. | columns: 2
+  Toggle data.is_ta_enabled | label: Archived invoices enabled | live: change | helper: When enabled, archived invoice features become available for this tenant.
+form action create | label: Create & Provision
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.name = null
+data.slug = null
+data.admin_name = null
+data.admin_email = null
+data.creation_mode = "normal"
+data.database_file = []
+data.database_preview = null
+data.is_ta_enabled = false
+data.ta_daily_thresholds.sunday = 0
+data.ta_daily_thresholds.monday = 0
+data.ta_daily_thresholds.tuesday = 0
+data.ta_daily_thresholds.wednesday = 0
+data.ta_daily_thresholds.thursday = 0
+data.ta_daily_thresholds.friday = 0
+data.ta_daily_thresholds.saturday = 0

@@ -1,4 +1,4 @@
-//! `PurgeCaches`: drops the cached results that hold the tenant's rows. Only the order
+//! `App\Services\Tenancy\DataPurge\PurgeCaches`: drops the cached results that hold the tenant's rows. Only the order
 //! recommendations do, and each app keeps its own.
 
 use crate::ai::order_recommendation_engine;

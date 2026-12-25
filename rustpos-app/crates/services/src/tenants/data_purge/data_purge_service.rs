@@ -1,4 +1,4 @@
-//! `DataPurgeService`: carries out a purge that an operator previewed, all of it or nothing.
+//! `App\Services\Tenancy\DataPurge\DataPurgeService`: carries out a purge that an operator previewed, all of it or nothing.
 //!
 //! It plans again (the plan must be the one of the preview), writes the backup, unlinks the rows
 //! that stay, deletes children before parents, puts right what the deleted rows left behind,

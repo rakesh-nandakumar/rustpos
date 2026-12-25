@@ -1,0 +1,52 @@
+{
+  "id": "screens/stock-transfers/kinds-of-transfer",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-transfers/create",
+        "press": [
+          {
+            "set": {
+              "data.from_branch_id": "1",
+              "data.to_branch_id": "2"
+            }
+          },
+          {
+            "set": {
+              "data.transfer_type": "external"
+            }
+          },
+          {
+            "set": {
+              "data.to_external_name": "Acme"
+            }
+          },
+          {
+            "set": {
+              "data.direction": "inward"
+            }
+          },
+          {
+            "set": {
+              "data.transfer_type": "external"
+            }
+          },
+          {
+            "set": {
+              "data.from_external_name": "Acme"
+            }
+          },
+          {
+            "set": {
+              "data.direction": "outward"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

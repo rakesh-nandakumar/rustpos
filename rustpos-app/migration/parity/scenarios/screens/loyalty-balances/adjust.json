@@ -1,0 +1,20 @@
+{
+  "id": "screens/loyalty-balances/adjust",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/loyalty-balances",
+        "press": [
+          { "mount": "adjust_loyalty_points", "context": { "recordKey": "8", "table": true } },
+          { "submit": { "points": "", "description": "" } },
+          { "submit": { "points": "abc", "description": "Goodwill" } },
+          { "submit": { "points": "-50", "description": "" } }
+        ]
+      }
+    }
+  ]
+}

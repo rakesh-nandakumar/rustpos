@@ -1,0 +1,100 @@
+url /vellix/app/loyalty-balances
+title Customer Loyalty Balances
+heading Customer Loyalty Balances
+subheading
+crumb Customer Loyalty Balances | url: /vellix/app/loyalty-balances
+crumb List
+table | description: Information One row per customer: the points they can spend now, what they have earned in total, and their current tier. Balances come from sales, redemptions and manual adjustments — this screen is read-only, so you cannot add or delete a balance here. Search by customer, filter by tier or points range, sort by any column, export the list, or use Adjust points to add or take away points for a customer. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      TextInput tableFilters.customer.value | label: Customer | live: 500
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      TextInput tableFilters.points_balance.from | label: Points from | live: 500
+      TextInput tableFilters.points_balance.to | label: Points to | live: 500
+    Group
+      Select tableFilters.tier_id.value | label: Tier | placeholder: All | live: change | options: 3 1=Bronze; 3=Gold; 2=Silver
+  column customer.business_name | label: Customer
+  column customer.phone | label: Phone
+  column points_balance | label: Points | sortable: true
+  column lifetime_points | label: Lifetime | sortable: true
+  column tier.name | label: Tier
+  rows 59
+  row 19
+    cell customer.business_name | text: Ebert Ventures
+    cell customer.phone | text: 0750398255
+    cell points_balance | text: 594355.74
+    cell lifetime_points | text: 594355.74
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 8
+    cell customer.business_name | text: Conroy Enterprises
+    cell customer.phone | text: 0752418733
+    cell points_balance | text: 227132.96
+    cell lifetime_points | text: 228696.20
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 53
+    cell customer.business_name | text: Wolff Holdings
+    cell customer.phone | text: 0721516958
+    cell points_balance | text: 222522.57
+    cell lifetime_points | text: 222522.57
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 51
+    cell customer.business_name | text: Heathcote Trading Co
+    cell customer.phone | text: 0704636687
+    cell points_balance | text: 198519.92
+    cell lifetime_points | text: 198519.92
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 32
+    cell customer.business_name | text: Ankunding Holdings
+    cell customer.phone | text: 0756016553
+    cell points_balance | text: 192728.43
+    cell lifetime_points | text: 192728.43
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 49
+    cell customer.business_name | text: Taryn Wiegand PhD
+    cell customer.phone | text: 0746582382
+    cell points_balance | text: 169138.10
+    cell lifetime_points | text: 169138.10
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 23
+    cell customer.business_name | text: Cassandre Rutherford
+    cell customer.phone | text: 0759596909
+    cell points_balance | text: 130135.47
+    cell lifetime_points | text: 130135.47
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 44
+    cell customer.business_name | text: Dr. Wellington Price
+    cell customer.phone | text: 0715288466
+    cell points_balance | text: 114794.46
+    cell lifetime_points | text: 114794.46
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 52
+    cell customer.business_name | text: DuBuque Mart
+    cell customer.phone | text: 0776323355
+    cell points_balance | text: 102133.68
+    cell lifetime_points | text: 102133.68
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+  row 41
+    cell customer.business_name | text: Deon Kulas
+    cell customer.phone | text: 0783250647
+    cell points_balance | text: 97208.88
+    cell lifetime_points | text: 97208.88
+    cell tier.name | text: Gold | badge: true
+    row action adjust_loyalty_points | label: Adjust points
+modal adjust_loyalty_points | context: {"table":true,"recordKey":"19"}
+  heading Adjust Loyalty Points
+  description Add or remove points from this customer's balance.
+  content
+  submit Submit
+  TextInput mountedActions.0.data.points | label: Points | required: true | helper: How many points to add (positive) or take away (negative, e.g. -50).
+  TextInput mountedActions.0.data.description | label: Reason | required: true | maxLength: 255 | helper: Why the adjustment is being made — it is stored with the change so you can look it up later.
+  data.points = null
+  data.description = null

@@ -1,0 +1,48 @@
+url /vellix/app/discount-authorizations
+title Discount Authorization Codes
+heading Discount Authorization Codes
+subheading
+crumb
+page action generate | label: Generate code | icon: heroicon-o-plus
+table | description: Information A cashier may discount an item down to its Cashier Discount Limit on their own. Below that the till asks for a code from here, which lets that one sale go as low as the item's Minimum Selling Price (its cost plus markup) - and never lower. Generate a code, give it to the cashier, and it stops working once it is used, expires, or you cancel it. Every use is listed against its invoice.
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      Select tableFilters.status.value | label: Status | placeholder: All | live: change | options: 4 active=Active; used=Used; expired=Expired; revoked=Cancelled
+    Group
+      Select tableFilters.user_id.value | label: Cashier | placeholder: All | live: change | searchable: true | options: 4 1=Admin User; 2=Colombo City Store Manager; 4=Galle Branch Manager; 3=Kandy Branch Manager
+    Group
+      Select tableFilters.branch_id.value | label: Branch | placeholder: All | live: change | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  column code_hint | label: Code
+  column status | label: Status
+  column used_count | label: Used
+  column expires_at | label: Valid until | sortable: true
+  column branch.name | label: Branch
+  column cashier.name | label: Cashier
+  column product.name | label: Product
+  column creator.name | label: Issued by
+  column created_at | label: Issued | sortable: true
+  toggleable product.name | label: Product
+  rows 0
+  empty | heading: No codes yet | description: Generate a code and give it to the cashier who needs to go below their discount limit.
+modal generate | context: {}
+  heading Generate a discount authorization code
+  description Lets a cashier sell below their discount limit, down to the minimum selling price. Give it to them however you like; it can be shown again from the list until it is used.
+  content
+  submit Generate
+  Select mountedActions.0.data.validity | label: Works until | required: true | live: change | options: 8 15=15 minutes; 60=1 hour; 240=4 hours; today=The end of today; 1440=24 hours; 10080=7 days; custom=A date and time…; none=It is used or cancelled
+  TextInput mountedActions.0.data.max_uses | label: Number of sales | required: true | helper: How many sales one code may be used on. One is safest.
+  TextInput mountedActions.0.data.quantity | label: How many codes | required: true
+  Select mountedActions.0.data.branch_id | label: Branch | placeholder: Any branch | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select mountedActions.0.data.user_id | label: Cashier | placeholder: Any cashier | searchable: true | options: 4 1=Admin User; 2=Colombo City Store Manager; 4=Galle Branch Manager; 3=Kandy Branch Manager
+  Select mountedActions.0.data.product_id | label: Product | placeholder: Any product | helper: Leave blank to cover every item on the sale and a discount on the bill. | searchable: true
+  TextInput mountedActions.0.data.reason | label: What it is for | placeholder: e.g. Damaged box, loyal customer | maxLength: 200
+  data.validity = "today"
+  data.custom_expiry = null
+  data.max_uses = 1
+  data.quantity = 1
+  data.branch_id = null
+  data.user_id = null
+  data.product_id = null
+  data.reason = null

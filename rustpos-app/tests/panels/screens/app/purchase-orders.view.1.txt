@@ -1,0 +1,68 @@
+url /vellix/app/purchase-orders/1
+title View Purchase Order
+heading View Purchase Order
+subheading
+crumb Purchase Orders | url: /vellix/app/purchase-orders
+crumb View
+page action confirm | label: Confirm | icon: heroicon-o-check-circle
+page action cancel | label: Cancel
+Section | columns: 3
+  TextEntry po_number | label: PO # | text: PO-202600001
+  TextEntry supplier.name | label: Name | text: Hintz (Pvt) Ltd
+  TextEntry branch.name | label: Name | text: Colombo City Store
+  TextEntry status.name | label: Name | text: Draft | badge: true | color: gray
+  TextEntry expected_date | label: Expected date | text: Nov 17, 2026
+  TextEntry confirmedBy.name | label: Confirmed by | placeholder: —
+  TextEntry confirmed_at | label: Confirmed at | placeholder: —
+  TextEntry notes | label: Notes | span: full
+Section | heading: Items
+  RepeatableEntry items | label: Items | columns: 4 | span: full
+    row
+      TextEntry items.0.product.name | label: Product | text: Hot Chocolate
+      TextEntry items.0.ordered_quantity | label: Ordered | text: 57 EACH
+      TextEntry items.0.received_quantity | label: Received | text: 0 EACH
+      TextEntry items.0.unit_cost | label: Unit cost | text: LKR 326.74
+    row
+      TextEntry items.1.product.name | label: Product | text: Fresh Lime Soda
+      TextEntry items.1.ordered_quantity | label: Ordered | text: 30 EACH
+      TextEntry items.1.received_quantity | label: Received | text: 0 EACH
+      TextEntry items.1.unit_cost | label: Unit cost | text: LKR 313.35
+    row
+      TextEntry items.2.product.name | label: Product | text: Tomato Sauce 400g
+      TextEntry items.2.ordered_quantity | label: Ordered | text: 77 EACH
+      TextEntry items.2.received_quantity | label: Received | text: 0 EACH
+      TextEntry items.2.unit_cost | label: Unit cost | text: LKR 535.67
+    row
+      TextEntry items.3.product.name | label: Product | text: Blender 600W
+      TextEntry items.3.ordered_quantity | label: Ordered | text: 41 EACH
+      TextEntry items.3.received_quantity | label: Received | text: 0 EACH
+      TextEntry items.3.unit_cost | label: Unit cost | text: LKR 54,807.91
+    row
+      TextEntry items.4.product.name | label: Product | text: Circular Saw 1200W
+      TextEntry items.4.ordered_quantity | label: Ordered | text: 21 EACH
+      TextEntry items.4.received_quantity | label: Received | text: 0 EACH
+      TextEntry items.4.unit_cost | label: Unit cost | text: LKR 27,589.47
+    row
+      TextEntry items.5.product.name | label: Product | text: Enamel Paint 1L
+      TextEntry items.5.ordered_quantity | label: Ordered | text: 17 EACH
+      TextEntry items.5.received_quantity | label: Received | text: 0 EACH
+      TextEntry items.5.unit_cost | label: Unit cost | text: LKR 5,416.29
+    row
+      TextEntry items.6.product.name | label: Product | text: Kids School Shoes
+      TextEntry items.6.ordered_quantity | label: Ordered | text: 53 PAIR
+      TextEntry items.6.received_quantity | label: Received | text: 0 PAIR
+      TextEntry items.6.unit_cost | label: Unit cost | text: LKR 4,722.08
+modal confirm | context: {}
+  heading Confirm PO-202600001?
+  description 7 item(s) · total Rs.3,238,121.62. Once confirmed, the order can be sent to the supplier and received by GRN.
+  content
+  submit Confirm
+modal cancel | context: {}
+  heading Cancel
+  description Are you sure you would like to do this?
+  content
+  submit Confirm
+  Select mountedActions.0.data.reason | label: Reason | required: true | live: change | options: 6 supplier_cancelled=Supplier Cancelled; duplicate=Duplicate Order; pricing_issue=Pricing Issue; no_longer_needed=No Longer Needed; supplier_delay=Supplier Delay; other=Other (specify)
+  Textarea mountedActions.0.data.reason_detail | label: Details (optional) | maxLength: 500
+  data.reason = null
+  data.reason_detail = null

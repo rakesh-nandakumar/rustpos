@@ -4,7 +4,7 @@
 //! Such a sale is money and stock that left the shop without an invoice, so everyone in the
 //! workspace who may resolve it gets a message in the panel's bell.
 
-use crate::bell_notifications;
+use crate::bell_notifications::Message;
 use crate::models::User;
 use crate::models::sales::QueuedSale;
 use crate::support::php;
@@ -38,7 +38,9 @@ async fn send(sale: &QueuedSale) -> laravel::Result<()> {
         error.unwrap_or("unknown reason")
     );
 
-    bell_notifications::warn(&recipients, "A till sale needs review", &body).await
+    Message::warning("A till sale needs review", &body)
+        .send_to(&recipients)
+        .await
 }
 
 async fn recipients() -> laravel::Result<Vec<User>> {

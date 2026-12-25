@@ -6,7 +6,7 @@ const SHEETS = ['/vendor/admin/theme.css', '/fonts/filament/filament/inter/index
 /** Livewire's and Alpine's own rules, plus `data-hidden` for what's drawn but not shown. */
 export const BASE_CSS = `
 [x-cloak], [data-hidden] { display: none !important; }
-[wire\\:loading], [wire\\:loading\\.delay] { display: none; }
+[wire\\:loading], [wire\\:loading\\.delay], [wire\\:loading\\.delay\\.default], [wire\\:loading\\.flex] { display: none; }
 /* The theme hides a notification until Filament's script reveals it. */
 .fi-no-notification { visibility: visible; }
 `;

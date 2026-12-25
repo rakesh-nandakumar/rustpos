@@ -3,6 +3,8 @@
 //!
 //! PHP checks a category in the model's `saving` event. Only this service saves one, so the rules
 //! are here.
+//!
+//! Also ports `App\Models\Finance\ProfitCategory`.
 
 use data::models::finance::{Expense, ExpenseCategory, OtherIncome, OtherIncomeCategory};
 use data::services::audit_log;

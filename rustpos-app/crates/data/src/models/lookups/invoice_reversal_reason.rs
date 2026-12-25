@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, Changes, Draft, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "invoice_reversal_reasons", morph = "App\\Models\\Lookups\\InvoiceReversalReason", hooks)]
+#[model(
+    connection = "shared",
+    table = "invoice_reversal_reasons",
+    morph = "App\\Models\\Lookups\\InvoiceReversalReason",
+    hooks
+)]
 pub struct InvoiceReversalReason {
     pub id: u64,
     pub tenant_id: Option<u64>,
@@ -62,6 +67,10 @@ use crate::support::text;
 
 impl InvoiceReversalReason {
     pub async fn find_by_code(code: &str) -> laravel::Result<Option<Self>> {
-        Self::scoped().await?.filter(text::eq("invoice_reversal_reasons.code", code)?).first().await
+        Self::scoped()
+            .await?
+            .filter(text::eq("invoice_reversal_reasons.code", code)?)
+            .first()
+            .await
     }
 }

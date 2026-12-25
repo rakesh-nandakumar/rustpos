@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "invoice_audit_logs", morph = "App\\Models\\Sales\\InvoiceAuditLog", hooks)]
+#[model(
+    connection = "shared",
+    table = "invoice_audit_logs",
+    morph = "App\\Models\\Sales\\InvoiceAuditLog",
+    hooks
+)]
 pub struct InvoiceAuditLog {
     pub id: u64,
     #[default]

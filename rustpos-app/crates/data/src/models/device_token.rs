@@ -5,10 +5,15 @@ use laravel::db::Builder;
 use laravel::model::{BelongsTo, Changes, Draft, HasOne, Hooks, model};
 use laravel::time::civil::DateTime;
 
-use crate::tenancy::stamps;
 use crate::tenancy::scope::{BranchRule, Scoped, Scopes};
+use crate::tenancy::stamps;
 
-#[model(connection = "shared", table = "device_tokens", morph = "App\\Models\\DeviceToken", hooks)]
+#[model(
+    connection = "shared",
+    table = "device_tokens",
+    morph = "App\\Models\\DeviceToken",
+    hooks
+)]
 pub struct DeviceToken {
     pub id: u64,
     pub user_id: u64,

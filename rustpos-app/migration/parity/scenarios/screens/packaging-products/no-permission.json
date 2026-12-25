@@ -1,0 +1,33 @@
+{
+  "id": "screens/packaging-products/no-permission",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO role_permissions (role_id, permission_id) SELECT 2, id FROM permissions WHERE name = 'isms_products.access'"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/packaging-products",
+        "press": [
+          { "mount": "delete", "context": { "recordKey": "154", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/packaging-products/create",
+        "press": [{ "call": "create" }]
+      }
+    }
+  ]
+}

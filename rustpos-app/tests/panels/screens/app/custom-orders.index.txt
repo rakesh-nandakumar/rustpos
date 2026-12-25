@@ -1,0 +1,42 @@
+url /vellix/app/custom-orders
+title Custom Orders
+heading Custom Orders
+subheading
+crumb Custom Orders | url: /vellix/app/custom-orders
+crumb List
+page action newSalesOrder | label: New sales order | icon: heroicon-o-plus | url: /vellix/app/sales-orders/create
+table | description: Information Every made-to-order item across all sales orders, in one work queue — what is being made, for whom, and when it is due. Rows come from the items entered on sales orders, and this list is read-only: edit a line by opening the order it belongs to. Filter by order status, customer or deadline, search by item or order number, sort by any column, and export the list to Excel, CSV or PDF. | search: Search
+  header action export_json | label: Export JSON | icon: heroicon-o-code-bracket | color: gray
+  header action exportPdf | label: Export PDF | icon: heroicon-solid-document-arrow-down | color: gray
+  header action exportCsv | label: Export CSV | icon: heroicon-o-document | color: gray
+  header action print | label: Print | icon: heroicon-o-printer
+  bulk action export | label: Export custom orders | color: gray
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.order_status.value | label: Order status | placeholder: All | live: change | options: 7 draft=Draft; confirmed=Confirmed; in_progress=In Progress; ready=Ready; delivered=Delivered; invoiced=Invoiced; cancelled=Cancelled
+    Group
+      Toggle tableFilters.outstanding.isActive | label: Still to make | live: change
+    Group
+      Toggle tableFilters.due_soon.isActive | label: Due soon or overdue | live: change
+    Group
+      TextInput tableFilters.customer.value | label: Customer name or phone | live: 500
+    Group | columns: {"sm":2} | span: {"lg":2,"sm":2,"xl":2,"2xl":2}
+      DatePicker tableFilters.deadline_date.deadline_from | label: Deadline from | live: 500
+      DatePicker tableFilters.deadline_date.deadline_to | label: Deadline to | live: 500
+  indicator Still to make
+  column salesOrder.order_number | label: Order # | sortable: true
+  column product_name | label: Item
+  column custom_specification | label: Exact details
+  column salesOrder.customer.business_name | label: Customer
+  column salesOrder.branch.name | label: Branch
+  column quantity | label: Quantity | sortable: true
+  column unit_price | label: Unit price
+  column line_total | label: Line total | sortable: true
+  column salesOrder.status.name | label: Order status
+  column salesOrder.deadline_date | label: Deadline | sortable: true
+  column salesOrder.order_date | label: Ordered | sortable: true
+  toggleable custom_specification | label: Exact details
+  toggleable salesOrder.branch.name | label: Branch
+  toggleable salesOrder.order_date | label: Ordered
+  rows 0
+  empty | heading: No custom orders yet | description: Made-to-order lines will appear here once taken.

@@ -1,0 +1,32 @@
+url /vellix/app/return-grns
+title PRNs
+heading PRNs
+subheading
+crumb PRNs | url: /vellix/app/return-grns
+crumb List
+page action create | label: New PRN | url: /vellix/app/return-grns/create
+table | description: Information Every PRN is listed here — goods going back to a supplier, from which branch. Draft returns have no effect on stock until confirmed. Filter by branch, supplier or status, search by return number or reference, export, or confirm and delete a return from its row actions. | search: Search
+  filters | columns: {"sm":2,"lg":3,"xl":4,"2xl":5} | layout: AboveContentCollapsible
+    Group
+      Select tableFilters.date.range | label: Range | live: 500 | options: 9 all=All Time; today=Today; yesterday=Yesterday; this_week=This Week; last_week=Last Week; this_month=This Month; last_month=Last Month; this_year=This Year; custom=Custom
+    Group
+      TextInput tableFilters.return_grn_number.value | label: PRN # | live: 500
+    Group
+      Select tableFilters.branch_id.value | label: Branch id | placeholder: All | live: change | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+    Group
+      Select tableFilters.supplier_id.value | label: Supplier id | placeholder: All | live: change | options: 18 7=Bergnaum Traders; 9=Casper Distributors; 10=Deckow Ventures; 15=Doyle Distributors; 3=Ebert Stores; 6=Flatley Holdings; 12=Hintz (Pvt) Ltd; 8=Konopelski Retail; 18=Littel Holdings; 11=Lynch Traders; 5=Runolfsson Traders; 14=Spencer Holdings
+    Group
+      Select tableFilters.return_grn_status_id.value | label: Status | placeholder: All | live: change | options: 3 2=Confirmed; 3=Deleted; 1=Draft
+    Group
+      Select tableFilters.created_by.value | label: Created by | placeholder: All | live: change | searchable: true | options: 10 1=Admin User; 10=Chamara Silva; 2=Colombo City Store Manager; 9=Dilani Wickramasinghe; 4=Galle Branch Manager; 5=Head Office Auditor; 3=Kandy Branch Manager; 7=Kasuni Fernando; 6=Nimal Perera; 8=Ruwan Jayasuriya
+  column return_grn_number | label: PRN # | sortable: true
+  column branch.name | label: Branch
+  column supplier.name | label: Supplier
+  column reference | label: Reference
+  column items_count | label: Items
+  column total_cost | label: Total | sortable: true
+  column credit_usage | label: Credit
+  column returnGrnStatus.name | label: Status
+  column created_at | label: Created at | sortable: true
+  rows 0
+  empty | heading: No PRNs yet | description: Goods sent back to a supplier will appear here.

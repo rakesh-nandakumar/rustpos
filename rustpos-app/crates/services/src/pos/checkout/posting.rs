@@ -165,12 +165,7 @@ pub(super) async fn post_or_honour(
     honour_receipt(sale, ctx, server, expected).await
 }
 
-async fn honour_receipt(
-    mut sale: Sale,
-    ctx: &CheckoutContext,
-    server: f64,
-    expected: f64,
-) -> laravel::Result<Invoice> {
+async fn honour_receipt(mut sale: Sale, ctx: &CheckoutContext, server: f64, expected: f64) -> laravel::Result<Invoice> {
     let difference = php::round(server - expected, 2);
     let reference = ctx.offline_reference.as_deref().unwrap_or("offline sale");
     sale.header.expected_net_total = None;
@@ -293,7 +288,11 @@ async fn post(
                 .await
                 .map_err(rejected_as(CheckoutRejected::VOUCHER))?;
             line["voucher_id"] = voucher.id.into();
-            gifts.push((voucher, mixed::float(&line["unit_price"]), line["gift_voucher_terms"].clone()));
+            gifts.push((
+                voucher,
+                mixed::float(&line["unit_price"]),
+                line["gift_voucher_terms"].clone(),
+            ));
         }
 
         let selling = check.as_deref_mut();
@@ -508,11 +507,7 @@ struct PriceChange {
 
 /// Saves the prices that the cashier changed to their lots, in the sale's own transaction. The sale
 /// then reads them there, like any other price.
-async fn change_prices(
-    lines: &[Value],
-    ctx: &CheckoutContext,
-    for_quotation: bool,
-) -> laravel::Result<Vec<Borrowed>> {
+async fn change_prices(lines: &[Value], ctx: &CheckoutContext, for_quotation: bool) -> laravel::Result<Vec<Borrowed>> {
     let allow_negative_stock = for_quotation || pos_settings::allow_negative_stock().await?;
     let mut changes: Vec<PriceChange> = Vec::new();
     for line in lines.iter().filter(|line| truthy(&line["_pos_price_override"])) {
@@ -616,7 +611,12 @@ async fn approve_price_change(line: &Value, ctx: &CheckoutContext) -> laravel::R
 }
 
 async fn save_price(change: PriceChange, ctx: &CheckoutContext, borrowed: &mut Vec<Borrowed>) -> laravel::Result<()> {
-    let PriceChange { product, lots, price: new_price, .. } = change;
+    let PriceChange {
+        product,
+        lots,
+        price: new_price,
+        ..
+    } = change;
     let first_id = lots.first().map(|lot| lot.id);
     let previous = lots.first().and_then(|lot| lot.sale_price.clone());
     let levels = if discount_limits::enabled().await? {

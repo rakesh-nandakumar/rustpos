@@ -1,0 +1,23 @@
+{
+  "id": "screens/stock-adjustments/parked-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE stock_batches SET status_id = 1 WHERE id = 29"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/stock-adjustments/create",
+        "press": [
+          { "set": { "data.branch_id": "1" } },
+          { "set": { "data.product_id": "29" } },
+          { "set": { "data.stock_batch_id": "29" } },
+          { "set": { "data.adjustment_reason_id": "1", "data.new_stock": "3" }, "call": "create" }
+        ]
+      }
+    }
+  ]
+}

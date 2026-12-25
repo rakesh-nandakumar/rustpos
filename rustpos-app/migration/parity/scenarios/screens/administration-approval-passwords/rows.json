@@ -1,0 +1,31 @@
+{
+  "id": "screens/administration-approval-passwords/rows",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-06-15 05:00:00",
+  "setup": [
+    { "call": "App\\Services\\ApprovalPasswords@create", "args": [{ "user_id": 2, "category": "discount", "password": "1234", "till_ids": [1, 2] }] },
+    { "call": "App\\Services\\ApprovalPasswords@create", "args": [{ "user_id": 3, "category": "discount", "password": "5678", "till_ids": [3] }] },
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["UPDATE tills SET is_active = 0 WHERE id = 2"] }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/administration/approval-passwords",
+        "press": [
+          { "mount": "setTills", "context": { "recordKey": "1", "table": true } },
+          { "submit": { "till_ids": ["5", "99"] } },
+          { "submit": { "till_ids": ["5", "6"] } },
+          { "mount": "changePassword", "context": { "recordKey": "1", "table": true } },
+          { "submit": { "password": "12", "password_confirmation": "13" } },
+          { "submit": { "password": "5678", "password_confirmation": "5678" } },
+          { "submit": { "password": "4321", "password_confirmation": "4321" } },
+          { "mount": "remove", "context": { "recordKey": "2", "table": true } },
+          { "submit": {} }
+        ]
+      }
+    }
+  ]
+}

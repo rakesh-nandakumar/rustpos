@@ -1,7 +1,8 @@
 //! A panel's requests: opening a page, `POST _screen`, and the files on their way into a form.
 //! See `crates/admin/KIT.md`.
 
-use laravel::http::UploadedFile;
+use laravel::auth::Auth;
+use laravel::http::{Download, UploadedFile};
 use laravel::inertia::{self, props};
 use laravel::prelude::*;
 use laravel::session::Session;
@@ -11,7 +12,9 @@ use admin::panel;
 use admin::runtime::{self, Message};
 use admin::upload::{self, Upload};
 use admin::value::{self, State};
+use admin::{download, export};
 
+use crate::models::User;
 use crate::panels;
 
 /// Every page of a panel. The router only sends the addresses that it has.
@@ -88,4 +91,31 @@ pub async fn preview(request: Request) -> laravel::Result<Response> {
         .with_header("content-type", content_type)
         .with_header("x-content-type-options", "nosniff")
         .with_header("cache-control", "private, max-age=1800"))
+}
+
+/// A file that an action made for the browser: PHP's `response()->streamDownload(..)`.
+pub async fn download(request: Request) -> laravel::Result<Response> {
+    let id = request.route("download").unwrap_or_default();
+    let file = download::find(id).await?.or_abort(404)?;
+
+    Ok(Download::new(file.name, file.bytes)
+        .into_response()
+        .with_header("content-type", file.mime)
+        .with_header("cache-control", "no-store, private"))
+}
+
+/// `Filament\Actions\Exports\Http\Controllers\DownloadExport`. Only the user who asked for the
+/// export gets it.
+pub async fn download_export(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
+    let user = auth
+        .user()
+        .await?
+        .filter(|user| user.deleted_at.is_none())
+        .or_abort(401)?;
+    let export = request.route("export").and_then(|id| id.parse().ok()).or_abort(404)?;
+    let query = query_string(request.uri().query().unwrap_or_default());
+    let format = query.at("format").text();
+    let (name, bytes) = export::download(export, &format, user.id).await?.or_abort(404)?;
+
+    Ok(Download::new(name, bytes).into_response())
 }

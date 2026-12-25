@@ -1,9 +1,11 @@
 //! Opening, submitting and closing actions: `InteractsWithActions`.
 
+use data::support::exceptions;
 use serde_json::{Map, Value};
 
 use crate::action::{Action, ActionKind};
 use crate::cx::{Cx, Status};
+use crate::export;
 use crate::notification::Notification;
 use crate::page::PageKind;
 use crate::record::Record;
@@ -204,7 +206,16 @@ impl Live<'_> {
                 None
             }
             (_, ActionKind::Export | ActionKind::ExportBulk) => {
-                return data::support::exceptions::not_ported("ExportAction");
+                let exporter = open
+                    .action
+                    .exporter
+                    .ok_or_else(|| exceptions::logic("an export needs an exporter"))?;
+                let table = self
+                    .table()
+                    .await?
+                    .ok_or_else(|| exceptions::logic("an export needs a table"))?;
+                export::start(exporter, open.action.kind, table, cx).await?;
+                None
             }
             _ => None,
         };

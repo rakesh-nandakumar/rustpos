@@ -54,7 +54,8 @@ pub fn number(value: &Value) -> Value {
         ValueKind::Number => value.clone(),
         ValueKind::String => {
             let text = value.as_str().unwrap_or_default().trim();
-            text.parse::<i64>().map_or_else(|_| Value::from(php::float_from_str(text)), Value::from)
+            text.parse::<i64>()
+                .map_or_else(|_| Value::from(php::float_from_str(text)), Value::from)
         }
         _ => Value::from(i64::from(truthy(value))),
     }

@@ -1,0 +1,48 @@
+{
+  "id": "screens/products/new-lot",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products/60/edit",
+        "press": [
+          {
+            "set": {
+              "data.department_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.main_category_id": "3"
+            }
+          },
+          {
+            "set": {
+              "data.sub_category_id": "12",
+              "data.is_batch_tracked": true
+            }
+          },
+          {
+            "set": {
+              "data.new_lots": [
+                {
+                  "branch_id": "1",
+                  "quantity": "5",
+                  "sale_price": "400",
+                  "batch_cost": "250",
+                  "expiry_date": "",
+                  "manufacture_date": "",
+                  "note": ""
+                }
+              ]
+            },
+            "call": "save"
+          }
+        ]
+      }
+    }
+  ]
+}

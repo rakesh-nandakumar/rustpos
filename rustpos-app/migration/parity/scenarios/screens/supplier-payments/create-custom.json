@@ -1,0 +1,50 @@
+{
+  "id": "screens/supplier-payments/create-custom",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO payment_methods (id,tenant_id,code,name,requires_reference,requires_cheque_fields,auto_approve,sort_order,is_active,fields) VALUES (9001,1,'voucher_pay','Voucher Pay',0,0,0,9,1,'[{\"key\":\"voucher_no\",\"label\":\"Voucher no\",\"type\":\"text\",\"required\":true},{\"key\":\"channel\",\"label\":\"Channel\",\"type\":\"dropdown\",\"options\":[\"Online\",\"Counter\"]},{\"key\":\"count\",\"label\":\"Count\",\"type\":\"number\"}]')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/supplier-payments/create",
+        "press": [
+          {
+            "set": {
+              "data.supplier_id": "5",
+              "data.payment_method_id": "9001",
+              "data.branch_id": "2",
+              "data.amount": "200"
+            }
+          },
+          {
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.custom_fields.channel": "Phone",
+              "data.custom_fields.count": "abc"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.custom_fields.voucher_no": "V-1",
+              "data.custom_fields.channel": "Online",
+              "data.custom_fields.count": "3"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

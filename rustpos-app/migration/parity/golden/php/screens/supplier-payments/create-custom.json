@@ -1,0 +1,166 @@
+{
+    "id": "screens/supplier-payments/create-custom",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "payment_methods": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "code": "voucher_pay",
+                        "name": "Voucher Pay",
+                        "requires_reference": 0,
+                        "requires_cheque_fields": 0,
+                        "fields": "[{\"key\": \"voucher_no\", \"type\": \"text\", \"label\": \"Voucher no\", \"required\": true}, {\"key\": \"channel\", \"type\": \"dropdown\", \"label\": \"Channel\", \"options\": [\"Online\", \"Counter\"]}, {\"key\": \"count\", \"type\": \"number\", \"label\": \"Count\"}]",
+                        "auto_approve": 0,
+                        "sort_order": 9,
+                        "is_active": 1,
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "payment_methods": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.supplier_id": "5",
+                        "data.branch_id": "2",
+                        "data.amount": "200",
+                        "data.payment_method_id": "9001"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.custom_fields.voucher_no": "The voucher no field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.custom_fields.voucher_no": "The voucher no field is required.",
+                        "data.custom_fields.channel": "The selected channel is invalid.",
+                        "data.custom_fields.count": "The count field must be a number."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.custom_fields.channel": "Phone",
+                        "data.custom_fields.count": "abc"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/supplier-payments",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.custom_fields.channel": "Online",
+                        "data.custom_fields.count": "3",
+                        "data.custom_fields.voucher_no": "V-1"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "supplier_payment.created",
+                    "description": "Recorded supplier payment SP-202600001.",
+                    "subject_type": "App\\Models\\Purchasing\\SupplierPayment",
+                    "subject_id": 1,
+                    "context": "{\"after\": {\"id\": 1, \"notes\": null, \"payee\": null, \"amount\": \"200.00\", \"grn_id\": null, \"status\": \"pending\", \"bank_name\": null, \"branch_id\": 2, \"reference\": null, \"tenant_id\": 1, \"created_at\": \"2026-06-15T10:00:00.000000Z\", \"created_by\": 1, \"updated_at\": \"2026-06-15T10:00:00.000000Z\", \"updated_by\": 1, \"cheque_bank\": null, \"cheque_date\": null, \"supplier_id\": 5, \"bank_account\": null, \"payment_date\": \"2026-06-14T18:30:00.000000Z\", \"settled_date\": null, \"cheque_branch\": null, \"cheque_number\": null, \"custom_fields\": {\"count\": 3, \"channel\": \"Online\", \"voucher_no\": \"V-1\"}, \"status_reason\": null, \"payment_number\": \"SP-202600001\", \"active_cheque_key\": null, \"invoice_reference\": null, \"payment_method_id\": 9001}, \"before\": null}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "supplier_payment:2026",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "supplier_payments": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "branch_id": 2,
+                    "supplier_id": 5,
+                    "grn_id": null,
+                    "payment_method_id": 9001,
+                    "payment_number": "SP-202600001",
+                    "amount": "200.00",
+                    "payment_date": "2026-06-15",
+                    "status": "pending",
+                    "settled_date": null,
+                    "reference": null,
+                    "invoice_reference": null,
+                    "payee": null,
+                    "bank_name": null,
+                    "bank_account": null,
+                    "cheque_number": null,
+                    "cheque_bank": null,
+                    "cheque_branch": null,
+                    "cheque_date": null,
+                    "active_cheque_key": null,
+                    "status_reason": null,
+                    "notes": null,
+                    "custom_fields": "{\"count\": 3, \"channel\": \"Online\", \"voucher_no\": \"V-1\"}",
+                    "attachment_path": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

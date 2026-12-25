@@ -1,0 +1,12 @@
+{
+  "id": "screens/credit-notes/create-draft",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [{ "call": "screen", "args": {
+    "url": "/vellix/app/credit-notes/create",
+    "press": [
+      { "set": { "data.customer_id": "61", "data.amount": "100" }, "call": "create" }
+    ]
+  } }]
+}

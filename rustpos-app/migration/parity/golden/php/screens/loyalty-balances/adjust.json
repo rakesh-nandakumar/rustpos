@@ -1,0 +1,69 @@
+{
+    "id": "screens/loyalty-balances/adjust",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "adjust_loyalty_points"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.points": "The points field is required.",
+                        "mountedActions.0.data.description": "The reason field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "adjust_loyalty_points"
+                    ],
+                    "state": {
+                        "modal.0.points": "",
+                        "modal.0.description": ""
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.points": "The points field must be a number."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "adjust_loyalty_points"
+                    ],
+                    "state": {
+                        "modal.0.points": "abc",
+                        "modal.0.description": "Goodwill"
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.description": "The reason field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "adjust_loyalty_points"
+                    ],
+                    "state": {
+                        "modal.0.points": "-50",
+                        "modal.0.description": ""
+                    }
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

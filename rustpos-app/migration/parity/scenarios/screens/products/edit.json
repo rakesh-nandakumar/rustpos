@@ -1,0 +1,52 @@
+{
+  "id": "screens/products/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/products/60/edit",
+        "press": [
+          {
+            "set": {
+              "data.name": ""
+            },
+            "call": "save"
+          },
+          {
+            "set": {
+              "data.name": "Canned Sardines 155 g",
+              "data.department_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.main_category_id": "3"
+            }
+          },
+          {
+            "set": {
+              "data.sub_category_id": "12"
+            }
+          },
+          {
+            "set": {
+              "data.lot_rows.l60.price": "360",
+              "data.lot_rows.l60.cost": "230.5",
+              "data.lot_rows.l214.price": "335"
+            },
+            "call": "save"
+          },
+          {
+            "set": {
+              "data.unified_sale_price": "350"
+            },
+            "call": "save"
+          }
+        ]
+      }
+    }
+  ]
+}

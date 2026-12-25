@@ -1,0 +1,33 @@
+url /vellix/app/transactions/create
+title Create Transaction
+heading Create Transaction
+subheading
+crumb Transactions | url: /vellix/app/transactions
+crumb Create
+Section | heading: Payment | description: Record money received from a customer here. Cheque and bank-transfer payments start as Pending until you confirm they have cleared. | columns: 3
+  Select data.customer_id | label: Customer | required: true | live: change | helper: Who is paying. Picking a customer shows what they still owe and pre-fills the amount with it. | searchable: true | options: 50 64=Ankunding Holdings; 7=Armstrong Mart; 20=Arnoldo Schulist; 49=Augustine Langworth; 67=Batz Mart; 13=Bauch (Pvt) Ltd; 37=Billy Nikolaus; 44=Blanca Jaskolski DDS; 33=Bridget Frami III; 51=Cassandre Rutherford; 71=Clemens Walsh; 18=Clotilde Marquardt
+  Select data.branch_id | label: Branch | live: change | helper: The branch where this payment was taken. | searchable: true | options: 3 1=Colombo City Store; 3=Galle Branch; 2=Kandy Branch
+  Select data.payment_method_id | label: Payment method | required: true | live: change | helper: How the customer paid: cash, card, bank transfer or cheque. Choosing cheque opens the cheque details section. | searchable: true | options: 6 3=Bank Transfer; 2=Card; 1=Cash; 4=Cheque; 5=Credit; 6=Other
+  TextInput data.amount | label: Amount | required: true | prefix: Rs. | live: 500 | helper: How much was paid. The summary below shows what the customer still owes and how much has been allocated.
+  DatePicker data.taken_on | label: Taken on | helper: Leave blank to use the current time.
+  TextInput data.reference | label: Reference | maxLength: 100 | helper: Optional. Your own reference for this payment — cheque number, UTR, receipt number, etc.
+Section | heading: Invoice allocation | description: Settle unpaid invoices oldest-first. Unallocated amounts become a customer credit note on non-cheque transactions. | collapsed: true
+  Repeater data.invoice_allocations | label: Allocate to invoices | columns: 2 | span: full
+    add add | label: Allocate an invoice | color: gray
+Section | heading: Note
+  Textarea data.note | label: Note | maxLength: 500 | span: full
+form action create | label: Create
+form action createAnother | label: Create & create another | color: gray
+form action cancel | label: Cancel | color: gray
+data.customer_id = null
+data.branch_id = null
+data.payment_method_id = null
+data.card_machine_id = null
+data.amount = null
+data.taken_on = null
+data.reference = null
+data.cheque_number = null
+data.cheque_bank = null
+data.cheque_date = null
+data.invoice_allocations = []
+data.note = null
