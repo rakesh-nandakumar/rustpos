@@ -1,0 +1,85 @@
+{
+    "id": "screens/return-grns/receipt",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns/create",
+                "press": [
+                    {
+                        "call": "create"
+                    },
+                    {
+                        "set": {
+                            "data.branch_id": "1"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.supplier_id": "4"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.product_id": "15"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.source_grn_item_id": "15"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.quantity": "0"
+                        },
+                        "call": "create"
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.quantity": "3",
+                            "data.reference": "SN-77",
+                            "data.reason": "defective"
+                        },
+                        "call": "create"
+                    }
+                ]
+            }
+        },
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns",
+                "press": [
+                    {
+                        "mount": "confirm",
+                        "context": {
+                            "recordKey": "1",
+                            "table": true
+                        }
+                    },
+                    {
+                        "submit": {}
+                    }
+                ]
+            }
+        },
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns/1",
+                "press": [
+                    {
+                        "mount": "delete"
+                    },
+                    {
+                        "submit": {}
+                    }
+                ]
+            }
+        }
+    ]
+}

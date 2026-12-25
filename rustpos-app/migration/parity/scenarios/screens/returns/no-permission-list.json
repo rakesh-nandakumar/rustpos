@@ -1,0 +1,24 @@
+{
+  "id": "screens/returns/no-permission-list",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns",
+        "press": [
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "49",
+              "table": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

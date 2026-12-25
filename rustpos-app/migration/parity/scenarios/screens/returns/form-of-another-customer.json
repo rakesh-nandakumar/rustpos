@@ -1,0 +1,37 @@
+{
+  "id": "screens/returns/form-of-another-customer",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "set": {
+              "data.return_basis": "customer",
+              "data.search_customer_id": "70"
+            }
+          },
+          {
+            "set": {
+              "data.sale_invoice_id": "494"
+            }
+          },
+          {
+            "set": {
+              "data.request_key": "form-6",
+              "data.items.2.quantity": "1",
+              "data.return_reason_id": "3",
+              "data.refund_method": "cheque"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

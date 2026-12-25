@@ -1,0 +1,169 @@
+{
+  "id": "screens/returns/delete-new",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "session": {
+    "pos_till_id": 1
+  },
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9002, 1, 'CM-9002', 'Machine 9002', 2, 1)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "reason_code": "WRONG_ITEM"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1530,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "card",
+                "card_machine_id": 9001
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1529,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "bank_transfer",
+                "reason_code": "DAMAGE_CUSTOMER"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1526,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "credit_note",
+                "reason_code": "EXPIRED",
+                "add_back_to_stock": false,
+                "in_return_box": true,
+                "stock_reason": "Expired"
+              }
+            ],
+            "returns": true
+          }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns",
+        "press": [
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "57",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "58",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "59",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          },
+          {
+            "mount": "delete",
+            "context": {
+              "recordKey": "60",
+              "table": true
+            }
+          },
+          {
+            "submit": {}
+          }
+        ]
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000151"
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

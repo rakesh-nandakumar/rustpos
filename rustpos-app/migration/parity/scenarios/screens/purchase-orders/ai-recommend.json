@@ -1,0 +1,35 @@
+{
+    "id": "screens/purchase-orders/ai-recommend",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/create",
+                "press": [
+                    {
+                        "set": {
+                            "data.supplier_id": "12"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.branch_id": "1"
+                        }
+                    },
+                    {
+                        "mount": "aiRecommend"
+                    },
+                    {
+                        "submit": {}
+                    },
+                    {
+                        "call": "create"
+                    }
+                ]
+            }
+        }
+    ]
+}

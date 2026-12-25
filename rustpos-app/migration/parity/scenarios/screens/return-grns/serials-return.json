@@ -1,0 +1,50 @@
+{
+    "id": "screens/return-grns/serials-return",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns/create",
+                "press": [
+                    {
+                        "set": {
+                            "data.branch_id": "1"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.supplier_id": "4"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.product_id": "1"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.stock_batch_id": "1"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.serial_numbers": [
+                                "SN-ELEC-PHN-001-CO-166948",
+                                "SN-ELEC-PHN-001-CO-720536"
+                            ]
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.quantity": "2"
+                        },
+                        "call": "create"
+                    }
+                ]
+            }
+        }
+    ]
+}

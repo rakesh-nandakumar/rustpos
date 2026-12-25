@@ -1,0 +1,19 @@
+{
+    "id": "screens/purchase-orders/ai-link",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/create?ai=1&branch=1&supplier=12&mode=reorder_level",
+                "press": [
+                    {
+                        "call": "create"
+                    }
+                ]
+            }
+        }
+    ]
+}

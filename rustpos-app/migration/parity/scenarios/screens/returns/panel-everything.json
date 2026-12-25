@@ -1,0 +1,84 @@
+{
+  "id": "screens/returns/panel-everything",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1526,
+                    "quantity": 1
+                  },
+                  {
+                    "invoice_item_id": 1527,
+                    "quantity": 1
+                  },
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 4
+                  },
+                  {
+                    "invoice_item_id": 1529,
+                    "quantity": 1
+                  },
+                  {
+                    "invoice_item_id": 1530,
+                    "quantity": 4
+                  }
+                ],
+                "refund_method": "credit_note",
+                "reason_code": "OVERSTOCK"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1526,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "credit_note"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "customer",
+                "customer_id": 43
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000151"
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

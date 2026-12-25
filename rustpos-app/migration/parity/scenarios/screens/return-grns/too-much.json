@@ -1,0 +1,67 @@
+{
+    "id": "screens/return-grns/too-much",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns/create",
+                "press": [
+                    {
+                        "set": {
+                            "data.branch_id": "1"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.product_id": "17"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.stock_batch_id": "17"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.quantity": "100000"
+                        }
+                    },
+                    {
+                        "call": "create"
+                    }
+                ]
+            }
+        },
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns",
+                "press": [
+                    {
+                        "mount": "confirm",
+                        "context": {
+                            "recordKey": "1",
+                            "table": true
+                        }
+                    },
+                    {
+                        "submit": {}
+                    },
+                    {
+                        "mount": "delete",
+                        "context": {
+                            "recordKey": "1",
+                            "table": true
+                        }
+                    },
+                    {
+                        "submit": {}
+                    }
+                ]
+            }
+        }
+    ]
+}

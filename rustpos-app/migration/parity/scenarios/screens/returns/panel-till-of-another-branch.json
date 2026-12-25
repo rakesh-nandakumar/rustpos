@@ -1,0 +1,53 @@
+{
+  "id": "screens/returns/panel-till-of-another-branch",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 2,
+  "session": {
+    "pos_till_id": 1
+  },
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 372,
+                "lines": [
+                  {
+                    "invoice_item_id": 1156,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 372,
+                "lines": [
+                  {
+                    "invoice_item_id": 1156,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "bank_transfer"
+              }
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

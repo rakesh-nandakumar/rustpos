@@ -1,0 +1,62 @@
+{
+    "id": "screens/return-grns/credit-used",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO return_grns (id, tenant_id, return_grn_number, branch_id, supplier_id, total_cost, return_grn_status_id, confirmed_by, confirmed_at, created_by, created_at, updated_at, credit_eligible) VALUES (1, 1, 'PRN-SEED', 1, 4, 500.00, 2, 1, '2026-06-01 09:00:00', 1, '2026-06-01 09:00:00', '2026-06-01 09:00:00', 1)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO return_grn_items (tenant_id, return_grn_id, product_id, unit_id, stock_batch_id, serial_numbers, quantity, unit_cost, total_cost) VALUES (1, 1, 1, 1, 1, '[\"SN-A\",\"SN-B\"]', 2, 250.000000, 500.00)"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO grn_prn_credits (tenant_id, grn_id, return_grn_id, amount, released_at, created_at, updated_at) VALUES (1, 1, 1, 100.00, NULL, '2026-06-02 09:00:00', '2026-06-02 09:00:00')"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "INSERT INTO grn_prn_credits (tenant_id, grn_id, return_grn_id, amount, released_at, created_at, updated_at) VALUES (1, 2, 1, 50.00, '2026-06-03 09:00:00', '2026-06-02 09:00:00', '2026-06-03 09:00:00')"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns",
+                "press": [
+                    {
+                        "call": "sortTable",
+                        "args": [
+                            "total_cost"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns/1",
+                "press": [
+                    {
+                        "mount": "delete"
+                    },
+                    {
+                        "submit": {}
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "screens/returns/panel-branch-user",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 102, 'allow'), (3, 103, 'allow'), (3, 105, 'allow')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000112"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000151"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "customer",
+                "customer_id": 70
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 372,
+                "lines": [
+                  {
+                    "invoice_item_id": 1156,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "bank_transfer",
+                "reason_code": "QUALITY"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "bank_transfer"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "set": {
+              "returnBranchId": 1
+            },
+            "call": "returnLookup",
+            "args": [
+              "I2612000151"
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

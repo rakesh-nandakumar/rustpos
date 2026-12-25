@@ -1,0 +1,420 @@
+{
+    "id": "screens/quotations/confirm-send",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "quotation_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "quotation_id": 9001,
+                        "product_id": 62,
+                        "is_unlisted": 0,
+                        "unit_id": null,
+                        "product_name": "Potato Chips 150g",
+                        "product_sku": "GRO-CAN-007",
+                        "product_barcode": null,
+                        "quantity": "2.0000",
+                        "reference_price": "702.04",
+                        "unit_price": "100.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "200.00",
+                        "created_at": "2026-06-10 09:00:00",
+                        "updated_at": "2026-06-10 09:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "quotation_id": 9002,
+                        "product_id": 62,
+                        "is_unlisted": 0,
+                        "unit_id": null,
+                        "product_name": "Potato Chips 150g",
+                        "product_sku": "GRO-CAN-007",
+                        "product_barcode": null,
+                        "quantity": "2.0000",
+                        "reference_price": "702.04",
+                        "unit_price": "700.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "200.00",
+                        "created_at": "2026-06-10 09:00:00",
+                        "updated_at": "2026-06-10 09:00:00"
+                    }
+                ]
+            },
+            "quotations": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-T1",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "status": "draft",
+                        "revision": 1,
+                        "expires_at": null,
+                        "subtotal": "200.00",
+                        "vat_total": "0.00",
+                        "net_total": "200.00",
+                        "note": "Terms",
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 09:00:00",
+                        "updated_at": "2026-06-10 09:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-T2",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "status": "draft",
+                        "revision": 1,
+                        "expires_at": "2026-06-01 09:00:00",
+                        "subtotal": "200.00",
+                        "vat_total": "0.00",
+                        "net_total": "200.00",
+                        "note": "Terms",
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 09:00:00",
+                        "updated_at": "2026-06-10 09:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "quotation_items": 9003,
+            "quotations": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "confirmQuotation"
+                    ],
+                    "state": {
+                        "modal.0.revision": 1
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Quotation confirmed",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.revision": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "sendToPos"
+                    ],
+                    "state": {
+                        "modal.0.revision": 2,
+                        "modal.0.approve_cost_warnings": false
+                    }
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.approve_cost_warnings": "The i have reviewed these warnings and approve selling at the quoted prices, including any loss or negative stock. field must be accepted."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "sendToPos"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Quotation sent to the POS",
+                            "body": "It is waiting in Held sales at Colombo City Store as H-000001.",
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/pos?resume_held=1&branch_id=1",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "modal.0.revision": null,
+                        "modal.0.approve_cost_warnings": null
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "confirmQuotation"
+                    ],
+                    "state": {
+                        "modal.0.revision": 1
+                    }
+                },
+                {
+                    "errors": {
+                        "quotation": "This quotation has expired. Edit its expiry and have it confirmed again before sending it to the POS."
+                    },
+                    "notifications": [
+                        {
+                            "title": "Quotation needs attention",
+                            "body": "This quotation has expired. Edit its expiry and have it confirmed again before sending it to the POS.",
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "confirmQuotation"
+                    ],
+                    "state": []
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": [
+                        "9002"
+                    ]
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": [
+                        "9001",
+                        "9002"
+                    ]
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "quotation.confirmed",
+                    "description": "Quotation - Confirmed on Quotation#9001.",
+                    "subject_type": "App\\Models\\Sales\\Quotation",
+                    "subject_id": 9001,
+                    "context": "[]",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "held_sale.created",
+                    "description": "Admin User held sale #H-000001 (1 item(s)).",
+                    "subject_type": "App\\Models\\Sales\\HeldSale",
+                    "subject_id": 1,
+                    "context": "{\"items\": 1, \"reference\": \"H-000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "quotation.sent_to_pos",
+                    "description": "Quotation - Sent To Pos on Quotation#9001.",
+                    "subject_type": "App\\Models\\Sales\\Quotation",
+                    "subject_id": 9001,
+                    "context": "{\"held_sale\": \"H-000001\", \"cost_warnings\": [\"Potato Chips 150g: quoted price 100.00 is below current average cost (491.43). Selling may make a loss.\"], \"cost_warnings_approved\": true}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "held_sale",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                }
+            ]
+        },
+        "held_sale_items": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "held_sale_id": 1,
+                    "product_id": 62,
+                    "product_bundle_id": null,
+                    "is_unlisted": 0,
+                    "unlisted_item_code_id": null,
+                    "main_category_id": null,
+                    "sub_category_id": null,
+                    "unit_id": null,
+                    "product_name": "Potato Chips 150g",
+                    "quantity": "2.0000",
+                    "unit_price": "100.00",
+                    "price_override": 0,
+                    "vat_rate": "0.00",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "stock_batch_id": null,
+                    "selected_serial_ids": null,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                }
+            ]
+        },
+        "held_sales": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "reference": "H-000001",
+                    "branch_id": 1,
+                    "till_id": null,
+                    "pos_session_id": null,
+                    "customer_id": 55,
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "note": "Quotation QT-T1",
+                    "exchange": null,
+                    "held_at": "2026-06-15 10:30:00",
+                    "status": "held",
+                    "invoice_id": null,
+                    "ended_at": null,
+                    "created_by": null,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "quotations": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status": [
+                            "draft",
+                            "sent_to_pos"
+                        ],
+                        "revision": [
+                            1,
+                            3
+                        ],
+                        "confirmed_by": [
+                            null,
+                            1
+                        ],
+                        "confirmed_at": [
+                            null,
+                            "2026-06-15 10:30:00"
+                        ],
+                        "held_sale_id": [
+                            null,
+                            1
+                        ],
+                        "sent_to_pos_at": [
+                            null,
+                            "2026-06-15 10:30:00"
+                        ],
+                        "updated_at": [
+                            "2026-06-10 09:00:00",
+                            "2026-06-15 10:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

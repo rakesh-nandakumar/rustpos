@@ -1,0 +1,61 @@
+{
+  "id": "screens/returns/form-into-the-box",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9001, 1, 'CM-9001', 'Machine 9001', 1, 1)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO card_machines (id, tenant_id, identifier, name, branch_id, is_active) VALUES (9002, 1, 'CM-9002', 'Machine 9002', 2, 1)"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "set": {
+              "data.invoice_code": "I2612000151"
+            },
+            "call": "findInvoice"
+          },
+          {
+            "set": {
+              "data.return_reason_id": "9",
+              "data.items.2.quantity": "1",
+              "data.add_back_to_stock": false,
+              "data.refund_method": "card"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.request_key": "form-4",
+              "data.stock_reason": "To be checked",
+              "data.note": "Rattles",
+              "data.card_machine_id": "9002"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.card_machine_id": "9001"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

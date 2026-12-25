@@ -1,0 +1,991 @@
+{
+    "id": "screens/returns/panel-refused",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "The invoice id field is required.",
+                            "The lines field is required.",
+                            "The refund method field is required."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "The invoice id field must be an integer.",
+                            "The lines field is required.",
+                            "The refund method field is required."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "The request key field must not be greater than 64 characters.",
+                            "The refund method field must not be greater than 30 characters.",
+                            "The card machine id field must be at least 1.",
+                            "The reason code field must not be greater than 40 characters.",
+                            "The note field must not be greater than 500 characters.",
+                            "The add back to stock field must be true or false.",
+                            "The in return box field must be true or false.",
+                            "The stock reason field must not be greater than 500 characters.",
+                            "The lines.0.invoice_item_id field is required.",
+                            "The lines.1.invoice_item_id field must be an integer.",
+                            "The lines.0.quantity field must be at least 0.0001.",
+                            "The lines.1.quantity field must be a number.",
+                            "The lines.2.quantity field must not be greater than 1000000."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "The lines field must be an array."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "That sale is not one of this branch's."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "That sale is not one of this branch's."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "An exchange is completed with the replacement sale: add it to the bill at the till and take payment."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "That refund method is not one this business accepts."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "That refund method is not one this business accepts."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "One of the lines is not on this sale."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "One of the lines is not on this sale."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "Cannot return 4.5 unit(s) — only 4 remain returnable on this line."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": true,
+                        "return_number": "RTN-202600042",
+                        "print_url": {
+                            "thermal80": "http://localhost/vellix/returns/58/print/thermal80",
+                            "a4": "http://localhost/vellix/returns/58/print/a4"
+                        },
+                        "total": 60525.78,
+                        "refund_amount": 60525.78,
+                        "refund_method": "Cash",
+                        "credit_note": null,
+                        "reconciliation": null,
+                        "sale": {
+                            "invoice_id": 494,
+                            "invoice_number": "I2612000151",
+                            "reference": null,
+                            "branch_id": 1,
+                            "sold_at": "2026-09-02T12:09:33+05:30",
+                            "customer_id": 43,
+                            "customer": "O'Connell (Pvt) Ltd",
+                            "has_customer": true,
+                            "net_total": 249118.83,
+                            "paid_amount": 170303.65,
+                            "already_refunded": 60525.78,
+                            "refundable": 109777.87,
+                            "lines": [
+                                {
+                                    "invoice_item_id": 1526,
+                                    "product_id": 6,
+                                    "name": "Halcyon Nova Smartphone",
+                                    "code": "ELEC-PHN-006",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 62568.5,
+                                    "paid_total": 62566.72,
+                                    "paid_unit": 62566.72,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1527,
+                                    "product_id": 6,
+                                    "name": "Halcyon Nova Smartphone",
+                                    "code": "ELEC-PHN-006",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 62568.5,
+                                    "paid_total": 62566.72,
+                                    "paid_unit": 62566.72,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1528,
+                                    "product_id": 79,
+                                    "name": "Jigsaw 500W",
+                                    "code": "HW-POWER-003",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 4,
+                                    "returned": 2,
+                                    "returnable": 2,
+                                    "unit_price": 30263.75,
+                                    "paid_total": 121051.56,
+                                    "paid_unit": 30262.89,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1529,
+                                    "product_id": 90,
+                                    "name": "LED Bulb 9W",
+                                    "code": "HW-ELEC-F-002",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 539.02,
+                                    "paid_total": 539,
+                                    "paid_unit": 539,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1530,
+                                    "product_id": 127,
+                                    "name": "Fresh Lime Soda",
+                                    "code": "CAFE-COLD-003",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 4,
+                                    "returned": 0,
+                                    "returnable": 4,
+                                    "unit_price": 598.72,
+                                    "paid_total": 2394.83,
+                                    "paid_unit": 598.71,
+                                    "is_unlisted": false
+                                }
+                            ],
+                            "refunds": [
+                                {
+                                    "code": "cash",
+                                    "name": "Cash",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "card",
+                                    "name": "Card",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "bank_transfer",
+                                    "name": "Bank Transfer",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "cheque",
+                                    "name": "Cheque",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "credit_note",
+                                    "name": "Credit Note",
+                                    "is_credit_note": true
+                                }
+                            ],
+                            "credit_note_allowed": true,
+                            "previous_returns": [
+                                {
+                                    "return_number": "RTN-202600042",
+                                    "returned_at": "2026-12-24T09:30:00+05:30",
+                                    "status": "Credited",
+                                    "method": "Cash",
+                                    "amount": 60525.78,
+                                    "items": [
+                                        {
+                                            "product": "Jigsaw 500W",
+                                            "quantity": 1
+                                        },
+                                        {
+                                            "product": "Jigsaw 500W",
+                                            "quantity": 1
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "stock_quantities": [
+                            {
+                                "product_id": 79,
+                                "quantity": 211
+                            }
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "A note describing the Other reason is required."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "A note describing the Other reason is required."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "Explain why the goods are not being added back to stock."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "Explain why the goods are not being added back to stock."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "Invalid return request key."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": true,
+                        "return_number": "RTN-202600043",
+                        "print_url": {
+                            "thermal80": "http://localhost/vellix/returns/61/print/thermal80",
+                            "a4": "http://localhost/vellix/returns/61/print/a4"
+                        },
+                        "total": 30262.89,
+                        "refund_amount": 30262.89,
+                        "refund_method": "Cash",
+                        "credit_note": null,
+                        "reconciliation": null,
+                        "sale": {
+                            "invoice_id": 494,
+                            "invoice_number": "I2612000151",
+                            "reference": null,
+                            "branch_id": 1,
+                            "sold_at": "2026-09-02T12:09:33+05:30",
+                            "customer_id": 43,
+                            "customer": "O'Connell (Pvt) Ltd",
+                            "has_customer": true,
+                            "net_total": 249118.83,
+                            "paid_amount": 170303.65,
+                            "already_refunded": 90788.67,
+                            "refundable": 79514.98,
+                            "lines": [
+                                {
+                                    "invoice_item_id": 1526,
+                                    "product_id": 6,
+                                    "name": "Halcyon Nova Smartphone",
+                                    "code": "ELEC-PHN-006",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 62568.5,
+                                    "paid_total": 62566.72,
+                                    "paid_unit": 62566.72,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1527,
+                                    "product_id": 6,
+                                    "name": "Halcyon Nova Smartphone",
+                                    "code": "ELEC-PHN-006",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 62568.5,
+                                    "paid_total": 62566.72,
+                                    "paid_unit": 62566.72,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1528,
+                                    "product_id": 79,
+                                    "name": "Jigsaw 500W",
+                                    "code": "HW-POWER-003",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 4,
+                                    "returned": 3,
+                                    "returnable": 1,
+                                    "unit_price": 30263.75,
+                                    "paid_total": 121051.56,
+                                    "paid_unit": 30262.89,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1529,
+                                    "product_id": 90,
+                                    "name": "LED Bulb 9W",
+                                    "code": "HW-ELEC-F-002",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 539.02,
+                                    "paid_total": 539,
+                                    "paid_unit": 539,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1530,
+                                    "product_id": 127,
+                                    "name": "Fresh Lime Soda",
+                                    "code": "CAFE-COLD-003",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 4,
+                                    "returned": 0,
+                                    "returnable": 4,
+                                    "unit_price": 598.72,
+                                    "paid_total": 2394.83,
+                                    "paid_unit": 598.71,
+                                    "is_unlisted": false
+                                }
+                            ],
+                            "refunds": [
+                                {
+                                    "code": "cash",
+                                    "name": "Cash",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "card",
+                                    "name": "Card",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "bank_transfer",
+                                    "name": "Bank Transfer",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "cheque",
+                                    "name": "Cheque",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "credit_note",
+                                    "name": "Credit Note",
+                                    "is_credit_note": true
+                                }
+                            ],
+                            "credit_note_allowed": true,
+                            "previous_returns": [
+                                {
+                                    "return_number": "RTN-202600042",
+                                    "returned_at": "2026-12-24T09:30:00+05:30",
+                                    "status": "Credited",
+                                    "method": "Cash",
+                                    "amount": 60525.78,
+                                    "items": [
+                                        {
+                                            "product": "Jigsaw 500W",
+                                            "quantity": 1
+                                        },
+                                        {
+                                            "product": "Jigsaw 500W",
+                                            "quantity": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "return_number": "RTN-202600043",
+                                    "returned_at": "2026-12-24T09:30:00+05:30",
+                                    "status": "Credited",
+                                    "method": "Cash",
+                                    "amount": 30262.89,
+                                    "items": [
+                                        {
+                                            "product": "Jigsaw 500W",
+                                            "quantity": 1
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "stock_quantities": [
+                            {
+                                "product_id": 79,
+                                "quantity": 212
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#79\" at \"Branch#1\" via Customer Return — Restock: qty 209 → 210 (1 unit(s) in). Reference: RTN-202600042.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#79\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 210, \"quantity_before\": 209, \"quantity_change\": 1, \"reference_number\": \"RTN-202600042\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#79\" at \"Branch#1\" via Customer Return — Restock: qty 210 → 211 (1 unit(s) in). Reference: RTN-202600042.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#79\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 211, \"quantity_before\": 210, \"quantity_change\": 1, \"reference_number\": \"RTN-202600042\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#58.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 58,
+                    "context": "{\"invoice_ids\": [494]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.created",
+                    "description": "Admin User created customer return #RTN-202600042 for 60525.78.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 58,
+                    "context": "{\"total\": \"60525.78\", \"reference\": \"RTN-202600042\", \"refund_amount\": \"60525.78\", \"refund_method\": \"cash\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#79\" at \"Branch#1\" via Customer Return — Restock: qty 211 → 212 (1 unit(s) in). Reference: RTN-202600043.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": null, \"branch\": \"Branch#1\", \"product\": \"Product#79\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 212, \"quantity_before\": 211, \"quantity_change\": 1, \"reference_number\": \"RTN-202600043\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#61.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 61,
+                    "context": "{\"invoice_ids\": [494]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4039,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.created",
+                    "description": "Admin User created customer return #RTN-202600043 for 30262.89.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 61,
+                    "context": "{\"total\": \"30262.89\", \"reference\": \"RTN-202600043\", \"refund_amount\": \"30262.89\", \"refund_method\": \"cash\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 79
+                    },
+                    "changes": {
+                        "quantity": [
+                            "209.0000",
+                            "212.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "cash_movements": {
+            "inserted": [
+                {
+                    "id": 111,
+                    "tenant_id": 1,
+                    "pos_session_id": 13,
+                    "type": "cash_refund",
+                    "source": "refund",
+                    "invoice_id": null,
+                    "return_id": 58,
+                    "reason_id": null,
+                    "amount": "60525.78",
+                    "note": "Return RTN-202600042",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                },
+                {
+                    "id": 112,
+                    "tenant_id": 1,
+                    "pos_session_id": 13,
+                    "type": "cash_refund",
+                    "source": "refund",
+                    "invoice_id": null,
+                    "return_id": 61,
+                    "reason_id": null,
+                    "amount": "30262.89",
+                    "note": "Return RTN-202600043",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 10
+                    },
+                    "changes": {
+                        "next_value": [
+                            42,
+                            44
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "return_items": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_id": 58,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1528,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": null,
+                    "quantity": "1.0000",
+                    "unit_price": "30263.75",
+                    "line_total": "30263.75",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.86",
+                    "grand_total": "30262.89",
+                    "is_add_back_to_stock": 1,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "net_sales_reversal": "30262.890000",
+                    "verified_cogs_reversal": "19335.170000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                },
+                {
+                    "id": 58,
+                    "tenant_id": 1,
+                    "return_id": 58,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1528,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": null,
+                    "quantity": "1.0000",
+                    "unit_price": "30263.75",
+                    "line_total": "30263.75",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.86",
+                    "grand_total": "30262.89",
+                    "is_add_back_to_stock": 1,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "net_sales_reversal": "30262.890000",
+                    "verified_cogs_reversal": "19335.170000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                },
+                {
+                    "id": 59,
+                    "tenant_id": 1,
+                    "return_id": 61,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1528,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": null,
+                    "quantity": "1.0000",
+                    "unit_price": "30263.75",
+                    "line_total": "30263.75",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.86",
+                    "grand_total": "30262.89",
+                    "is_add_back_to_stock": 1,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "net_sales_reversal": "30262.890000",
+                    "verified_cogs_reversal": "19335.170000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                }
+            ]
+        },
+        "returns": {
+            "inserted": [
+                {
+                    "id": 58,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600042",
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": "60525.78",
+                    "refund_method_id": 1,
+                    "card_machine_id": null,
+                    "refund_amount": "60525.78",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "deleted_at": null,
+                    "request_key": null,
+                    "request_hash": null
+                },
+                {
+                    "id": 61,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600043",
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": "30262.89",
+                    "refund_method_id": 1,
+                    "card_machine_id": null,
+                    "refund_amount": "30262.89",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "deleted_at": null,
+                    "request_key": null,
+                    "request_hash": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 79
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "209.0000",
+                            "212.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 57,
+                    "reference_number": "RTN-202600042",
+                    "quantity_before": "209.0000",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "210.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19335.170000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 58,
+                    "reference_number": "RTN-202600042",
+                    "quantity_before": "210.0000",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "211.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19335.170000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 1,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 59,
+                    "reference_number": "RTN-202600043",
+                    "quantity_before": "211.0000",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "212.0000",
+                    "unit_id": 1,
+                    "unit_cost": "19335.170000",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

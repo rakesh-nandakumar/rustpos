@@ -1,0 +1,341 @@
+{
+    "id": "screens/returns/form-into-the-box",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Machine 9001",
+                        "branch_id": 1,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "identifier": "CM-9002",
+                        "name": "Machine 9002",
+                        "branch_id": 2,
+                        "provider": null,
+                        "terminal_id": null,
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": null,
+                        "updated_by": null,
+                        "deleted_by": null,
+                        "created_at": null,
+                        "updated_at": null,
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "card_machines": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.customer_id": 43,
+                        "data.branch_id": 1,
+                        "data.invoice_summary": "I2612000151 | 02 Sep 2026 12:09 | O'Connell (Pvt) Ltd | Paid Rs. 170,303.65 | Refundable Rs. 170,303.65",
+                        "data.invoice_code": "I2612000151",
+                        "data.sale_invoice_id": "494",
+                        "data.items.0.invoice_item_id": 1526,
+                        "data.items.0.product_id": 6,
+                        "data.items.0.unit_id": 1,
+                        "data.items.0.name": "Halcyon Nova Smartphone",
+                        "data.items.0.unit": "Each",
+                        "data.items.0.sold": 1,
+                        "data.items.0.returned": 0,
+                        "data.items.0.returnable": 1,
+                        "data.items.0.quantity": 0,
+                        "data.items.0.unit_price": 62568.5,
+                        "data.items.0.discount_value": 0,
+                        "data.items.1.invoice_item_id": 1527,
+                        "data.items.1.product_id": 6,
+                        "data.items.1.unit_id": 1,
+                        "data.items.1.name": "Halcyon Nova Smartphone",
+                        "data.items.1.unit": "Each",
+                        "data.items.1.sold": 1,
+                        "data.items.1.returned": 0,
+                        "data.items.1.returnable": 1,
+                        "data.items.1.quantity": 0,
+                        "data.items.1.unit_price": 62568.5,
+                        "data.items.1.discount_value": 0,
+                        "data.items.2.invoice_item_id": 1528,
+                        "data.items.2.product_id": 79,
+                        "data.items.2.unit_id": 1,
+                        "data.items.2.name": "Jigsaw 500W",
+                        "data.items.2.unit": "Each",
+                        "data.items.2.sold": 4,
+                        "data.items.2.returned": 0,
+                        "data.items.2.returnable": 4,
+                        "data.items.2.quantity": 0,
+                        "data.items.2.unit_price": 30263.75,
+                        "data.items.2.discount_value": 0,
+                        "data.items.3.invoice_item_id": 1529,
+                        "data.items.3.product_id": 90,
+                        "data.items.3.unit_id": 1,
+                        "data.items.3.name": "LED Bulb 9W",
+                        "data.items.3.unit": "Each",
+                        "data.items.3.sold": 1,
+                        "data.items.3.returned": 0,
+                        "data.items.3.returnable": 1,
+                        "data.items.3.quantity": 0,
+                        "data.items.3.unit_price": 539.02,
+                        "data.items.3.discount_value": 0,
+                        "data.items.4.invoice_item_id": 1530,
+                        "data.items.4.product_id": 127,
+                        "data.items.4.unit_id": 1,
+                        "data.items.4.name": "Fresh Lime Soda",
+                        "data.items.4.unit": "Each",
+                        "data.items.4.sold": 4,
+                        "data.items.4.returned": 0,
+                        "data.items.4.returnable": 4,
+                        "data.items.4.quantity": 0,
+                        "data.items.4.unit_price": 598.72,
+                        "data.items.4.discount_value": 0
+                    }
+                },
+                {
+                    "errors": {
+                        "data.stock_reason": "The why are these goods not being added back to stock? field is required.",
+                        "data.card_machine_id": "The card machine field is required.",
+                        "data.note": "The reason details field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.2.quantity": "1",
+                        "data.return_reason_id": "9",
+                        "data.add_back_to_stock": false,
+                        "data.refund_method": "card"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.card_machine_id": "The selected card machine is invalid."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.request_key": "form-4",
+                        "data.stock_reason": "To be checked",
+                        "data.card_machine_id": "9002",
+                        "data.note": "Rattles"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/returns",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.card_machine_id": "9001"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return_item.held_in_return_box",
+                    "description": "Return Item - Held In Return Box on ReturnItem#57.",
+                    "subject_type": "App\\Models\\Returns\\ReturnItem",
+                    "subject_id": 57,
+                    "context": "{\"quantity\": \"1\", \"product_id\": 79}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#57.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 57,
+                    "context": "{\"invoice_ids\": [494]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.created",
+                    "description": "Admin User created customer return #RTN-202600042 for 30263.75.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 57,
+                    "context": "{\"total\": \"30263.75\", \"reference\": \"RTN-202600042\", \"card_machine\": \"Machine 9001\", \"refund_amount\": \"30263.75\", \"refund_method\": \"card\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "card_machine_movements": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "card_machine_id": 9001,
+                    "type": "out",
+                    "source": "refund",
+                    "amount": "30263.75",
+                    "transaction_id": null,
+                    "invoice_id": null,
+                    "return_id": 57,
+                    "settlement_id": null,
+                    "pos_session_id": null,
+                    "reason": null,
+                    "reference": null,
+                    "note": "Return RTN-202600042",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 10
+                    },
+                    "changes": {
+                        "next_value": [
+                            42,
+                            43
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "refund_methods": {
+            "inserted": [
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "code": "card",
+                    "name": "Card",
+                    "sort_order": 3
+                }
+            ]
+        },
+        "return_items": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_id": 57,
+                    "invoice_id": 494,
+                    "invoice_item_id": 1528,
+                    "product_id": 79,
+                    "stock_batch_id": 79,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": 9,
+                    "quantity": "1.0000",
+                    "unit_price": "30263.75",
+                    "line_total": "30263.75",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "grand_total": "30263.75",
+                    "is_add_back_to_stock": 0,
+                    "reason_note": "To be checked",
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "net_sales_reversal": "30262.890000",
+                    "verified_cogs_reversal": "0.000000",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 1
+                }
+            ]
+        },
+        "returns": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600042",
+                    "customer_id": 43,
+                    "branch_id": 1,
+                    "status_id": 28,
+                    "total": "30263.75",
+                    "refund_method_id": 3,
+                    "card_machine_id": 9001,
+                    "refund_amount": "30263.75",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": "Rattles",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "deleted_at": null,
+                    "request_key": "form-4",
+                    "request_hash": "8c0665b3099d13b8d63b49b9cd3e78a84c6ba2469be27aa94ea597dcfc8a45f6"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

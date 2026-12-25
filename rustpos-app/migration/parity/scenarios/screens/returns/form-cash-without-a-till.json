@@ -1,0 +1,32 @@
+{
+  "id": "screens/returns/form-cash-without-a-till",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "set": {
+              "data.invoice_code": "I2612000202"
+            },
+            "call": "findInvoice"
+          },
+          {
+            "set": {
+              "data.request_key": "form-10",
+              "data.items.0.quantity": "1",
+              "data.return_reason_id": "3",
+              "data.refund_method": "cash"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

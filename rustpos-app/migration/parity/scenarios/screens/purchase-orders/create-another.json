@@ -1,0 +1,37 @@
+{
+    "id": "screens/purchase-orders/create-another",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/create",
+                "press": [
+                    {
+                        "set": {
+                            "data.supplier_id": "12"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.branch_id": "2"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.product_id": "37"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.quantity": "12.5"
+                        },
+                        "call": "createAnother"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "screens/returns/panel-cash",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "session": {
+    "pos_till_id": 1
+  },
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "request_key": "rk-1",
+                "reason_code": "WRONG_ITEM",
+                "note": " Changed their mind "
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "request_key": "rk-1",
+                "reason_code": "WRONG_ITEM",
+                "note": " Changed their mind "
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 2
+                  }
+                ],
+                "refund_method": "cash",
+                "request_key": "rk-1",
+                "reason_code": "WRONG_ITEM"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": "1.5"
+                  },
+                  {
+                    "invoice_item_id": "1530",
+                    "quantity": 2
+                  }
+                ],
+                "refund_method": "cash",
+                "request_key": "rk-2",
+                "reason_code": "QUALITY",
+                "add_back_to_stock": false,
+                "in_return_box": true,
+                "stock_reason": "Seal broken"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000151"
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+    "id": "screens/returns/delete",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Return deleted and stock/credit reversed.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Return deleted and stock/credit reversed.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Cafe Latte\" at \"Galle Branch\" via Return Reversal (Admin Delete): qty 120.48 → 117.48 (3 unit(s) out). Reference: RTN-202600040.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": \"Return deletion reversal of RTN-202600040\", \"branch\": \"Galle Branch\", \"product\": \"Cafe Latte\", \"movement_code\": \"return_reversal\", \"movement_type\": \"Return Reversal (Admin Delete)\", \"quantity_after\": 117.48, \"quantity_before\": 120.48, \"quantity_change\": -3, \"reference_number\": \"RTN-202600040\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided_reclaimed",
+                    "description": "Credit Note - Voided Reclaimed on CreditNote#77.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 77,
+                    "context": "{\"reason\": \"Return RTN-202600040 deleted.\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.deleted",
+                    "description": "Admin User deleted customer return #?.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 55,
+                    "context": "{\"total\": \"956.49\", \"customer\": \"Blanca Jaskolski DDS\", \"cn_voided\": \"CN-202600077\", \"return_number\": \"RTN-202600040\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock out for \"Vantix Edge Smartphone\" at \"Kandy Branch\" via Return Reversal (Admin Delete): qty 14 → 13 (1 unit(s) out). Reference: RTN-202600035.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": \"Return deletion reversal of RTN-202600035\", \"branch\": \"Kandy Branch\", \"product\": \"Vantix Edge Smartphone\", \"movement_code\": \"return_reversal\", \"movement_type\": \"Return Reversal (Admin Delete)\", \"quantity_after\": 13, \"quantity_before\": 14, \"quantity_change\": -1, \"reference_number\": \"RTN-202600035\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4037,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Vantix Edge Smartphone\" at \"Kandy Branch\" via Damage Reversal (Admin Delete): qty 13 → 14 (1 unit(s) in). Reference: RTN-202600035.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2975,
+                    "context": "{\"note\": \"Damage reversal for deleted return RTN-202600035\", \"branch\": \"Kandy Branch\", \"product\": \"Vantix Edge Smartphone\", \"movement_code\": \"damage_reversal\", \"movement_type\": \"Damage Reversal (Admin Delete)\", \"quantity_after\": 14, \"quantity_before\": 13, \"quantity_change\": 1, \"reference_number\": \"RTN-202600035\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4038,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "credit_note.voided_reclaimed",
+                    "description": "Credit Note - Voided Reclaimed on CreditNote#72.",
+                    "subject_type": "App\\Models\\Returns\\CreditNote",
+                    "subject_id": 72,
+                    "context": "{\"reason\": \"Return RTN-202600035 deleted.\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4039,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.deleted",
+                    "description": "Admin User deleted customer return #?.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 49,
+                    "context": "{\"total\": \"188272.40\", \"customer\": \"Billy Nikolaus\", \"cn_voided\": \"CN-202600072\", \"return_number\": \"RTN-202600035\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 161
+                    },
+                    "changes": {
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 429
+                    },
+                    "changes": {
+                        "quantity": [
+                            "120.4800",
+                            "117.4800"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "credit_notes": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 72
+                    },
+                    "changes": {
+                        "status_id": [
+                            23,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-12-24 09:30:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            "Return RTN-202600035 deleted."
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 77
+                    },
+                    "changes": {
+                        "status_id": [
+                            23,
+                            25
+                        ],
+                        "voided_at": [
+                            null,
+                            "2026-12-24 09:30:00"
+                        ],
+                        "void_reason": [
+                            null,
+                            "Return RTN-202600040 deleted."
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 13
+                    },
+                    "changes": {
+                        "balance": [
+                            "2618.86",
+                            "1662.37"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 47
+                    },
+                    "changes": {
+                        "balance": [
+                            "189167.16",
+                            "894.76"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_credit_ledger": {
+            "inserted": [
+                {
+                    "id": 83,
+                    "tenant_id": 1,
+                    "customer_id": 44,
+                    "type": "credit_out",
+                    "amount": "956.49",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 77,
+                    "balance_after": "1662.37",
+                    "note": "Credit note CN-202600077 voided and reclaimed.",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                },
+                {
+                    "id": 84,
+                    "tenant_id": 1,
+                    "customer_id": 37,
+                    "type": "credit_out",
+                    "amount": "188272.40",
+                    "reference_type": "App\\Models\\Returns\\CreditNote",
+                    "reference_id": 72,
+                    "balance_after": "894.76",
+                    "note": "Credit note CN-202600072 voided and reclaimed.",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        },
+        "damages": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 15
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "product_serials": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 432
+                    },
+                    "changes": {
+                        "branch_id": [
+                            2,
+                            null
+                        ],
+                        "current_customer_id": [
+                            null,
+                            37
+                        ],
+                        "status_id": [
+                            50,
+                            47
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "returns": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 49
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-10-13 18:48:35",
+                            "2026-12-24 09:30:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 55
+                    },
+                    "changes": {
+                        "deleted_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-12-23 13:10:10",
+                            "2026-12-24 09:30:00"
+                        ],
+                        "deleted_at": [
+                            null,
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "serial_ownership_history": {
+            "inserted": [
+                {
+                    "id": 846,
+                    "tenant_id": 1,
+                    "product_serial_id": 432,
+                    "customer_id": 37,
+                    "invoice_id": 334,
+                    "return_id": null,
+                    "event_type": "sold",
+                    "occurred_at": "2026-12-24 09:30:00",
+                    "notes": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 161
+                    },
+                    "changes": {
+                        "damaged_quantity": [
+                            "1.0000",
+                            "0.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                },
+                {
+                    "key": {
+                        "id": 429
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "130.0000",
+                            "127.0000"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 3,
+                    "product_id": 121,
+                    "stock_batch_id": null,
+                    "movement_type_id": 3,
+                    "reference_type": "App\\Models\\Returns\\ReturnDoc",
+                    "reference_id": 55,
+                    "reference_number": "RTN-202600040",
+                    "quantity_before": "120.4800",
+                    "quantity_change": "-3.0000",
+                    "quantity_after": "117.4800",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Return deletion reversal of RTN-202600040",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                },
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 2,
+                    "product_id": 7,
+                    "stock_batch_id": null,
+                    "movement_type_id": 3,
+                    "reference_type": "App\\Models\\Returns\\ReturnDoc",
+                    "reference_id": 49,
+                    "reference_number": "RTN-202600035",
+                    "quantity_before": "14.0000",
+                    "quantity_change": "-1.0000",
+                    "quantity_after": "13.0000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Return deletion reversal of RTN-202600035",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                },
+                {
+                    "id": 2975,
+                    "tenant_id": 1,
+                    "branch_id": 2,
+                    "product_id": 7,
+                    "stock_batch_id": null,
+                    "movement_type_id": 6,
+                    "reference_type": "App\\Models\\Returns\\ReturnDoc",
+                    "reference_id": 49,
+                    "reference_number": "RTN-202600035",
+                    "quantity_before": "13.0000",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "14.0000",
+                    "unit_id": 1,
+                    "unit_cost": null,
+                    "note": "Damage reversal for deleted return RTN-202600035",
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

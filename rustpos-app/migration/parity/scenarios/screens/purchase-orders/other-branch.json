@@ -1,0 +1,37 @@
+{
+    "id": "screens/purchase-orders/other-branch",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "kandy.branch.manager@vellix.lk",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/create",
+                "press": [
+                    {
+                        "set": {
+                            "data.supplier_id": "12"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.branch_id": "1"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.product_id": "15"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.quantity": "1"
+                        },
+                        "call": "create"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,208 @@
+{
+    "id": "screens/return-grns/too-much",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.product_id": "17",
+                        "data.items.#0.unit_cost": 3852.78
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.available_quantity": 191,
+                        "data.items.#0.stock_batch_id": "17"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.quantity": "100000"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/return-grns/1",
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "confirm"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Failed to confirm PRN: Cannot return 100000 of USB-C Cable 1m: only 191.0000 available in batch BATCH-000017.",
+                            "body": null,
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Draft PRN RGRN-202600001 deleted.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return_grn.created",
+                    "description": "Return Grn - Created on ReturnGrn#1.",
+                    "subject_type": "App\\Models\\Inventory\\ReturnGrn",
+                    "subject_id": 1,
+                    "context": "{\"branch\": \"Colombo City Store\", \"reason\": null, \"status\": \"draft\", \"reference\": null, \"total_cost\": \"385278000\", \"items_count\": 1, \"return_grn_number\": \"RGRN-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return_grn.deleted",
+                    "description": "Return Grn - Deleted on ReturnGrn#1.",
+                    "subject_type": "App\\Models\\Inventory\\ReturnGrn",
+                    "subject_id": 1,
+                    "context": "{\"branch\": \"Colombo City Store\", \"items_count\": 1, \"stock_reversed\": false, \"previous_status\": \"Draft\", \"return_grn_number\": \"RGRN-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "return_grn:2026",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "return_grn_items": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "return_grn_id": 1,
+                    "product_id": 17,
+                    "unit_id": 1,
+                    "source_grn_item_id": null,
+                    "stock_batch_id": 17,
+                    "serial_numbers": null,
+                    "quantity": "100000.0000",
+                    "unit_cost": "3852.780000",
+                    "total_cost": "385278000.00",
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "return_grns": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "return_grn_number": "RGRN-202600001",
+                    "branch_id": 1,
+                    "supplier_id": null,
+                    "reference": null,
+                    "reason": null,
+                    "note": null,
+                    "total_cost": "385278000.00",
+                    "return_grn_status_id": 3,
+                    "confirmed_by": null,
+                    "confirmed_at": null,
+                    "deleted_by": 1,
+                    "deleted_at": "2026-06-15 15:30:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "credit_eligible": 0
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

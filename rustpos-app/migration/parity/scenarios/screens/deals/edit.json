@@ -1,0 +1,142 @@
+{
+  "id": "screens/deals/edit",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deals (id, tenant_id, uuid, name, is_active, starts_at, ends_at, discount_type_id, discount_value, applies_to_all, created_by, updated_by, created_at, updated_at) VALUES (9001, 1, '01J00000000000000000009001', 'Gift Week', 1, NULL, NULL, 1, 10, 0, 1, 1, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deal_groups (id, tenant_id, deal_id, supplier_id, main_category_id, sub_category_id, created_at, updated_at) VALUES (9001, 1, 9001, NULL, 1, 2, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deal_groups (id, tenant_id, deal_id, supplier_id, main_category_id, sub_category_id, created_at, updated_at) VALUES (9002, 1, 9001, 3, NULL, NULL, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deal_products (id, tenant_id, deal_id, product_id, is_exempt, created_at, updated_at) VALUES (9001, NULL, 9001, 16, 0, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deal_products (id, tenant_id, deal_id, product_id, is_exempt, created_at, updated_at) VALUES (9002, NULL, 9001, 144, 1, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deals (id, tenant_id, uuid, name, is_active, starts_at, ends_at, discount_type_id, discount_value, applies_to_all, created_by, updated_by, created_at, updated_at) VALUES (9002, 1, '01J00000000000000000009002', 'Flat Five', 1, '2026-04-01 00:00:00', '2026-04-30 23:59:59', 2, 5, 1, 1, 1, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deals (id, tenant_id, uuid, name, is_active, starts_at, ends_at, discount_type_id, discount_value, applies_to_all, created_by, updated_by, created_at, updated_at) VALUES (9003, 1, '01J00000000000000000009003', 'Paused', 0, '2026-07-01 00:00:00', NULL, 1, 2.5, 0, 1, 1, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deal_products (id, tenant_id, deal_id, product_id, is_exempt, created_at, updated_at) VALUES (9003, NULL, 9003, 121, 0, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO deal_products (id, tenant_id, deal_id, product_id, is_exempt, created_at, updated_at) VALUES (9004, NULL, 9003, 16, 0, '2026-05-01 00:00:00', '2026-05-01 00:00:00')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/deals",
+        "press": []
+      }
+    },
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/deals/9001/edit",
+        "press": [
+          {
+            "mount": "delete",
+            "context": {
+              "schemaComponent": "form.groups"
+            },
+            "arguments": {
+              "item": "record-9002"
+            }
+          },
+          {
+            "set": {
+              "data.discount_type_id": "2",
+              "data.discount_value": "100000"
+            }
+          },
+          {
+            "set": {
+              "dealList": "below"
+            }
+          },
+          {
+            "call": "exemptDealList"
+          },
+          {
+            "set": {
+              "dealList": "exempt"
+            }
+          },
+          {
+            "call": "includeDealList"
+          },
+          {
+            "set": {
+              "dealList": "all"
+            }
+          },
+          {
+            "call": "toggleDealProduct",
+            "args": [
+              145
+            ]
+          },
+          {
+            "call": "save"
+          },
+          {
+            "set": {
+              "data.groups.#0.sub_category_id": null,
+              "data.groups.#0.main_category_id": null,
+              "data.discount_value": "3",
+              "data.is_active": false
+            },
+            "call": "save"
+          },
+          {
+            "set": {
+              "data.applies_to_all": true,
+              "data.name": "Everything",
+              "data.ends_at": "2026-06-30",
+              "data.is_active": true
+            },
+            "call": "save"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+    "id": "screens/returns/form-branch-user",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "user_permission_overrides": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "permission_id": 102,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 103,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 105,
+                        "type": "allow",
+                        "granted_by": null,
+                        "granted_at": null
+                    },
+                    {
+                        "user_id": 3,
+                        "permission_id": 107,
+                        "type": "deny",
+                        "granted_by": null,
+                        "granted_at": null
+                    }
+                ]
+            },
+            "user_warehouse_access": {
+                "inserted": [
+                    {
+                        "user_id": 3,
+                        "warehouse_id": 2
+                    }
+                ]
+            }
+        },
+        "next_ids": []
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.invoice_code": "No invoice found. Check the number or use customer or product search."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.invoice_code": "I2612000151"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.customer_id": 70,
+                        "data.branch_id": 2,
+                        "data.invoice_summary": "I2612000112 | 26 Nov 2026 11:49 | Ebert Ventures | Paid Rs. 592,636.83 | Refundable Rs. 592,636.83",
+                        "data.invoice_code": "I2612000112",
+                        "data.sale_invoice_id": "372",
+                        "data.items.0.invoice_item_id": 1155,
+                        "data.items.0.product_id": 141,
+                        "data.items.0.unit_id": 1,
+                        "data.items.0.name": "Medium Shopping Bag",
+                        "data.items.0.unit": "Each",
+                        "data.items.0.sold": 2,
+                        "data.items.0.returned": 0,
+                        "data.items.0.returnable": 2,
+                        "data.items.0.quantity": 0,
+                        "data.items.0.unit_price": 5.2,
+                        "data.items.0.discount_value": 0,
+                        "data.items.1.invoice_item_id": 1156,
+                        "data.items.1.product_id": 24,
+                        "data.items.1.unit_id": 1,
+                        "data.items.1.name": "Mechanical Keyboard",
+                        "data.items.1.unit": "Each",
+                        "data.items.1.sold": 2,
+                        "data.items.1.returned": 0,
+                        "data.items.1.returnable": 2,
+                        "data.items.1.quantity": 0,
+                        "data.items.1.unit_price": 12055.76,
+                        "data.items.1.discount_value": 0,
+                        "data.items.2.invoice_item_id": 1157,
+                        "data.items.2.product_id": 11,
+                        "data.items.2.unit_id": 1,
+                        "data.items.2.name": "Lexbook Pro 13 Laptop",
+                        "data.items.2.unit": "Each",
+                        "data.items.2.sold": 1,
+                        "data.items.2.returned": 0,
+                        "data.items.2.returnable": 1,
+                        "data.items.2.quantity": 0,
+                        "data.items.2.unit_price": 252663.46,
+                        "data.items.2.discount_value": 0,
+                        "data.items.3.invoice_item_id": 1158,
+                        "data.items.3.product_id": 11,
+                        "data.items.3.unit_id": 1,
+                        "data.items.3.name": "Lexbook Pro 13 Laptop",
+                        "data.items.3.unit": "Each",
+                        "data.items.3.sold": 1,
+                        "data.items.3.returned": 0,
+                        "data.items.3.returnable": 1,
+                        "data.items.3.quantity": 0,
+                        "data.items.3.unit_price": 252663.46,
+                        "data.items.3.discount_value": 0,
+                        "data.items.4.invoice_item_id": 1159,
+                        "data.items.4.product_id": 6,
+                        "data.items.4.unit_id": 1,
+                        "data.items.4.name": "Halcyon Nova Smartphone",
+                        "data.items.4.unit": "Each",
+                        "data.items.4.sold": 1,
+                        "data.items.4.returned": 0,
+                        "data.items.4.returnable": 1,
+                        "data.items.4.quantity": 0,
+                        "data.items.4.unit_price": 63187.99,
+                        "data.items.4.discount_value": 0
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/returns",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.request_key": "form-12",
+                        "data.items.1.quantity": "1",
+                        "data.items.1.discount_type": "percentage",
+                        "data.items.1.discount_value": "50",
+                        "data.return_reason_id": "3",
+                        "data.refund_method": "bank_transfer"
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "stock.movement",
+                    "description": "Kandy Branch Manager recorded stock in for \"Product#24\" at \"Branch#2\" via Customer Return — Restock: qty 97.34 → 98.34 (1 unit(s) in). Reference: RTN-202600042.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2973,
+                    "context": "{\"note\": null, \"branch\": \"Branch#2\", \"product\": \"Product#24\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 98.34, \"quantity_before\": 97.34, \"quantity_change\": 1, \"reference_number\": \"RTN-202600042\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#57.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 57,
+                    "context": "{\"invoice_ids\": [372]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 3,
+                    "action": "return.created",
+                    "description": "Kandy Branch Manager created customer return #RTN-202600042 for 12055.76.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 57,
+                    "context": "{\"total\": \"12055.76\", \"reference\": \"RTN-202600042\", \"refund_amount\": \"12055.76\", \"refund_method\": \"bank_transfer\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 178
+                    },
+                    "changes": {
+                        "quantity": [
+                            "97.3400",
+                            "98.3400"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_loyalty_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 19
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "594355.74",
+                            "582299.98"
+                        ],
+                        "lifetime_points": [
+                            "594355.74",
+                            "582299.98"
+                        ],
+                        "updated_by": [
+                            1,
+                            3
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 10
+                    },
+                    "changes": {
+                        "next_value": [
+                            42,
+                            43
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "loyalty_point_transactions": {
+            "inserted": [
+                {
+                    "id": 94,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000010",
+                    "customer_id": 70,
+                    "program_id": 1,
+                    "invoice_id": 372,
+                    "reference_type": "App\\Models\\Returns\\ReturnDoc",
+                    "reference_id": 57,
+                    "loyalty_transaction_type_id": 1,
+                    "points": "-12055.76",
+                    "balance_after": "582299.98",
+                    "expires_at": null,
+                    "description": "Clawback for return RTN-202600042",
+                    "is_reversed": 0,
+                    "reversed_at": null,
+                    "created_by": 3,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        },
+        "refund_methods": {
+            "inserted": [
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "sort_order": 3
+                }
+            ]
+        },
+        "return_items": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_id": 57,
+                    "invoice_id": 372,
+                    "invoice_item_id": 1156,
+                    "product_id": 24,
+                    "stock_batch_id": 178,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": 3,
+                    "quantity": "1.0000",
+                    "unit_price": "12055.76",
+                    "line_total": "12055.76",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "grand_total": "12055.76",
+                    "is_add_back_to_stock": 1,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "net_sales_reversal": "12055.760000",
+                    "verified_cogs_reversal": "8921.260016",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                }
+            ]
+        },
+        "returns": {
+            "inserted": [
+                {
+                    "id": 57,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600042",
+                    "customer_id": 70,
+                    "branch_id": 2,
+                    "status_id": 28,
+                    "total": "12055.76",
+                    "refund_method_id": 3,
+                    "card_machine_id": null,
+                    "refund_amount": "12055.76",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": null,
+                    "created_by": 3,
+                    "updated_by": 3,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "deleted_at": null,
+                    "request_key": "form-12",
+                    "request_hash": "5e1878969b80aa63ff35aada05188aac43467c1ae1dac2bec58c7247ac0ea846"
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 178
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "97.3400",
+                            "98.3400"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2973,
+                    "tenant_id": 1,
+                    "branch_id": 2,
+                    "product_id": 24,
+                    "stock_batch_id": 178,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 57,
+                    "reference_number": "RTN-202600042",
+                    "quantity_before": "97.3400",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "98.3400",
+                    "unit_id": 1,
+                    "unit_cost": "8921.260016",
+                    "note": null,
+                    "created_by": 3,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

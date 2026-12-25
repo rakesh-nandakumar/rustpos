@@ -1,0 +1,427 @@
+{
+    "id": "screens/returns/panel-till-of-another-branch",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "errors": [
+                            "A cash refund needs an open till session so the money leaving the drawer can be reconciled. Open a till for this branch, or refund as a credit note instead."
+                        ]
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": true,
+                        "return_number": "RTN-202600042",
+                        "print_url": {
+                            "thermal80": "http://localhost/vellix/returns/58/print/thermal80",
+                            "a4": "http://localhost/vellix/returns/58/print/a4"
+                        },
+                        "total": 12055.76,
+                        "refund_amount": 12055.76,
+                        "refund_method": "Bank Transfer",
+                        "credit_note": null,
+                        "reconciliation": null,
+                        "sale": {
+                            "invoice_id": 372,
+                            "invoice_number": "I2612000112",
+                            "reference": null,
+                            "branch_id": 2,
+                            "sold_at": "2026-11-26T11:49:04+05:30",
+                            "customer_id": 70,
+                            "customer": "Ebert Ventures",
+                            "has_customer": true,
+                            "net_total": 592636.83,
+                            "paid_amount": 592636.83,
+                            "already_refunded": 12055.76,
+                            "refundable": 580581.07,
+                            "lines": [
+                                {
+                                    "invoice_item_id": 1155,
+                                    "product_id": 141,
+                                    "name": "Medium Shopping Bag",
+                                    "code": "PKG-BAGS-002",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 2,
+                                    "returned": 0,
+                                    "returnable": 2,
+                                    "unit_price": 5.2,
+                                    "paid_total": 10.4,
+                                    "paid_unit": 5.2,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1156,
+                                    "product_id": 24,
+                                    "name": "Mechanical Keyboard",
+                                    "code": "ELEC-AUD-010",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 2,
+                                    "returned": 1,
+                                    "returnable": 1,
+                                    "unit_price": 12055.76,
+                                    "paid_total": 24111.52,
+                                    "paid_unit": 12055.76,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1157,
+                                    "product_id": 11,
+                                    "name": "Lexbook Pro 13 Laptop",
+                                    "code": "ELEC-LAP-003",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 252663.46,
+                                    "paid_total": 252663.46,
+                                    "paid_unit": 252663.46,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1158,
+                                    "product_id": 11,
+                                    "name": "Lexbook Pro 13 Laptop",
+                                    "code": "ELEC-LAP-003",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 252663.46,
+                                    "paid_total": 252663.46,
+                                    "paid_unit": 252663.46,
+                                    "is_unlisted": false
+                                },
+                                {
+                                    "invoice_item_id": 1159,
+                                    "product_id": 6,
+                                    "name": "Halcyon Nova Smartphone",
+                                    "code": "ELEC-PHN-006",
+                                    "unit_id": 1,
+                                    "unit": "Each",
+                                    "quantity": 1,
+                                    "returned": 0,
+                                    "returnable": 1,
+                                    "unit_price": 63187.99,
+                                    "paid_total": 63187.99,
+                                    "paid_unit": 63187.99,
+                                    "is_unlisted": false
+                                }
+                            ],
+                            "refunds": [
+                                {
+                                    "code": "cash",
+                                    "name": "Cash",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "card",
+                                    "name": "Card",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "bank_transfer",
+                                    "name": "Bank Transfer",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "cheque",
+                                    "name": "Cheque",
+                                    "is_credit_note": false
+                                },
+                                {
+                                    "code": "credit_note",
+                                    "name": "Credit Note",
+                                    "is_credit_note": true
+                                }
+                            ],
+                            "credit_note_allowed": true,
+                            "previous_returns": [
+                                {
+                                    "return_number": "RTN-202600042",
+                                    "returned_at": "2026-12-24T09:30:00+05:30",
+                                    "status": "Credited",
+                                    "method": "Bank Transfer",
+                                    "amount": 12055.76,
+                                    "items": [
+                                        {
+                                            "product": "Mechanical Keyboard",
+                                            "quantity": 1
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "stock_quantities": [
+                            {
+                                "product_id": 24,
+                                "quantity": 98.34
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "stock.movement",
+                    "description": "Admin User recorded stock in for \"Product#24\" at \"Branch#2\" via Customer Return — Restock: qty 97.34 → 98.34 (1 unit(s) in). Reference: RTN-202600042.",
+                    "subject_type": "App\\Models\\StockMovement",
+                    "subject_id": 2974,
+                    "context": "{\"note\": null, \"branch\": \"Branch#2\", \"product\": \"Product#24\", \"movement_code\": \"return_in\", \"movement_type\": \"Customer Return — Restock\", \"quantity_after\": 98.34, \"quantity_before\": 97.34, \"quantity_change\": 1, \"reference_number\": \"RTN-202600042\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "loyalty.clawback",
+                    "description": "Loyalty - Clawback on ReturnDoc#58.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 58,
+                    "context": "{\"invoice_ids\": [372]}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4036,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return.created",
+                    "description": "Admin User created customer return #RTN-202600042 for 12055.76.",
+                    "subject_type": "App\\Models\\Returns\\ReturnDoc",
+                    "subject_id": 58,
+                    "context": "{\"total\": \"12055.76\", \"reference\": \"RTN-202600042\", \"refund_amount\": \"12055.76\", \"refund_method\": \"bank_transfer\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-12-24 09:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "branch_stock": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 178
+                    },
+                    "changes": {
+                        "quantity": [
+                            "97.3400",
+                            "98.3400"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "customer_loyalty_balances": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 19
+                    },
+                    "changes": {
+                        "points_balance": [
+                            "594355.74",
+                            "582299.98"
+                        ],
+                        "lifetime_points": [
+                            "594355.74",
+                            "582299.98"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 10
+                    },
+                    "changes": {
+                        "next_value": [
+                            42,
+                            43
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "loyalty_point_transactions": {
+            "inserted": [
+                {
+                    "id": 94,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000008",
+                    "customer_id": 70,
+                    "program_id": 1,
+                    "invoice_id": 372,
+                    "reference_type": "App\\Models\\Returns\\ReturnDoc",
+                    "reference_id": 58,
+                    "loyalty_transaction_type_id": 1,
+                    "points": "-12055.76",
+                    "balance_after": "582299.98",
+                    "expires_at": null,
+                    "description": "Clawback for return RTN-202600042",
+                    "is_reversed": 0,
+                    "reversed_at": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        },
+        "refund_methods": {
+            "inserted": [
+                {
+                    "id": 3,
+                    "tenant_id": 1,
+                    "code": "bank_transfer",
+                    "name": "Bank Transfer",
+                    "sort_order": 3
+                }
+            ]
+        },
+        "return_items": {
+            "inserted": [
+                {
+                    "id": 58,
+                    "tenant_id": 1,
+                    "return_id": 58,
+                    "invoice_id": 372,
+                    "invoice_item_id": 1156,
+                    "product_id": 24,
+                    "stock_batch_id": 178,
+                    "product_serial_id": null,
+                    "unit_id": 1,
+                    "return_reason_id": null,
+                    "quantity": "1.0000",
+                    "unit_price": "12055.76",
+                    "line_total": "12055.76",
+                    "discount_type": null,
+                    "discount_value": "0.00",
+                    "discount_amount": "0.00",
+                    "grand_total": "12055.76",
+                    "is_add_back_to_stock": 1,
+                    "reason_note": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "net_sales_reversal": "12055.760000",
+                    "verified_cogs_reversal": "8921.260016",
+                    "assumed_cogs_reversal": "0.000000",
+                    "is_in_return_box": 0
+                }
+            ]
+        },
+        "returns": {
+            "inserted": [
+                {
+                    "id": 58,
+                    "tenant_id": 1,
+                    "return_number": "RTN-202600042",
+                    "customer_id": 70,
+                    "branch_id": 2,
+                    "status_id": 28,
+                    "total": "12055.76",
+                    "refund_method_id": 3,
+                    "card_machine_id": null,
+                    "refund_amount": "12055.76",
+                    "exchange_invoice_id": null,
+                    "exchange_cash_back": null,
+                    "note": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-12-24 09:30:00",
+                    "updated_at": "2026-12-24 09:30:00",
+                    "deleted_at": null,
+                    "request_key": null,
+                    "request_hash": null
+                }
+            ]
+        },
+        "stock_batches": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 178
+                    },
+                    "changes": {
+                        "available_quantity": [
+                            "97.3400",
+                            "98.3400"
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-12-24 09:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "stock_movements": {
+            "inserted": [
+                {
+                    "id": 2974,
+                    "tenant_id": 1,
+                    "branch_id": 2,
+                    "product_id": 24,
+                    "stock_batch_id": 178,
+                    "movement_type_id": 15,
+                    "reference_type": "App\\Models\\Returns\\ReturnItem",
+                    "reference_id": 58,
+                    "reference_number": "RTN-202600042",
+                    "quantity_before": "97.3400",
+                    "quantity_change": "1.0000",
+                    "quantity_after": "98.3400",
+                    "unit_id": 1,
+                    "unit_cost": "8921.260016",
+                    "note": null,
+                    "created_by": 1,
+                    "created_at": "2026-12-24 09:30:00"
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

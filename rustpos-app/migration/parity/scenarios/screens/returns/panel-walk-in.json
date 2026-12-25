@@ -1,0 +1,134 @@
+{
+  "id": "screens/returns/panel-walk-in",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "session": {
+    "pos_till_id": 1
+  },
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000202"
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 598,
+                "lines": [
+                  {
+                    "invoice_item_id": 1824,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "credit_note"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "nameSaleCustomer",
+            "args": [
+              494,
+              1
+            ],
+            "returns": true
+          },
+          {
+            "call": "nameSaleCustomer",
+            "args": [
+              372,
+              70
+            ],
+            "returns": true
+          },
+          {
+            "call": "nameSaleCustomer",
+            "args": [
+              598,
+              999999
+            ],
+            "returns": true
+          },
+          {
+            "call": "nameSaleCustomer",
+            "args": [
+              494,
+              43
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 598,
+                "lines": [
+                  {
+                    "invoice_item_id": 1824,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "reason_code": "QUALITY"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "nameSaleCustomer",
+            "args": [
+              598,
+              1
+            ],
+            "returns": true
+          },
+          {
+            "call": "nameSaleCustomer",
+            "args": [
+              598,
+              1
+            ],
+            "returns": true
+          },
+          {
+            "call": "nameSaleCustomer",
+            "args": [
+              598,
+              2
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 598,
+                "lines": [
+                  {
+                    "invoice_item_id": 1825,
+                    "quantity": 2
+                  }
+                ],
+                "refund_method": "credit_note",
+                "reason_code": "QUALITY"
+              }
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

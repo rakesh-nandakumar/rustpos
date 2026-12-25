@@ -1,0 +1,216 @@
+{
+    "id": "screens/quotations/edit",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "quotation_items": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "quotation_id": 9001,
+                        "product_id": 62,
+                        "is_unlisted": 0,
+                        "unit_id": null,
+                        "product_name": "Potato Chips 150g",
+                        "product_sku": "GRO-CAN-007",
+                        "product_barcode": null,
+                        "quantity": "2.0000",
+                        "reference_price": "702.04",
+                        "unit_price": "650.00",
+                        "vat_rate": "0.00",
+                        "vat_amount": "0.00",
+                        "line_total": "200.00",
+                        "created_at": "2026-06-10 09:00:00",
+                        "updated_at": "2026-06-10 09:00:00"
+                    }
+                ]
+            },
+            "quotations": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "quotation_number": "QT-T1",
+                        "branch_id": 1,
+                        "customer_id": 55,
+                        "status": "confirmed",
+                        "revision": 1,
+                        "expires_at": null,
+                        "subtotal": "200.00",
+                        "vat_total": "0.00",
+                        "net_total": "200.00",
+                        "note": "Terms",
+                        "confirmed_by": null,
+                        "confirmed_at": null,
+                        "converted_invoice_id": null,
+                        "held_sale_id": null,
+                        "sent_to_pos_at": null,
+                        "invoiced_at": null,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-06-10 09:00:00",
+                        "updated_at": "2026-06-10 09:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "quotation_items": 9002,
+            "quotations": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.items": "Add at least one product to the quotation."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.id": null,
+                        "data.items.#0.is_unlisted": null,
+                        "data.items.#0.product_id": null,
+                        "data.items.#0.product_name": null,
+                        "data.items.#0.quantity": null,
+                        "data.items.#0.unit_price": null
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Saved",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/quotations/9001",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.note": "Changed",
+                        "data.items.0.id": 9001,
+                        "data.items.0.product_id": 62,
+                        "data.items.0.quantity": 3,
+                        "data.items.0.unit_price": 600
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "quotation.updated",
+                    "description": "Quotation - Updated on Quotation#9001.",
+                    "subject_type": "App\\Models\\Sales\\Quotation",
+                    "subject_id": 9001,
+                    "context": "{\"number\": \"QT-T1\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "quotation_items": {
+            "inserted": [
+                {
+                    "id": 9002,
+                    "tenant_id": 1,
+                    "quotation_id": 9001,
+                    "product_id": 62,
+                    "is_unlisted": 0,
+                    "unit_id": null,
+                    "product_name": "Potato Chips 150g",
+                    "product_sku": "GRO-CAN-007",
+                    "product_barcode": null,
+                    "quantity": "3.0000",
+                    "reference_price": "702.04",
+                    "unit_price": "600.00",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "1800.00",
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                }
+            ],
+            "deleted": [
+                {
+                    "id": 9001,
+                    "tenant_id": 1,
+                    "quotation_id": 9001,
+                    "product_id": 62,
+                    "is_unlisted": 0,
+                    "unit_id": null,
+                    "product_name": "Potato Chips 150g",
+                    "product_sku": "GRO-CAN-007",
+                    "product_barcode": null,
+                    "quantity": "2.0000",
+                    "reference_price": "702.04",
+                    "unit_price": "650.00",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "200.00",
+                    "created_at": "2026-06-10 09:00:00",
+                    "updated_at": "2026-06-10 09:00:00"
+                }
+            ]
+        },
+        "quotations": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "status": [
+                            "confirmed",
+                            "draft"
+                        ],
+                        "revision": [
+                            1,
+                            2
+                        ],
+                        "subtotal": [
+                            "200.00",
+                            "1800.00"
+                        ],
+                        "net_total": [
+                            "200.00",
+                            "1800.00"
+                        ],
+                        "note": [
+                            "Terms",
+                            "Changed"
+                        ],
+                        "updated_at": [
+                            "2026-06-10 09:00:00",
+                            "2026-06-15 10:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

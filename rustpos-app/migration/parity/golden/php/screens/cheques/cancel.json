@@ -1,0 +1,181 @@
+{
+    "id": "screens/cheques/cancel",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "cheque_accounts": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0012-88",
+                        "account_name": null,
+                        "seal_text": null,
+                        "last_cheque_number": null,
+                        "century_printed": 0,
+                        "feed": "cheque",
+                        "offset_x": "0.0",
+                        "offset_y": "0.0",
+                        "field_offsets": null,
+                        "is_active": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    }
+                ]
+            },
+            "cheques": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "cheque_account_id": 9001,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0012-88",
+                        "cheque_number": "000101",
+                        "active_number": "000101",
+                        "cheque_date": "2026-06-01",
+                        "payee": "Supplier X",
+                        "amount": "100.00",
+                        "amount_in_words": "One hundred rupees only",
+                        "details": null,
+                        "is_account_payee": 0,
+                        "is_crossed": 0,
+                        "has_company_seal": 0,
+                        "four_digit_year": 0,
+                        "status": "issued",
+                        "cancel_reason": null,
+                        "cancelled_at": null,
+                        "cancelled_by": null,
+                        "print_count": 1,
+                        "last_printed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cheque_accounts": 9002,
+            "cheques": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "cancel"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "mountedActions.0.data.reason": "The why field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "cancel"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Cheque cancelled",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "cheque.cancelled",
+                    "description": "Cheque - Cancelled on Cheque#9001.",
+                    "subject_type": "App\\Models\\Cheques\\Cheque",
+                    "subject_id": 9001,
+                    "context": "{\"reason\": \"Printed with wrong payee\", \"cheque_number\": \"000101\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "cheques": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 9001
+                    },
+                    "changes": {
+                        "active_number": [
+                            "000101",
+                            null
+                        ],
+                        "status": [
+                            "issued",
+                            "cancelled"
+                        ],
+                        "cancel_reason": [
+                            null,
+                            "Printed with wrong payee"
+                        ],
+                        "cancelled_at": [
+                            null,
+                            "2026-06-15 15:30:00"
+                        ],
+                        "cancelled_by": [
+                            null,
+                            1
+                        ],
+                        "updated_by": [
+                            null,
+                            1
+                        ],
+                        "updated_at": [
+                            "2026-06-01 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "screens/returns/form-branch-user",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "kandy.branch.manager@vellix.lk",
+  "now": "2026-12-24 04:00:00",
+  "setup": [
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_warehouse_access (user_id, warehouse_id) VALUES (3, 2)"
+      ]
+    },
+    {
+      "call": "Illuminate\\Support\\Facades\\DB::statement",
+      "args": [
+        "INSERT INTO user_permission_overrides (user_id, permission_id, type) VALUES (3, 102, 'allow'), (3, 103, 'allow'), (3, 105, 'allow'), (3, 107, 'deny')"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "set": {
+              "data.invoice_code": "I2612000151"
+            },
+            "call": "findInvoice"
+          },
+          {
+            "set": {
+              "data.invoice_code": "I2612000112"
+            },
+            "call": "findInvoice"
+          },
+          {
+            "set": {
+              "data.request_key": "form-12",
+              "data.items.1.quantity": "1",
+              "data.items.1.discount_type": "percentage",
+              "data.items.1.discount_value": "50",
+              "data.return_reason_id": "3",
+              "data.refund_method": "bank_transfer"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

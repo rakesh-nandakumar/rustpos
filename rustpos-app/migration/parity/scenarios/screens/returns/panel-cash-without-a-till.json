@@ -1,0 +1,35 @@
+{
+  "id": "screens/returns/panel-cash-without-a-till",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "reason_code": "WRONG_ITEM"
+              }
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{ "id": "screens/quotations/confirm-send", "fixture": "demo", "tenant": "vellix", "actor": "admin@vellix.com", "now": "2026-06-15 05:00:00",
+  "setup": [ { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO quotations (id, tenant_id, quotation_number, branch_id, customer_id, status, revision, expires_at, subtotal, vat_total, net_total, note, created_by, updated_by, created_at, updated_at) VALUES (9001, 1, 'QT-T1', 1, 55, 'draft', 1, NULL, 200, 0, 200, 'Terms', 1, 1, '2026-06-10 09:00:00', '2026-06-10 09:00:00')"] }, { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO quotation_items (id, tenant_id, quotation_id, product_id, is_unlisted, product_name, product_sku, quantity, reference_price, unit_price, vat_rate, vat_amount, line_total, created_at, updated_at) VALUES (9001, 1, 9001, 62, 0, 'Potato Chips 150g', 'GRO-CAN-007', 2, 702.04, 100, 0, 0, 200, '2026-06-10 09:00:00', '2026-06-10 09:00:00')"] }, { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO quotations (id, tenant_id, quotation_number, branch_id, customer_id, status, revision, expires_at, subtotal, vat_total, net_total, note, created_by, updated_by, created_at, updated_at) VALUES (9002, 1, 'QT-T2', 1, 55, 'draft', 1, '2026-06-01 09:00:00', 200, 0, 200, 'Terms', 1, 1, '2026-06-10 09:00:00', '2026-06-10 09:00:00')"] }, { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO quotation_items (id, tenant_id, quotation_id, product_id, is_unlisted, product_name, product_sku, quantity, reference_price, unit_price, vat_rate, vat_amount, line_total, created_at, updated_at) VALUES (9002, 1, 9002, 62, 0, 'Potato Chips 150g', 'GRO-CAN-007', 2, 702.04, 700, 0, 0, 200, '2026-06-10 09:00:00', '2026-06-10 09:00:00')"] } ],
+  "steps": [
+    { "call": "screen", "args": { "url": "/vellix/app/quotations/9001", "press": [
+      { "mount": "confirmQuotation" },
+      { "submit": [] },
+      { "mount": "sendToPos" },
+      { "submit": [] },
+      { "submit": { "approve_cost_warnings": true } }
+    ] } },
+    { "call": "screen", "args": { "url": "/vellix/app/quotations/9002", "press": [
+      { "mount": "confirmQuotation" },
+      { "submit": [] }
+    ] } },
+    { "call": "screen", "args": { "url": "/vellix/app/quotations", "press": [
+      { "set": { "tableFilters.expired.isActive": true }, "call": "getAllSelectableTableRecordKeys", "returns": true },
+      { "set": { "tableFilters.expired.isActive": false, "tableFilters.main_category.value": 3 }, "call": "getAllSelectableTableRecordKeys", "returns": true },
+      { "set": { "tableFilters.main_category.value": 5, "tableFilters.status.value": "draft" }, "call": "getAllSelectableTableRecordKeys", "returns": true }
+    ] } }
+  ]
+}

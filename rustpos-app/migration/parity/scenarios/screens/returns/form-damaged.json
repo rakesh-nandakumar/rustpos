@@ -1,0 +1,43 @@
+{
+  "id": "screens/returns/form-damaged",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "set": {
+              "data.invoice_code": "I2612000151"
+            },
+            "call": "findInvoice"
+          },
+          {
+            "set": {
+              "data.return_reason_id": "8"
+            }
+          },
+          {
+            "set": {
+              "data.stock_reason": ""
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.request_key": "form-3",
+              "data.items.2.quantity": "1",
+              "data.stock_reason": " Broken by them ",
+              "data.refund_method": "bank_transfer"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

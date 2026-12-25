@@ -1,0 +1,336 @@
+{
+  "id": "screens/returns/panel-refused",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "session": {
+    "pos_till_id": 1
+  },
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "createReturn",
+            "args": [
+              {}
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": "x",
+                "lines": [],
+                "refund_method": ""
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "quantity": 0
+                  },
+                  {
+                    "invoice_item_id": "x",
+                    "quantity": "many"
+                  },
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1000001
+                  }
+                ],
+                "refund_method": "a refund method that is much too long",
+                "request_key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+                "card_machine_id": 0,
+                "reason_code": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+                "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+                "add_back_to_stock": "perhaps",
+                "in_return_box": "x",
+                "stock_reason": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": "all of it",
+                "refund_method": "cash"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 372,
+                "lines": [
+                  {
+                    "invoice_item_id": 1156,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 999999,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "exchange"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "koko"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "credit"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1156,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  },
+                  {
+                    "invoice_item_id": 999999,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 4.5
+                  }
+                ],
+                "refund_method": "cash"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  },
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "reason_code": "OTHER"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "reason_code": "OTHER",
+                "note": "  "
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "add_back_to_stock": false,
+                "in_return_box": true
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "add_back_to_stock": false
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "request_key": "not a key!"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 494,
+                "lines": [
+                  {
+                    "invoice_item_id": 1528,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "reason_code": "NO_SUCH_REASON"
+              }
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

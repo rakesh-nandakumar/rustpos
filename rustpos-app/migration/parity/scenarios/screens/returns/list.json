@@ -1,0 +1,73 @@
+{
+  "id": "screens/returns/list",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns",
+        "press": [
+          {
+            "set": {
+              "tableFilters.status.value": "completed"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.rep.value": "1"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.till_id.value": "1"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.customer_id.value": "25"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.branch_id.value": "1"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.refund_method_id.value": "1"
+            }
+          },
+          {
+            "set": {
+              "tableFilters.created_at.from": "2026-12-01",
+              "tableFilters.created_at.to": "2026-12-24"
+            }
+          },
+          {
+            "call": "removeTableFilters"
+          },
+          {
+            "set": {
+              "tableSearch": "RTN-2026"
+            }
+          },
+          {
+            "call": "sortTable",
+            "args": [
+              "total"
+            ]
+          },
+          {
+            "call": "sortTable",
+            "args": [
+              "refund_amount"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

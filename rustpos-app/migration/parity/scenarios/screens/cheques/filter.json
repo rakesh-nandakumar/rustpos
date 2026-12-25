@@ -1,0 +1,25 @@
+{
+  "id": "screens/cheques/filter",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "setup": [
+  {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO cheque_accounts (id,tenant_id,bank_key,bank_name,account_number,century_printed,feed,offset_x,offset_y,is_active,created_at,updated_at) VALUES (9001,1,'boc','Bank of Ceylon','0012-88',0,'cheque',0,0,1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"]},
+  {"call":"Illuminate\\Support\\Facades\\DB::statement","args":["INSERT INTO cheques (id,tenant_id,cheque_account_id,bank_key,bank_name,account_number,cheque_number,active_number,cheque_date,payee,amount,amount_in_words,is_account_payee,is_crossed,has_company_seal,four_digit_year,status,print_count,created_at,updated_at) VALUES (9001,1,9001,'boc','Bank of Ceylon','0012-88','000101','000101','2026-06-01','Supplier X',100,'One hundred rupees only',0,0,0,0,'issued',1,'2026-06-01 09:00:00','2026-06-01 09:00:00')"]}
+],
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/cheques",
+        "press": [
+          { "set": { "tableFilters.payee.value": "Supplier" } },
+          { "set": { "tableFilters.status.value": "issued" } },
+          { "set": { "tableFilters.cheque_date.from": "2026-06-01", "tableFilters.cheque_date.to": "2026-06-30" } },
+          { "set": { "tableFilters.amount_range.from": "50", "tableFilters.amount_range.to": "500" } },
+          { "call": "sortTable", "args": ["amount"] }
+        ]
+      }
+    }
+  ]
+}

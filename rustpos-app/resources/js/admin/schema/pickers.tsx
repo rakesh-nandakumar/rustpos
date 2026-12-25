@@ -61,7 +61,8 @@ export function JsSelect({ node }: { node: ComponentNode }) {
         isHtmlAllowed: false,
         isMultiple: Boolean(props.multiple),
         isReorderable: false,
-        isSearchable: Boolean(props.searchable),
+        // Every dropdown can be searched, whatever the screen asked for.
+        isSearchable: true,
         livewireId: 'screen',
         loadingMessage: 'Loading...',
         maxItems: props.maxItems ?? null,

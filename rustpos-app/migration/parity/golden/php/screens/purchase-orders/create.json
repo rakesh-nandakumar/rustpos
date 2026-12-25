@@ -1,0 +1,252 @@
+{
+    "id": "screens/purchase-orders/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.supplier_id": "The supplier field is required.",
+                        "data.branch_id": "The branch field is required.",
+                        "data.items.#0.product_id": "The product field is required.",
+                        "data.items.#0.quantity": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.supplier_id": "The supplier field is required.",
+                        "data.branch_id": "The branch field is required.",
+                        "data.items.#0.product_id": "The product field is required.",
+                        "data.items.#0.quantity": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.supplier_id": "12"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.supplier_id": "The supplier field is required.",
+                        "data.branch_id": "The branch field is required.",
+                        "data.items.#0.product_id": "The product field is required.",
+                        "data.items.#0.quantity": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.supplier_id": "The supplier field is required.",
+                        "data.branch_id": "The branch field is required.",
+                        "data.items.#0.product_id": "The product field is required.",
+                        "data.items.#0.quantity": "The quantity field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.product_id": "15"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.#0.quantity": "The quantity field must be at least 0.01.",
+                        "data.items.#0.unit_cost": "The unit cost field must be at least 0."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.quantity": "0",
+                        "data.items.#0.unit_cost": "-1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/purchase-orders/47",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.expected_date": "2026-07-01",
+                        "data.notes": "Deliver before noon",
+                        "data.items.#0.quantity": "3",
+                        "data.items.#0.unit_cost": "100.5"
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "confirm"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Purchase order confirmed.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": "https://wa.me/94111567913?text=%2APURCHASE%20ORDER%20PO-202600047%2A%0ABranch%3A%20Colombo%20City%20Store%0AExpected%20date%3A%202026-07-01%0ANotes%3A%20Deliver%20before%20noon%0A%0AItems%3A%0A1.%20Wireless%20Earbuds%20%E2%80%94%203%20EACH%20%C3%97%20Rs.100.50%20%3D%20Rs.301.50%0A%0ATotal%3A%20Rs.301.50%0A%0APlease%20confirm%20this%20order.%20Thank%20you%21",
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.created",
+                    "description": "Admin User created purchase order PO-202600047.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"po_number\": \"PO-202600047\", \"items_count\": 1, \"supplier_id\": 12}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.confirmed",
+                    "description": "Purchase Order - Confirmed on PurchaseOrder#47.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"po_number\": \"PO-202600047\", \"ai_generated\": false}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4035,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "purchase_order.sent",
+                    "description": "Admin User sent purchase order PO-202600047.",
+                    "subject_type": "App\\Models\\Purchasing\\PurchaseOrder",
+                    "subject_id": 47,
+                    "context": "{\"po_number\": \"PO-202600047\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "updated": [
+                {
+                    "key": {
+                        "id": 7
+                    },
+                    "changes": {
+                        "next_value": [
+                            47,
+                            48
+                        ],
+                        "updated_at": [
+                            "2026-12-23 09:00:00",
+                            "2026-06-15 15:30:00"
+                        ]
+                    }
+                }
+            ]
+        },
+        "purchase_order_items": {
+            "inserted": [
+                {
+                    "id": 242,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000008",
+                    "purchase_order_id": 47,
+                    "product_id": 15,
+                    "unit_id": 1,
+                    "ordered_quantity": "3.0000",
+                    "received_quantity": "0.0000",
+                    "unit_cost": "100.50",
+                    "ai_recommended_quantity": null,
+                    "ai_reason": null,
+                    "created_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": null
+                }
+            ]
+        },
+        "purchase_orders": {
+            "inserted": [
+                {
+                    "id": 47,
+                    "tenant_id": 1,
+                    "uuid": "01J00000000000000000000007",
+                    "po_number": "PO-202600047",
+                    "supplier_id": 12,
+                    "branch_id": 1,
+                    "status_id": 58,
+                    "confirmed_by": 1,
+                    "confirmed_at": "2026-06-15 15:30:00",
+                    "expected_date": "2026-07-01",
+                    "notes": "Deliver before noon",
+                    "ai_generated": 0,
+                    "ai_summary": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,55 @@
+{
+  "id": "screens/returns/form-tampered",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "set": {
+              "data.invoice_code": "I2612000151"
+            },
+            "call": "findInvoice"
+          },
+          {
+            "set": {
+              "data.request_key": "form-11",
+              "data.items.2.quantity": "1",
+              "data.items.2.invoice_item_id": "1156",
+              "data.return_reason_id": "3",
+              "data.refund_method": "cheque"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.items.2.invoice_item_id": "1530",
+              "data.items.4.quantity": "1"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.items.2.invoice_item_id": "1528",
+              "data.items.2.returnable": "50",
+              "data.items.2.quantity": "40"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.items.2.unit_price": "1",
+              "data.items.2.quantity": "1"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

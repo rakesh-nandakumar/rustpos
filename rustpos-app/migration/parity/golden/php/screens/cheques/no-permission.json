@@ -1,0 +1,91 @@
+{
+    "id": "screens/cheques/no-permission",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "cheque_accounts": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0012-88",
+                        "account_name": null,
+                        "seal_text": null,
+                        "last_cheque_number": null,
+                        "century_printed": 0,
+                        "feed": "cheque",
+                        "offset_x": "0.0",
+                        "offset_y": "0.0",
+                        "field_offsets": null,
+                        "is_active": 1,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    }
+                ]
+            },
+            "cheques": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "cheque_account_id": 9001,
+                        "bank_key": "boc",
+                        "bank_name": "Bank of Ceylon",
+                        "branch_name": null,
+                        "account_number": "0012-88",
+                        "cheque_number": "000101",
+                        "active_number": "000101",
+                        "cheque_date": "2026-06-01",
+                        "payee": "Supplier X",
+                        "amount": "100.00",
+                        "amount_in_words": "One hundred rupees only",
+                        "details": null,
+                        "is_account_payee": 0,
+                        "is_crossed": 0,
+                        "has_company_seal": 0,
+                        "four_digit_year": 0,
+                        "status": "issued",
+                        "cancel_reason": null,
+                        "cancelled_at": null,
+                        "cancelled_by": null,
+                        "print_count": 1,
+                        "last_printed_at": null,
+                        "created_by": null,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00"
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "cheque_accounts": 9002,
+            "cheques": 9002
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "refused": 403
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

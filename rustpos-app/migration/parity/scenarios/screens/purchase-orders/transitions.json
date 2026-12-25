@@ -1,0 +1,90 @@
+{
+    "id": "screens/purchase-orders/transitions",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/1",
+                "press": [
+                    {
+                        "mount": "confirm"
+                    },
+                    {
+                        "submit": {}
+                    },
+                    {
+                        "mount": "cancel"
+                    },
+                    {
+                        "submit": {}
+                    },
+                    {
+                        "submit": {
+                            "reason": "other"
+                        }
+                    },
+                    {
+                        "submit": {
+                            "reason": "other",
+                            "reason_detail": "Ordered twice"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders",
+                "press": [
+                    {
+                        "mount": "send",
+                        "context": {
+                            "recordKey": "3",
+                            "table": true
+                        }
+                    },
+                    {
+                        "mount": "cancel",
+                        "context": {
+                            "recordKey": "3",
+                            "table": true
+                        }
+                    },
+                    {
+                        "submit": {
+                            "reason": "duplicate"
+                        }
+                    },
+                    {
+                        "mount": "confirm",
+                        "context": {
+                            "recordKey": "20",
+                            "table": true
+                        }
+                    },
+                    {
+                        "submit": {}
+                    }
+                ]
+            }
+        },
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/18",
+                "press": []
+            }
+        },
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/46",
+                "press": []
+            }
+        }
+    ]
+}

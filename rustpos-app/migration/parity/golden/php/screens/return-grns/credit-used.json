@@ -1,0 +1,140 @@
+{
+    "id": "screens/return-grns/credit-used",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "grn_prn_credits": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "grn_id": 1,
+                        "return_grn_id": 1,
+                        "amount": "100.00",
+                        "released_at": null,
+                        "created_at": "2026-06-02 09:00:00",
+                        "updated_at": "2026-06-02 09:00:00"
+                    },
+                    {
+                        "id": 2,
+                        "tenant_id": 1,
+                        "grn_id": 2,
+                        "return_grn_id": 1,
+                        "amount": "50.00",
+                        "released_at": "2026-06-03 09:00:00",
+                        "created_at": "2026-06-02 09:00:00",
+                        "updated_at": "2026-06-03 09:00:00"
+                    }
+                ]
+            },
+            "return_grn_items": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "return_grn_id": 1,
+                        "product_id": 1,
+                        "unit_id": 1,
+                        "source_grn_item_id": null,
+                        "stock_batch_id": 1,
+                        "serial_numbers": "[\"SN-A\",\"SN-B\"]",
+                        "quantity": "2.0000",
+                        "unit_cost": "250.000000",
+                        "total_cost": "500.00",
+                        "created_at": null,
+                        "updated_at": null
+                    }
+                ]
+            },
+            "return_grns": {
+                "inserted": [
+                    {
+                        "id": 1,
+                        "tenant_id": 1,
+                        "return_grn_number": "PRN-SEED",
+                        "branch_id": 1,
+                        "supplier_id": 4,
+                        "reference": null,
+                        "reason": null,
+                        "note": null,
+                        "total_cost": "500.00",
+                        "return_grn_status_id": 2,
+                        "confirmed_by": 1,
+                        "confirmed_at": "2026-06-01 09:00:00",
+                        "deleted_by": null,
+                        "deleted_at": null,
+                        "created_by": 1,
+                        "updated_by": null,
+                        "created_at": "2026-06-01 09:00:00",
+                        "updated_at": "2026-06-01 09:00:00",
+                        "credit_eligible": 1
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "grn_prn_credits": 3,
+            "return_grn_items": 2,
+            "return_grns": 2
+        }
+    },
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Failed to delete PRN: This PRN has credit applied to a GRN. Delete the linked GRN before deleting the PRN.",
+                            "body": null,
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

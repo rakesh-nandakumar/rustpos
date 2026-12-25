@@ -1,0 +1,44 @@
+{
+    "id": "screens/purchase-orders/ai-order",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE purchase_orders SET ai_generated = 1, ai_summary = '{\"mode\":\"ai\",\"generated_at\":\"2026-06-14T10:00:00+05:30\"}' WHERE id = 1"
+            ]
+        },
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE purchase_order_items SET ai_recommended_quantity = 50, ai_reason = '{\"signal\":\"stockout\",\"reasons\":[\"Out of stock.\"]}' WHERE purchase_order_id = 1"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders",
+                "press": [
+                    {
+                        "mount": "confirm",
+                        "context": {
+                            "recordKey": "1",
+                            "table": true
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/1",
+                "press": []
+            }
+        }
+    ]
+}

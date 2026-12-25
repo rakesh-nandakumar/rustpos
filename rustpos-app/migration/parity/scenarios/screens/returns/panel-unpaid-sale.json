@@ -1,0 +1,77 @@
+{
+  "id": "screens/returns/panel-unpaid-sale",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "branch": 1,
+  "session": {
+    "pos_till_id": 1
+  },
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000159"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000165"
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 514,
+                "lines": [
+                  {
+                    "invoice_item_id": 1587,
+                    "quantity": 1
+                  }
+                ],
+                "refund_method": "cash",
+                "reason_code": "QUALITY"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "createReturn",
+            "args": [
+              {
+                "invoice_id": 530,
+                "lines": [
+                  {
+                    "invoice_item_id": 1633,
+                    "quantity": 2
+                  },
+                  {
+                    "invoice_item_id": 1634,
+                    "quantity": 4
+                  },
+                  {
+                    "invoice_item_id": 1635,
+                    "quantity": 4
+                  }
+                ],
+                "refund_method": "cash",
+                "reason_code": "QUALITY"
+              }
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

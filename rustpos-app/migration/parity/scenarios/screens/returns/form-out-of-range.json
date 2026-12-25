@@ -1,0 +1,41 @@
+{
+  "id": "screens/returns/form-out-of-range",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "session": {
+    "pos_till_id": 1
+  },
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "set": {
+              "data.return_basis": "product",
+              "data.product_id": "79",
+              "data.invoice_from": "2026-10-01 10:00",
+              "data.invoice_until": "2026-10-30 10:00"
+            }
+          },
+          {
+            "set": {
+              "data.sale_invoice_id": "494"
+            }
+          },
+          {
+            "set": {
+              "data.request_key": "form-8",
+              "data.items.2.quantity": "1",
+              "data.return_reason_id": "3"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

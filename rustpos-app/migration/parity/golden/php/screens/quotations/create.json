@@ -1,0 +1,270 @@
+{
+    "id": "screens/quotations/create",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": {
+                        "data.branch_id": "The branch field is required.",
+                        "data.items": "Add at least one product to the quotation."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                },
+                {
+                    "errors": {
+                        "data.items": "Add at least one product to the quotation."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": 1
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.0.quantity": "The items.0.quantity field must be at least 0.0001.",
+                        "data.items.0.unit_price": "The items.0.unit_price field is required."
+                    },
+                    "notifications": [
+                        {
+                            "title": "Quotation needs attention",
+                            "body": "The items.0.quantity field must be at least 0.0001. The items.0.unit_price field is required.",
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.0.product_id": 62,
+                        "data.items.0.quantity": 0,
+                        "data.items.0.unit_price": ""
+                    }
+                },
+                {
+                    "errors": {
+                        "data.quotation": "Each product can only be on the quotation once. Change its quantity instead."
+                    },
+                    "notifications": [
+                        {
+                            "title": "Quotation needs attention",
+                            "body": "Each product can only be on the quotation once. Change its quantity instead.",
+                            "status": "danger"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.0.quantity": 1,
+                        "data.items.0.unit_price": 700,
+                        "data.items.1.product_id": 62,
+                        "data.items.1.quantity": 2,
+                        "data.items.1.unit_price": 700
+                    }
+                },
+                {
+                    "errors": {
+                        "data.quotation": "Each product can only be on the quotation once. Change its quantity instead."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": false,
+                        "message": "No product has the barcode or code \"NOPE\"."
+                    }
+                },
+                {
+                    "errors": {
+                        "data.quotation": "Each product can only be on the quotation once. Change its quantity instead."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": {
+                        "ok": true,
+                        "product_id": 62,
+                        "quantity": 1,
+                        "unit": null
+                    }
+                },
+                {
+                    "errors": {
+                        "data.quotation": "Each product can only be on the quotation once. Change its quantity instead."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": [],
+                    "returned": [
+                        {
+                            "id": 62,
+                            "name": "Potato Chips 150g",
+                            "sku": "GRO-CAN-007",
+                            "barcode": null,
+                            "unit_label": "EACH",
+                            "is_active": true,
+                            "is_serial_tracked": false,
+                            "price": 702.04,
+                            "stock": 215,
+                            "vat_rate": 0
+                        },
+                        {
+                            "id": 101,
+                            "name": "Men's Formal Shirt",
+                            "sku": "FASH-MEN-002",
+                            "barcode": null,
+                            "unit_label": "EACH",
+                            "is_active": true,
+                            "is_serial_tracked": false,
+                            "price": 3686.44,
+                            "stock": 126,
+                            "vat_rate": 0
+                        }
+                    ]
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": "/vellix/app/quotations/1",
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.customer_id": 55,
+                        "data.expires_at": "2026-07-01 17:00",
+                        "data.note": "Net 7 days",
+                        "data.items.0.quantity": 2,
+                        "data.items.0.unit_price": 650.5,
+                        "data.items.1.product_id": 101,
+                        "data.items.1.quantity": 1,
+                        "data.items.1.unit_price": 3600
+                    }
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "quotation.created",
+                    "description": "Quotation - Created on Quotation#1.",
+                    "subject_type": "App\\Models\\Sales\\Quotation",
+                    "subject_id": 1,
+                    "context": "{\"number\": \"QT-2026000001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "quotation:2026",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                }
+            ]
+        },
+        "quotation_items": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "quotation_id": 1,
+                    "product_id": 62,
+                    "is_unlisted": 0,
+                    "unit_id": null,
+                    "product_name": "Potato Chips 150g",
+                    "product_sku": "GRO-CAN-007",
+                    "product_barcode": null,
+                    "quantity": "2.0000",
+                    "reference_price": "702.04",
+                    "unit_price": "650.50",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "1301.00",
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                },
+                {
+                    "id": 2,
+                    "tenant_id": 1,
+                    "quotation_id": 1,
+                    "product_id": 101,
+                    "is_unlisted": 0,
+                    "unit_id": null,
+                    "product_name": "Men's Formal Shirt",
+                    "product_sku": "FASH-MEN-002",
+                    "product_barcode": null,
+                    "quantity": "1.0000",
+                    "reference_price": "3686.44",
+                    "unit_price": "3600.00",
+                    "vat_rate": "0.00",
+                    "vat_amount": "0.00",
+                    "line_total": "3600.00",
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00"
+                }
+            ]
+        },
+        "quotations": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "quotation_number": "QT-2026000001",
+                    "branch_id": 1,
+                    "customer_id": 55,
+                    "status": "draft",
+                    "revision": 1,
+                    "expires_at": "2026-07-01 17:00:00",
+                    "subtotal": "4901.00",
+                    "vat_total": "0.00",
+                    "net_total": "4901.00",
+                    "note": "Net 7 days",
+                    "confirmed_by": null,
+                    "confirmed_at": null,
+                    "converted_invoice_id": null,
+                    "held_sale_id": null,
+                    "sent_to_pos_at": null,
+                    "invoiced_at": null,
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "deleted_by": null,
+                    "created_at": "2026-06-15 10:30:00",
+                    "updated_at": "2026-06-15 10:30:00",
+                    "deleted_at": null
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

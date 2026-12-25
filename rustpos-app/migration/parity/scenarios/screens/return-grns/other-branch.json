@@ -1,0 +1,39 @@
+{
+    "id": "screens/return-grns/other-branch",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "kandy.branch.manager@vellix.lk",
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/return-grns/create",
+                "press": [
+                    {
+                        "set": {
+                            "data.branch_id": "1"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.product_id": "16"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.stock_batch_id": "16"
+                        }
+                    },
+                    {
+                        "set": {
+                            "data.items.#0.quantity": "1"
+                        }
+                    },
+                    {
+                        "call": "create"
+                    }
+                ]
+            }
+        }
+    ]
+}

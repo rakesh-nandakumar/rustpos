@@ -1,0 +1,229 @@
+{
+    "id": "screens/card-machines/view-empty",
+    "setup": {
+        "results": [
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            },
+            {
+                "result": true
+            }
+        ],
+        "db": {
+            "card_machine_movements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "500.00",
+                        "transaction_id": null,
+                        "invoice_id": 601,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": "Payment TRN-A",
+                        "created_by": 1,
+                        "created_at": "2026-05-30 10:00:00"
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "out",
+                        "source": "settlement",
+                        "amount": "480.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": 9001,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": "Batch B1",
+                        "note": "Settlement CST-9001",
+                        "created_by": 1,
+                        "created_at": "2026-05-31 18:00:00"
+                    },
+                    {
+                        "id": 9003,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "sale",
+                        "amount": "1000.00",
+                        "transaction_id": null,
+                        "invoice_id": 602,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": "SLIP-1",
+                        "note": "Payment TRN-B",
+                        "created_by": 1,
+                        "created_at": "2026-06-01 10:00:00"
+                    },
+                    {
+                        "id": 9004,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "out",
+                        "source": "reversal",
+                        "amount": "100.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": "Payment TRN-C reversed",
+                        "created_by": 1,
+                        "created_at": "2026-06-02 10:00:00"
+                    },
+                    {
+                        "id": 9005,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "out",
+                        "source": "refund",
+                        "amount": "50.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": null,
+                        "reference": null,
+                        "note": "Return R-1",
+                        "created_by": 1,
+                        "created_at": "2026-06-03 10:00:00"
+                    },
+                    {
+                        "id": 9006,
+                        "tenant_id": 1,
+                        "card_machine_id": 9001,
+                        "type": "in",
+                        "source": "adjustment",
+                        "amount": "20.00",
+                        "transaction_id": null,
+                        "invoice_id": null,
+                        "return_id": null,
+                        "settlement_id": null,
+                        "pos_session_id": null,
+                        "reason": "duplicate_entry",
+                        "reference": null,
+                        "note": "Duplicate Entry",
+                        "created_by": 1,
+                        "created_at": "2026-06-04 10:00:00"
+                    }
+                ]
+            },
+            "card_machine_settlements": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "settlement_number": "CST-9001",
+                        "card_machine_id": 9001,
+                        "branch_id": 1,
+                        "batch_number": "B1",
+                        "expected_amount": "500.00",
+                        "settled_amount": "480.00",
+                        "variance": "-20.00",
+                        "carried_forward": "20.00",
+                        "fee_amount": "10.00",
+                        "net_amount": "470.00",
+                        "reason": "batch_cutoff",
+                        "note": "late sale",
+                        "bank_reference": "BR-1",
+                        "settled_at": "2026-05-31 18:00:00",
+                        "settled_by": 1,
+                        "created_at": "2026-05-31 18:00:00",
+                        "updated_at": "2026-05-31 18:00:00"
+                    }
+                ]
+            },
+            "card_machines": {
+                "inserted": [
+                    {
+                        "id": 9001,
+                        "tenant_id": 1,
+                        "identifier": "CM-9001",
+                        "name": "Front counter",
+                        "branch_id": 1,
+                        "provider": "Sampath",
+                        "terminal_id": "T9001",
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-05-01 09:00:00",
+                        "updated_at": "2026-05-01 09:00:00",
+                        "deleted_at": null
+                    },
+                    {
+                        "id": 9002,
+                        "tenant_id": 1,
+                        "identifier": "CM-9002",
+                        "name": "Kandy desk",
+                        "branch_id": 2,
+                        "provider": null,
+                        "terminal_id": "T9002",
+                        "merchant_id": null,
+                        "notes": null,
+                        "is_active": 1,
+                        "is_ta_machine": 0,
+                        "created_by": 1,
+                        "updated_by": 1,
+                        "deleted_by": null,
+                        "created_at": "2026-05-01 09:00:00",
+                        "updated_at": "2026-05-01 09:00:00",
+                        "deleted_at": null
+                    }
+                ]
+            }
+        },
+        "next_ids": {
+            "card_machine_movements": 9007,
+            "card_machine_settlements": 9002,
+            "card_machines": 9003
+        }
+    },
+    "steps": [
+        {
+            "result": []
+        }
+    ],
+    "db": [],
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

@@ -1,0 +1,81 @@
+{
+  "id": "screens/returns/form-by-invoice",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "session": {
+    "pos_till_id": 1
+  },
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "create"
+          },
+          {
+            "call": "findInvoice"
+          },
+          {
+            "set": {
+              "data.invoice_code": "NOPE-1"
+            },
+            "call": "findInvoice"
+          },
+          {
+            "set": {
+              "data.invoice_code": "I2612000151"
+            },
+            "mount": "findInvoice",
+            "context": {
+              "schemaComponent": "form.invoice_code"
+            }
+          },
+          {
+            "call": "create"
+          },
+          {
+            "call": "setReturnQuantities",
+            "args": [
+              true
+            ]
+          },
+          {
+            "call": "setReturnQuantities",
+            "args": [
+              false
+            ]
+          },
+          {
+            "set": {
+              "data.items.0.quantity": "2",
+              "data.items.2.quantity": "-1",
+              "data.items.3.quantity": "x",
+              "data.return_reason_id": "1"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.request_key": "form-1",
+              "data.items.0.quantity": "0",
+              "data.items.2.quantity": "2",
+              "data.items.2.discount_type": "percentage",
+              "data.items.2.discount_value": "10",
+              "data.items.3.quantity": "0",
+              "data.items.4.quantity": "1.5",
+              "data.items.4.discount_type": "fixed",
+              "data.items.4.discount_value": "98.72",
+              "data.refund_method": "cash",
+              "data.note": " From the form "
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

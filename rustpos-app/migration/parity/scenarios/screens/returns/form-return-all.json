@@ -1,0 +1,43 @@
+{
+  "id": "screens/returns/form-return-all",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "set": {
+              "data.invoice_code": "I2612000151"
+            },
+            "call": "findInvoice"
+          },
+          {
+            "mount": "returnAll",
+            "context": {
+              "schemaComponent": "form.items-to-return"
+            }
+          },
+          {
+            "call": "setReturnQuantities",
+            "args": [
+              true
+            ]
+          },
+          {
+            "set": {
+              "data.request_key": "form-2",
+              "data.return_reason_id": "2",
+              "data.refund_method": "credit_note"
+            },
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}

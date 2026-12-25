@@ -1,0 +1,12 @@
+{
+  "id": "screens/central-custom-invoice-templates/design",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "central": "admin@vellix.com",
+  "setup": [
+    { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO custom_invoice_templates (id, name, sections, item_columns, header_fields, footer_fields, header_background, header_text_color, font_family, font_size, show_divider_lines, divider_style, is_default, is_active, created_at, updated_at) VALUES (9001, 'Thermal', '[]', '[]', '[]', '[]', '#111', '#fff', 'Courier New', 11, 1, '=', 0, 1, '2026-01-01 00:00:00', '2026-01-01 00:00:00')"] }
+  ],
+  "steps": [
+    { "call": "screen", "args": { "url": "/admin/custom-invoice-templates/design/9001", "press": [{ "call": "$refresh" }] } }
+  ]
+}

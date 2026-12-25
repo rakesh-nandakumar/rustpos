@@ -1,0 +1,33 @@
+{
+    "id": "screens/purchase-orders/no-phone",
+    "fixture": "demo",
+    "tenant": "vellix",
+    "actor": "admin@vellix.com",
+    "setup": [
+        {
+            "call": "Illuminate\\Support\\Facades\\DB::statement",
+            "args": [
+                "UPDATE suppliers SET phone = NULL WHERE id = 12"
+            ]
+        }
+    ],
+    "steps": [
+        {
+            "call": "screen",
+            "args": {
+                "url": "/vellix/app/purchase-orders/1",
+                "press": [
+                    {
+                        "mount": "confirm"
+                    },
+                    {
+                        "submit": {}
+                    },
+                    {
+                        "mount": "send"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+{ "id": "screens/quotations/edit", "fixture": "demo", "tenant": "vellix", "actor": "admin@vellix.com", "now": "2026-06-15 05:00:00",
+  "setup": [ { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO quotations (id, tenant_id, quotation_number, branch_id, customer_id, status, revision, expires_at, subtotal, vat_total, net_total, note, created_by, updated_by, created_at, updated_at) VALUES (9001, 1, 'QT-T1', 1, 55, 'confirmed', 1, NULL, 200, 0, 200, 'Terms', 1, 1, '2026-06-10 09:00:00', '2026-06-10 09:00:00')"] }, { "call": "Illuminate\\Support\\Facades\\DB::statement", "args": ["INSERT INTO quotation_items (id, tenant_id, quotation_id, product_id, is_unlisted, product_name, product_sku, quantity, reference_price, unit_price, vat_rate, vat_amount, line_total, created_at, updated_at) VALUES (9001, 1, 9001, 62, 0, 'Potato Chips 150g', 'GRO-CAN-007', 2, 702.04, 650, 0, 0, 200, '2026-06-10 09:00:00', '2026-06-10 09:00:00')"] } ],
+  "steps": [ { "call": "screen", "args": { "url": "/vellix/app/quotations/9001/edit", "press": [
+    { "set": { "data.items": [] }, "call": "save" },
+    { "set": { "data.items": [ { "id": 9001, "product_id": 62, "quantity": 3, "unit_price": 600 } ], "data.note": "Changed" }, "call": "save" }
+  ] } } ]
+}

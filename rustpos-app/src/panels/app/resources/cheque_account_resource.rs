@@ -175,7 +175,7 @@ async fn deleted(cx: Cx) -> laravel::Result<()> {
 }
 
 /// The bank select's options: the Central Bank's groups, each with its banks.
-fn bank_groups() -> Value {
+pub(super) fn bank_groups() -> Value {
     let groups = sri_lankan_banks::grouped_options().into_iter().map(|(label, banks)| {
         let banks: Vec<Value> = banks.into_iter().map(|(key, name)| json!([key, name])).collect();
 

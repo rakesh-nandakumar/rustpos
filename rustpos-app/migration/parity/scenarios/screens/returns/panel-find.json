@@ -1,0 +1,329 @@
+{
+  "id": "screens/returns/panel-find",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "now": "2026-12-24 04:00:00",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/returns/create",
+        "press": [
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000151"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "customer",
+                "customer_id": 43
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnProducts",
+            "args": [
+              "kit"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnCustomers",
+            "args": [
+              "a"
+            ],
+            "returns": true
+          },
+          {
+            "set": {
+              "returnBranchId": "1"
+            },
+            "call": "returnLookup",
+            "args": [
+              " NOPE-1 "
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnLookup",
+            "args": [
+              ""
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000151"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnLookup",
+            "args": [
+              " 2612000151 "
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnLookup",
+            "args": [
+              "I2612000112"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {}
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "date"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "customer",
+                "customer_id": "x"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "customer",
+                "customer_id": 0
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "product"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "product",
+                "product_id": 79,
+                "from": "24/12/2026",
+                "until": "2026-12-24 25:00"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "product",
+                "product_id": 79,
+                "from": "2026-10-02",
+                "until": "2026-10-01"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "customer",
+                "customer_id": 43
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "customer",
+                "customer_id": 999999
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "product",
+                "product_id": 79
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "product",
+                "product_id": "79",
+                "from": "2026-09-01",
+                "until": "2026-09-02"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "product",
+                "product_id": "79",
+                "from": "2026-09-01T00:00",
+                "until": "2026-09-02T17:39"
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnSearch",
+            "args": [
+              {
+                "basis": "product",
+                "product_id": "79",
+                "from": "2026-09-02T17:40",
+                "until": null
+              }
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnProducts",
+            "args": [
+              ""
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnProducts",
+            "args": [
+              "HW-POWER-003"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnProducts",
+            "args": [
+              "hw-power-003"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnProducts",
+            "args": [
+              "kit"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnProducts",
+            "args": [
+              "e"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnProducts",
+            "args": [
+              "100%"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnCustomers",
+            "args": [
+              " "
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnCustomers",
+            "args": [
+              "a"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnCustomers",
+            "args": [
+              "0762857147"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnCustomers",
+            "args": [
+              "43"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnCustomers",
+            "args": [
+              "nobody at all"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnNamingCustomers",
+            "args": [
+              ""
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnNamingCustomers",
+            "args": [
+              "Ebert"
+            ],
+            "returns": true
+          },
+          {
+            "call": "returnNamingCustomers",
+            "args": [
+              "07"
+            ],
+            "returns": true
+          },
+          {
+            "set": {
+              "returnBranchId": null
+            },
+            "call": "returnLookup",
+            "args": [
+              "I2612000151"
+            ],
+            "returns": true
+          }
+        ]
+      }
+    }
+  ]
+}

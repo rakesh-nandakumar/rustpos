@@ -1,0 +1,230 @@
+{
+    "id": "screens/return-grns/other-reason",
+    "steps": [
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.branch_id": "1"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.product_id": "16",
+                        "data.items.#0.unit_cost": 3666.29
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.available_quantity": 159,
+                        "data.items.#0.stock_batch_id": "16"
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.quantity": "2.5"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.note": "The describe the reason (required) field is required."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.reason": "other"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.#0.unit_cost": "The cost at return field must be at least 0."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.note": "  Wrong colour  ",
+                        "data.items.#0.unit_cost": "-1"
+                    }
+                },
+                {
+                    "errors": {
+                        "data.items.#0.unit_cost": "The cost at return field must be at least 0."
+                    },
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.unit_cost": ""
+                    }
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Created",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": {
+                        "data.items.#0.available_quantity": "0",
+                        "data.branch_id": null,
+                        "data.reason": null,
+                        "data.note": null,
+                        "data.items.#0.product_id": null,
+                        "data.items.#0.quantity": null,
+                        "data.items.#0.unit_cost": null,
+                        "data.items.#0.stock_batch_id": null
+                    }
+                }
+            ]
+        },
+        {
+            "result": [
+                {
+                    "errors": [],
+                    "notifications": [],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [
+                        "delete"
+                    ],
+                    "state": []
+                },
+                {
+                    "errors": [],
+                    "notifications": [
+                        {
+                            "title": "Draft PRN RGRN-202600001 deleted.",
+                            "body": null,
+                            "status": "success"
+                        }
+                    ],
+                    "redirect": null,
+                    "download": null,
+                    "modals": [],
+                    "state": []
+                }
+            ]
+        }
+    ],
+    "db": {
+        "audit_logs": {
+            "inserted": [
+                {
+                    "id": 4033,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return_grn.created",
+                    "description": "Return Grn - Created on ReturnGrn#1.",
+                    "subject_type": "App\\Models\\Inventory\\ReturnGrn",
+                    "subject_id": 1,
+                    "context": "{\"branch\": \"Colombo City Store\", \"reason\": \"Other: Wrong colour\", \"status\": \"draft\", \"reference\": null, \"total_cost\": \"0\", \"items_count\": 1, \"return_grn_number\": \"RGRN-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                },
+                {
+                    "id": 4034,
+                    "tenant_id": 1,
+                    "actor_id": 1,
+                    "action": "return_grn.deleted",
+                    "description": "Return Grn - Deleted on ReturnGrn#1.",
+                    "subject_type": "App\\Models\\Inventory\\ReturnGrn",
+                    "subject_id": 1,
+                    "context": "{\"branch\": \"Colombo City Store\", \"items_count\": 1, \"stock_reversed\": false, \"previous_status\": \"Draft\", \"return_grn_number\": \"RGRN-202600001\"}",
+                    "ip": "127.0.0.1",
+                    "created_at": "2026-06-15 15:30:00",
+                    "deleted_at": null
+                }
+            ]
+        },
+        "document_sequences": {
+            "inserted": [
+                {
+                    "id": 12,
+                    "tenant_id": 1,
+                    "sequence_key": "return_grn:2026",
+                    "next_value": 2,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "return_grn_items": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "return_grn_id": 1,
+                    "product_id": 16,
+                    "unit_id": 1,
+                    "source_grn_item_id": null,
+                    "stock_batch_id": 16,
+                    "serial_numbers": null,
+                    "quantity": "2.5000",
+                    "unit_cost": null,
+                    "total_cost": "0.00",
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00"
+                }
+            ]
+        },
+        "return_grns": {
+            "inserted": [
+                {
+                    "id": 1,
+                    "tenant_id": 1,
+                    "return_grn_number": "RGRN-202600001",
+                    "branch_id": 1,
+                    "supplier_id": null,
+                    "reference": null,
+                    "reason": "Other: Wrong colour",
+                    "note": "  Wrong colour  ",
+                    "total_cost": "0.00",
+                    "return_grn_status_id": 3,
+                    "confirmed_by": null,
+                    "confirmed_at": null,
+                    "deleted_by": 1,
+                    "deleted_at": "2026-06-15 15:30:00",
+                    "created_by": 1,
+                    "updated_by": 1,
+                    "created_at": "2026-06-15 15:30:00",
+                    "updated_at": "2026-06-15 15:30:00",
+                    "credit_eligible": 0
+                }
+            ]
+        }
+    },
+    "mail": [],
+    "jobs": [],
+    "files": []
+}

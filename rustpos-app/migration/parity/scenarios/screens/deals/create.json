@@ -1,0 +1,145 @@
+{
+  "id": "screens/deals/create",
+  "fixture": "demo",
+  "tenant": "vellix",
+  "actor": "admin@vellix.com",
+  "steps": [
+    {
+      "call": "screen",
+      "args": {
+        "url": "/vellix/app/deals/create",
+        "press": [
+          {
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.name": "Weekend",
+              "data.discount_type_id": "1",
+              "data.discount_value": "150",
+              "data.starts_at": "2026-07-10",
+              "data.ends_at": "2026-07-01"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.discount_value": "10",
+              "data.starts_at": null,
+              "data.ends_at": "2026-06-01"
+            },
+            "call": "create"
+          },
+          {
+            "set": {
+              "data.ends_at": "2026-07-31"
+            }
+          },
+          {
+            "set": {
+              "data.groups.#0.main_category_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.groups.#0.sub_category_id": "2"
+            }
+          },
+          {
+            "set": {
+              "data.groups.#0.main_category_id": "3"
+            }
+          },
+          {
+            "set": {
+              "data.groups.#0.main_category_id": "1"
+            }
+          },
+          {
+            "set": {
+              "data.groups.#0.sub_category_id": "2"
+            }
+          },
+          {
+            "mount": "add",
+            "context": {
+              "schemaComponent": "form.groups"
+            }
+          },
+          {
+            "set": {
+              "data.groups.#1.main_category_id": "1"
+            }
+          },
+          {
+            "mount": "add",
+            "context": {
+              "schemaComponent": "form.groups"
+            }
+          },
+          {
+            "set": {
+              "data.products": [
+                "16",
+                "121"
+              ]
+            }
+          },
+          {
+            "call": "toggleDealProduct",
+            "args": [
+              144
+            ]
+          },
+          {
+            "set": {
+              "dealList": "exempt"
+            }
+          },
+          {
+            "set": {
+              "dealList": "all"
+            }
+          },
+          {
+            "set": {
+              "dealSearch": "gift"
+            }
+          },
+          {
+            "call": "exemptDealList"
+          },
+          {
+            "call": "includeDealList"
+          },
+          {
+            "set": {
+              "dealSearch": ""
+            }
+          },
+          {
+            "call": "toggleDealProduct",
+            "args": [
+              121
+            ]
+          },
+          {
+            "call": "toggleDealProduct",
+            "args": [
+              145
+            ]
+          },
+          {
+            "call": "toggleDealProduct",
+            "args": [
+              29
+            ]
+          },
+          {
+            "call": "create"
+          }
+        ]
+      }
+    }
+  ]
+}
